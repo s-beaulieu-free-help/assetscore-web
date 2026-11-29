@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { RemoveFavorite } from "@/components/remove-favorite";
-import { buildStockPage, getFmpSnapshot } from "@/lib/fmp";
+import { CountingNumber, ScoreGauge } from "@/components/score-gauge";
+import { buildStockPage, getFmpSnapshot, type StockPageData } from "@/lib/fmp";
+import { scoreFillClass, scoreTextClass, type Pillar } from "@/lib/score";
 import { loadViewer } from "@/lib/viewer";
 import { formatMoney } from "@/lib/stocks";
 
@@ -66,27 +68,75 @@ export async function FavoriteList({ userId }: { userId: string }) {
   );
 
   return (
-    <ul className="mt-10 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
+    <ul className="mt-10 grid gap-4 sm:grid-cols-2">
       {rows.map((row) => (
-        <li key={row.id} className="flex flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div>
-            <Link href={`/stocks/${row.ticker}`} className="text-lg font-medium tracking-[-0.03em] hover:text-accent">
-              {row.ticker}
-            </Link>
-            <p className="mt-1 text-sm text-muted">{row.stock?.name ?? "Market data unavailable"}</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <p className="font-mono text-sm tabular-nums">{row.stock ? formatMoney(row.stock.price) : "—"}</p>
-            <p className="font-mono text-sm tabular-nums">
-              {row.stock?.score == null ? "Score unavailable" : `${row.stock.score} ${row.stock.band}`}
-            </p>
-            <Link href={`/stocks/${row.ticker}`} className="text-sm text-foreground hover:text-accent">
-              Dashboard
-            </Link>
-            <RemoveFavorite ticker={row.ticker} />
-          </div>
-        </li>
+        <FavoriteCard key={row.id} ticker={row.ticker} stock={row.stock} />
       ))}
     </ul>
+  );
+}
+
+function FavoriteCard({ ticker, stock }: { ticker: string; stock: StockPageData | null }) {
+  const score = stock?.score ?? null;
+  const pillars = stock?.pillars.filter((pillar) => !pillar.omitted) ?? [];
+  return (
+    <li className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-5">
+      <span className={`absolute inset-y-0 left-0 w-1 ${scoreFillClass(score)}`} />
+      <div className="flex items-start justify-between gap-3 pl-2">
+        <div className="min-w-0">
+          <Link href={`/stocks/${ticker}`} className="text-xl font-medium tracking-[-0.03em] hover:text-accent">
+            {ticker}
+          </Link>
+          <p className="mt-1 truncate text-sm text-muted">{stock?.name ?? "Market data unavailable"}</p>
+        </div>
+        <p className="shrink-0 font-mono text-sm tabular-nums">{stock ? formatMoney(stock.price) : "—"}</p>
+      </div>
+      <div className="mt-6 flex flex-col items-center pl-2">
+        <p className="text-[11px] tracking-[0.16em] text-muted uppercase">AssetScore</p>
+        {score == null ? (
+          <p className="mt-4 font-mono text-5xl text-muted">—</p>
+        ) : (
+          <ScoreGauge score={score} size={168} id={`favorite-${ticker}`} />
+        )}
+        <p className="mt-2 text-sm text-muted">{stock?.band ?? "Not scored yet"}</p>
+      </div>
+      {pillars.length ? (
+        <div className="mt-6 grid grid-cols-2 gap-3 pl-2">
+          {pillars.map((pillar) => (
+            <PillarStat key={pillar.label} pillar={pillar} />
+          ))}
+        </div>
+      ) : null}
+      <div className="mt-5 flex items-center justify-between gap-3 pl-2">
+        <Link href={`/stocks/${ticker}`} className="text-sm text-foreground hover:text-accent">
+          Open
+        </Link>
+        <RemoveFavorite ticker={ticker} />
+      </div>
+    </li>
+  );
+}
+
+function PillarStat({ pillar }: { pillar: Pillar }) {
+  return (
+    <div className="rounded-2xl bg-white/[0.03] px-3 py-3">
+      <p className="text-xs text-muted">{pillar.label}</p>
+      <CountingNumber
+        score={pillar.score}
+        className={`mt-1 block font-mono text-2xl tabular-nums ${pillar.score == null ? "text-muted" : scoreTextClass(pillar.score)}`}
+      />
+      <ScoreMeter score={pillar.score} />
+    </div>
+  );
+}
+
+function ScoreMeter({ score }: { score: number | null }) {
+  return (
+    <span className="mt-3 block h-1.5 overflow-hidden rounded-full bg-white/10">
+      <span
+        className={`bar-fill block h-full rounded-full ${scoreFillClass(score)}`}
+        style={{ width: score == null ? "0%" : `${Math.max(0, Math.min(100, score))}%` }}
+      />
+    </span>
   );
 }

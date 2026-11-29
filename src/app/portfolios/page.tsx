@@ -5,7 +5,7 @@ import { UpgradeLink } from "@/components/upgrade-link";
 import { PromotionSlot } from "@/components/promotion-slot";
 import { loadAccess } from "@/lib/billing/access";
 import { PRO_MONTHLY_PRICE } from "@/lib/billing/plans";
-import { CountingNumber } from "@/components/score-gauge";
+import { CountingNumber, ScoreGauge } from "@/components/score-gauge";
 import { CreatePortfolioForm } from "@/components/portfolio-editor";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -203,14 +203,14 @@ function PortfolioCardLink({ portfolio }: { portfolio: PortfolioCard }) {
           {portfolio.status === "complete" ? "Complete" : "Draft"}
         </span>
       </div>
-      <div className="mt-6 pl-2">
+      <div className="mt-6 flex flex-col items-center pl-2">
         <p className="text-[11px] tracking-[0.16em] text-muted uppercase">Overall</p>
-        <CountingNumber
-          score={portfolio.overall}
-          className={`mt-1 block font-mono text-5xl tabular-nums tracking-[-0.04em] ${portfolio.overall == null ? "text-muted" : scoreTextClass(portfolio.overall)}`}
-        />
-        <p className="mt-1 text-sm text-muted">{band ?? "Not scored yet"}</p>
-        <ScoreMeter score={portfolio.overall} />
+        {portfolio.overall == null ? (
+          <p className="mt-4 font-mono text-5xl text-muted">—</p>
+        ) : (
+          <ScoreGauge score={portfolio.overall} size={168} id={`portfolio-${portfolio.id}`} />
+        )}
+        <p className="mt-2 text-sm text-muted">{band ?? "Not scored yet"}</p>
       </div>
       <div className="mt-6 grid grid-cols-2 gap-3 pl-2">
         <ScoreStat label="Company quality" score={portfolio.company} />

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CountingNumber } from "@/components/score-gauge";
 import { RANKING_PAGES, rankChanges, rankedIndex } from "@/lib/rankings";
 import { scoreFillClass, scoreTextClass } from "@/lib/score";
 
@@ -73,7 +74,10 @@ export function TopRatedLists() {
                           <span className="mt-1 block truncate text-sm text-muted">{entry.name}</span>
                         </span>
                         <span className="shrink-0 text-right">
-                          <span className={`block font-mono text-sm tabular-nums ${scoreTextClass(entry.score)}`}>{entry.score}</span>
+                          <CountingNumber
+                            score={entry.score}
+                            className={`block font-mono text-sm tabular-nums ${scoreTextClass(entry.score)}`}
+                          />
                           <span className={`block text-xs ${scoreTextClass(entry.score)}`}>{entry.band}</span>
                           {entry.change ? (
                             <span

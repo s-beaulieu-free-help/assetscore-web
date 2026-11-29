@@ -15,9 +15,9 @@ export function SiteHeaderBar({ name, notice = null }: { name: string | null; no
           </span>
         </Link>
         <nav className="hidden items-center gap-8 text-[13px] text-muted md:flex">
-          <Link href="/#top" className="transition-colors hover:text-foreground">
+          <AnalyzeStockLink className="transition-colors hover:text-foreground">
             Home
-          </Link>
+          </AnalyzeStockLink>
           <Link href="/#top-rated" className="transition-colors hover:text-foreground">
             Top Rated
           </Link>

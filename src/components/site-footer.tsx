@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AnalyzeStockLink } from "@/components/analyze-stock-link";
 import { BrandLogo } from "@/components/brand-logo";
 
 export function SiteFooter() {
@@ -18,9 +19,9 @@ export function SiteFooter() {
             </span>
           </Link>
           <nav className="flex max-w-full flex-wrap gap-x-6 gap-y-3 text-[13px] text-muted">
-            <Link href="/#top" className="transition-colors hover:text-foreground">
+            <AnalyzeStockLink className="transition-colors hover:text-foreground">
               Home
-            </Link>
+            </AnalyzeStockLink>
             <Link href="/#features" className="transition-colors hover:text-foreground">
               Features
             </Link>

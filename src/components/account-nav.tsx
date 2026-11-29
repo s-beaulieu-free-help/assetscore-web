@@ -44,11 +44,11 @@ export function AccountNav({ name, notice = null }: { name: string | null; notic
       <Link href="/favorites" className={linkClass}>
         Favorites
       </Link>
-      <Link href="/markets" className={linkClass}>
-        US Markets
-      </Link>
       <Link href="/portfolios" className={linkClass}>
         Portfolios
+      </Link>
+      <Link href="/markets" className={linkClass}>
+        US Markets
       </Link>
       <Link href="/account" className={`${linkClass} max-w-28 truncate`}>
         {name}
