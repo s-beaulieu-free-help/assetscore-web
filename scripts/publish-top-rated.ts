@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { readFileSync, writeFileSync } from "node:fs";
+import { INDEX_LISTS, loadIndexMembers } from "./index-constituents";
 import { scoreSnapshot } from "../src/lib/score";
 import type { ScoreObservation } from "../src/lib/score-history";
 
@@ -8,13 +9,7 @@ const REFRESH_GAP_MS = 20 * 60 * 60 * 1000;
 
 const BASE = "https://financialmodelingprep.com/stable";
 const TOP_COUNT = 8;
-const LISTS = [
-  { id: "sp500", name: "S&P 500", source: "sp500" },
-  { id: "nasdaq100", name: "Nasdaq 100", source: "nasdaq100" },
-  { id: "dow", name: "Dow Jones", source: "dow" },
-] as const;
 
-type Member = { symbol: string; name: string };
 type Quote = {
   symbol?: string;
   name?: string;
@@ -79,65 +74,6 @@ function marketSymbol(symbol: string) {
   return symbol.replace(/\./g, "-");
 }
 
-function wikiName(cell: string) {
-  const labeled = cell.match(/\[\[(?:[^\]|]+\|)?([^\]]+)\]\]/);
-  return (labeled?.[1] ?? cell).replace(/<br\s*\/?>/gi, " ").replace(/\{\{[^}]+\}\}/g, "").trim();
-}
-
-async function wikiText(page: string) {
-  const url = `https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(page)}&prop=wikitext&format=json`;
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`Wikipedia returned ${response.status} for ${page}.`);
-  const payload = (await response.json()) as { parse?: { wikitext?: { "*"?: string } } };
-  const text = payload.parse?.wikitext?.["*"];
-  if (!text) throw new Error(`Wikipedia did not return ${page}.`);
-  return text;
-}
-
-function tableRows(text: string) {
-  const table = text.match(/\{\| class="wikitable sortable[^]*?\n\|\}/);
-  if (!table) throw new Error("The constituent table was not found.");
-  return table[0].split("\n|-").slice(1);
-}
-
-async function sp500Members(): Promise<Member[]> {
-  const response = await fetch("https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv");
-  if (!response.ok) throw new Error(`S&P 500 list returned ${response.status}.`);
-  const lines = (await response.text()).trim().split(/\r?\n/).slice(1);
-  return lines.flatMap((line) => {
-    const [symbol, name] = line.split(",");
-    const ticker = symbol?.trim().toUpperCase();
-    if (!ticker || !name) return [];
-    return [{ symbol: ticker, name: name.trim() }];
-  });
-}
-
-async function nasdaqMembers(): Promise<Member[]> {
-  const rows = tableRows(await wikiText("List of NASDAQ-100 companies"));
-  return rows.flatMap((row) => {
-    const cells = row.split("||").map((cell) => cell.trim());
-    const symbol = cells[0]?.replace(/^\|/, "").trim().toUpperCase();
-    if (!symbol || !/^[A-Z.]{1,6}$/.test(symbol)) return [];
-    return [{ symbol, name: wikiName(cells[1] ?? symbol) }];
-  });
-}
-
-async function dowMembers(): Promise<Member[]> {
-  const rows = tableRows(await wikiText("List of Dow Jones Industrial Average companies"));
-  return rows.flatMap((row) => {
-    const symbol = row.match(/\{\{(?:NYSE|NASDAQ) link\|([A-Z.]+)\}\}/)?.[1];
-    if (!symbol) return [];
-    const company = row.match(/\| \[\[(?:[^\]]+\|)?([^\]]+)\]\]/)?.[1] ?? symbol;
-    return [{ symbol, name: company.trim() }];
-  });
-}
-
-async function membersOf(list: (typeof LISTS)[number]): Promise<Member[]> {
-  if (list.source === "sp500") return sp500Members();
-  if (list.source === "nasdaq100") return nasdaqMembers();
-  return dowMembers();
-}
-
 async function optionalRows<T>(endpoint: string, params: Record<string, string>) {
   try {
     return await fmp<T[]>(endpoint, params);
@@ -162,30 +98,26 @@ async function main() {
     console.log("The daily dataset is already current. Top Rated and the Stock Screener share the nightly publish.");
     return;
   }
+  if (!key) throw new Error("FMP_API_KEY is not set.");
+  let cachedRaw: string | null = null;
+  try {
+    cachedRaw = readFileSync(path.join(process.cwd(), "src", "data", "top-rated.json"), "utf8");
+  } catch {
+    cachedRaw = null;
+  }
   const lists = [];
-  for (const list of LISTS) {
-    const members = await membersOf(list);
-    lists.push({ ...list, members });
-    console.log(`${list.name}: ${members.length} constituents`);
+  for (const list of INDEX_LISTS) {
+    const loaded = await loadIndexMembers({ list, apiKey: key, cachedRaw });
+    if (loaded.detail) console.log(`${list.name}: ${loaded.detail} Using the last-known-good cache.`);
+    lists.push({ ...list, members: loaded.members });
+    console.log(`${list.name}: ${loaded.members.length} constituents from ${loaded.source}`);
   }
   if (process.argv.includes("--probe")) return;
-  if (!key) throw new Error("FMP_API_KEY is not set.");
 
-  const bySymbol = new Map<string, Member>();
+  const bySymbol = new Map<string, { symbol: string; name: string }>();
   for (const list of lists) {
     for (const member of list.members) {
       if (!bySymbol.has(member.symbol)) bySymbol.set(member.symbol, member);
-    }
-  }
-  const expected: Record<string, [number, number]> = {
-    sp500: [450, 520],
-    nasdaq100: [90, 110],
-    dow: [25, 35],
-  };
-  for (const list of lists) {
-    const [min, max] = expected[list.id];
-    if (list.members.length < min || list.members.length > max) {
-      throw new Error(`${list.name} has ${list.members.length} constituents, outside ${min}-${max}. The previous dataset was left in place.`);
     }
   }
   const symbols = [...bySymbol.keys()].map(marketSymbol);
