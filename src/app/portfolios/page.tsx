@@ -8,7 +8,8 @@ import { PRO_MONTHLY_PRICE } from "@/lib/billing/plans";
 import { CreatePortfolioForm } from "@/components/portfolio-editor";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { PORTFOLIO_METHODOLOGY_VERSION, scoreBand } from "@/lib/portfolio-quality";
+import { buildStockPage, getFmpSnapshot } from "@/lib/fmp";
+import { analyzePortfolio, PORTFOLIO_METHODOLOGY_VERSION, scoreBand } from "@/lib/portfolio-quality";
 import { scoreFillClass, scoreTextClass } from "@/lib/score";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { loadViewer } from "@/lib/viewer";
@@ -17,15 +18,14 @@ type PortfolioDatabase = NonNullable<Awaited<ReturnType<typeof createSupabaseSer
 
 type PortfolioRow = { id: string; name: string; status: string };
 type SnapshotRow = { portfolio_id: string; snapshot_date: string; ops: number | null; cqs: number | null; pcs: number | null };
-type HoldingRow = { portfolio_id: string };
+type HoldingRow = { portfolio_id: string; ticker: string; allocation: number | string };
 
 type PortfolioCard = {
   id: string;
   name: string;
   status: string;
   holdings: number | null;
-  scoredOn: string | null;
-  scoresUnavailable: boolean;
+  note: string;
   overall: number | null;
   company: number | null;
   construction: number | null;
@@ -50,7 +50,7 @@ export default async function PortfoliosPage() {
         {user ? (
           <>
             <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
-              A new portfolio starts as a draft. Each card shows the last score saved for that portfolio.
+              A new portfolio starts as a draft. Each card uses the same scores as the portfolio page.
             </p>
             {access.canCreatePortfolio ? (
               <CreatePortfolioForm />
@@ -110,7 +110,7 @@ async function loadPortfolioCards(supabase: PortfolioDatabase, userId: string): 
       .in("portfolio_id", ids)
       .eq("methodology_version", PORTFOLIO_METHODOLOGY_VERSION)
       .order("snapshot_date", { ascending: false }),
-    supabase.from("portfolio_stocks").select("portfolio_id").in("portfolio_id", ids),
+    supabase.from("portfolio_stocks").select("portfolio_id, ticker, allocation").in("portfolio_id", ids),
   ]);
   const latest = new Map<string, SnapshotRow>();
   if (!snapshots.error) {
@@ -118,42 +118,76 @@ async function loadPortfolioCards(supabase: PortfolioDatabase, userId: string): 
       if (!latest.has(row.portfolio_id)) latest.set(row.portfolio_id, row);
     }
   }
-  const counts = new Map<string, number>();
-  if (!holdings.error) {
-    for (const row of (holdings.data ?? []) as HoldingRow[]) {
-      counts.set(row.portfolio_id, (counts.get(row.portfolio_id) ?? 0) + 1);
-    }
-  }
+  const rows = holdings.error ? [] : ((holdings.data ?? []) as HoldingRow[]);
+  const quotes = new Map<string, Awaited<ReturnType<typeof buildStockPage>> | null>();
+  await Promise.all(
+    [...new Set(rows.map((row) => row.ticker))].map(async (ticker) => {
+      try {
+        quotes.set(ticker, buildStockPage(await getFmpSnapshot(ticker)));
+      } catch {
+        quotes.set(ticker, null);
+      }
+    }),
+  );
   return portfolios.map((portfolio) => {
+    const members = rows.filter((row) => row.portfolio_id === portfolio.id);
+    const analysis = analyzePortfolio(
+      members.map((row) => {
+        const stock = quotes.get(row.ticker);
+        return {
+          ticker: row.ticker,
+          name: stock?.name ?? row.ticker,
+          allocation: Number(row.allocation),
+          score: stock?.score ?? null,
+          sector: stock?.sector ?? null,
+          isEtf: stock?.isEtf ?? false,
+          statementDate: stock?.statementDate ?? null,
+          pillars: stock?.pillars.map((pillar) => ({ label: pillar.label, score: pillar.score })) ?? [],
+        };
+      }),
+    );
     const snapshot = latest.get(portfolio.id);
+    const liveMissing = members.length > 0 && members.every((row) => quotes.get(row.ticker) == null);
+    const overall = liveMissing ? numberOrNull(snapshot?.ops) : analysis.overall.score;
+    const company = liveMissing ? numberOrNull(snapshot?.cqs) : analysis.company.score;
+    const construction = liveMissing ? numberOrNull(snapshot?.pcs) : analysis.construction.score;
+    const scoredOn = scoredOnLabel(snapshot?.snapshot_date ?? null);
     return {
       id: portfolio.id,
       name: portfolio.name,
       status: portfolio.status,
-      holdings: holdings.error ? null : (counts.get(portfolio.id) ?? 0),
-      scoredOn: snapshot?.snapshot_date ?? null,
-      scoresUnavailable: Boolean(snapshots.error),
-      overall: numberOrNull(snapshot?.ops),
-      company: numberOrNull(snapshot?.cqs),
-      construction: numberOrNull(snapshot?.pcs),
+      holdings: holdings.error ? null : members.length,
+      overall,
+      company,
+      construction,
+      note: holdings.error
+        ? "Holdings could not be read."
+        : members.length === 0
+          ? "Add a holding to calculate a score."
+          : liveMissing && scoredOn
+            ? `Last scored ${scoredOn}`
+            : liveMissing
+              ? "Market data is unavailable, so this score could not be calculated."
+              : (analysis.overall.reason ?? "Calculated from the current holdings."),
     };
   });
 }
 
-function numberOrNull(value: number | null | undefined) {
-  return typeof value === "number" && Number.isFinite(value) ? value : null;
+function numberOrNull(value: number | string | null | undefined) {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string" && value.trim() && Number.isFinite(Number(value))) return Number(value);
+  return null;
 }
 
 function scoredOnLabel(value: string | null) {
   if (!value) return null;
   const date = new Date(`${value}T12:00:00Z`);
   if (Number.isNaN(date.getTime())) return null;
-  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(date);
+  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(date);
 }
 
 function PortfolioCardLink({ portfolio }: { portfolio: PortfolioCard }) {
   const band = scoreBand(portfolio.overall);
-  const scoredOn = scoredOnLabel(portfolio.scoredOn);
   const holdings =
     portfolio.holdings == null ? "Holdings unavailable" : `${portfolio.holdings} ${portfolio.holdings === 1 ? "holding" : "holdings"}`;
   return (
@@ -176,7 +210,7 @@ function PortfolioCardLink({ portfolio }: { portfolio: PortfolioCard }) {
         <p className={`mt-1 font-mono text-5xl tabular-nums tracking-[-0.04em] ${portfolio.overall == null ? "text-muted" : scoreTextClass(portfolio.overall)}`}>
           {portfolio.overall ?? "—"}
         </p>
-        <p className="mt-1 text-sm text-muted">{portfolio.scoresUnavailable ? "Score unavailable" : (band ?? "Not scored yet")}</p>
+        <p className="mt-1 text-sm text-muted">{band ?? "Not scored yet"}</p>
         <ScoreMeter score={portfolio.overall} />
       </div>
       <div className="mt-6 grid grid-cols-2 gap-3 pl-2">
@@ -184,11 +218,7 @@ function PortfolioCardLink({ portfolio }: { portfolio: PortfolioCard }) {
         <ScoreStat label="Construction" score={portfolio.construction} />
       </div>
       <p className="mt-5 pl-2 text-sm text-muted">
-        {portfolio.scoresUnavailable
-          ? "The saved score could not be read."
-          : scoredOn
-            ? `Last scored ${scoredOn}`
-            : "Open this portfolio to calculate its score."}{" "}
+        {portfolio.note}{" "}
         <span className="text-foreground group-hover:text-accent">Open</span>
       </p>
     </Link>
