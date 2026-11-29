@@ -13,12 +13,12 @@ export default async function FavoritesPage() {
   return (
     <div>
       <SiteHeader />
-      <main className="mx-auto w-full max-w-6xl px-6 pt-16 pb-24">
+      <main className="mx-auto w-full max-w-[100rem] px-6 pt-8 pb-16">
         <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">Watchlist</p>
-        <h1 className="mt-4 text-4xl font-medium tracking-[-0.045em] sm:text-5xl">Favorite stocks</h1>
+        <h1 className="mt-2 text-3xl font-medium tracking-[-0.045em]">Favorite stocks</h1>
         {user ? (
           <>
-            <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
+            <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
               Stocks you save from a dashboard. Scores come from the same live market data as the stock pages.
             </p>
             <FavoriteList userId={user.id} />

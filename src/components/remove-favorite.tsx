@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { createSupabaseBrowser } from "@/lib/supabase/browser";
 
-export function RemoveFavorite({ ticker }: { ticker: string }) {
+export function RemoveFavorite({ ticker, className = "" }: { ticker: string; className?: string }) {
   const router = useRouter();
   const [message, setMessage] = useState("");
 
@@ -24,7 +24,7 @@ export function RemoveFavorite({ ticker }: { ticker: string }) {
 
   return (
     <div>
-      <button type="button" onClick={remove} className="text-sm text-muted hover:text-foreground">
+      <button type="button" onClick={remove} className={`text-sm text-muted hover:text-foreground ${className}`}>
         Remove
       </button>
       {message ? <p className="text-[13px] text-[#f0a3a8]">{message}</p> : null}
