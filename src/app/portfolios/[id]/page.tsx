@@ -8,12 +8,31 @@ import { PortfolioQualityView, type PortfolioHistoryPoint } from "@/components/p
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { buildStockPage, getFmpSnapshot } from "@/lib/fmp";
+import { entryShareUpdates, type AllocationStrategy, type InputMode } from "@/lib/portfolio-allocation";
 import { analyzePortfolio, PORTFOLIO_METHODOLOGY_VERSION, presentPortfolio } from "@/lib/portfolio-quality";
 import { recordPortfolioSnapshot } from "@/lib/portfolio-snapshots";
 import { loadViewer } from "@/lib/viewer";
 
 type PortfolioPageProps = {
   params: Promise<{ id: string }>;
+};
+
+type PortfolioRecord = {
+  id: string;
+  user_id: string;
+  name: string;
+  status: string;
+  input_mode?: string | null;
+  allocation_strategy?: string | null;
+  base_value?: number | string | null;
+};
+
+type StoredHolding = {
+  id: string;
+  ticker: string;
+  allocation: number | string;
+  amount?: number | string | null;
+  shares?: number | string | null;
 };
 
 type SnapshotRow = {
@@ -36,31 +55,51 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
   const [{ supabase, user }, access] = await Promise.all([loadViewer(), loadAccess()]);
   if (!supabase) notFound();
 
-  const { data: portfolio } = await supabase
+  const portfolioResult = await supabase
     .from("portfolios")
-    .select("id, user_id, name, status")
+    .select("id, user_id, name, status, input_mode, allocation_strategy, base_value")
     .eq("id", id)
     .maybeSingle();
+  const legacyPortfolio = portfolioResult.error
+    ? await supabase.from("portfolios").select("id, user_id, name, status").eq("id", id).maybeSingle()
+    : null;
+  const portfolio = (portfolioResult.data ?? legacyPortfolio?.data) as PortfolioRecord | null;
   if (!portfolio) notFound();
+  const inputMode: InputMode = portfolio.input_mode === "dollar" ? "dollar" : "percent";
+  const strategy: AllocationStrategy = portfolio.allocation_strategy === "market" ? "market" : "fixed";
+  const baseValue = numberOrNull(portfolio.base_value);
 
-  const [{ data: rows }, snapshotResult] = await Promise.all([
-    supabase.from("portfolio_stocks").select("id, ticker, allocation").eq("portfolio_id", portfolio.id).order("created_at", { ascending: true }),
-    supabase
-      .from("portfolio_analysis_snapshots")
-      .select("snapshot_date, ops, cqs, pcs, coverage, sectors, dimensions")
-      .eq("portfolio_id", portfolio.id)
-      .eq("methodology_version", PORTFOLIO_METHODOLOGY_VERSION)
-      .order("snapshot_date", { ascending: true }),
-  ]);
+  const holdingResult = await supabase
+    .from("portfolio_stocks")
+    .select("id, ticker, allocation, amount, shares")
+    .eq("portfolio_id", portfolio.id)
+    .order("created_at", { ascending: true });
+  const legacyHoldings = holdingResult.error
+    ? await supabase.from("portfolio_stocks").select("id, ticker, allocation").eq("portfolio_id", portfolio.id).order("created_at", { ascending: true })
+    : null;
+  const storedRows = (holdingResult.data ?? legacyHoldings?.data ?? []) as StoredHolding[];
 
-  const holdings: HoldingView[] = await Promise.all(
-    (rows ?? []).map(async (row) => {
+  const snapshotResult = await supabase
+    .from("portfolio_analysis_snapshots")
+    .select("snapshot_date, ops, cqs, pcs, coverage, sectors, dimensions")
+    .eq("portfolio_id", portfolio.id)
+    .eq("methodology_version", PORTFOLIO_METHODOLOGY_VERSION)
+    .order("snapshot_date", { ascending: true });
+
+  const quoted: HoldingView[] = await Promise.all(
+    storedRows.map(async (row) => {
+      const allocation = Number(row.allocation);
+      const amount = numberOrNull(row.amount);
+      const shares = numberOrNull(row.shares);
       try {
         const stock = buildStockPage(await getFmpSnapshot(row.ticker));
         return {
           id: row.id,
           ticker: row.ticker,
-          allocation: Number(row.allocation),
+          allocation,
+          amount,
+          shares,
+          price: stock.price,
           name: stock.name,
           score: stock.score,
           band: stock.band,
@@ -73,7 +112,10 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
         return {
           id: row.id,
           ticker: row.ticker,
-          allocation: Number(row.allocation),
+          allocation,
+          amount,
+          shares,
+          price: null,
           name: "Market data unavailable",
           score: null,
           band: null,
@@ -85,6 +127,20 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
       }
     }),
   );
+  const owner = user?.id === portfolio.user_id;
+  const shareUpdates = owner ? entryShareUpdates(quoted, { mode: inputMode, baseValue }) : [];
+  if (shareUpdates.length > 0) {
+    await Promise.all(
+      shareUpdates.map((update) =>
+        supabase.from("portfolio_stocks").update({ shares: update.shares, amount: update.amount }).eq("id", update.id),
+      ),
+    );
+  }
+  const frozen = new Map(shareUpdates.map((update) => [update.id, update]));
+  const holdings = quoted.map((holding) => {
+    const update = frozen.get(holding.id);
+    return update ? { ...holding, shares: update.shares, amount: update.amount } : holding;
+  });
 
   const stored = snapshotResult.error ? [] : ((snapshotResult.data ?? []) as SnapshotRow[]);
   const today = new Date().toISOString().slice(0, 10);
@@ -102,7 +158,6 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
     })),
     previousRow ? { snapshotDate: previousRow.snapshot_date, ops: previousRow.ops, cqs: previousRow.cqs, pcs: previousRow.pcs } : null,
   );
-  const owner = user?.id === portfolio.user_id;
   const todayRow = stored.find((row) => row.snapshot_date === today);
   const unchanged =
     todayRow != null &&
@@ -165,10 +220,19 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
           status={portfolio.status}
           canEdit={owner && access.canUseAdvancedPortfolioAnalysis}
           holdings={holdings}
+          inputMode={inputMode}
+          strategy={strategy}
+          baseValue={baseValue}
         />
         {owner ? <DeletePortfolioButton id={portfolio.id} /> : null}
       </main>
       <SiteFooter />
     </div>
   );
+}
+
+function numberOrNull(value: number | string | null | undefined) {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string" && value.trim() && Number.isFinite(Number(value))) return Number(value);
+  return null;
 }
