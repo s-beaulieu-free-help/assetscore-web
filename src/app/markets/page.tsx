@@ -9,7 +9,7 @@ import { formatChange, formatMoney } from "@/lib/stocks";
 import { shareMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = shareMetadata({
-  title: "Markets · AssetScore",
+  title: "US Markets · AssetScore",
   description: "Latest levels and closing prices for the S&P 500, Dow Jones, Nasdaq, and Russell indexes.",
   path: "/markets",
   robots: { index: false, follow: true },
@@ -40,7 +40,7 @@ export default async function MarketsPage() {
       <CenterHashTarget />
       <main className="mx-auto w-full max-w-6xl px-6 pt-16 pb-24">
         <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">Indexes</p>
-        <h1 className="mt-4 text-4xl font-medium tracking-[-0.045em] sm:text-5xl">Markets</h1>
+        <h1 className="mt-4 text-4xl font-medium tracking-[-0.045em] sm:text-5xl">US Markets</h1>
         <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
           Latest levels and closing prices for the major indexes. Prices come from the same market data as the stock pages.
         </p>

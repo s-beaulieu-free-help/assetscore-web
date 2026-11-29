@@ -45,7 +45,7 @@ export function AccountNav({ name, notice = null }: { name: string | null; notic
         Favorites
       </Link>
       <Link href="/markets" className={linkClass}>
-        Markets
+        US Markets
       </Link>
       <Link href="/portfolios" className={linkClass}>
         Portfolios
