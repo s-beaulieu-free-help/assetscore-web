@@ -96,16 +96,16 @@ function FavoriteCard({ ticker, stock }: { ticker: string; stock: StockPageData 
       <Link href={`/stocks/${ticker}`} className="min-w-0 flex-1 truncate text-sm text-muted hover:text-foreground">
         {stock?.name ?? "Market data unavailable"}
       </Link>
-      <p className="hidden w-20 shrink-0 text-right font-mono text-xs tabular-nums sm:block">{stock ? formatMoney(stock.price) : "—"}</p>
-      <div className="flex w-9 shrink-0 justify-center">
+      <p className="hidden w-[7.5rem] min-w-[7.5rem] max-w-[7.5rem] shrink-0 text-right font-mono text-xs tabular-nums sm:block">{stock ? formatMoney(stock.price) : "—"}</p>
+      <div className="flex w-9 min-w-9 max-w-9 shrink-0 justify-center">
         {score == null ? (
           <span className="font-mono text-xs text-muted">—</span>
         ) : (
           <ScoreGauge score={score} size={32} id={`favorite-${ticker}`} />
         )}
       </div>
-      <p className="hidden w-16 shrink-0 text-xs text-muted md:block">{stock?.band ?? "Not scored"}</p>
-      <div className="hidden shrink-0 items-center gap-3 lg:flex">
+      <p className="hidden w-24 min-w-24 max-w-24 shrink-0 truncate text-xs text-muted md:block">{stock?.band ?? "Not scored"}</p>
+      <div className="hidden shrink-0 items-center gap-2 lg:flex">
         {pillars.map((pillar) => (
           <PillarStat key={pillar.label} pillar={pillar} />
         ))}
@@ -117,7 +117,7 @@ function FavoriteCard({ ticker, stock }: { ticker: string; stock: StockPageData 
 
 function PillarStat({ pillar }: { pillar: Pillar }) {
   return (
-    <span className="flex items-baseline gap-1" title={pillar.label}>
+    <span className="flex w-[4.75rem] min-w-[4.75rem] max-w-[4.75rem] items-baseline justify-between gap-1" title={pillar.label}>
       <span className="text-[10px] text-muted">{pillarShort[pillar.label] ?? pillar.label}</span>
       <CountingNumber
         score={pillar.score}
