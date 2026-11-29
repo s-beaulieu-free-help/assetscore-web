@@ -272,9 +272,9 @@ export function PortfolioEditor({
             <input
               name="allocation"
               type="number"
-              min="0.0001"
+              min="0"
               max={inputMode === "percent" ? "100" : undefined}
-              step="0.01"
+              step="any"
               placeholder={inputMode === "dollar" ? "Dollars invested" : "Allocation %"}
               aria-label={inputMode === "dollar" ? "Dollars invested" : "Allocation percent"}
               className={`${inputClass} text-center`}
@@ -364,9 +364,9 @@ export function PortfolioEditor({
                       <input
                         name="allocation"
                         type="number"
-                        min="0.0001"
+                        min="0"
                         max={inputMode === "percent" ? "100" : undefined}
-                        step="0.01"
+                        step="any"
                         defaultValue={inputMode === "dollar" ? (holding.amount ?? "") : holding.allocation}
                         aria-label={inputMode === "dollar" ? `${holding.ticker} dollars` : `${holding.ticker} allocation`}
                         className={`${inputClass} w-28`}
@@ -423,9 +423,9 @@ export function PortfolioEditor({
                 <input
                   name="allocation"
                   type="number"
-                  min="0.0001"
+                  min="0"
                   max={inputMode === "percent" ? "100" : undefined}
-                  step="0.01"
+                  step="any"
                   placeholder={inputMode === "dollar" ? "$" : "%"}
                   aria-label={inputMode === "dollar" ? "Dollars invested" : "Allocation percent"}
                   className={`${inputClass} w-full sm:w-28`}
