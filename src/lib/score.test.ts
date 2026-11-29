@@ -1,6 +1,25 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { headlineScore } from "./score";
+import { headlineScore, scoreSnapshot, type ScoreInput } from "./score";
+
+function input(overrides: Partial<ScoreInput> = {}): ScoreInput {
+  return {
+    price: 20,
+    pe: 20,
+    revenueGrowth: 0.1,
+    netMargin: 0.2,
+    currentRatio: 1.5,
+    debtToEquity: 0.5,
+    yearLow: 10,
+    yearHigh: 30,
+    history: [],
+    revenue: 100,
+    operatingIncome: 20,
+    eps: 1,
+    shareholdersEquity: 50,
+    ...overrides,
+  };
+}
 
 describe("headline score", () => {
   it("moves five scores 15% toward the median and rounds the average", () => {
@@ -35,5 +54,43 @@ describe("headline score", () => {
     assert.equal(headlineScore([10.2, 80.4, 40.5]), 43);
     const score = headlineScore([0.4, 99.8, 50.2]);
     assert.ok(score != null && score >= 0 && score <= 100);
+  });
+});
+
+describe("distorted annual results", () => {
+  it("does not treat a one-time profit as cheap, profitable, or low debt", () => {
+    const scored = scoreSnapshot(
+      input({
+        price: 4.62,
+        pe: 0.3,
+        revenueGrowth: null,
+        netMargin: 0.795,
+        currentRatio: 4.56,
+        debtToEquity: -10,
+        yearLow: null,
+        yearHigh: null,
+        revenue: 275_500_000,
+        operatingIncome: -333_600_000,
+        eps: -1.83,
+        shareholdersEquity: -1_000_000,
+      }),
+    );
+    const pillar = (label: string) => scored.pillars.find((item) => item.label === label);
+    assert.equal(pillar("Value")?.score, null);
+    assert.equal(pillar("Quality")?.score, 0);
+    assert.equal(pillar("Financial Health")?.score, 50);
+  });
+
+  it("keeps an ordinary positive margin and a positive multiple", () => {
+    const scored = scoreSnapshot(input());
+    const pillar = (label: string) => scored.pillars.find((item) => item.label === label);
+    assert.equal(pillar("Value")?.score, 81);
+    assert.equal(pillar("Quality")?.score, 63);
+    assert.equal(pillar("Financial Health")?.score, 80);
+  });
+
+  it("still scores a negative multiple as a low value reading", () => {
+    const scored = scoreSnapshot(input({ pe: -4, operatingIncome: -10, eps: -1 }));
+    assert.equal(scored.pillars.find((item) => item.label === "Value")?.score, 12);
   });
 });

@@ -7,7 +7,8 @@ export const PILLAR_COPY: Record<
   Value: {
     measures: "Value measures how expensive the shares are compared with annual earnings.",
     matters: "A cheaper multiple leaves more of the score for the business itself. An expensive multiple pulls the score down even when the business is strong.",
-    indicators: "The indicator is the annual price-to-earnings ratio. A lower multiple scores higher. Negative earnings keep Value low.",
+    indicators:
+      "The indicator is the annual price-to-earnings ratio. A lower positive multiple scores higher. Negative earnings keep Value low. A positive multiple is left out when operating or annual earnings are negative, so a one-time gain is not treated as a cheap stock.",
     high: "A high Value score means the annual multiple is modest.",
     low: "A low Value score means the annual multiple is high, or earnings are negative.",
     watch: "Watch the annual price-to-earnings ratio.",
@@ -23,7 +24,8 @@ export const PILLAR_COPY: Record<
   Quality: {
     measures: "Quality measures profitability.",
     matters: "A company that keeps more of each sales dollar as profit scores higher.",
-    indicators: "The indicator is the annual net profit margin.",
+    indicators:
+      "The indicator is the annual net profit margin. When that margin is positive only because operating earnings are negative, Quality uses the operating margin instead.",
     high: "A high Quality score means a wide profit margin.",
     low: "A low Quality score means a thin margin, or a loss.",
     watch: "Watch the annual net profit margin.",
@@ -31,9 +33,10 @@ export const PILLAR_COPY: Record<
   "Financial Health": {
     measures: "Financial Health measures the balance sheet.",
     matters: "Cash that covers near-term bills, and less debt relative to equity, support the score.",
-    indicators: "The indicators are the annual current ratio and debt compared with equity. If only one is returned, that one is used.",
+    indicators:
+      "The indicators are the annual current ratio and debt compared with equity. If only one is returned, that one is used. Negative shareholders' equity is scored as a warning. It is not read as low debt.",
     high: "A high Financial Health score means stronger coverage of short-term bills, less debt relative to equity, or both.",
-    low: "A low Financial Health score means tighter liquidity, heavier debt, or both.",
+    low: "A low Financial Health score means tighter liquidity, heavier debt, negative equity, or a combination of those.",
     watch: "Watch the annual current ratio and debt compared with equity.",
   },
   Momentum: {

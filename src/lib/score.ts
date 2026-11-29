@@ -30,6 +30,10 @@ export type ScoreInput = {
   sector?: string | null;
   industry?: string | null;
   statementDate?: string | null;
+  revenue?: number | null;
+  operatingIncome?: number | null;
+  eps?: number | null;
+  shareholdersEquity?: number | null;
 };
 
 export type ScoreResult = {
@@ -152,9 +156,33 @@ function valueWhy(score: number, pe: number) {
   return `The market is paying ${number(pe)} times earnings. That is the expensive part of the profile, and it holds value down at ${score}.`;
 }
 
-function valueScore(pe: number | null): Pillar {
+function operatingLoss(input: ScoreInput) {
+  return typeof input.operatingIncome === "number" && Number.isFinite(input.operatingIncome) && input.operatingIncome < 0;
+}
+
+function annualLoss(input: ScoreInput) {
+  return typeof input.eps === "number" && Number.isFinite(input.eps) && input.eps <= 0;
+}
+
+function negativeEquity(input: ScoreInput) {
+  if (typeof input.shareholdersEquity === "number" && Number.isFinite(input.shareholdersEquity)) {
+    return input.shareholdersEquity < 0;
+  }
+  return typeof input.debtToEquity === "number" && Number.isFinite(input.debtToEquity) && input.debtToEquity < 0;
+}
+
+function valueScore(input: ScoreInput): Pillar {
+  const pe = input.pe;
   if (pe == null || !Number.isFinite(pe)) {
     return { label: "Value", score: null, note: "Annual price-to-earnings was not returned.", why: null };
+  }
+  if (pe > 0 && (operatingLoss(input) || annualLoss(input))) {
+    return {
+      label: "Value",
+      score: null,
+      note: "The price-to-earnings ratio is not used. Operating or annual earnings are negative, so a low multiple is not treated as cheap.",
+      why: null,
+    };
   }
   if (pe <= 0) {
     const score = 12;
@@ -209,7 +237,33 @@ function qualityWhy(score: number, margin: number) {
   return `Profit takes ${kept} of revenue. Quality treats that as a ${score}, solid without being exceptional.`;
 }
 
-function qualityScore(margin: number | null): Pillar {
+function qualityScore(input: ScoreInput): Pillar {
+  const margin = input.netMargin;
+  if (margin != null && Number.isFinite(margin) && margin > 0 && operatingLoss(input)) {
+    const revenue = input.revenue;
+    const operatingIncome = input.operatingIncome;
+    if (
+      typeof revenue === "number" &&
+      revenue > 0 &&
+      typeof operatingIncome === "number" &&
+      Number.isFinite(operatingIncome)
+    ) {
+      const operatingMargin = operatingIncome / revenue;
+      const score = roundScore(35 + operatingMargin * 140);
+      return {
+        label: "Quality",
+        score,
+        note: `Annual operating margin is ${percent(operatingMargin, 1).replace("+", "")}. The reported net margin is not used, because operating earnings are negative.`,
+        why: qualityWhy(score, operatingMargin),
+      };
+    }
+    return {
+      label: "Quality",
+      score: null,
+      note: "The reported net margin is not used, because operating earnings are negative.",
+      why: null,
+    };
+  }
   if (margin == null || !Number.isFinite(margin)) {
     return { label: "Quality", score: null, note: "Annual net profit margin was not returned.", why: null };
   }
@@ -222,14 +276,19 @@ function qualityScore(margin: number | null): Pillar {
   };
 }
 
-function healthScore(currentRatio: number | null, debtToEquity: number | null): Pillar {
+function healthScore(input: ScoreInput): Pillar {
+  const currentRatio = input.currentRatio;
+  const debtToEquity = input.debtToEquity;
   const parts: number[] = [];
   const bits: string[] = [];
   if (currentRatio != null && Number.isFinite(currentRatio)) {
     parts.push(roundScore(20 + currentRatio * 40));
     bits.push(`current ratio ${number(currentRatio, 2)}`);
   }
-  if (debtToEquity != null && Number.isFinite(debtToEquity)) {
+  if (negativeEquity(input)) {
+    parts.push(0);
+    bits.push("negative shareholders' equity");
+  } else if (debtToEquity != null && Number.isFinite(debtToEquity) && debtToEquity >= 0) {
     parts.push(roundScore(88 - debtToEquity * 18));
     bits.push(`debt to equity ${number(debtToEquity, 2)}`);
   }
@@ -246,8 +305,9 @@ function healthScore(currentRatio: number | null, debtToEquity: number | null): 
     currentRatio != null && Number.isFinite(currentRatio)
       ? `short-term assets cover liabilities ${number(currentRatio, 2)} times`
       : null;
-  const leverage =
-    debtToEquity != null && Number.isFinite(debtToEquity)
+  const leverage = negativeEquity(input)
+    ? "shareholders' equity is negative, so debt-to-equity is not used as a sign of low debt"
+    : debtToEquity != null && Number.isFinite(debtToEquity) && debtToEquity >= 0
       ? `debt is ${number(debtToEquity, 2)} times equity`
       : null;
   const picture = [coverage, leverage].filter(Boolean).join(", and ");
@@ -304,10 +364,10 @@ export function scoreSnapshot(input: ScoreInput): ScoreResult {
   const industryGroup = industryGroupFor(input.sector, input.industry);
   const omissions = industryGroup === "general" ? {} : INDUSTRY_OMITTED[industryGroup];
   const pillars = [
-    valueScore(input.pe),
+    valueScore(input),
     growthScore(input.revenueGrowth),
-    qualityScore(input.netMargin),
-    healthScore(input.currentRatio, input.debtToEquity),
+    qualityScore(input),
+    healthScore(input),
     momentumScore(input),
   ].map((pillar) => {
     const note = omissions[pillar.label];

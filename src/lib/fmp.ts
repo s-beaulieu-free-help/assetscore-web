@@ -59,6 +59,12 @@ type LightBar = {
 type IncomeStatement = {
   date?: string;
   revenue?: number;
+  operatingIncome?: number | null;
+  eps?: number | null;
+};
+
+type BalanceSheet = {
+  totalStockholdersEquity?: number | null;
 };
 
 type Ratios = {
@@ -97,6 +103,9 @@ export type FmpSnapshot = {
   netMargin: number | null;
   currentRatio: number | null;
   debtToEquity: number | null;
+  operatingIncome: number | null;
+  eps: number | null;
+  shareholdersEquity: number | null;
   volume: number | null;
   yearLow: number | null;
   yearHigh: number | null;
@@ -290,10 +299,11 @@ export const getFmpSnapshot = cache(async (symbol: string): Promise<FmpSnapshot>
   await requestBudget();
   const window = historyWindow();
   const published = publishedFundamentals(symbol);
-  const [profileResult, quoteResult, incomeResult, ratioResult, growthResult, historyResult] = await Promise.all([
+  const [profileResult, quoteResult, incomeResult, balanceResult, ratioResult, growthResult, historyResult] = await Promise.all([
     optional(fmpGet<Profile[]>("profile", symbol, undefined, RESEARCH_TTL_MS)),
     optional(fmpGet<Quote[]>("quote", symbol, undefined, QUOTE_TTL_MS)),
     optional(fmpGet<IncomeStatement[]>("income-statement", symbol, { limit: "1", period: "annual" }, RESEARCH_TTL_MS)),
+    optional(fmpGet<BalanceSheet[]>("balance-sheet-statement", symbol, { limit: "1", period: "annual" }, RESEARCH_TTL_MS)),
     published
       ? Promise.resolve({ data: null as Ratios[] | null, rateLimited: false })
       : optional(fmpGet<Ratios[]>("ratios", symbol, { limit: "1", period: "annual" }, RESEARCH_TTL_MS)),
@@ -307,7 +317,7 @@ export const getFmpSnapshot = cache(async (symbol: string): Promise<FmpSnapshot>
   const quote = first(quoteResult.data);
   const scoreInputsLimited = [profileResult, quoteResult, ratioResult, growthResult].some((result) => result.rateLimited);
   if (scoreInputsLimited) throw new FmpError("Market data is temporarily unavailable.", 429);
-  const rateLimited = [profileResult, quoteResult, incomeResult, ratioResult, growthResult, historyResult].some(
+  const rateLimited = [profileResult, quoteResult, incomeResult, balanceResult, ratioResult, growthResult, historyResult].some(
     (result) => result.rateLimited,
   );
   if (!profile && !quote) {
@@ -322,6 +332,7 @@ export const getFmpSnapshot = cache(async (symbol: string): Promise<FmpSnapshot>
   }
 
   const income = first(incomeResult.data);
+  const balance = first(balanceResult.data);
   const ratios = first(ratioResult.data);
   const growth = first(growthResult.data);
 
@@ -341,6 +352,9 @@ export const getFmpSnapshot = cache(async (symbol: string): Promise<FmpSnapshot>
     netMargin: published ? published.netMargin : (ratios?.netProfitMargin ?? null),
     currentRatio: published ? published.currentRatio : (ratios?.currentRatio ?? null),
     debtToEquity: published ? published.debtToEquity : (ratios?.debtToEquityRatio ?? null),
+    operatingIncome: income?.operatingIncome ?? null,
+    eps: income?.eps ?? null,
+    shareholdersEquity: balance?.totalStockholdersEquity ?? null,
     volume: quote?.volume ?? null,
     yearLow: quote?.yearLow ?? null,
     yearHigh: quote?.yearHigh ?? null,
@@ -424,7 +438,12 @@ export function buildStockPage(snapshot: FmpSnapshot): StockPageData {
       },
       {
         label: "P/E",
-        value: snapshot.pe == null || !Number.isFinite(snapshot.pe) ? "—" : snapshot.pe.toFixed(1),
+        value:
+          scored.pillars.find((pillar) => pillar.label === "Value")?.score == null ||
+          snapshot.pe == null ||
+          !Number.isFinite(snapshot.pe)
+            ? "—"
+            : snapshot.pe.toFixed(1),
         hint: "Latest annual",
       },
       {

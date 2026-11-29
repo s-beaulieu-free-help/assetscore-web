@@ -2,12 +2,21 @@ import Link from "next/link";
 import { HEADLINE_SCORE_SUMMARY } from "@/lib/score";
 
 const sources = [
-  { pillar: "Value", source: "Annual price-to-earnings ratio. A lower positive multiple scores higher. Negative earnings keep Value low." },
+  {
+    pillar: "Value",
+    source:
+      "Annual price-to-earnings ratio. A lower positive multiple scores higher. Negative earnings keep Value low. A positive multiple is left out when operating or annual earnings are negative.",
+  },
   { pillar: "Growth", source: "Year-over-year revenue growth from the latest annual comparison. Faster growth scores higher." },
-  { pillar: "Quality", source: "Annual net profit margin. A wider margin scores higher." },
+  {
+    pillar: "Quality",
+    source:
+      "Annual net profit margin. A wider margin scores higher. When the net margin is positive only because operating earnings are negative, Quality uses the operating margin.",
+  },
   {
     pillar: "Financial Health",
-    source: "Annual current ratio and debt compared with equity. When both exist, the pillar is their average. When only one exists, that one is the pillar.",
+    source:
+      "Annual current ratio and debt compared with equity. When both exist, the pillar is their average. When only one exists, that one is the pillar. Negative shareholders' equity scores as a warning, not as low debt.",
   },
   {
     pillar: "Momentum",

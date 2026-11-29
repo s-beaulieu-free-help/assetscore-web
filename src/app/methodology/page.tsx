@@ -111,6 +111,13 @@ export default function MethodologyPage() {
             rounded and kept between 0 and 100 before the overall score is calculated.
           </p>
           <p className="mt-4 text-sm leading-7 text-muted">
+            A positive price-to-earnings ratio is left out when operating earnings are negative or annual earnings per
+            share are negative. That multiple is not treated as a cheap stock. When the reported net margin is positive
+            only because operating earnings are negative, Quality uses operating income divided by revenue. Negative
+            shareholders&apos; equity scores as zero on that part of Financial Health. It is not read as low debt. The
+            current ratio is still scored on its own, and the pillar remains the average of the parts that exist.
+          </p>
+          <p className="mt-4 text-sm leading-7 text-muted">
             Banks and insurers keep Value, Growth, and Momentum. Quality and Financial Health are omitted. Real estate
             investment trusts keep Growth and Momentum. Value, Quality, and Financial Health are omitted. Other
             financial companies stay on the operating-company formulas. The omitted ratios are not replaced with
