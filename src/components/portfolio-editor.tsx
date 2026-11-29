@@ -125,6 +125,44 @@ export function PortfolioEditor({
     await run(() => supabase.from("portfolios").update({ status: "draft" }).eq("id", id), "Portfolio reopened as a draft.");
   }
 
+  if (canEdit && !locked && holdings.length === 0) {
+    return (
+      <div className="mt-8 flex w-full justify-center">
+        <section className="w-full max-w-lg rounded-3xl border border-accent/70 bg-card p-8 text-center shadow-[0_0_0_1px_rgba(215,242,92,0.14)]">
+          <p className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Next step</p>
+          <h2 className="mt-3 text-3xl font-medium tracking-[-0.04em]">Add a stock</h2>
+          <p className="mt-3 text-sm leading-6 text-muted">Enter a US ticker and the share of this portfolio it represents.</p>
+          <form onSubmit={addStock} className="mx-auto mt-6 flex max-w-sm flex-col gap-3">
+            <input name="ticker" autoFocus placeholder="Ticker, such as AAPL" aria-label="Ticker" className={`${inputClass} text-center`} />
+            <input
+              name="allocation"
+              type="number"
+              min="0.0001"
+              max="100"
+              step="0.0001"
+              placeholder="Allocation %"
+              aria-label="Allocation percent"
+              className={`${inputClass} text-center`}
+            />
+            <button type="submit" disabled={pending} className="h-12 rounded-full bg-accent px-5 text-sm font-medium text-ink">
+              Add stock
+            </button>
+          </form>
+          <p className="mt-4 text-sm text-muted">Remaining allocation: {remaining.toFixed(2)}%</p>
+          <form onSubmit={rename} className="mx-auto mt-6 flex max-w-sm flex-col gap-3 sm:flex-row">
+            <input name="name" defaultValue={name} aria-label="Portfolio name" className={`${inputClass} flex-1 text-center sm:text-left`} />
+            <button type="submit" className="h-11 rounded-full border border-line px-5 text-sm text-muted">
+              Rename
+            </button>
+          </form>
+          <p aria-live="polite" className="mt-4 min-h-5 text-[13px] leading-5 text-muted">
+            {message}
+          </p>
+        </section>
+      </div>
+    );
+  }
+
   return (
     <div id="holdings">
       <h2 className="mt-10 text-lg font-medium">Holdings</h2>

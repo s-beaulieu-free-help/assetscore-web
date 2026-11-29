@@ -5,6 +5,7 @@ import { UpgradeLink } from "@/components/upgrade-link";
 import { PromotionSlot } from "@/components/promotion-slot";
 import { loadAccess } from "@/lib/billing/access";
 import { PRO_MONTHLY_PRICE } from "@/lib/billing/plans";
+import { CountingNumber } from "@/components/score-gauge";
 import { CreatePortfolioForm } from "@/components/portfolio-editor";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -49,9 +50,6 @@ export default async function PortfoliosPage() {
         <h1 className="mt-4 text-4xl font-medium tracking-[-0.045em] sm:text-5xl">Your portfolios</h1>
         {user ? (
           <>
-            <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
-              A new portfolio starts as a draft. Each card uses the same scores as the portfolio page.
-            </p>
             {access.canCreatePortfolio ? (
               <CreatePortfolioForm />
             ) : (
@@ -207,9 +205,10 @@ function PortfolioCardLink({ portfolio }: { portfolio: PortfolioCard }) {
       </div>
       <div className="mt-6 pl-2">
         <p className="text-[11px] tracking-[0.16em] text-muted uppercase">Overall</p>
-        <p className={`mt-1 font-mono text-5xl tabular-nums tracking-[-0.04em] ${portfolio.overall == null ? "text-muted" : scoreTextClass(portfolio.overall)}`}>
-          {portfolio.overall ?? "—"}
-        </p>
+        <CountingNumber
+          score={portfolio.overall}
+          className={`mt-1 block font-mono text-5xl tabular-nums tracking-[-0.04em] ${portfolio.overall == null ? "text-muted" : scoreTextClass(portfolio.overall)}`}
+        />
         <p className="mt-1 text-sm text-muted">{band ?? "Not scored yet"}</p>
         <ScoreMeter score={portfolio.overall} />
       </div>
@@ -229,7 +228,10 @@ function ScoreStat({ label, score }: { label: string; score: number | null }) {
   return (
     <div className="rounded-2xl bg-white/[0.03] px-3 py-3">
       <p className="text-xs text-muted">{label}</p>
-      <p className={`mt-1 font-mono text-2xl tabular-nums ${score == null ? "text-muted" : scoreTextClass(score)}`}>{score ?? "—"}</p>
+      <CountingNumber
+        score={score}
+        className={`mt-1 block font-mono text-2xl tabular-nums ${score == null ? "text-muted" : scoreTextClass(score)}`}
+      />
       <ScoreMeter score={score} />
     </div>
   );
@@ -238,7 +240,10 @@ function ScoreStat({ label, score }: { label: string; score: number | null }) {
 function ScoreMeter({ score }: { score: number | null }) {
   return (
     <span className="mt-3 block h-1.5 overflow-hidden rounded-full bg-white/10">
-      <span className={`block h-full rounded-full ${scoreFillClass(score)}`} style={{ width: score == null ? "0%" : `${Math.max(0, Math.min(100, score))}%` }} />
+      <span
+        className={`bar-fill block h-full rounded-full ${scoreFillClass(score)}`}
+        style={{ width: score == null ? "0%" : `${Math.max(0, Math.min(100, score))}%` }}
+      />
     </span>
   );
 }

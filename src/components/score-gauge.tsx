@@ -9,7 +9,7 @@ type ScoreGaugeProps = {
   id?: string;
 };
 
-export function ScoreGauge({ score, size = 168, id }: ScoreGaugeProps) {
+export function useCountedScore(score: number) {
   const [shown, setShown] = useState(score);
 
   useLayoutEffect(() => {
@@ -30,6 +30,21 @@ export function ScoreGauge({ score, size = 168, id }: ScoreGaugeProps) {
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [score]);
+
+  return shown;
+}
+
+export function CountingNumber({ score, className }: { score: number | null; className?: string }) {
+  const shown = useCountedScore(score ?? 0);
+  return (
+    <span aria-label={score == null ? "Not scored" : String(score)} className={className}>
+      <span aria-hidden>{score == null ? "—" : shown}</span>
+    </span>
+  );
+}
+
+export function ScoreGauge({ score, size = 168, id }: ScoreGaugeProps) {
+  const shown = useCountedScore(score);
   const stroke = size >= 220 ? 10 : 7;
   const radius = (size - stroke) / 2;
   const circ = 2 * Math.PI * radius;
