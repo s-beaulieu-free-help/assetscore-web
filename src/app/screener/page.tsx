@@ -209,7 +209,7 @@ async function ScreenerTool({
 
   return (
     <>
-      <nav className="mt-8 flex gap-2 overflow-x-auto pb-2" aria-label="Screener sections">
+      <nav className="mt-8 flex max-w-full flex-wrap gap-2" aria-label="Screener sections">
         {SCREENER_VIEWS.map((item) => (
           <Link
             key={item}
@@ -575,7 +575,7 @@ function Results({
           Search
         </button>
       </form>
-      <div className="overflow-x-auto rounded-2xl border border-line">
+      <div className="max-w-full overflow-x-auto rounded-2xl border border-line">
         <table className="w-full min-w-[44rem] text-left text-sm">
           <thead className="border-b border-line text-muted">
             <tr>
@@ -639,7 +639,7 @@ function Results({
           </tbody>
         </table>
       </div>
-      <div className="mt-4 flex items-center justify-between text-sm text-muted">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
         <p>
           {total} companies · page {page} of {pages}
         </p>

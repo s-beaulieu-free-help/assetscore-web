@@ -31,7 +31,7 @@ export function SiteHeaderBar({ name, notice = null }: { name: string | null; no
             About
           </Link>
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2 md:w-auto md:justify-end">
           <Link href="/#top-rated" className="text-[13px] text-muted transition-colors hover:text-foreground md:hidden">
             Top Rated
           </Link>

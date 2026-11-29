@@ -20,7 +20,7 @@ export function AccountNav({ name, notice = null }: { name: string | null; notic
 
   if (!name) {
     return (
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <Link href="/login" className={linkClass}>
           Log in
         </Link>
@@ -35,7 +35,7 @@ export function AccountNav({ name, notice = null }: { name: string | null; notic
   }
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex max-w-full flex-wrap items-center gap-x-3 gap-y-2">
       {notice ? (
         <Link href="/pricing" className={linkClass}>
           {notice}
