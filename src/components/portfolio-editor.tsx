@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import {
   percentWeights,
   portfolioPositions,
@@ -57,6 +57,14 @@ export function PortfolioEditor({
   const router = useRouter();
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
+  const [readyToAdd, setReadyToAdd] = useState(false);
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(`portfolio-setup:${id}`) === "1") setReadyToAdd(true);
+    } catch {
+      // Private browsing can block session storage. The setup step stays visible.
+    }
+  }, [id]);
   const total = allocationTotal(holdings.map((holding) => holding.allocation));
   const remaining = Math.max(0, Math.round((100 - total) * 10000) / 10000);
   const locked = status === "complete";
@@ -255,11 +263,60 @@ export function PortfolioEditor({
     />
   );
 
+  function confirmSetup() {
+    try {
+      sessionStorage.setItem(`portfolio-setup:${id}`, "1");
+    } catch {
+      // The choice is already saved. Continuing still opens the stock form.
+    }
+    setReadyToAdd(true);
+  }
+
+  if (canEdit && !locked && holdings.length === 0 && !readyToAdd) {
+    return (
+      <div className="mt-8 flex w-full justify-center">
+        <section className="w-full max-w-3xl rounded-3xl border border-accent/70 bg-card p-8 text-left shadow-[0_0_0_1px_rgba(215,242,92,0.14)]">
+          <p className="text-center font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Next step</p>
+          <h2 className="mt-3 text-center text-3xl font-medium tracking-[-0.04em]">Set up this portfolio</h2>
+          <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-6 text-muted">
+            Choose how amounts are entered, and whether the weights stay targets or follow the market. Then add the first stock.
+          </p>
+          <div className="mt-6">
+            <PortfolioSetup
+              inputMode={inputMode}
+              strategy={strategy}
+              baseValue={baseValue}
+              editable={editable}
+              pending={pending}
+              bare
+              onMode={(next) => void saveSetup({ inputMode: next })}
+              onStrategy={(next) => void saveSetup({ strategy: next })}
+              onBaseValue={saveBaseValue}
+            />
+          </div>
+          <div className="mt-6 flex justify-center">
+            <button type="button" onClick={confirmSetup} className="h-12 rounded-full bg-accent px-6 text-sm font-medium text-ink">
+              Continue
+            </button>
+          </div>
+          <form onSubmit={rename} className="mx-auto mt-6 flex max-w-sm flex-col gap-3 sm:flex-row">
+            <input name="name" defaultValue={name} aria-label="Portfolio name" className={`${inputClass} flex-1 text-center sm:text-left`} />
+            <button type="submit" className="h-11 rounded-full border border-line px-5 text-sm text-muted">
+              Rename
+            </button>
+          </form>
+          <p aria-live="polite" className="mt-4 min-h-5 text-center text-[13px] leading-5 text-muted">
+            {message}
+          </p>
+        </section>
+      </div>
+    );
+  }
+
   if (canEdit && !locked && holdings.length === 0) {
     return (
       <div className="mt-8 flex w-full flex-col items-center">
-        <div className="w-full max-w-3xl text-left">{setup}</div>
-        <section className="mt-6 w-full max-w-lg rounded-3xl border border-accent/70 bg-card p-8 text-center shadow-[0_0_0_1px_rgba(215,242,92,0.14)]">
+        <section className="w-full max-w-lg rounded-3xl border border-accent/70 bg-card p-8 text-center shadow-[0_0_0_1px_rgba(215,242,92,0.14)]">
           <p className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Next step</p>
           <h2 className="mt-3 text-3xl font-medium tracking-[-0.04em]">Add a stock</h2>
           <p className="mt-3 text-sm leading-6 text-muted">
@@ -292,6 +349,20 @@ export function PortfolioEditor({
               Rename
             </button>
           </form>
+          <button
+            type="button"
+            onClick={() => {
+              try {
+                sessionStorage.removeItem(`portfolio-setup:${id}`);
+              } catch {
+                // Returning to setup still works without storage.
+              }
+              setReadyToAdd(false);
+            }}
+            className="mt-4 text-sm text-muted hover:text-foreground"
+          >
+            Change setup
+          </button>
           <p aria-live="polite" className="mt-4 min-h-5 text-[13px] leading-5 text-muted">
             {message}
           </p>
@@ -302,7 +373,6 @@ export function PortfolioEditor({
 
   return (
     <div id="holdings">
-      <div className="mt-10">{setup}</div>
       <h2 className="mt-10 text-lg font-medium">Holdings</h2>
       <p className="mt-3 font-mono text-sm tabular-nums text-muted">
         Portfolio value {positions.totalValue == null ? "—" : formatMoney(positions.totalValue)}
@@ -481,6 +551,7 @@ export function PortfolioEditor({
       <p aria-live="polite" className="mt-4 min-h-5 text-[13px] leading-5 text-muted">
         {message}
       </p>
+      <div className="mt-10">{setup}</div>
     </div>
   );
 }
@@ -567,6 +638,7 @@ function PortfolioSetup({
   onMode,
   onStrategy,
   onBaseValue,
+  bare = false,
 }: {
   inputMode: InputMode;
   strategy: AllocationStrategy;
@@ -576,11 +648,12 @@ function PortfolioSetup({
   onMode: (mode: InputMode) => void;
   onStrategy: (strategy: AllocationStrategy) => void;
   onBaseValue: (event: FormEvent<HTMLFormElement>) => void;
+  bare?: boolean;
 }) {
   return (
-    <section className="rounded-2xl border border-line bg-card p-6">
-      <h2 className="text-lg font-medium">Portfolio setup</h2>
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+    <section className={bare ? "" : "rounded-2xl border border-line bg-card p-6"}>
+      {bare ? null : <h2 className="text-lg font-medium">Portfolio setup</h2>}
+      <div className={bare ? "grid gap-4 lg:grid-cols-2" : "mt-4 grid gap-4 lg:grid-cols-2"}>
         <div>
           <p className="text-[11px] tracking-[0.16em] text-muted uppercase">Input</p>
           <div className="mt-2 grid gap-2">
