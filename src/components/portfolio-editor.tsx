@@ -295,6 +295,49 @@ export function PortfolioEditor({
     );
   }
 
+  if (canEdit && !locked && holdings.length === 1) {
+    const holding = holdings[0];
+    return (
+      <div className="mt-8 flex w-full flex-col items-center">
+        <p className="text-sm text-muted">
+          {holding.ticker} is in this portfolio
+          {mode === "dollar" ? (holding.amount == null ? "" : ` at ${formatMoney(holding.amount)}`) : ` at ${holding.allocation.toFixed(2)}%`}.
+        </p>
+        <section className="mt-6 w-full max-w-lg rounded-3xl border border-accent/70 bg-card p-8 text-center shadow-[0_0_0_1px_rgba(215,242,92,0.14)]">
+          <p className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Next step</p>
+          <h2 className="mt-3 text-3xl font-medium tracking-[-0.04em]">Add another stock</h2>
+          <p className="mt-3 text-sm leading-6 text-muted">
+            {mode === "dollar"
+              ? "Enter the next ticker and the dollars invested in it."
+              : "Enter the next ticker and the share of this portfolio it represents."}
+          </p>
+          <form onSubmit={addStock} className="mx-auto mt-6 flex max-w-sm flex-col gap-3">
+            <input name="ticker" autoFocus placeholder="Ticker, such as MSFT" aria-label="Ticker" className={`${inputClass} text-center`} />
+            <input
+              name="allocation"
+              type="number"
+              min="0"
+              max={mode === "percent" ? "100" : undefined}
+              step="any"
+              placeholder={mode === "dollar" ? "Dollars invested" : "Allocation %"}
+              aria-label={mode === "dollar" ? "Dollars invested" : "Allocation percent"}
+              className={`${inputClass} text-center`}
+            />
+            <button type="submit" disabled={pending} className="h-12 rounded-full bg-accent px-5 text-sm font-medium text-ink">
+              Add stock
+            </button>
+          </form>
+          <p className="mt-4 text-sm text-muted">
+            {mode === "dollar" ? "Percentages are calculated from the dollar amounts." : `Remaining allocation: ${remaining.toFixed(2)}%`}
+          </p>
+          <p aria-live="polite" className="mt-4 min-h-5 text-[13px] leading-5 text-muted">
+            {message}
+          </p>
+        </section>
+      </div>
+    );
+  }
+
   if (canEdit && !locked && holdings.length === 0) {
     return (
       <div className="mt-8 flex w-full flex-col items-center">

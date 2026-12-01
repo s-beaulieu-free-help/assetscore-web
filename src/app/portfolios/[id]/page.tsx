@@ -194,14 +194,14 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
     else history.push(fresh);
   }
 
-  const askForStock = holdings.length === 0 && owner && access.canUseAdvancedPortfolioAnalysis;
+  const guideCreation = holdings.length < 2 && portfolio.status !== "complete" && owner && access.canUseAdvancedPortfolioAnalysis;
 
   return (
     <div>
       <SiteHeader />
       <main
         className={
-          askForStock
+          guideCreation
             ? "mx-auto flex min-h-[calc(100dvh-4.25rem)] w-full max-w-6xl flex-col items-center justify-center px-6 py-10 text-center"
             : "mx-auto w-full max-w-6xl px-6 pt-16 pb-24"
         }
@@ -213,7 +213,7 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
         </p>
         <h1 className="mt-4 text-4xl font-medium tracking-[-0.045em] sm:text-5xl">{portfolio.name}</h1>
         <p className="mt-4 text-sm text-muted">{portfolio.status === "complete" ? "Complete" : "Draft"}</p>
-        {holdings.length === 0 ? null : <PortfolioQualityView analysis={visible} advanced={advanced} history={history} />}
+        {guideCreation ? null : <PortfolioQualityView analysis={visible} advanced={advanced} history={history} />}
         <PortfolioEditor
           id={portfolio.id}
           name={portfolio.name}
