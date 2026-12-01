@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import {
   percentWeights,
   portfolioPositions,
@@ -58,6 +58,16 @@ export function PortfolioEditor({
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
   const [readyToAdd, setReadyToAdd] = useState(false);
+  const [mode, setMode] = useState(inputMode);
+  const [plan, setPlan] = useState(strategy);
+  const modeRef = useRef(inputMode);
+  const planRef = useRef(strategy);
+  useEffect(() => {
+    modeRef.current = inputMode;
+    planRef.current = strategy;
+    setMode(inputMode);
+    setPlan(strategy);
+  }, [inputMode, strategy]);
   useEffect(() => {
     try {
       if (sessionStorage.getItem(`portfolio-setup:${id}`) === "1") setReadyToAdd(true);
@@ -69,7 +79,7 @@ export function PortfolioEditor({
   const remaining = Math.max(0, Math.round((100 - total) * 10000) / 10000);
   const locked = status === "complete";
   const editable = canEdit && !locked;
-  const positions = portfolioPositions(holdings, { mode: inputMode, strategy, baseValue });
+  const positions = portfolioPositions(holdings, { mode, strategy: plan, baseValue });
   const dollarTotal = holdings.reduce((sum, holding) => sum + (holding.amount ?? 0), 0);
 
   async function run(task: () => PromiseLike<{ error: { message: string } | null }>, success: string) {
@@ -96,41 +106,31 @@ export function PortfolioEditor({
     );
   }
 
-  async function saveSetup(next: { inputMode?: InputMode; strategy?: AllocationStrategy }) {
-    const supabase = createSupabaseBrowser();
-    await run(
-      () =>
-        supabase
-          .from("portfolios")
-          .update({
-            input_mode: next.inputMode ?? inputMode,
-            allocation_strategy: next.strategy ?? strategy,
-          })
-          .eq("id", id),
-      "Portfolio setup saved.",
-    );
+  function chooseMode(next: InputMode) {
+    modeRef.current = next;
+    setMode(next);
+    void persistSetup();
   }
 
-  async function saveBaseValue(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const value = Number(new FormData(event.currentTarget).get("baseValue"));
-    if (!Number.isFinite(value) || value <= 0) {
-      setMessage("Enter a portfolio value greater than zero.");
+  function chooseStrategy(next: AllocationStrategy) {
+    planRef.current = next;
+    setPlan(next);
+    void persistSetup();
+  }
+
+  async function persistSetup() {
+    const nextMode = modeRef.current;
+    const nextPlan = planRef.current;
+    const supabase = createSupabaseBrowser();
+    const { error } = await supabase
+      .from("portfolios")
+      .update({ input_mode: nextMode, allocation_strategy: nextPlan })
+      .eq("id", id);
+    if (error) {
+      setMessage(error.message);
       return;
     }
-    const supabase = createSupabaseBrowser();
-    await run(async () => {
-      const saved = await supabase.from("portfolios").update({ base_value: value }).eq("id", id);
-      if (saved.error || inputMode !== "percent") return saved;
-      for (const holding of holdings) {
-        const amount = roundMoney((value * holding.allocation) / 100);
-        if (!(amount > 0)) continue;
-        const shares = holding.price ? sharesForCost(amount, holding.price) : null;
-        const updated = await supabase.from("portfolio_stocks").update({ amount, shares }).eq("id", holding.id);
-        if (updated.error) return updated;
-      }
-      return saved;
-    }, "Portfolio value saved. Share counts now follow that value.");
+    if (modeRef.current !== nextMode || planRef.current !== nextPlan) await persistSetup();
   }
 
   async function addStock(event: FormEvent<HTMLFormElement>) {
@@ -143,19 +143,20 @@ export function PortfolioEditor({
       setMessage("Use a US ticker such as AAPL or MSFT.");
       return;
     }
-    if (!Number.isFinite(entered) || entered <= 0 || (inputMode === "percent" && entered > 100)) {
-      setMessage(inputMode === "percent" ? "Allocation must be greater than 0 and no more than 100%." : "Enter a dollar amount greater than zero.");
+    if (!Number.isFinite(entered) || entered <= 0 || (mode === "percent" && entered > 100)) {
+      setMessage(mode === "percent" ? "Allocation must be greater than 0 and no more than 100%." : "Enter a dollar amount greater than zero.");
       return;
     }
+    await persistSetup();
     const supabase = createSupabaseBrowser();
     await run(async () => {
-      const amount = inputMode === "dollar" ? roundMoney(entered) : baseValue ? roundMoney((baseValue * entered) / 100) : null;
+      const amount = modeRef.current === "dollar" ? roundMoney(entered) : null;
       const priorAmounts = holdings.map((holding) => holding.amount);
       const weights =
-        inputMode === "dollar" && amount && priorAmounts.every((value) => value != null && value > 0)
+        modeRef.current === "dollar" && amount && priorAmounts.every((value) => value != null && value > 0)
           ? percentWeights([...(priorAmounts as number[]), amount])
           : null;
-      const allocation = inputMode === "percent" ? entered : (weights?.[weights.length - 1] ?? 100);
+      const allocation = modeRef.current === "percent" ? entered : (weights?.[weights.length - 1] ?? 100);
       let result = await supabase.from("portfolio_stocks").insert({
         portfolio_id: id,
         ticker,
@@ -183,16 +184,15 @@ export function PortfolioEditor({
   async function savePosition(holdingId: string, entered: number) {
     const holding = holdings.find((item) => item.id === holdingId);
     if (!holding) return;
-    if (!Number.isFinite(entered) || entered <= 0 || (inputMode === "percent" && entered > 100)) {
-      setMessage(inputMode === "percent" ? "Allocation must be greater than 0 and no more than 100%." : "Enter a dollar amount greater than zero.");
+    if (!Number.isFinite(entered) || entered <= 0 || (mode === "percent" && entered > 100)) {
+      setMessage(mode === "percent" ? "Allocation must be greater than 0 and no more than 100%." : "Enter a dollar amount greater than zero.");
       return;
     }
     const supabase = createSupabaseBrowser();
-    if (inputMode === "percent") {
-      const amount = strategy === "market" && baseValue ? roundMoney((baseValue * entered) / 100) : holding.amount;
-      const shares = strategy === "market" && amount && holding.price ? sharesForCost(amount, holding.price) : holding.shares;
+    if (mode === "percent") {
+      const shares = plan === "market" && holding.amount && holding.price ? sharesForCost(holding.amount, holding.price) : holding.shares;
       await run(
-        () => supabase.from("portfolio_stocks").update({ allocation: entered, amount, shares }).eq("id", holdingId),
+        () => supabase.from("portfolio_stocks").update({ allocation: entered, shares }).eq("id", holdingId),
         "Allocation saved.",
       );
       return;
@@ -221,7 +221,7 @@ export function PortfolioEditor({
   }
 
   async function complete() {
-    if (inputMode === "dollar") {
+    if (mode === "dollar") {
       if (holdings.length === 0 || holdings.some((holding) => !(holding.amount != null && holding.amount > 0))) {
         setMessage("Enter a dollar amount for every holding before marking the portfolio complete.");
         return;
@@ -232,7 +232,7 @@ export function PortfolioEditor({
     }
     const supabase = createSupabaseBrowser();
     await run(async () => {
-      if (inputMode === "dollar") {
+      if (mode === "dollar") {
         const weights = percentWeights(holdings.map((holding) => holding.amount as number));
         if (weights) {
           for (let index = 0; index < holdings.length; index += 1) {
@@ -251,23 +251,15 @@ export function PortfolioEditor({
   }
 
   const setup = (
-    <PortfolioSetup
-      inputMode={inputMode}
-      strategy={strategy}
-      baseValue={baseValue}
-      editable={editable}
-      pending={pending}
-      onMode={(next) => void saveSetup({ inputMode: next })}
-      onStrategy={(next) => void saveSetup({ strategy: next })}
-      onBaseValue={saveBaseValue}
-    />
+    <PortfolioSetup mode={mode} plan={plan} editable={editable} onMode={chooseMode} onStrategy={chooseStrategy} />
   );
 
-  function confirmSetup() {
+  async function confirmSetup() {
+    await persistSetup();
     try {
       sessionStorage.setItem(`portfolio-setup:${id}`, "1");
     } catch {
-      // The choice is already saved. Continuing still opens the stock form.
+      // Continuing still opens the stock form.
     }
     setReadyToAdd(true);
   }
@@ -282,17 +274,7 @@ export function PortfolioEditor({
             Choose how amounts are entered, and whether the weights stay targets or follow the market. Then add the first stock.
           </p>
           <div className="mt-6">
-            <PortfolioSetup
-              inputMode={inputMode}
-              strategy={strategy}
-              baseValue={baseValue}
-              editable={editable}
-              pending={pending}
-              bare
-              onMode={(next) => void saveSetup({ inputMode: next })}
-              onStrategy={(next) => void saveSetup({ strategy: next })}
-              onBaseValue={saveBaseValue}
-            />
+            <PortfolioSetup mode={mode} plan={plan} editable={editable} bare onMode={chooseMode} onStrategy={chooseStrategy} />
           </div>
           <div className="mt-6 flex justify-center">
             <button type="button" onClick={confirmSetup} className="h-12 rounded-full bg-accent px-6 text-sm font-medium text-ink">
@@ -320,7 +302,7 @@ export function PortfolioEditor({
           <p className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Next step</p>
           <h2 className="mt-3 text-3xl font-medium tracking-[-0.04em]">Add a stock</h2>
           <p className="mt-3 text-sm leading-6 text-muted">
-            {inputMode === "dollar"
+            {mode === "dollar"
               ? "Enter a US ticker and the dollars invested in it."
               : "Enter a US ticker and the share of this portfolio it represents."}
           </p>
@@ -330,10 +312,10 @@ export function PortfolioEditor({
               name="allocation"
               type="number"
               min="0"
-              max={inputMode === "percent" ? "100" : undefined}
+              max={mode === "percent" ? "100" : undefined}
               step="any"
-              placeholder={inputMode === "dollar" ? "Dollars invested" : "Allocation %"}
-              aria-label={inputMode === "dollar" ? "Dollars invested" : "Allocation percent"}
+              placeholder={mode === "dollar" ? "Dollars invested" : "Allocation %"}
+              aria-label={mode === "dollar" ? "Dollars invested" : "Allocation percent"}
               className={`${inputClass} text-center`}
             />
             <button type="submit" disabled={pending} className="h-12 rounded-full bg-accent px-5 text-sm font-medium text-ink">
@@ -341,7 +323,7 @@ export function PortfolioEditor({
             </button>
           </form>
           <p className="mt-4 text-sm text-muted">
-            {inputMode === "dollar" ? "Percentages are calculated from the dollar amounts." : `Remaining allocation: ${remaining.toFixed(2)}%`}
+            {mode === "dollar" ? "Percentages are calculated from the dollar amounts." : `Remaining allocation: ${remaining.toFixed(2)}%`}
           </p>
           <form onSubmit={rename} className="mx-auto mt-6 flex max-w-sm flex-col gap-3 sm:flex-row">
             <input name="name" defaultValue={name} aria-label="Portfolio name" className={`${inputClass} flex-1 text-center sm:text-left`} />
@@ -406,7 +388,7 @@ export function PortfolioEditor({
                     Value {money(position?.marketValue ?? null)}
                     {" · "}
                     Current {pct(position?.currentPercent ?? null)}
-                    {strategy === "fixed" ? ` · Target ${pct(position?.targetPercent ?? null)} · Gap ${signedPct(position?.gap ?? null)}` : ` · Shares ${position?.shares == null ? "—" : position.shares.toFixed(4)}`}
+                    {plan === "fixed" ? ` · Target ${pct(position?.targetPercent ?? null)} · Gap ${signedPct(position?.gap ?? null)}` : ` · Shares ${position?.shares == null ? "—" : position.shares.toFixed(4)}`}
                     {" · "}
                     Gain <span className={gainClass(position?.gain ?? null)}>{signedMoney(position?.gain ?? null)}</span>
                   </p>
@@ -435,13 +417,13 @@ export function PortfolioEditor({
                         name="allocation"
                         type="number"
                         min="0"
-                        max={inputMode === "percent" ? "100" : undefined}
+                        max={mode === "percent" ? "100" : undefined}
                         step="any"
-                        defaultValue={inputMode === "dollar" ? (holding.amount ?? "") : holding.allocation}
-                        aria-label={inputMode === "dollar" ? `${holding.ticker} dollars` : `${holding.ticker} allocation`}
+                        defaultValue={mode === "dollar" ? (holding.amount ?? "") : holding.allocation}
+                        aria-label={mode === "dollar" ? `${holding.ticker} dollars` : `${holding.ticker} allocation`}
                         className={`${inputClass} w-28`}
                       />
-                      <span className="text-sm text-muted">{inputMode === "dollar" ? "$" : "%"}</span>
+                      <span className="text-sm text-muted">{mode === "dollar" ? "$" : "%"}</span>
                       <button type="submit" className="text-sm text-foreground hover:text-accent">
                         Save
                       </button>
@@ -455,7 +437,7 @@ export function PortfolioEditor({
                     </form>
                   ) : (
                     <p className="font-mono text-sm tabular-nums">
-                      {inputMode === "dollar" ? money(holding.amount) : `${holding.allocation.toFixed(2)}%`}
+                      {mode === "dollar" ? money(holding.amount) : `${holding.allocation.toFixed(2)}%`}
                       {" · "}
                       {pct(position?.currentPercent ?? null)}
                     </p>
@@ -494,10 +476,10 @@ export function PortfolioEditor({
                   name="allocation"
                   type="number"
                   min="0"
-                  max={inputMode === "percent" ? "100" : undefined}
+                  max={mode === "percent" ? "100" : undefined}
                   step="any"
-                  placeholder={inputMode === "dollar" ? "$" : "%"}
-                  aria-label={inputMode === "dollar" ? "Dollars invested" : "Allocation percent"}
+                  placeholder={mode === "dollar" ? "$" : "%"}
+                  aria-label={mode === "dollar" ? "Dollars invested" : "Allocation percent"}
                   className={`${inputClass} w-full sm:w-28`}
                 />
                 <button type="submit" disabled={pending} className="h-11 rounded-full bg-accent px-5 text-sm font-medium text-ink">
@@ -523,7 +505,7 @@ export function PortfolioEditor({
           <section className="rounded-2xl border border-line bg-card p-6">
             <h3 className="text-lg font-medium">Allocation</h3>
             <p className="mt-3 font-mono text-sm tabular-nums text-muted">
-              {inputMode === "dollar" ? (
+              {mode === "dollar" ? (
                 <>
                   Dollars entered: {dollarTotal > 0 ? formatMoney(dollarTotal) : "—"}
                   <br />
@@ -540,7 +522,7 @@ export function PortfolioEditor({
               Status: {status === "complete" ? "Complete" : "Incomplete"}
             </p>
             <p className="mt-3 text-sm leading-6 text-muted">
-              {inputMode === "dollar"
+              {mode === "dollar"
                 ? "A portfolio stays a draft until every holding has a dollar amount and you mark it complete."
                 : "A portfolio stays a draft until the allocations add up to 100% and you mark it complete."}
               {positions.valueComplete ? "" : " Market value stays blank while a price is missing."}
@@ -630,24 +612,18 @@ export function DeletePortfolioButton({ id }: { id: string }) {
 }
 
 function PortfolioSetup({
-  inputMode,
-  strategy,
-  baseValue,
+  mode,
+  plan,
   editable,
-  pending,
   onMode,
   onStrategy,
-  onBaseValue,
   bare = false,
 }: {
-  inputMode: InputMode;
-  strategy: AllocationStrategy;
-  baseValue: number | null;
+  mode: InputMode;
+  plan: AllocationStrategy;
   editable: boolean;
-  pending: boolean;
   onMode: (mode: InputMode) => void;
   onStrategy: (strategy: AllocationStrategy) => void;
-  onBaseValue: (event: FormEvent<HTMLFormElement>) => void;
   bare?: boolean;
 }) {
   return (
@@ -658,15 +634,15 @@ function PortfolioSetup({
           <p className="text-[11px] tracking-[0.16em] text-muted uppercase">Input</p>
           <div className="mt-2 grid gap-2">
             <Choice
-              pressed={inputMode === "percent"}
-              disabled={!editable || pending}
+              pressed={mode === "percent"}
+              disabled={!editable}
               title="Percentage"
               body="Enter each stock's weight. The weights should add up to 100%."
               onClick={() => onMode("percent")}
             />
             <Choice
-              pressed={inputMode === "dollar"}
-              disabled={!editable || pending}
+              pressed={mode === "dollar"}
+              disabled={!editable}
               title="Dollars"
               body="Enter the amount invested in each stock. Its percentage is that amount divided by the total."
               onClick={() => onMode("dollar")}
@@ -677,15 +653,15 @@ function PortfolioSetup({
           <p className="text-[11px] tracking-[0.16em] text-muted uppercase">Strategy</p>
           <div className="mt-2 grid gap-2">
             <Choice
-              pressed={strategy === "fixed"}
-              disabled={!editable || pending}
+              pressed={plan === "fixed"}
+              disabled={!editable}
               title="Fixed target"
               body="The weights you enter stay the target. Prices change the current weight. The gap is current minus target. Nothing is traded."
               onClick={() => onStrategy("fixed")}
             />
             <Choice
-              pressed={strategy === "market"}
-              disabled={!editable || pending}
+              pressed={plan === "market"}
+              disabled={!editable}
               title="Market-driven"
               body="The share count stays put. A new price updates the market value and the current percentage. There is no target to restore."
               onClick={() => onStrategy("market")}
@@ -693,32 +669,10 @@ function PortfolioSetup({
           </div>
         </div>
       </div>
-      {inputMode === "percent" ? (
-        <form onSubmit={onBaseValue} className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
-          <label className="block flex-1 text-sm text-muted">
-            Portfolio value in dollars
-            <input
-              name="baseValue"
-              type="number"
-              min="0.01"
-              step="0.01"
-              defaultValue={baseValue ?? ""}
-              disabled={!editable}
-              aria-label="Portfolio value in dollars"
-              className={`${inputClass} mt-2 w-full`}
-            />
-          </label>
-          {editable ? (
-            <button type="submit" disabled={pending} className="h-11 rounded-full border border-line px-5 text-sm">
-              Save value
-            </button>
-          ) : null}
-        </form>
-      ) : null}
       <p className="mt-3 text-sm leading-6 text-muted">
-        {inputMode === "percent"
-          ? "The portfolio value turns percentage weights into dollars and share counts. Saving a new value replaces those amounts. It does not place a trade."
-          : "Dollar amounts are the invested cost. Percentages are recalculated from the total, and both are shown for every holding."}
+        {mode === "percent"
+          ? "Each holding is a percentage of the portfolio. Dollars are not required."
+          : "Dollar amounts are the invested cost. Percentages are recalculated from the total."}
       </p>
     </section>
   );
