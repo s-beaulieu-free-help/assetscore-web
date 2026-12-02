@@ -583,13 +583,17 @@ export function PortfolioEditor({
 
 export function CreatePortfolioForm() {
   const router = useRouter();
+  const [name, setName] = useState("");
   const [message, setMessage] = useState("");
+  const ready = name.trim().length > 0;
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = event.currentTarget;
-    const name = String(new FormData(form).get("name") ?? "").trim();
-    if (!name) return;
+    const trimmed = name.trim();
+    if (!trimmed) {
+      setMessage("Enter a portfolio name before creating it.");
+      return;
+    }
     const supabase = createSupabaseBrowser();
     const {
       data: { user },
@@ -600,14 +604,14 @@ export function CreatePortfolioForm() {
     }
     const { data, error } = await supabase
       .from("portfolios")
-      .insert({ user_id: user.id, name, is_public: false, status: "draft" })
+      .insert({ user_id: user.id, name: trimmed, is_public: false, status: "draft" })
       .select("id")
       .single();
     if (error || !data) {
       setMessage(error?.message ?? "The portfolio could not be created.");
       return;
     }
-    form.reset();
+    setName("");
     void fetch("/api/analytics", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -618,12 +622,37 @@ export function CreatePortfolioForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-8 flex flex-col gap-3 sm:flex-row">
-      <input name="name" placeholder="Portfolio name" className={`${inputClass} flex-1`} />
-      <button type="submit" className="h-11 rounded-full bg-accent px-5 text-sm font-medium text-ink">
-        Create portfolio
-      </button>
-      {message ? <p className="text-sm text-[#f0a3a8]">{message}</p> : null}
+    <form onSubmit={onSubmit} className="mt-8 max-w-xl">
+      <label htmlFor="portfolio-name" className="text-sm font-medium">
+        Portfolio name
+      </label>
+      <p id="portfolio-name-hint" className="mt-1 text-sm leading-6 text-muted">
+        Enter a name before creating the portfolio.
+      </p>
+      <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+        <input
+          id="portfolio-name"
+          name="name"
+          value={name}
+          onChange={(event) => {
+            setName(event.target.value);
+            if (message) setMessage("");
+          }}
+          required
+          autoComplete="off"
+          placeholder="For example, Retirement"
+          aria-describedby="portfolio-name-hint"
+          className={`${inputClass} flex-1`}
+        />
+        <button
+          type="submit"
+          disabled={!ready}
+          className="h-11 rounded-full bg-accent px-5 text-sm font-medium text-ink disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          Create portfolio
+        </button>
+      </div>
+      {message ? <p className="mt-3 text-sm text-[#f0a3a8]">{message}</p> : null}
     </form>
   );
 }
