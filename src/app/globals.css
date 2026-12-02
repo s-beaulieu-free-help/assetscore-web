@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #090a0c;
-  --foreground: #f4f5f7;
-  --muted: #8e95a1;
-  --line: rgba(244, 245, 247, 0.09);
+  --background: #08090b;
+  --foreground: #f3f4f6;
+  --muted: #8b929e;
+  --line: rgba(243, 244, 246, 0.08);
   --accent: #d7f25c;
-  --accent-2: #4fd6ae;
-  --card: #111317;
-  --panel: #2a2f38;
+  --accent-2: #3dcaa4;
+  --card: #101216;
+  --panel: #1c2128;
   --ink: #12140c;
 }
 
@@ -39,6 +39,11 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "ss01" on, "cv11" on;
+  text-rendering: optimizeLegibility;
+}
+
+.font-mono {
+  font-variant-numeric: tabular-nums;
 }
 
 ::selection {

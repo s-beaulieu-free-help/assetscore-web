@@ -5,8 +5,17 @@ import { usePathname, useRouter } from "next/navigation";
 import { MouseEvent, ReactNode } from "react";
 import { presentTicker } from "@/components/search-widget";
 
-export function AnalyzeStockLink({ className, children }: { className: string; children: ReactNode }) {
+export function AnalyzeStockLink({
+  className,
+  children,
+  markCurrent = false,
+}: {
+  className: string;
+  children: ReactNode;
+  markCurrent?: boolean;
+}) {
   const pathname = usePathname();
+  const current = markCurrent && pathname === "/";
   const router = useRouter();
 
   function onClick(event: MouseEvent<HTMLAnchorElement>) {
@@ -21,7 +30,7 @@ export function AnalyzeStockLink({ className, children }: { className: string; c
   }
 
   return (
-    <Link href="/#analyze" onClick={onClick} className={className}>
+    <Link href="/#analyze" onClick={onClick} aria-current={current ? "page" : undefined} className={className}>
       {children}
     </Link>
   );

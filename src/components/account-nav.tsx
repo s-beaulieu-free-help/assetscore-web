@@ -1,14 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { createSupabaseBrowser } from "@/lib/supabase/browser";
 import { rememberStaySignedIn } from "@/lib/supabase/stay-signed-in";
 
-const linkClass = "text-[13px] text-muted transition-colors hover:text-foreground";
+const linkClass = "text-[13px] tracking-[-0.01em] text-muted transition-colors hover:text-foreground";
 
 export function AccountNav({ name, notice = null }: { name: string | null; notice?: string | null }) {
   const router = useRouter();
+  const pathname = usePathname();
+  function accountLink(href: string, label: string) {
+    const active = pathname === href || pathname.startsWith(`${href}/`);
+    return (
+      <Link href={href} aria-current={active ? "page" : undefined} className={active ? "text-[13px] tracking-[-0.01em] text-foreground" : linkClass}>
+        {label}
+      </Link>
+    );
+  }
 
   async function logout() {
     const supabase = createSupabaseBrowser();
@@ -26,7 +35,7 @@ export function AccountNav({ name, notice = null }: { name: string | null; notic
         </Link>
         <Link
           href="/register"
-          className="inline-flex h-9 items-center rounded-full border border-line px-3 text-[13px] text-foreground transition hover:bg-white/5"
+          className="inline-flex h-8 items-center rounded-full border border-line px-3 text-[13px] tracking-[-0.01em] text-foreground transition hover:bg-white/[0.04]"
         >
           Register
         </Link>
@@ -41,16 +50,14 @@ export function AccountNav({ name, notice = null }: { name: string | null; notic
           {notice}
         </Link>
       ) : null}
-      <Link href="/favorites" className={linkClass}>
-        Favorites
-      </Link>
-      <Link href="/portfolios" className={linkClass}>
-        Portfolios
-      </Link>
-      <Link href="/markets" className={linkClass}>
-        US Markets
-      </Link>
-      <Link href="/account" className={`${linkClass} max-w-28 truncate`}>
+      {accountLink("/favorites", "Favorites")}
+      {accountLink("/portfolios", "Portfolios")}
+      {accountLink("/markets", "US Markets")}
+      <Link
+        href="/account"
+        aria-current={pathname.startsWith("/account") ? "page" : undefined}
+        className={`${pathname.startsWith("/account") ? "text-[13px] tracking-[-0.01em] text-foreground" : linkClass} max-w-28 truncate`}
+      >
         {name}
       </Link>
       <button type="button" onClick={logout} className={linkClass}>

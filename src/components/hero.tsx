@@ -8,15 +8,15 @@ export function Hero({ signedIn = false }: { signedIn?: boolean }) {
     <section className="relative overflow-hidden">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[640px] bg-[radial-gradient(ellipse_at_top,rgba(215,242,92,0.08),transparent_58%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_at_top,rgba(215,242,92,0.045),transparent_62%)]"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(244,245,247,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(244,245,247,0.035)_1px,transparent_1px)] bg-[size:80px_80px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_72%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(243,244,246,0.018)_1px,transparent_1px),linear-gradient(to_bottom,rgba(243,244,246,0.018)_1px,transparent_1px)] bg-[size:96px_96px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_68%)]"
       />
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-16 px-6 pt-20 pb-24 lg:grid-cols-[minmax(0,1.05fr)_minmax(340px,0.9fr)] lg:gap-20 lg:pt-28 lg:pb-32">
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pt-16 pb-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.85fr)] lg:gap-16 lg:pt-20 lg:pb-20">
         <div>
-          <h1 className="rise max-w-[11ch] text-[3rem] leading-[0.94] font-medium tracking-[-0.05em] text-balance sm:text-6xl lg:text-[4.6rem]">
+          <h1 className="rise max-w-[12ch] text-[2.6rem] leading-[0.98] font-medium tracking-[-0.045em] text-balance sm:text-5xl lg:text-[3.5rem]">
             Know What{" "}
             <span className="font-serif font-normal tracking-[-0.03em] text-accent">You Own.</span>
           </h1>

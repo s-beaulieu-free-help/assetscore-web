@@ -238,9 +238,9 @@ export function ProductDemos({
     <div>
       {part === "compare" ? null : (
         <section id="evaluate" className="scroll-mt-24 border-t border-line">
-          <div className="mx-auto w-full max-w-6xl px-6 py-24 lg:py-32">
+          <div className="mx-auto w-full max-w-6xl px-6 py-16 lg:py-20">
             <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">Evaluate</p>
-            <h2 className="mt-4 max-w-xl text-[2rem] leading-[1.05] font-medium tracking-[-0.04em] sm:text-5xl">
+            <h2 className="mt-4 max-w-xl text-[2rem] leading-[1.1] font-medium tracking-[-0.035em] sm:text-4xl">
               Understand the quality of every stock.
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">

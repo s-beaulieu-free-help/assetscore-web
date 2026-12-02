@@ -23,7 +23,7 @@ const features = [
 export function Features() {
   return (
     <section id="features" className="border-t border-line">
-      <div className="mx-auto w-full max-w-6xl px-6 py-24 lg:py-32">
+      <div className="mx-auto w-full max-w-6xl px-6 py-16 lg:py-20">
         <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">
           Why AssetScore
         </p>
