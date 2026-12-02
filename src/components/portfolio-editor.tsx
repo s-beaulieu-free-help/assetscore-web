@@ -83,7 +83,7 @@ export function PortfolioEditor({
   const positions = portfolioPositions(holdings, { mode, strategy: plan, baseValue });
   const dollarTotal = holdings.reduce((sum, holding) => sum + (holding.amount ?? 0), 0);
 
-  async function run(task: () => PromiseLike<{ error: { message: string } | null }>, success: string) {
+  async function run(task: () => PromiseLike<{ error: { message: string } | null }>, success: string, after?: () => void) {
     setPending(true);
     setMessage("");
     const result = await task();
@@ -92,6 +92,7 @@ export function PortfolioEditor({
       setMessage(result.error.message);
       return;
     }
+    after?.();
     setMessage(success);
     router.refresh();
   }
@@ -243,7 +244,9 @@ export function PortfolioEditor({
         }
       }
       return supabase.rpc("complete_portfolio", { p_portfolio_id: id });
-    }, "Portfolio marked complete.");
+    }, "Portfolio marked complete.", () => {
+      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#portfolio-overall`);
+    });
   }
 
   async function reopen() {

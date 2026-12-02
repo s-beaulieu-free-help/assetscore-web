@@ -1,7 +1,7 @@
 "use client";
 
 import { UpgradeLink } from "@/components/upgrade-link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ScoreGauge } from "@/components/score-gauge";
 import { scoreTextClass } from "@/lib/score";
 import { PRO_MONTHLY_PRICE } from "@/lib/billing/plans";
@@ -58,6 +58,27 @@ export function PortfolioQualityView({
   const [section, setSection] = useState<(typeof sections)[number]>("Overview");
   const coverage = analysis.company.coverage == null ? "No holdings" : `${analysis.company.coverage.toFixed(1)}% ${analysis.company.coverageBand}`;
 
+  useEffect(() => {
+    if (window.location.hash !== "#portfolio-overall") return;
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      tries += 1;
+      const target = document.getElementById("portfolio-overall");
+      if (!target) {
+        if (tries > 20) window.clearInterval(timer);
+        return;
+      }
+      const rect = target.getBoundingClientRect();
+      const header = 88;
+      const available = window.innerHeight - header;
+      const targetTop = header + Math.max(24, (available - rect.height) / 2);
+      const delta = rect.top - targetTop;
+      if (Math.abs(delta) > 8) window.scrollBy({ top: delta, behavior: "auto" });
+      if (Math.abs(delta) <= 8 || tries > 20) window.clearInterval(timer);
+    }, 100);
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
     <section className="mt-10">
       <div className="flex gap-2 overflow-x-auto pb-2">
@@ -82,7 +103,7 @@ export function PortfolioQualityView({
               ["Company quality", analysis.company.score, analysis.company.status === "partial" ? "Partial coverage" : null],
               ["Construction", analysis.construction.score, null],
             ].map(([label, score, note]) => (
-              <div key={String(label)} className="flex flex-col items-center text-center">
+              <div id={label === "Overall" ? "portfolio-overall" : undefined} key={String(label)} className="flex scroll-mt-28 flex-col items-center text-center">
                 {typeof score === "number" ? <ScoreGauge score={score} size={148} id={`portfolio-${label}`} /> : <p className="grid h-[148px] place-items-center text-sm text-muted">Unavailable</p>}
                 <p className="mt-3 text-sm font-medium">{label}</p>
                 {note ? <p className="mt-1 text-xs text-muted">{note}</p> : null}
