@@ -56,8 +56,12 @@ async function collect() {
   return { incoming: mergeNews([], incoming), succeeded };
 }
 
+function projectUrl(raw: string) {
+  return raw.replace(/\/+$/, "").replace(/\/rest\/v1$/i, "");
+}
+
 async function upsert(articles: NewsArticle[]) {
-  const url = process.env.SUPABASE_URL?.replace(/\/$/, "");
+  const url = process.env.SUPABASE_URL ? projectUrl(process.env.SUPABASE_URL) : "";
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) {
     throw new Error("Supabase is not configured. Saved releases were left unchanged.");
@@ -75,7 +79,7 @@ async function upsert(articles: NewsArticle[]) {
     fetched_at: fetchedAt,
   }));
   for (let index = 0; index < rows.length; index += 50) {
-    const response = await fetch(`${url}/rest/v1/market_news?on_conflict=url`, {
+    const response = await fetch(`${url}/rest/v1/market_news`, {
       method: "POST",
       headers: {
         apikey: serviceKey,
