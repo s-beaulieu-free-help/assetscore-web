@@ -6,7 +6,7 @@ import { shareMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = shareMetadata({
   title: "Log in · AssetScore",
-  description: "Log in to AssetScore. Portfolios, favorites, and reviews stay with the account. The first stock you open stays available without signing in.",
+  description: "Log in to AssetScore. Portfolios, favorites, and reviews stay with the account. Ten stock searches each calendar month stay available without signing in.",
   path: "/login",
 });
 
@@ -21,7 +21,7 @@ export default async function LoginPage({
     <AuthScreen
       kicker="Account"
       title="Log in"
-      copy="Your portfolios, favorites, and reviews stay with your account. The first stock you open stays available without signing in."
+      copy="Your portfolios, favorites, and reviews stay with your account. You can open 10 different stocks each calendar month without signing in."
     >
       <LoginForm nextPath={nextPath} />
     </AuthScreen>

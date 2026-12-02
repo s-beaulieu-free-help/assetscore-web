@@ -32,7 +32,7 @@ export default async function ComparePickPage({ params }: ComparePickProps) {
     return (
       <UpgradeNote
         title="Compare companies side by side"
-        copy="Stock comparison is included with the 30-day Pro trial and with Pro. Individual stock pages stay open on the Free plan."
+        copy="Stock comparison is included with the 30-day Pro trial and with Pro. Free accounts and visitors can each open 10 different stock pages each calendar month."
       />
     );
   }

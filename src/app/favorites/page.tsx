@@ -29,7 +29,7 @@ export default async function FavoritesPage() {
             <Link href="/login" className="text-foreground hover:text-accent">
               log in
             </Link>
-            . The first stock you open stays available without an account.
+            . You can open 10 different stocks each calendar month without an account.
           </p>
         )}
       </main>

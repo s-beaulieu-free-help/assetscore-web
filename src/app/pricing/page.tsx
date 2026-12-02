@@ -5,9 +5,9 @@ import { BillingActions } from "@/components/billing-actions";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { UpgradeLink } from "@/components/upgrade-link";
-import { freeEvaluationLimit, loadAccess } from "@/lib/billing/access";
+import { loadAccess } from "@/lib/billing/access";
 import type { Access } from "@/lib/billing/entitlement";
-import { PRO_MONTHLY_PRICE, TRIAL_LENGTH_DAYS } from "@/lib/billing/plans";
+import { FREE_EVALUATION_LIMIT_FALLBACK, PRO_MONTHLY_PRICE, TRIAL_LENGTH_DAYS } from "@/lib/billing/plans";
 import { shareMetadata } from "@/lib/seo";
 import { loadViewer } from "@/lib/viewer";
 
@@ -64,9 +64,9 @@ export default async function PricingPage({
 }) {
   const params = await searchParams;
   await recordDailyCount("pricing_page_view");
-  const [{ user }, access, limit] = await Promise.all([loadViewer(), loadAccess(), freeEvaluationLimit()]);
+  const [{ user }, access] = await Promise.all([loadViewer(), loadAccess()]);
   const comparison = [
-    ["Stock evaluations", `${limit} per calendar month`, "Unlimited"],
+    ["Stock evaluations", `${FREE_EVALUATION_LIMIT_FALLBACK} per calendar month`, "Unlimited"],
     ["Stock Screener", "Not included", "Included"],
     ["Portfolio analysis", "Overview of a saved portfolio", "Quality, construction, and history"],
     ["New portfolios", "Not included", "Included"],
@@ -95,7 +95,7 @@ export default async function PricingPage({
     },
     {
       question: "What happens when my free trial ends?",
-      answer: `The account returns to the Free plan: ${limit} stock evaluations per calendar month and AssetScore promotional ads. The Stock Screener, new portfolios, comparisons, favorites, and reviews require Pro. Portfolios, favorites, and reviews you already saved stay in the account.`,
+      answer: `The account returns to the Free plan: ${FREE_EVALUATION_LIMIT_FALLBACK} stock evaluations per calendar month, the same number available without an account, and AssetScore promotional ads. The Stock Screener, new portfolios, comparisons, favorites, and reviews require Pro. Portfolios, favorites, and reviews you already saved stay in the account.`,
     },
     {
       question: "Do Pro subscribers see promotional ads?",

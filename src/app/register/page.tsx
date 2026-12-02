@@ -28,7 +28,7 @@ export default async function RegisterPage({
       title="Create an account"
       copy={
         returnTicker
-          ? `Create a free account to open another company. After you confirm your email, you'll come back to ${returnTicker}. No credit card, and the trial does not charge you when it ends.`
+          ? `You can open 10 different stocks each calendar month without an account. Create a free account to continue with ${returnTicker}. After you confirm your email, you'll come back to that page. No credit card, and the trial does not charge you when it ends.`
           : "Create your free account. For 30 days you can run unlimited stock evaluations, use the Stock Screener, create portfolios, and compare stocks."
       }
       points={[

@@ -5,6 +5,6 @@ export const PRO_MONTHLY_PRICE = {
   label: "$5.99 US/month",
 };
 
-export const FREE_EVALUATION_LIMIT_FALLBACK = 3;
+export const FREE_EVALUATION_LIMIT_FALLBACK = 10;
 
 export const TRIAL_LENGTH_DAYS = 30;

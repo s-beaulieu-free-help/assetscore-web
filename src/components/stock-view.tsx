@@ -194,7 +194,7 @@ export function StockView({
           <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
             {signedIn
               ? `Compare ${stock.ticker} with another company, or open a daily ranking built from the same scores.`
-              : `Create a free account and keep evaluating stocks for 30 days. No credit card is required, and the trial does not charge you when it ends. You can also compare ${stock.ticker} or open a public ranking.`}
+              : `Without an account you can open 10 different stocks each calendar month. Create a free account and evaluate without that limit for 30 days. No credit card is required, and the trial does not charge you when it ends.`}
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             {signedIn ? null : (
@@ -428,8 +428,8 @@ export function StockView({
           <section className="mt-8 rounded-2xl border border-line bg-card px-6 py-6">
             <h2 className="text-xl font-medium tracking-[-0.03em]">Evaluate more stocks</h2>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-              Want to evaluate more stocks? Create your free AssetScore account and explore the full platform for 30
-              days. No credit card is required, and the trial does not charge you when it ends.
+              Without an account you can open 10 different stocks each calendar month. Create a free account to evaluate
+              without that limit for 30 days. No credit card is required, and the trial does not charge you when it ends.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link

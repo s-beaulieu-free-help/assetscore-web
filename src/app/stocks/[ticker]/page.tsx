@@ -52,7 +52,7 @@ export default async function StockPage({ params, searchParams }: StockPageProps
       return (
         <UpgradeNote
           title="Evaluate more investment opportunities."
-          copy="This month's free evaluations are used. A company you already opened this month does not count again."
+          copy="The Free plan includes 10 stock evaluations each calendar month. This month's 10 are used. A company you already opened this month does not count again."
         />
       );
     }

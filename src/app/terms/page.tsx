@@ -30,8 +30,9 @@ export default function TermsPage() {
             There is no annual plan. Taxes are shown by Stripe before you pay.
           </p>
           <p>
-            Free accounts can open a limited number of stock evaluations each calendar month and see the same stock
-            scores. The Stock Screener, new portfolios, stock comparisons, new favorites, and new reviews require an
+            Visitors without an account, and Free accounts, can each open 10 different stock evaluations each calendar
+            month and see the same stock scores. Opening a company again in that month does not count again. The Stock
+            Screener, new portfolios, stock comparisons, new favorites, and new reviews require an
             active trial or a paid Pro plan. The server enforces those limits.
           </p>
           <p>

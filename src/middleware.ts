@@ -37,7 +37,7 @@ export async function middleware(request: NextRequest) {
   }
   if (isPrefetchRequest((name) => request.headers.get(name))) return response;
   if (gate.action === "remember") {
-    response.cookies.set(GUEST_STOCK_COOKIE, gate.ticker, {
+    response.cookies.set(GUEST_STOCK_COOKIE, gate.cookie, {
       path: "/",
       maxAge: 60 * 60 * 24 * 30,
       sameSite: "lax",
