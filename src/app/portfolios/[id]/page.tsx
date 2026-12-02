@@ -105,6 +105,7 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
           band: stock.band,
           pillars: stock.pillars.map((pillar) => ({ label: pillar.label, score: pillar.score })),
           sector: stock.sector,
+          industry: stock.industry,
           isEtf: stock.isEtf,
           statementDate: stock.statementDate,
         };
@@ -121,6 +122,7 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
           band: null,
           pillars: [],
           sector: null,
+          industry: null,
           isEtf: false,
           statementDate: null,
         };
@@ -152,6 +154,7 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
       allocation: holding.allocation,
       score: holding.score,
       sector: holding.sector,
+      industry: holding.industry,
       isEtf: holding.isEtf,
       statementDate: holding.statementDate,
       pillars: holding.pillars,
@@ -213,7 +216,28 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
         </p>
         <h1 className="mt-4 text-4xl font-medium tracking-[-0.045em] sm:text-5xl">{portfolio.name}</h1>
         <p className="mt-4 text-sm text-muted">{portfolio.status === "complete" ? "Complete" : "Draft"}</p>
-        {guideCreation ? null : <PortfolioQualityView analysis={visible} advanced={advanced} history={history} />}
+        {guideCreation ? null : (
+          <PortfolioQualityView
+            analysis={visible}
+            advanced={advanced}
+            history={history}
+            holdings={
+              advanced
+                ? holdings.map((holding) => ({
+                    ticker: holding.ticker,
+                    name: holding.name,
+                    allocation: holding.allocation,
+                    score: holding.score,
+                    sector: holding.sector,
+                    industry: holding.industry,
+                    isEtf: holding.isEtf,
+                    statementDate: holding.statementDate,
+                    pillars: holding.pillars,
+                  }))
+                : []
+            }
+          />
+        )}
         <PortfolioEditor
           id={portfolio.id}
           name={portfolio.name}

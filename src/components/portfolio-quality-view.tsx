@@ -1,11 +1,11 @@
 "use client";
 
 import { UpgradeLink } from "@/components/upgrade-link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ScoreGauge } from "@/components/score-gauge";
 import { scoreFillClass, scoreTextClass } from "@/lib/score";
 import { PRO_MONTHLY_PRICE } from "@/lib/billing/plans";
-import type { PortfolioAnalysis } from "@/lib/portfolio-quality";
+import { analyzePortfolio, type PortfolioAnalysis, type QualityHolding } from "@/lib/portfolio-quality";
 
 export type PortfolioHistoryPoint = {
   snapshotDate: string;
@@ -17,7 +17,7 @@ export type PortfolioHistoryPoint = {
   dimensions: { label: string; score: number | null }[];
 };
 
-const sections = ["Overview", "Quality", "Diversification", "History", "Methodology"] as const;
+const sections = ["Overview", "Quality", "Diversification", "What-if", "History", "Methodology"] as const;
 
 function scoreText(score: number | null, status: string) {
   if (score == null) return "Unavailable";
@@ -50,10 +50,12 @@ export function PortfolioQualityView({
   analysis,
   advanced,
   history,
+  holdings = [],
 }: {
   analysis: PortfolioAnalysis;
   advanced: boolean;
   history: PortfolioHistoryPoint[];
+  holdings?: QualityHolding[];
 }) {
   const [section, setSection] = useState<(typeof sections)[number]>("Overview");
   const coverage = analysis.company.coverage == null ? "No holdings" : `${analysis.company.coverage.toFixed(1)}% ${analysis.company.coverageBand}`;
@@ -119,14 +121,13 @@ export function PortfolioQualityView({
               Allocations total {analysis.allocationTotal.toFixed(2)}%. Scores use the allocations you entered and do not fill the difference to 100%.
             </p>
           ) : null}
-          <ul className="mt-6 space-y-3">
-            {analysis.insights.map((insight) => (
-              <li key={insight.title} className="text-sm leading-6">
-                <span className="font-medium">{insight.title}</span>
-                {advanced ? <span className="mt-1 block text-muted">{insight.explanation}</span> : null}
-              </li>
-            ))}
-          </ul>
+          {analysis.report.length > 0 ? (
+            <div className="mt-6 max-w-3xl space-y-3 text-sm leading-6">
+              {analysis.report.map((sentence) => (
+                <p key={sentence}>{sentence}</p>
+              ))}
+            </div>
+          ) : null}
           {advanced ? null : (
             <p className="mt-6 text-sm leading-6 text-muted">
               Unlock complete Portfolio Intelligence and understand the quality and construction of your investments. Pro is {PRO_MONTHLY_PRICE.label}. A new account includes a 30-day trial.{" "}
@@ -154,6 +155,7 @@ export function PortfolioQualityView({
                   </div>
                 ))}
               </dl>
+              <WeakestPillars analysis={analysis} />
               <div className="mt-6 grid gap-6 sm:grid-cols-2">
                 <div>
                   <h3 className="text-sm font-medium">Strongest scored holdings</h3>
@@ -190,9 +192,9 @@ export function PortfolioQualityView({
           {advanced ? (
             <>
               <div className="grid gap-4 sm:grid-cols-3">
-                <p className="text-sm">Stock concentration <span className="font-mono">{analysis.construction.stock.score ?? "—"}</span></p>
-                <p className="text-sm">Sector concentration <span className="font-mono">{analysis.construction.sector.score ?? "—"}</span></p>
-                <p className="text-sm">Position sizing <span className="font-mono">{analysis.construction.sizing.score ?? "—"}</span></p>
+                <p className="text-sm">Stock concentration <span className={`font-mono ${scoreTextClass(analysis.construction.stock.score)}`}>{analysis.construction.stock.score ?? "—"}</span></p>
+                <p className="text-sm">Sector concentration <span className={`font-mono ${scoreTextClass(analysis.construction.sector.score)}`}>{analysis.construction.sector.score ?? "—"}</span></p>
+                <p className="text-sm">Position sizing <span className={`font-mono ${scoreTextClass(analysis.construction.sizing.score)}`}>{analysis.construction.sizing.score ?? "—"}</span></p>
               </div>
               <p className="mt-4 text-sm leading-6 text-muted">
                 {analysis.construction.stock.holdings} holdings · Effective holdings {analysis.construction.stock.effectiveHoldings?.toFixed(2) ?? "—"} · HHI {analysis.construction.stock.hhi?.toFixed(4) ?? "—"} · Largest {analysis.construction.stock.largest ? `${analysis.construction.stock.largest.ticker} ${analysis.construction.stock.largest.allocation.toFixed(1)}%` : "—"} · Top 3 {analysis.construction.stock.top3.toFixed(1)}% · Top 5 {analysis.construction.stock.top5.toFixed(1)}% · Above 10% {analysis.construction.sizing.over10} · Above 20% {analysis.construction.sizing.over20}
@@ -215,10 +217,34 @@ export function PortfolioQualityView({
                 {analysis.construction.sector.count} classified sectors · Effective sectors {analysis.construction.sector.effectiveSectors?.toFixed(2) ?? "—"} · Sector HHI {analysis.construction.sector.hhi?.toFixed(4) ?? "—"}. Missing sector labels stay unclassified.
                 {analysis.construction.sector.missing.length > 0 ? ` Missing: ${analysis.construction.sector.missing.join(", ")}.` : ""}
               </p>
+              <h3 className="mt-6 text-sm font-medium">Industries</h3>
+              <div className="mt-3 space-y-2">
+                {analysis.industries.allocations.map((industry) => (
+                  <Bar key={industry.industry} label={industry.industry} value={industry.allocation} max={analysis.allocationTotal || 100} />
+                ))}
+                {analysis.industries.allocations.length === 0 ? <p className="text-sm text-muted">No industry label is stored for these holdings.</p> : null}
+              </div>
+              <p className="mt-4 text-sm leading-6 text-muted">
+                Industry groups use the industry already stored for each company. A missing industry is left out. It is not assigned one, and it is not a separate score.
+                {analysis.industries.missing.length > 0 ? ` Missing: ${analysis.industries.missing.join(", ")}.` : ""}
+              </p>
             </>
           ) : (
             <p className="text-sm leading-6 text-muted">
               Portfolio Construction is {scoreText(analysis.construction.score, analysis.construction.status)}. Sector and position detail is part of Pro.{" "}
+              <UpgradeLink href="/pricing" className="text-foreground underline">See AssetScore Pro</UpgradeLink>
+            </p>
+          )}
+        </div>
+      ) : null}
+
+      {section === "What-if" ? (
+        <div className="mt-4 rounded-2xl border border-line bg-card p-6">
+          {advanced ? (
+            <PortfolioScenario current={analysis} holdings={holdings} />
+          ) : (
+            <p className="text-sm leading-6 text-muted">
+              What-if previews show how a different allocation or a replacement holding would change these same portfolio scores. They are part of Pro.{" "}
               <UpgradeLink href="/pricing" className="text-foreground underline">See AssetScore Pro</UpgradeLink>
             </p>
           )}
@@ -232,6 +258,7 @@ export function PortfolioQualityView({
               <p className="text-sm leading-6 text-muted">No daily snapshot is stored yet. A snapshot is saved once per day when you open this portfolio, using the scores calculated that day.</p>
             ) : (
               <div className="space-y-4">
+                <HistoryChange history={history} />
                 {history.map((point) => (
                   <div key={point.snapshotDate}>
                     <p className="font-mono text-xs text-muted">{point.snapshotDate} · methodology {analysis.methodologyVersion}</p>
@@ -269,10 +296,205 @@ export function PortfolioQualityView({
           <p>Position sizing starts at 100 and subtracts points as the largest holding, the number of holdings above 10% and 20%, and the combined top three and top five grow. The cutoffs are AssetScore product rules, not a universal allocation rule.</p>
           <p>Overall is 60% Company Quality and 40% Portfolio Construction. The blend is shown only when both parts are available. A missing part is not replaced by changing the weights. Bands are Excellent, Very Good, Good, Fair, Weak, and Poor.</p>
           <p>An ETF stays in the allocation and in stock concentration. It does not receive an invented company score or sector. Look-through into an ETF&apos;s holdings is not part of this version.</p>
-          <p>A daily snapshot stores the scores calculated that day. A later data update does not recalculate an older snapshot. Changing a holding updates today&apos;s calculation. It does not create a new snapshot for each click.</p>
+          <p>A daily snapshot stores the scores calculated that day. A later data update does not recalculate an older snapshot. Changing a holding updates today&apos;s calculation. It does not create a new snapshot for each click. A what-if preview is calculated in the browser and is not stored.</p>
+          <p>Industry groups repeat the industry label already stored for each company. They describe concentration. They do not change Company Quality, Portfolio Construction, or the overall score.</p>
         </div>
       ) : null}
     </section>
+  );
+}
+
+function WeakestPillars({ analysis }: { analysis: PortfolioAnalysis }) {
+  const pillars = analysis.company.pillars.filter((pillar) => pillar.score != null);
+  if (pillars.length === 0) return null;
+  const ordered = [...pillars].sort((left, right) => (left.score as number) - (right.score as number) || left.label.localeCompare(right.label));
+  return (
+    <div className="mt-6">
+      <h3 className="text-sm font-medium">Softest pillar averages</h3>
+      <ul className="mt-2 space-y-1 text-sm text-muted">
+        {ordered.slice(0, 3).map((pillar) => (
+          <li key={pillar.label}>
+            {pillar.label} · <span className={scoreTextClass(pillar.score)}>{pillar.score}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function HistoryChange({ history }: { history: PortfolioHistoryPoint[] }) {
+  const scored = history.filter((point) => point.ops != null);
+  if (scored.length < 2) return null;
+  const first = scored[0];
+  const last = scored[scored.length - 1];
+  const change = (last.ops as number) - (first.ops as number);
+  const direction = change === 0 ? "unchanged" : change > 0 ? "higher" : "lower";
+  return (
+    <p className="text-sm leading-6">
+      The overall score is {direction === "unchanged" ? `unchanged at ${last.ops}` : `${Math.abs(change)} ${direction} than ${first.snapshotDate}`}
+      {direction === "unchanged" ? ` since ${first.snapshotDate}` : `, moving from ${first.ops} to ${last.ops} on ${last.snapshotDate}`}.
+    </p>
+  );
+}
+
+function scoreDelta(current: number | null, next: number | null) {
+  if (current == null || next == null) return "—";
+  const change = next - current;
+  if (change === 0) return "0";
+  return change > 0 ? `+${change}` : String(change);
+}
+
+function PortfolioScenario({ current, holdings }: { current: PortfolioAnalysis; holdings: QualityHolding[] }) {
+  const [draft, setDraft] = useState<QualityHolding[] | null>(null);
+  const [replaceTicker, setReplaceTicker] = useState(holdings[0]?.ticker ?? "");
+  const [symbol, setSymbol] = useState("");
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+  const rows = draft ?? holdings;
+  const preview = useMemo(() => (draft ? analyzePortfolio(draft) : null), [draft]);
+
+  function updateAllocation(ticker: string, allocation: number) {
+    if (!Number.isFinite(allocation) || allocation < 0) return;
+    const source = draft ?? holdings;
+    setDraft(source.map((holding) => (holding.ticker === ticker ? { ...holding, allocation } : holding)));
+  }
+
+  async function replaceHolding() {
+    const next = symbol.trim().toUpperCase();
+    if (!/^[A-Z0-9.-]{1,12}$/.test(next)) {
+      setError("Enter a ticker symbol.");
+      return;
+    }
+    setPending(true);
+    setError("");
+    try {
+      const response = await fetch(`/api/portfolio-preview?ticker=${encodeURIComponent(next)}`);
+      const body = (await response.json()) as QualityHolding & { error?: string };
+      if (!response.ok) {
+        setError(body.error || "That symbol could not be loaded.");
+        return;
+      }
+      const source = draft ?? holdings;
+      setDraft(
+        source.map((holding) =>
+          holding.ticker === replaceTicker
+            ? {
+                ...holding,
+                ticker: body.ticker,
+                name: body.name,
+                score: body.score,
+                sector: body.sector,
+                industry: body.industry ?? null,
+                isEtf: body.isEtf,
+                statementDate: body.statementDate,
+                pillars: body.pillars ?? [],
+              }
+            : holding,
+        ),
+      );
+      setReplaceTicker(body.ticker);
+      setSymbol("");
+    } catch {
+      setError("That symbol could not be loaded.");
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return (
+    <>
+      <h2 className="text-lg font-medium">Preview a change</h2>
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
+        Change an allocation or replace one holding. The preview uses the same portfolio scores as this page. It is not saved, and it is not a recommendation to buy or sell.
+      </p>
+      {rows.length === 0 ? <p className="mt-4 text-sm text-muted">Add a holding before previewing a change.</p> : null}
+      <div className="mt-5 space-y-3">
+        {rows.map((holding) => (
+          <label key={holding.ticker} className="grid items-center gap-3 text-sm sm:grid-cols-[8rem_8rem_1fr]">
+            <span>{holding.ticker}</span>
+            <input
+              type="number"
+              min={0}
+              step="any"
+              value={holding.allocation}
+              aria-label={`${holding.ticker} preview allocation`}
+              onChange={(event) => updateAllocation(holding.ticker, Number(event.target.value))}
+              className="h-10 rounded-lg border border-line bg-background px-3 font-mono"
+            />
+            <span className="text-muted">{holding.industry || holding.sector || "Sector unavailable"}</span>
+          </label>
+        ))}
+      </div>
+      <form
+        className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end"
+        onSubmit={(event) => {
+          event.preventDefault();
+          void replaceHolding();
+        }}
+      >
+        <label className="text-sm">
+          Replace
+          <select
+            value={replaceTicker}
+            onChange={(event) => setReplaceTicker(event.target.value)}
+            className="mt-1 block h-10 rounded-lg border border-line bg-background px-3"
+          >
+            {rows.map((holding) => (
+              <option key={holding.ticker} value={holding.ticker}>
+                {holding.ticker}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="text-sm">
+          With
+          <input
+            value={symbol}
+            onChange={(event) => setSymbol(event.target.value.toUpperCase())}
+            aria-label="Replacement ticker"
+            className="mt-1 block h-10 w-32 rounded-lg border border-line bg-background px-3 font-mono uppercase"
+          />
+        </label>
+        <button type="submit" disabled={pending || rows.length === 0} className="h-10 rounded-full bg-foreground px-4 text-sm text-background disabled:opacity-50">
+          {pending ? "Loading" : "Preview replacement"}
+        </button>
+        {draft ? (
+          <button type="button" onClick={() => setDraft(null)} className="h-10 rounded-full border border-line px-4 text-sm">
+            Reset
+          </button>
+        ) : null}
+      </form>
+      {error ? <p className="mt-3 text-sm text-muted">{error}</p> : null}
+      {preview ? (
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full min-w-[24rem] text-left text-sm">
+            <thead className="text-xs tracking-[0.12em] text-muted uppercase">
+              <tr>
+                <th className="py-2 pr-4 font-normal">Score</th>
+                <th className="py-2 pr-4 font-normal">Current</th>
+                <th className="py-2 pr-4 font-normal">Preview</th>
+                <th className="py-2 font-normal">Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["Overall", current.overall.score, preview.overall.score],
+                ["Company quality", current.company.score, preview.company.score],
+                ["Construction", current.construction.score, preview.construction.score],
+              ].map(([label, before, after]) => (
+                <tr key={String(label)} className="border-t border-line">
+                  <td className="py-2 pr-4">{label}</td>
+                  <td className={`py-2 pr-4 font-mono ${scoreTextClass(typeof before === "number" ? before : null)}`}>{before ?? "—"}</td>
+                  <td className={`py-2 pr-4 font-mono ${scoreTextClass(typeof after === "number" ? after : null)}`}>{after ?? "—"}</td>
+                  <td className="py-2 font-mono">{scoreDelta(typeof before === "number" ? before : null, typeof after === "number" ? after : null)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {preview.report[0] ? <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">{preview.report[0]}</p> : null}
+        </div>
+      ) : null}
+    </>
   );
 }
 

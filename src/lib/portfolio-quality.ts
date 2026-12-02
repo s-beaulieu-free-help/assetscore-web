@@ -57,6 +57,7 @@ export type QualityHolding = {
   allocation: number;
   score: number | null;
   sector: string | null;
+  industry?: string | null;
   isEtf: boolean;
   statementDate: string | null;
   pillars: { label: string; score: number | null }[];
@@ -125,8 +126,14 @@ export type PortfolioAnalysis = {
     band: string | null;
     reason: string | null;
   };
+  industries: {
+    largest: { industry: string; allocation: number } | null;
+    allocations: { industry: string; allocation: number }[];
+    missing: string[];
+  };
   stale: { ticker: string; statementDate: string }[];
   insights: PortfolioInsight[];
+  report: string[];
 };
 
 export type StoredSnapshot = {
@@ -179,7 +186,7 @@ function combineDuplicates(rows: QualityHolding[]) {
     const ticker = row.ticker.toUpperCase();
     const current = grouped.get(ticker);
     if (!current) {
-      grouped.set(ticker, { ...row, ticker, pillars: row.pillars.map((pillar) => ({ ...pillar })) });
+      grouped.set(ticker, { ...row, ticker, industry: row.industry ?? null, pillars: row.pillars.map((pillar) => ({ ...pillar })) });
       continue;
     }
     duplicates.add(ticker);
@@ -189,6 +196,8 @@ function combineDuplicates(rows: QualityHolding[]) {
     else if (row.score != null && row.score !== current.score) current.score = null;
     if (!current.sector) current.sector = row.sector;
     else if (row.sector && row.sector !== current.sector) current.sector = null;
+    if (!current.industry) current.industry = row.industry ?? null;
+    else if (row.industry && row.industry !== current.industry) current.industry = null;
     if (!current.statementDate) current.statementDate = row.statementDate;
   }
   return { holdings: [...grouped.values()], combinedDuplicates: [...duplicates].sort() };
@@ -237,6 +246,72 @@ function staleHoldings(holdings: QualityHolding[], today = new Date()) {
     if (Number.isNaN(parsed.getTime()) || today.getTime() - parsed.getTime() < limit) return [];
     return [{ ticker: holding.ticker, statementDate: holding.statementDate }];
   });
+}
+
+function industryGroups(holdings: QualityHolding[]) {
+  const companies = holdings.filter((holding) => !holding.isEtf);
+  const map = new Map<string, number>();
+  for (const holding of companies) {
+    const industry = holding.industry?.trim();
+    if (!industry) continue;
+    map.set(industry, (map.get(industry) ?? 0) + holding.allocation);
+  }
+  const allocations = [...map.entries()]
+    .map(([industry, allocation]) => ({ industry, allocation }))
+    .sort((left, right) => right.allocation - left.allocation || left.industry.localeCompare(right.industry));
+  return {
+    largest: allocations[0] ?? null,
+    allocations,
+    missing: companies.filter((holding) => !holding.industry?.trim()).map((holding) => holding.ticker),
+  };
+}
+
+function concentrationSentence(analysis: Omit<PortfolioAnalysis, "insights" | "report">) {
+  const industry = analysis.industries.largest;
+  if (industry && industry.allocation >= 40) {
+    return `exposure to the ${industry.industry} industry is ${industry.allocation.toFixed(0)}% of the entered allocation`;
+  }
+  const sector = analysis.construction.sector.largest;
+  if (sector && sector.allocation >= 40) {
+    return `exposure to the ${sector.sector} sector is ${sector.allocation.toFixed(0)}% of the entered allocation`;
+  }
+  return null;
+}
+
+export function portfolioReport(analysis: Omit<PortfolioAnalysis, "insights" | "report">) {
+  const sentences: string[] = [];
+  const concentration = concentrationSentence(analysis);
+  if (analysis.company.score != null) {
+    const band = scoreBand(analysis.company.score)?.toLowerCase();
+    const quality = `Your portfolio has ${band} company quality, at ${analysis.company.score}`;
+    sentences.push(concentration && analysis.company.score >= 70 ? `${quality}, but ${concentration}.` : `${quality}.`);
+  }
+  if (concentration && (analysis.company.score == null || analysis.company.score < 70)) {
+    sentences.push(`${concentration.charAt(0).toUpperCase()}${concentration.slice(1)}.`);
+  }
+  const largest = analysis.construction.stock.largest;
+  if (largest && analysis.holdings > 1 && (largest.allocation > 20 || analysis.construction.stock.top3 >= 60)) {
+    sentences.push(
+      `The portfolio is concentrated in a few companies. ${largest.ticker} is ${largest.allocation.toFixed(0)}% of the entered allocation, and the three largest holdings are ${analysis.construction.stock.top3.toFixed(0)}% combined.`,
+    );
+  }
+  const pillars = analysis.company.pillars.filter((pillar) => pillar.score != null);
+  const softest = [...pillars].sort((left, right) => (left.score as number) - (right.score as number) || left.label.localeCompare(right.label))[0];
+  const strongestPillar = [...pillars].sort((left, right) => (right.score as number) - (left.score as number))[0];
+  if (softest && pillars.length >= 2 && ((softest.score as number) < 60 || (strongestPillar.score as number) - (softest.score as number) >= 10)) {
+    sentences.push(`${softest.label} is the softest pillar average, at ${softest.score}.`);
+  }
+  const weakest = analysis.company.weakest[0];
+  if (weakest && analysis.company.weakest.length > 0 && analysis.holdings > 1 && weakest.score < 70) {
+    sentences.push(`${weakest.ticker} is the lowest scored holding, at ${weakest.score} and ${weakest.allocation.toFixed(0)}% of the entered allocation.`);
+  }
+  if (analysis.construction.stock.effectiveHoldings != null && analysis.holdings >= 2) {
+    const sectors = analysis.construction.sector.count;
+    sentences.push(
+      `The allocation is equivalent to ${analysis.construction.stock.effectiveHoldings.toFixed(1)} equal-sized holdings${sectors > 0 ? ` across ${sectors} classified sector${sectors === 1 ? "" : "s"}` : ""}.`,
+    );
+  }
+  return sentences;
 }
 
 export function buildInsights(
@@ -308,6 +383,7 @@ export function presentPortfolio(analysis: PortfolioAnalysis, advanced: boolean)
   if (advanced) return analysis;
   return {
     ...analysis,
+    report: analysis.report.slice(0, 1),
     insights: analysis.insights.slice(0, 1),
     company: {
       ...analysis.company,
@@ -442,7 +518,8 @@ export function analyzePortfolio(rows: QualityHolding[], previous: StoredSnapsho
       band: scoreBand(overallScore),
       reason: overallScore == null ? overallReason : null,
     },
+    industries: industryGroups(holdings),
     stale: staleHoldings(companies, today),
   };
-  return { ...analysis, insights: buildInsights(analysis, previous) };
+  return { ...analysis, insights: buildInsights(analysis, previous), report: portfolioReport(analysis) };
 }

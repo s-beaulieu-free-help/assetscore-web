@@ -164,6 +164,7 @@ async function qualityHolding(holding: Holding, published: Map<string, ScreenerR
     allocation: Number(holding.allocation),
     score: stock?.score ?? null,
     sector: stock && "sector" in stock ? stock.sector : null,
+    industry: stock && "industry" in stock ? stock.industry : null,
     isEtf: stock && "isEtf" in stock ? stock.isEtf : false,
     statementDate: null,
     pillars,

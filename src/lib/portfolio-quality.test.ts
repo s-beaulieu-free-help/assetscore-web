@@ -221,7 +221,44 @@ describe("portfolio quality", () => {
     assert.equal(free.company.score, result.company.score);
     assert.equal(free.company.pillars.length, 0);
     assert.equal(free.insights.length <= 1, true);
+    assert.equal(free.report.length <= 1, true);
+    assert.equal(presentPortfolio(result, true).report.length, result.report.length);
     assert.equal(presentPortfolio(result, true).company.pillars.length, result.company.pillars.length);
+  });
+
+  it("describes industry concentration without changing the portfolio scores", () => {
+    const rows = [
+      holding({ ticker: "NVDA", allocation: 50, score: 98, sector: "Technology", industry: "Semiconductors", pillars: [
+        { label: "Value", score: 40 },
+        { label: "Growth", score: 90 },
+        { label: "Quality", score: 88 },
+        { label: "Financial Health", score: 80 },
+        { label: "Momentum", score: 92 },
+      ] }),
+      holding({ ticker: "AVGO", allocation: 30, score: 98, sector: "Technology", industry: "Semiconductors" }),
+      holding({ ticker: "JNJ", allocation: 20, score: 62, sector: "Healthcare", industry: "Drug Manufacturers" }),
+    ];
+    const described = analyzePortfolio(rows);
+    const unscored = analyzePortfolio(rows.map((row) => ({ ...row, industry: null })));
+    assert.equal(described.company.score, unscored.company.score);
+    assert.equal(described.construction.score, unscored.construction.score);
+    assert.equal(described.overall.score, unscored.overall.score);
+    assert.equal(described.industries.largest?.industry, "Semiconductors");
+    assert.equal(described.industries.largest?.allocation, 80);
+    assert.match(described.report[0] ?? "", /excellent company quality/i);
+    assert.match(described.report[0] ?? "", /Semiconductors industry is 80%/);
+    assert.ok(described.report.some((sentence) => sentence.startsWith("Value is the softest pillar")));
+    assert.ok(described.report.some((sentence) => sentence.startsWith("JNJ is the lowest scored holding")));
+  });
+
+  it("does not name an industry that was not stored", () => {
+    const result = analyzePortfolio([
+      holding({ ticker: "A", allocation: 70, score: 88, sector: "Technology", industry: null }),
+      holding({ ticker: "B", allocation: 30, score: 70, sector: "Health Care", industry: null }),
+    ]);
+    assert.equal(result.industries.largest, null);
+    assert.equal(result.report.some((sentence) => /industry/i.test(sentence)), false);
+    assert.match(result.report[0] ?? "", /Technology sector is 70%/);
   });
 
   it("does not include another portfolio's stored snapshot in a comparison", () => {

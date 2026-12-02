@@ -28,6 +28,7 @@ export type HoldingView = {
   band: string | null;
   pillars: { label: string; score: number | null }[];
   sector: string | null;
+  industry: string | null;
   isEtf: boolean;
   statementDate: string | null;
 };

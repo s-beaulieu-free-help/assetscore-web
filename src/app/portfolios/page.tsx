@@ -138,6 +138,7 @@ async function loadPortfolioCards(supabase: PortfolioDatabase, userId: string): 
           allocation: Number(row.allocation),
           score: stock?.score ?? null,
           sector: stock?.sector ?? null,
+          industry: stock?.industry ?? null,
           isEtf: stock?.isEtf ?? false,
           statementDate: stock?.statementDate ?? null,
           pillars: stock?.pillars.map((pillar) => ({ label: pillar.label, score: pillar.score })) ?? [],

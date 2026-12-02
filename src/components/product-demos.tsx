@@ -11,6 +11,7 @@ export type ExampleHolding = {
   band: string | null;
   allocation: number;
   sector: string | null;
+  industry: string | null;
   isEtf: boolean;
   pillars: { label: string; score: number | null }[];
 };
@@ -134,6 +135,7 @@ export function PortfolioPreview({ holdings }: { holdings: ExampleHolding[] }) {
       allocation: holding.allocation,
       score: holding.score,
       sector: holding.sector,
+      industry: holding.industry,
       isEtf: holding.isEtf,
       statementDate: null,
       pillars: holding.pillars,
@@ -185,6 +187,13 @@ export function PortfolioPreview({ holdings }: { holdings: ExampleHolding[] }) {
               ? ` · Largest holding ${analysis.construction.stock.largest.ticker} ${analysis.construction.stock.largest.allocation.toFixed(0)}%`
               : ""}
           </p>
+          {analysis.report.length > 0 ? (
+            <div className="mt-4 max-w-3xl space-y-2 text-sm leading-6 text-foreground">
+              {analysis.report.map((sentence) => (
+                <p key={sentence}>{sentence}</p>
+              ))}
+            </div>
+          ) : null}
           {analysis.overall.reason ? <p className="mt-3 text-sm leading-6 text-muted">{analysis.overall.reason}</p> : null}
           <ul className="mt-4 divide-y divide-line border-t border-line">
             {holdings.map((holding) => (

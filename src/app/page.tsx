@@ -41,6 +41,7 @@ function exampleHolding(stock: StockPageData | null, ticker: string, allocation:
     band: stock?.band ?? null,
     allocation,
     sector: stock?.sector ?? null,
+    industry: stock?.industry ?? null,
     isEtf: stock?.isEtf ?? false,
     pillars: stock?.pillars.map((pillar) => ({ label: pillar.label, score: pillar.score })) ?? [],
   };
