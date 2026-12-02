@@ -266,7 +266,9 @@ function industryGroups(holdings: QualityHolding[]) {
   };
 }
 
-function concentrationSentence(analysis: Omit<PortfolioAnalysis, "insights" | "report">) {
+type PortfolioFacts = Omit<PortfolioAnalysis, "insights" | "report">;
+
+function concentrationSentence(analysis: PortfolioFacts) {
   const industry = analysis.industries.largest;
   if (industry && industry.allocation >= 40) {
     return `exposure to the ${industry.industry} industry is ${industry.allocation.toFixed(0)}% of the entered allocation`;
@@ -278,7 +280,7 @@ function concentrationSentence(analysis: Omit<PortfolioAnalysis, "insights" | "r
   return null;
 }
 
-export function portfolioReport(analysis: Omit<PortfolioAnalysis, "insights" | "report">) {
+export function portfolioReport(analysis: PortfolioFacts) {
   const sentences: string[] = [];
   const concentration = concentrationSentence(analysis);
   if (analysis.company.score != null) {
@@ -315,7 +317,7 @@ export function portfolioReport(analysis: Omit<PortfolioAnalysis, "insights" | "
 }
 
 export function buildInsights(
-  analysis: Omit<PortfolioAnalysis, "insights">,
+  analysis: PortfolioFacts,
   previous: StoredSnapshot | null,
 ): PortfolioInsight[] {
   const insights: PortfolioInsight[] = [];
@@ -467,7 +469,7 @@ export function analyzePortfolio(rows: QualityHolding[], previous: StoredSnapsho
   else if (companyScore == null) overallReason = "Company Quality is withheld because scored holdings cover less than 70% of the portfolio.";
   else if (constructionScore == null) overallReason = "Portfolio Construction is withheld because sector labels are missing for too much of the portfolio.";
 
-  const analysis: Omit<PortfolioAnalysis, "insights"> = {
+  const analysis: PortfolioFacts = {
     methodologyVersion: PORTFOLIO_METHODOLOGY_VERSION,
     holdings: holdings.length,
     allocationTotal,
