@@ -11,6 +11,7 @@ type PriceChartProps = {
   points: PricePoint[];
   ticker: string;
   currency?: string;
+  compact?: boolean;
 };
 
 const WIDTH = 760;
@@ -87,7 +88,7 @@ function dateTicks(points: PricePoint[]) {
   return Array.from({ length: count }, (_, index) => Math.round((index / (count - 1)) * (points.length - 1)));
 }
 
-export function PriceChart({ points, ticker, currency = "USD" }: PriceChartProps) {
+export function PriceChart({ points, ticker, currency = "USD", compact = false }: PriceChartProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const [range, setRange] = useState<RangeId>("ALL");
   const [custom, setCustom] = useState<[number, number] | null>(null);
@@ -144,7 +145,7 @@ export function PriceChart({ points, ticker, currency = "USD" }: PriceChartProps
 
   return (
     <div>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className={`${compact ? "mb-2" : "mb-4"} flex flex-wrap items-center justify-between gap-3`}>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Chart zoom">
           {RANGES.map((item) => {
             const active = custom == null && range === item.id;
@@ -158,7 +159,7 @@ export function PriceChart({ points, ticker, currency = "USD" }: PriceChartProps
                   setRange(item.id);
                   setHover(null);
                 }}
-                className={`h-8 rounded-full px-3 font-mono text-[11px] tracking-[0.12em] uppercase ${
+                className={`${compact ? "h-7 px-2.5" : "h-8 px-3"} rounded-full font-mono text-[11px] tracking-[0.12em] uppercase ${
                   active
                     ? "bg-accent text-ink"
                     : "border border-line text-muted transition-colors hover:text-foreground"
@@ -169,7 +170,7 @@ export function PriceChart({ points, ticker, currency = "USD" }: PriceChartProps
             );
           })}
         </div>
-        <p className="font-mono text-xs text-muted tabular-nums">
+        <p className={`font-mono text-xs text-muted tabular-nums ${compact && !hovered ? "sr-only" : ""}`}>
           {hovered
             ? `${formatDay(hovered.date)} · ${formatPrice(hovered.price, currency)}`
             : `${formatDay(windowed[0].date)} – ${formatDay(windowed[windowed.length - 1].date)}`}
@@ -179,7 +180,7 @@ export function PriceChart({ points, ticker, currency = "USD" }: PriceChartProps
       <svg
         ref={svgRef}
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-        className="h-72 w-full touch-none sm:h-80"
+        className={compact ? "h-24 w-full touch-none" : "h-72 w-full touch-none sm:h-80"}
         role="img"
         aria-label={`${ticker} closing prices with price and date scales`}
         onPointerDown={(event) => {
@@ -313,7 +314,7 @@ export function PriceChart({ points, ticker, currency = "USD" }: PriceChartProps
           />
         ) : null}
       </svg>
-      <p className="mt-2 text-xs text-muted">Drag across the chart to zoom. Double-click to reset.</p>
+      {compact ? null : <p className="mt-2 text-xs text-muted">Drag across the chart to zoom. Double-click to reset.</p>}
     </div>
   );
 }
