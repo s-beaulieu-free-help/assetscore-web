@@ -86,7 +86,10 @@ async function upsert(articles: NewsArticle[]) {
       body: JSON.stringify(rows.slice(index, index + 50)),
       signal: AbortSignal.timeout(20_000),
     });
-    if (!response.ok) throw new Error(`News cache returned ${response.status}. Saved releases were left unchanged.`);
+    if (!response.ok) {
+      const detail = (await response.text()).replace(/\s+/g, " ").slice(0, 240);
+      throw new Error(`News cache returned ${response.status}${detail ? `: ${detail}` : ""}. Saved releases were left unchanged.`);
+    }
   }
   const cutoff = new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString();
   const prune = await fetch(`${url}/rest/v1/market_news?published_at=lt.${encodeURIComponent(cutoff)}`, {

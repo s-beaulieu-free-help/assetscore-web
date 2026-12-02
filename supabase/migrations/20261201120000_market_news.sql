@@ -17,6 +17,7 @@ create index if not exists market_news_published_at_idx on public.market_news (p
 
 alter table public.market_news enable row level security;
 grant select on public.market_news to anon, authenticated;
+grant select, insert, update, delete on public.market_news to service_role;
 
 do $$
 begin
