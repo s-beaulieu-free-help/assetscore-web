@@ -1,0 +1,30 @@
+name: Financial news
+
+on:
+  schedule:
+    # Every three hours. Official releases are infrequent, and this stays inside
+    # the free request limits of the public feeds.
+    - cron: "20 */3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: financial-news
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Refresh official financial releases
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          NEWS_USER_AGENT: ${{ secrets.NEWS_USER_AGENT }}
+        run: npx tsx scripts/publish-financial-news.ts

@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import { CenterHashTarget } from "@/components/center-hash-target";
+import { FinancialNewsFeed } from "@/components/financial-news-feed";
 import { PriceChart } from "@/components/price-chart";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { formatFetchedAt } from "@/components/market-data-status";
+import { loadFinancialNews } from "@/lib/financial-news/load";
 import { getIndexSeries, type IndexSeries } from "@/lib/fmp";
 import { formatChange, formatMoney } from "@/lib/stocks";
 import { shareMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = shareMetadata({
   title: "US Markets · AssetScore",
-  description: "Latest levels and closing prices for the S&P 500, Dow Jones, Nasdaq, and Russell indexes.",
+  description: "Latest levels and closing prices for the S&P 500, Dow Jones, Nasdaq, and Russell indexes, plus official financial releases.",
   path: "/markets",
   robots: { index: false, follow: true },
 });
@@ -31,8 +33,12 @@ async function loadIndex(symbol: string): Promise<IndexSeries | null> {
 }
 
 export default async function MarketsPage() {
-  const series = await Promise.all(INDEXES.map(async (index) => ({ index, data: await loadIndex(index.symbol) })));
+  const [series, news] = await Promise.all([
+    Promise.all(INDEXES.map(async (index) => ({ index, data: await loadIndex(index.symbol) }))),
+    loadFinancialNews(),
+  ]);
   const updatedAt = latestUpdate(series);
+  const latestRelease = news[0]?.publishedAt ?? null;
 
   return (
     <div>
@@ -88,6 +94,24 @@ export default async function MarketsPage() {
             );
           })}
         </div>
+        <section className="mt-16" aria-labelledby="financial-news">
+          <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">News</p>
+          <h2 id="financial-news" className="mt-4 text-3xl font-medium tracking-[-0.04em]">
+            Latest Financial News
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+            Official releases from the Federal Reserve, the SEC, the Bureau of Labor Statistics, the Bureau of Economic Analysis, and the Energy Information Administration. Each headline links to the publisher.
+          </p>
+          {latestRelease ? (
+            <p className="mt-3 text-xs text-muted">
+              Latest release:{" "}
+              <time className="font-mono text-foreground/85" dateTime={latestRelease}>
+                {formatFetchedAt(latestRelease)}
+              </time>
+            </p>
+          ) : null}
+          <FinancialNewsFeed items={news} />
+        </section>
       </main>
       <SiteFooter />
     </div>
