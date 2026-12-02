@@ -487,7 +487,7 @@ export function PortfolioEditor({
                   </p>
                   {editable ? (
                     <form
-                      className="flex items-center gap-2"
+                      className="flex w-full flex-wrap items-center gap-2 sm:w-auto"
                       onSubmit={(event) => {
                         event.preventDefault();
                         const allocation = Number(new FormData(event.currentTarget).get("allocation"));
@@ -502,7 +502,7 @@ export function PortfolioEditor({
                         step="any"
                         defaultValue={mode === "dollar" ? (holding.amount ?? "") : holding.allocation}
                         aria-label={mode === "dollar" ? `${holding.ticker} dollars` : `${holding.ticker} allocation`}
-                        className={`${inputClass} w-28`}
+                        className={`${inputClass} w-full sm:w-28`}
                       />
                       <span className="text-sm text-muted">{mode === "dollar" ? "$" : "%"}</span>
                       <button type="submit" className="text-sm text-foreground hover:text-accent">

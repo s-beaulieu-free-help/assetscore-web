@@ -218,6 +218,7 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
         <p className="mt-4 text-sm text-muted">{portfolio.status === "complete" ? "Complete" : "Draft"}</p>
         {guideCreation ? null : (
           <PortfolioQualityView
+            name={portfolio.name}
             analysis={visible}
             advanced={advanced}
             history={history}

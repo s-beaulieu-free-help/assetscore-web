@@ -2,7 +2,9 @@ import Link from "next/link";
 import { RemoveFavorite } from "@/components/remove-favorite";
 import { CountingNumber, ScoreGauge } from "@/components/score-gauge";
 import { buildStockPage, getFmpSnapshot, type StockPageData } from "@/lib/fmp";
+import { historyForSymbol } from "@/lib/score-history";
 import { scoreFillClass, scoreTextClass, type Pillar } from "@/lib/score";
+import { watchlistNotices } from "@/lib/watchlist";
 import { loadViewer } from "@/lib/viewer";
 import { formatMoney } from "@/lib/stocks";
 
@@ -16,6 +18,9 @@ export async function FavoritesBoard() {
         <h2 className="mt-4 text-[2rem] leading-[1.1] font-medium tracking-[-0.035em] sm:text-4xl">
           Favorite stocks
         </h2>
+        <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">
+          A favorite is flagged on this page when its stored AssetScore moves by 5 points or more, or a pillar falls by 8 points, compared with the last stored observation. The notice appears here. No email is sent.
+        </p>
         {!user || !supabase ? (
           <p className="mt-6 max-w-xl text-sm leading-6 text-muted">
             Sign in to save US-listed stocks here and open their dashboards later.{" "}
@@ -87,8 +92,10 @@ const pillarShort: Record<string, string> = {
 function FavoriteCard({ ticker, stock }: { ticker: string; stock: StockPageData | null }) {
   const score = stock?.score ?? null;
   const pillars = stock?.pillars.filter((pillar) => !pillar.omitted) ?? [];
+  const previous = historyForSymbol(ticker).at(-1) ?? null;
+  const notices = stock ? watchlistNotices({ score: stock.score, pillars: stock.pillars }, previous) : [];
   return (
-    <li className="relative flex min-h-9 items-center gap-x-3 gap-y-1 px-3 py-1 pl-4">
+    <li className="relative flex min-h-9 flex-wrap items-center gap-x-3 gap-y-1 px-3 py-1 pl-4">
       <span className={`absolute inset-y-0 left-0 w-1 ${scoreFillClass(score)}`} />
       <Link href={`/stocks/${ticker}`} className="w-14 shrink-0 text-sm font-medium tracking-[-0.03em] hover:text-accent">
         {ticker}
@@ -111,6 +118,7 @@ function FavoriteCard({ ticker, stock }: { ticker: string; stock: StockPageData 
         ))}
       </div>
       <RemoveFavorite ticker={ticker} className="shrink-0 text-xs" />
+      {notices.length > 0 ? <p className="basis-full text-xs leading-5 text-foreground">{notices.join(" ")}</p> : null}
     </li>
   );
 }

@@ -105,6 +105,22 @@ export async function historyForSymbolResolved(symbol: string) {
   );
 }
 
+export function evolutionSeries(rows: ScoreObservation[]) {
+  if (rows.length === 0) return [];
+  const version = [...rows].sort((left, right) => right.methodologyVersion.localeCompare(left.methodologyVersion))[0].methodologyVersion;
+  return rows
+    .filter((row) => row.methodologyVersion === version)
+    .sort((left, right) => left.asOf.localeCompare(right.asOf));
+}
+
+export function scoreDirection(rows: { score: number }[]) {
+  if (rows.length < 2) return null;
+  const change = rows[rows.length - 1].score - rows[0].score;
+  if (change >= 5) return { change, label: "improving" as const };
+  if (change <= -5) return { change, label: "deteriorating" as const };
+  return { change, label: "stable" as const };
+}
+
 export function sameMethodologyChange(rows: ScoreObservation[]) {
   const versions = [...new Set(rows.map((row) => row.methodologyVersion))];
   return versions.map((version) => {

@@ -73,7 +73,7 @@ export function CompareView({ left, right }: { left: StockPageData; right: Stock
   return (
     <div>
       <SiteHeader />
-      <main className="mx-auto w-full max-w-6xl px-6 pt-10 pb-24">
+      <main className="mx-auto w-full max-w-6xl px-4 pt-10 pb-24 sm:px-6">
         <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">
           <Link href="/" className="transition-colors hover:text-foreground">
             AssetScore
@@ -86,7 +86,7 @@ export function CompareView({ left, right }: { left: StockPageData; right: Stock
           Compare
         </p>
         <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <h1 className="text-4xl font-medium tracking-[-0.045em] sm:text-5xl">
+          <h1 className="text-3xl font-medium tracking-[-0.045em] break-words sm:text-5xl">
             {left.ticker}
             <span className="px-3 text-muted">vs</span>
             {right.ticker}
@@ -158,8 +158,14 @@ export function CompareView({ left, right }: { left: StockPageData; right: Stock
 
         <section className="mt-4 overflow-hidden rounded-2xl border border-line bg-card">
           <h2 className="px-5 pt-5 text-lg font-medium tracking-[-0.03em] sm:px-6">Key metrics</h2>
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[36rem] text-left">
+          <div className="mt-4 space-y-4 px-5 pb-5 sm:hidden">
+            <MetricPair label="AssetScore" left={`${left.score ?? "—"}${left.band ? ` ${left.band}` : ""}`} right={`${right.score ?? "—"}${right.band ? ` ${right.band}` : ""}`} leftTicker={left.ticker} rightTicker={right.ticker} />
+            {left.metrics.map((metric, index) => (
+              <MetricPair key={metric.label} label={metric.label} hint={metric.hint} left={metric.value} right={right.metrics[index]?.value ?? "—"} leftTicker={left.ticker} rightTicker={right.ticker} />
+            ))}
+          </div>
+          <div className="mt-4 hidden overflow-x-auto sm:block">
+            <table className="w-full text-left">
               <thead>
                 <tr className="border-b border-line font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
                   <th className="px-5 py-3 font-normal sm:px-6">Metric</th>
@@ -226,6 +232,19 @@ export function CompareView({ left, right }: { left: StockPageData; right: Stock
         </section>
       </main>
       <SiteFooter />
+    </div>
+  );
+}
+
+function MetricPair({ label, hint, left, right, leftTicker, rightTicker }: { label: string; hint?: string; left: string; right: string; leftTicker: string; rightTicker: string }) {
+  return (
+    <div className="border-t border-line pt-3">
+      <p className="text-sm text-muted">{label}</p>
+      {hint ? <p className="text-xs text-muted">{hint}</p> : null}
+      <div className="mt-2 grid grid-cols-2 gap-3">
+        <p className="font-mono text-sm tabular-nums"><span className="mb-1 block text-[11px] text-muted">{leftTicker}</span>{left}</p>
+        <p className="font-mono text-sm tabular-nums"><span className="mb-1 block text-[11px] text-muted">{rightTicker}</span>{right}</p>
+      </div>
     </div>
   );
 }

@@ -16,7 +16,7 @@ export function SiteHeaderBar({ name, notice = null }: { name: string | null; no
           </span>
         </Link>
         <SiteNav />
-        <div className="flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2 md:w-auto md:justify-end">
+        <div className="flex w-full min-w-0 items-center gap-3 overflow-x-auto md:w-auto md:justify-end md:overflow-visible">
           <span className="contents md:hidden">
             <SiteNav compact />
           </span>

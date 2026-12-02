@@ -3,7 +3,9 @@ import { HowItsScored } from "@/components/how-its-scored";
 import { PromotionSlot } from "@/components/promotion-slot";
 import { FavoriteControl } from "@/components/favorite-control";
 import { formatFetchedAt, MarketDataSource } from "@/components/market-data-status";
+import { DownloadReport } from "@/components/download-report";
 import { PriceChart } from "@/components/price-chart";
+import { ScoreEvolution } from "@/components/score-evolution";
 import { ScoreGauge } from "@/components/score-gauge";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -11,6 +13,7 @@ import { StockReviews } from "@/components/stock-reviews";
 import type { StockPageData } from "@/lib/fmp";
 import { PILLAR_COPY } from "@/lib/pillar-copy";
 import type { ScoreObservation } from "@/lib/score-history";
+import { companyReportHtml } from "@/lib/research-report";
 import { scoreFillClass, scoreTextClass } from "@/lib/score";
 import { jsonLd } from "@/lib/seo";
 import { scoreStory } from "@/lib/score-story";
@@ -80,7 +83,7 @@ export function StockView({
   return (
     <div>
       <SiteHeader />
-      <main className="mx-auto w-full max-w-6xl px-6 pt-10 pb-24">
+      <main className="mx-auto w-full max-w-6xl px-4 pt-10 pb-24 sm:px-6">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">
             <Link href="/" className="transition-colors hover:text-foreground">
@@ -108,7 +111,7 @@ export function StockView({
 
         <div className="mt-6 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <h1 className="text-4xl font-medium tracking-[-0.045em] sm:text-5xl">{stock.name}</h1>
+            <h1 className="text-3xl font-medium tracking-[-0.045em] break-words sm:text-5xl">{stock.name}</h1>
             <p className="mt-2 text-base text-muted">
               {stock.ticker}
               <span className="px-2 text-white/20">·</span>
@@ -117,12 +120,15 @@ export function StockView({
             <FavoriteControl ticker={stock.ticker} />
           </div>
           <div className="sm:text-right">
-            <Link
-              href={`/compare/${stock.ticker}`}
-              className="inline-flex h-11 items-center rounded-full bg-accent px-5 text-sm font-medium text-ink transition hover:brightness-110"
-            >
-              Compare
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href={`/compare/${stock.ticker}`}
+                className="inline-flex h-11 items-center rounded-full bg-accent px-5 text-sm font-medium text-ink transition hover:brightness-110"
+              >
+                Compare
+              </Link>
+              <DownloadReport filename={`${stock.ticker}-assetscore-report.html`} html={companyReportHtml(stock)} />
+            </div>
             <p className="mt-4 font-mono text-3xl tracking-[-0.04em] tabular-nums">{formatMoney(stock.price)}</p>
             <p className={`mt-1 font-mono text-sm tabular-nums ${positive ? "text-accent-2" : "text-[#f0a3a8]"}`}>
               {formatChange(stock.change, stock.price)}
@@ -369,16 +375,31 @@ export function StockView({
         </section>
 
         <section className="mt-4 rounded-2xl border border-line bg-card p-6 sm:p-8">
-          <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">Score history</p>
+          <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">Score evolution</p>
           <h2 className="mt-3 text-2xl font-medium tracking-[-0.03em]">Stored AssetScore observations.</h2>
+          <ScoreEvolution rows={scoreHistory} />
           {scoreHistory.length === 0 ? (
             <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">
               No stored score is available for {stock.ticker} yet. History is recorded from the daily dataset. Missing
               days are left blank. They are not filled with a guess.
             </p>
           ) : (
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[36rem] text-left text-sm">
+            <>
+            <ul className="mt-4 space-y-3 md:hidden">
+              {scoreHistory.map((row) => (
+                <li key={`${row.asOf}-${row.methodologyVersion}-card`} className="rounded-xl border border-line p-3 text-sm">
+                  <p className="font-mono text-xs text-muted">{formatDay(row.asOf)}</p>
+                  <p className="mt-1 font-mono tabular-nums">
+                    Score <span className={scoreTextClass(row.score)}>{row.score}</span>
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-muted">
+                    Value {row.value ?? "—"} · Growth {row.growth ?? "—"} · Quality {row.quality ?? "—"} · Health {row.health ?? "—"} · Momentum {row.momentum ?? "—"}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4 hidden overflow-x-auto md:block">
+              <table className="w-full text-left text-sm">
                 <thead className="text-xs tracking-[0.12em] text-muted uppercase">
                   <tr>
                     <th className="py-2 pr-4 font-normal">Date</th>
@@ -410,6 +431,7 @@ export function StockView({
                 </p>
               ) : null}
             </div>
+            </>
           )}
         </section>
 

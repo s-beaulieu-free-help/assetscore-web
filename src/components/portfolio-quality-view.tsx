@@ -1,11 +1,13 @@
 "use client";
 
+import { DownloadReport } from "@/components/download-report";
 import { UpgradeLink } from "@/components/upgrade-link";
 import { useEffect, useMemo, useState } from "react";
 import { ScoreGauge } from "@/components/score-gauge";
 import { scoreFillClass, scoreTextClass } from "@/lib/score";
 import { PRO_MONTHLY_PRICE } from "@/lib/billing/plans";
 import { analyzePortfolio, type PortfolioAnalysis, type QualityHolding } from "@/lib/portfolio-quality";
+import { portfolioReportHtml } from "@/lib/research-report";
 
 export type PortfolioHistoryPoint = {
   snapshotDate: string;
@@ -27,7 +29,7 @@ function scoreText(score: number | null, status: string) {
 function Bar({ label, value, max, suffix = "%", tone = "share" }: { label: string; value: number | null; max: number; suffix?: string; tone?: "share" | "score" }) {
   if (value == null) {
     return (
-      <div className="grid grid-cols-[8rem_1fr_4rem] items-center gap-3 text-sm">
+      <div className="grid grid-cols-[5.5rem_1fr_3.5rem] items-center gap-2 text-sm sm:grid-cols-[8rem_1fr_4rem] sm:gap-3">
         <span className="truncate text-muted">{label}</span>
         <span className="h-2 rounded-full bg-white/10" />
         <span className="text-right font-mono tabular-nums">—</span>
@@ -36,7 +38,7 @@ function Bar({ label, value, max, suffix = "%", tone = "share" }: { label: strin
   }
   const width = max > 0 ? Math.max(2, Math.min(100, (value / max) * 100)) : 0;
   return (
-    <div className="grid grid-cols-[8rem_1fr_4rem] items-center gap-3 text-sm">
+    <div className="grid grid-cols-[5.5rem_1fr_3.5rem] items-center gap-2 text-sm sm:grid-cols-[8rem_1fr_4rem] sm:gap-3">
       <span className="truncate text-muted">{label}</span>
       <span className="h-2 overflow-hidden rounded-full bg-white/10">
         <span className={`block h-full rounded-full ${tone === "score" ? scoreFillClass(value) : "bg-white/35"}`} style={{ width: `${width}%` }} />
@@ -51,11 +53,13 @@ export function PortfolioQualityView({
   advanced,
   history,
   holdings = [],
+  name = "Portfolio",
 }: {
   analysis: PortfolioAnalysis;
   advanced: boolean;
   history: PortfolioHistoryPoint[];
   holdings?: QualityHolding[];
+  name?: string;
 }) {
   const [section, setSection] = useState<(typeof sections)[number]>("Overview");
   const coverage = analysis.company.coverage == null ? "No holdings" : `${analysis.company.coverage.toFixed(1)}% ${analysis.company.coverageBand}`;
@@ -121,6 +125,9 @@ export function PortfolioQualityView({
               Allocations total {analysis.allocationTotal.toFixed(2)}%. Scores use the allocations you entered and do not fill the difference to 100%.
             </p>
           ) : null}
+          <div className="mt-6">
+            <DownloadReport filename={`${name.replace(/[^\w.-]+/g, "-").replace(/^-|-$/g, "") || "portfolio"}-assetscore-report.html`} html={portfolioReportHtml(name, analysis)} />
+          </div>
           {analysis.report.length > 0 ? (
             <div className="mt-6 max-w-3xl space-y-3 text-sm leading-6">
               {analysis.report.map((sentence) => (
@@ -410,7 +417,7 @@ function PortfolioScenario({ current, holdings }: { current: PortfolioAnalysis; 
       {rows.length === 0 ? <p className="mt-4 text-sm text-muted">Add a holding before previewing a change.</p> : null}
       <div className="mt-5 space-y-3">
         {rows.map((holding) => (
-          <label key={holding.ticker} className="grid items-center gap-3 text-sm sm:grid-cols-[8rem_8rem_1fr]">
+          <label key={holding.ticker} className="grid items-center gap-3 text-sm sm:grid-cols-[6rem_8rem_1fr]">
             <span>{holding.ticker}</span>
             <input
               type="number"
