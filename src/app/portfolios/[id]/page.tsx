@@ -4,11 +4,13 @@ import { notFound } from "next/navigation";
 import { recordDailyCount } from "@/lib/analytics";
 import { loadAccess } from "@/lib/billing/access";
 import { DeletePortfolioButton, PortfolioEditor, type HoldingView } from "@/components/portfolio-editor";
+import { PortfolioHistoryChart } from "@/components/portfolio-history-chart";
 import { PortfolioQualityView, type PortfolioHistoryPoint } from "@/components/portfolio-quality-view";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { buildStockPage, getFmpSnapshot } from "@/lib/fmp";
 import { entryShareUpdates, type AllocationStrategy, type InputMode } from "@/lib/portfolio-allocation";
+import { portfolioHistory, type HoldingSnapshot } from "@/lib/portfolio-history";
 import { analyzePortfolio, PORTFOLIO_METHODOLOGY_VERSION, presentPortfolio } from "@/lib/portfolio-quality";
 import { recordPortfolioSnapshot } from "@/lib/portfolio-snapshots";
 import { loadViewer } from "@/lib/viewer";
@@ -239,6 +241,7 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
             }
           />
         )}
+        {guideCreation ? null : <PortfolioHistorySection portfolioId={portfolio.id} />}
         <PortfolioEditor
           id={portfolio.id}
           name={portfolio.name}
@@ -254,6 +257,35 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
       <SiteFooter />
     </div>
   );
+}
+
+async function PortfolioHistorySection({ portfolioId }: { portfolioId: string }) {
+  const { supabase } = await loadViewer();
+  if (!supabase) return <PortfolioHistoryChart points={[]} />;
+  const [days, holdings] = await Promise.all([
+    supabase.from("portfolio_history_days").select("snapshot_date").eq("portfolio_id", portfolioId).order("snapshot_date"),
+    supabase.from("portfolio_holding_history").select("portfolio_id,snapshot_date,ticker,shares,close_price,price_date,market_value,allocation_percent,currency").eq("portfolio_id", portfolioId),
+  ]);
+  if (days.error || holdings.error) return <PortfolioHistoryChart points={[]} />;
+  const snapshots: HoldingSnapshot[] = ((holdings.data ?? []) as Array<Record<string, unknown>>).flatMap((row) => {
+    const shares = Number(row.shares);
+    const closePrice = row.close_price == null ? null : Number(row.close_price);
+    const marketValue = row.market_value == null ? null : Number(row.market_value);
+    if (!(shares > 0)) return [];
+    return [{
+      portfolioId: String(row.portfolio_id),
+      snapshotDate: String(row.snapshot_date),
+      ticker: String(row.ticker),
+      shares,
+      closePrice: closePrice != null && Number.isFinite(closePrice) ? closePrice : null,
+      priceDate: row.price_date == null ? null : String(row.price_date),
+      marketValue: marketValue != null && Number.isFinite(marketValue) ? marketValue : null,
+      allocationPercent: row.allocation_percent == null ? null : Number(row.allocation_percent),
+      currency: typeof row.currency === "string" ? row.currency : "USD",
+    }];
+  });
+  const dates = ((days.data ?? []) as { snapshot_date: string }[]).map((row) => row.snapshot_date);
+  return <PortfolioHistoryChart points={portfolioHistory(snapshots, dates)} />;
 }
 
 function numberOrNull(value: number | string | null | undefined) {
