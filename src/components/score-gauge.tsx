@@ -46,7 +46,8 @@ export function CountingNumber({ score, className }: { score: number | null; cla
 export function ScoreGauge({ score, size = 168, id }: ScoreGaugeProps) {
   const shown = useCountedScore(score);
   const tiny = size <= 48;
-  const stroke = size >= 220 ? 10 : tiny ? 3 : 7;
+  const compact = size <= 80;
+  const stroke = size >= 220 ? 10 : tiny ? 3 : compact ? 5 : 7;
   const radius = (size - stroke) / 2;
   const circ = 2 * Math.PI * radius;
   const offset = circ * (1 - score / 100);
@@ -94,11 +95,11 @@ export function ScoreGauge({ score, size = 168, id }: ScoreGaugeProps) {
       </svg>
       <div className="pointer-events-none absolute text-center">
         <p
-          className={`font-mono leading-none font-medium tracking-[-0.06em] tabular-nums ${scoreTextClass(score)} ${size >= 220 ? "text-6xl" : tiny ? "text-[11px]" : size <= 110 ? "text-3xl" : "text-[2.75rem]"}`}
+          className={`font-mono leading-none font-medium tracking-[-0.06em] tabular-nums ${scoreTextClass(score)} ${size >= 220 ? "text-6xl" : tiny ? "text-[11px]" : compact ? "text-xl" : size <= 110 ? "text-3xl" : "text-[2.75rem]"}`}
         >
           <span aria-hidden>{shown}</span>
         </p>
-        {tiny ? null : (
+        {tiny || compact ? null : (
           <p className="mt-1.5 text-[10px] tracking-[0.18em] text-muted uppercase">
             of 100
           </p>

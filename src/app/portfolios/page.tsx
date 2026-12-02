@@ -69,7 +69,7 @@ export default async function PortfoliosPage() {
               </div>
             )}
             {portfolios.length ? (
-              <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+              <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {portfolios.map((portfolio) => (
                   <li key={portfolio.id}>
                     <PortfolioCardLink portfolio={portfolio} />
@@ -191,32 +191,32 @@ function PortfolioCardLink({ portfolio }: { portfolio: PortfolioCard }) {
   return (
     <Link
       href={`/portfolios/${portfolio.id}`}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card p-4 transition hover:border-white/20"
+      className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-card p-2.5 transition hover:border-white/20"
     >
-      <span className={`absolute inset-y-0 left-0 w-1 ${scoreFillClass(portfolio.overall)}`} />
-      <div className="flex items-start justify-between gap-3 pl-2">
+      <span className={`absolute inset-y-0 left-0 w-0.5 ${scoreFillClass(portfolio.overall)}`} />
+      <div className="flex items-start justify-between gap-2 pl-1.5">
         <div className="min-w-0">
-          <h2 className="truncate text-lg font-medium tracking-[-0.03em]">{portfolio.name}</h2>
-          <p className="mt-0.5 text-xs text-muted">{holdings}</p>
+          <h2 className="truncate text-sm font-medium tracking-[-0.03em]">{portfolio.name}</h2>
+          <p className="mt-0.5 text-[10px] text-muted">{holdings}</p>
         </div>
-        <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] ${portfolio.status === "complete" ? "bg-accent text-ink" : "border border-line text-muted"}`}>
+        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] ${portfolio.status === "complete" ? "bg-accent text-ink" : "border border-line text-muted"}`}>
           {portfolio.status === "complete" ? "Complete" : "Draft"}
         </span>
       </div>
-      <div className="mt-4 flex flex-col items-center pl-2">
-        <p className="text-[11px] tracking-[0.16em] text-muted uppercase">Overall</p>
+      <div className="mt-2 flex flex-col items-center pl-1.5">
+        <p className="text-[10px] tracking-[0.14em] text-muted uppercase">Overall</p>
         {portfolio.overall == null ? (
-          <p className="mt-3 font-mono text-4xl text-muted">—</p>
+          <p className="mt-1.5 font-mono text-2xl text-muted">—</p>
         ) : (
-          <ScoreGauge score={portfolio.overall} size={132} id={`portfolio-${portfolio.id}`} />
+          <ScoreGauge score={portfolio.overall} size={66} id={`portfolio-${portfolio.id}`} />
         )}
-        <p className="mt-1 text-xs text-muted">{band ?? "Not scored yet"}</p>
+        <p className="mt-0.5 text-[10px] text-muted">{band ?? "Not scored yet"}</p>
       </div>
-      <div className="mt-4 grid grid-cols-2 gap-2 pl-2">
+      <div className="mt-2 grid grid-cols-2 gap-1.5 pl-1.5">
         <ScoreStat label="Company quality" score={portfolio.company} />
         <ScoreStat label="Construction" score={portfolio.construction} />
       </div>
-      <p className="mt-3 pl-2 text-xs leading-5 text-muted">
+      <p className="mt-2 line-clamp-2 pl-1.5 text-[10px] leading-4 text-muted">
         {portfolio.note}{" "}
         <span className="text-foreground group-hover:text-accent">Open</span>
       </p>
@@ -226,11 +226,11 @@ function PortfolioCardLink({ portfolio }: { portfolio: PortfolioCard }) {
 
 function ScoreStat({ label, score }: { label: string; score: number | null }) {
   return (
-    <div className="rounded-xl bg-white/[0.03] px-3 py-2">
-      <p className="text-[11px] text-muted">{label}</p>
+    <div className="rounded-lg bg-white/[0.03] px-2 py-1.5">
+      <p className="truncate text-[10px] text-muted">{label}</p>
       <CountingNumber
         score={score}
-        className={`mt-0.5 block font-mono text-xl tabular-nums ${score == null ? "text-muted" : scoreTextClass(score)}`}
+        className={`mt-0.5 block font-mono text-sm tabular-nums ${score == null ? "text-muted" : scoreTextClass(score)}`}
       />
       <ScoreMeter score={score} />
     </div>
@@ -239,7 +239,7 @@ function ScoreStat({ label, score }: { label: string; score: number | null }) {
 
 function ScoreMeter({ score }: { score: number | null }) {
   return (
-    <span className="mt-2 block h-1 overflow-hidden rounded-full bg-white/10">
+    <span className="mt-1 block h-0.5 overflow-hidden rounded-full bg-white/10">
       <span
         className={`bar-fill block h-full rounded-full ${scoreFillClass(score)}`}
         style={{ width: score == null ? "0%" : `${Math.max(0, Math.min(100, score))}%` }}
