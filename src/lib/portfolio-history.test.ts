@@ -3,6 +3,22 @@ import { describe, it } from "node:test";
 import { buildHoldingSnapshots, closeOnOrBefore, filterHistory, portfolioHistory } from "./portfolio-history";
 
 describe("portfolio history", () => {
+  it("adds duplicate ticker rows into one holding before pricing", () => {
+    const rows = buildHoldingSnapshots({
+      portfolioId: "p1",
+      snapshotDate: "2026-01-15",
+      holdings: [
+        { ticker: "nvda", shares: 4 },
+        { ticker: "NVDA", shares: 6 },
+      ],
+      prices: [{ ticker: "NVDA", date: "2026-01-15", price: 100 }],
+    });
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0]?.shares, 10);
+    assert.equal(rows[0]?.marketValue, 1000);
+    assert.equal(rows[0]?.allocationPercent, 100);
+  });
+
   it("keeps January at the old share count after a later purchase", () => {
     const january = buildHoldingSnapshots({
       portfolioId: "p1",

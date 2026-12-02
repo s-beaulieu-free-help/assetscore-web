@@ -19,7 +19,7 @@ export default async function FavoritesPage() {
         {user ? (
           <>
             <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
-              Stocks you save from a dashboard. Scores come from the same live market data as the stock pages.
+              Stocks you save from a dashboard. A company in the daily ranking keeps that published AssetScore. Price and performance use the latest quote.
             </p>
             <FavoriteList userId={user.id} />
           </>

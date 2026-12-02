@@ -318,6 +318,32 @@ function formatGrowth(value: number) {
   return `${sign}${percent.toFixed(1)}%`;
 }
 
+export type ListedQuote = {
+  price: number;
+  marketCap: number | null;
+  exchange: string | null;
+  history: PricePoint[];
+};
+
+export const getListedQuote = cache(async (symbol: string): Promise<ListedQuote | null> => {
+  await requestBudget();
+  const window = historyWindow();
+  const [quoteResult, historyResult] = await Promise.all([
+    optional(fmpGet<Quote[]>("quote", symbol, undefined, QUOTE_TTL_MS)),
+    optional(fmpGet<LightBar[]>("historical-price-eod/light", symbol, window, RESEARCH_TTL_MS)),
+  ]);
+  const quote = first(quoteResult.data);
+  const price = finiteRatio(quote?.price);
+  if (price == null) return null;
+  const exchange = quote?.exchange?.trim();
+  return {
+    price,
+    marketCap: finiteRatio(quote?.marketCap),
+    exchange: exchange && exchange !== "—" ? exchange : null,
+    history: normalizeHistory(historyResult.data),
+  };
+});
+
 export const getFmpSnapshot = cache(async (symbol: string): Promise<FmpSnapshot> => {
   await requestBudget();
   const window = historyWindow();

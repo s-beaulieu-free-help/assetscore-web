@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FavoriteBrowser, type FavoriteCardModel } from "@/components/favorite-browser";
-import { buildStockPage, getFmpSnapshot, type FmpSnapshot } from "@/lib/fmp";
+import { buildStockPage, getFmpSnapshot, getListedQuote, type FmpSnapshot, type ListedQuote } from "@/lib/fmp";
 import { favoriteReturns } from "@/lib/favorite-list";
 import { historyForSymbol } from "@/lib/score-history";
 import { loadScreenerDataset } from "@/lib/screener";
@@ -60,20 +60,54 @@ export async function FavoriteList({ userId }: { userId: string }) {
     );
   }
 
-  const published = loadScreenerDataset().rows;
-  const rows = await Promise.all(
-    data.map(async (favorite) => {
-      let snapshot: FmpSnapshot | null = null;
-      try {
-        snapshot = await getFmpSnapshot(favorite.ticker);
-      } catch {
-        snapshot = null;
-      }
-      return favoriteCard(favorite, snapshot, published.find((row) => row.symbol === favorite.ticker) ?? null);
-    }),
-  );
+  const published = new Map(loadScreenerDataset().rows.map((row) => [row.symbol, row]));
+  const rows = await mapPool(data, 4, async (favorite) => {
+    const saved = published.get(favorite.ticker) ?? null;
+    if (saved) {
+      const quote = await getListedQuote(favorite.ticker).catch(() => null);
+      return favoriteFromPublished(favorite, quote, saved);
+    }
+    let snapshot: FmpSnapshot | null = null;
+    try {
+      snapshot = await getFmpSnapshot(favorite.ticker);
+    } catch {
+      snapshot = null;
+    }
+    return favoriteCard(favorite, snapshot, null);
+  });
 
   return <FavoriteBrowser rows={rows} />;
+}
+
+function favoriteFromPublished(
+  favorite: { id: string; ticker: string; created_at: string },
+  quote: ListedQuote | null,
+  saved: { name: string; score: number; band: string; price: number | null; marketCap: number | null; health: number | null; sector?: string | null; value: number | null; growth: number | null; quality: number | null; momentum: number | null },
+): FavoriteCardModel {
+  const pillars = [
+    ["Value", saved.value],
+    ["Growth", saved.growth],
+    ["Quality", saved.quality],
+    ["Financial Health", saved.health],
+    ["Momentum", saved.momentum],
+  ].flatMap(([label, score]) => (typeof score === "number" ? [{ label: String(label), score }] : []));
+  const previous = historyForSymbol(favorite.ticker).at(-1) ?? null;
+  return {
+    id: favorite.id,
+    ticker: favorite.ticker,
+    name: saved.name || favorite.ticker,
+    addedAt: favorite.created_at,
+    score: saved.score,
+    health: typeof saved.health === "number" ? saved.health : null,
+    marketCap: finiteOrNull(quote?.marketCap ?? saved.marketCap),
+    exchange: quote?.exchange ?? null,
+    sector: saved.sector ?? null,
+    price: finiteOrNull(quote?.price ?? saved.price),
+    band: saved.band || null,
+    ...favoriteReturns(quote?.history ?? []),
+    pillars,
+    notices: watchlistNotices({ score: saved.score, pillars }, previous),
+  };
 }
 
 function favoriteCard(
@@ -114,4 +148,18 @@ function favoriteCard(
 
 function finiteOrNull(value: number | null | undefined) {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+async function mapPool<T, R>(items: T[], limit: number, worker: (item: T) => Promise<R>) {
+  const results = new Array<R>(items.length);
+  let next = 0;
+  async function run() {
+    while (next < items.length) {
+      const index = next;
+      next += 1;
+      results[index] = await worker(items[index]);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, () => run()));
+  return results;
 }

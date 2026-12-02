@@ -9,6 +9,30 @@ function projectUrl() {
   return (process.env.SUPABASE_URL ?? "").replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
 }
 
+async function restAll<T>(path: string) {
+  const pageSize = 1000;
+  const rows: T[] = [];
+  for (let offset = 0; ; offset += pageSize) {
+    const separator = path.includes("?") ? "&" : "?";
+    const response = await rest(`${path}${separator}limit=${pageSize}&offset=${offset}`);
+    const chunk = (await response.json()) as T[];
+    rows.push(...chunk);
+    if (chunk.length < pageSize) return rows;
+  }
+}
+
+async function insertIgnore(table: string, payload: unknown[]) {
+  for (let index = 0; index < payload.length; index += 200) {
+    const chunk = payload.slice(index, index + 200);
+    if (chunk.length === 0) continue;
+    await rest(table, {
+      method: "POST",
+      headers: { Prefer: "resolution=ignore-duplicates" },
+      body: JSON.stringify(chunk),
+    });
+  }
+}
+
 async function rest(path: string, init?: RequestInit) {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const url = projectUrl();
@@ -45,12 +69,9 @@ async function closesFor(ticker: string) {
 }
 
 async function main() {
-  const portfolioResponse = await rest("portfolios?select=id");
-  const portfolioIds = ((await portfolioResponse.json()) as { id: string }[]).map((row) => row.id);
-  const knownResponse = await rest("portfolio_history_days?select=portfolio_id");
-  const known = new Set(((await knownResponse.json()) as { portfolio_id: string }[]).map((row) => row.portfolio_id));
-  const holdingsResponse = await rest("portfolio_stocks?select=portfolio_id,ticker,shares");
-  const holdings = (await holdingsResponse.json()) as HoldingRow[];
+  const portfolioIds = (await restAll<{ id: string }>("portfolios?select=id")).map((row) => row.id);
+  const known = new Set((await restAll<{ portfolio_id: string }>("portfolio_history_days?select=portfolio_id")).map((row) => row.portfolio_id));
+  const holdings = await restAll<HoldingRow>("portfolio_stocks?select=portfolio_id,ticker,shares");
   const portfolios = new Map<string, { ticker: string; shares: number }[]>();
   for (const row of holdings) {
     const shares = Number(row.shares);
@@ -92,30 +113,18 @@ async function main() {
     console.log("No complete portfolio snapshot was available.");
     return;
   }
-  if (days.length > 0) {
-    await rest("portfolio_history_days", {
-      method: "POST",
-      headers: { Prefer: "resolution=ignore-duplicates" },
-      body: JSON.stringify(days),
-    });
-  }
-  if (rows.length > 0) {
-    await rest("portfolio_holding_history", {
-      method: "POST",
-      headers: { Prefer: "resolution=ignore-duplicates" },
-      body: JSON.stringify(rows.map((row) => ({
-        portfolio_id: row.portfolioId,
-        snapshot_date: row.snapshotDate,
-        ticker: row.ticker,
-        shares: row.shares,
-        close_price: row.closePrice,
-        price_date: row.priceDate,
-        market_value: row.marketValue,
-        allocation_percent: row.allocationPercent,
-        currency: row.currency,
-      }))),
-    });
-  }
+  await insertIgnore("portfolio_history_days", days);
+  await insertIgnore("portfolio_holding_history", rows.map((row) => ({
+    portfolio_id: row.portfolioId,
+    snapshot_date: row.snapshotDate,
+    ticker: row.ticker,
+    shares: row.shares,
+    close_price: row.closePrice,
+    price_date: row.priceDate,
+    market_value: row.marketValue,
+    allocation_percent: row.allocationPercent,
+    currency: row.currency,
+  })));
   console.log(`Stored ${rows.length} holding rows across ${days.length} portfolios for ${snapshotDate}. Existing rows were left unchanged.`);
 }
 

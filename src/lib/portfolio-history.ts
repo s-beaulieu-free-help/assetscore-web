@@ -53,15 +53,20 @@ export function buildHoldingSnapshots(input: {
   holdings: { ticker: string; shares: number }[];
   prices: { ticker: string; date: string; price: number }[];
 }): HoldingSnapshot[] {
-  const priced = input.holdings.flatMap((holding) => {
-    if (!(holding.shares > 0)) return [];
+  const combined = new Map<string, number>();
+  for (const holding of input.holdings) {
+    if (!(holding.shares > 0)) continue;
+    const ticker = holding.ticker.toUpperCase();
+    combined.set(ticker, (combined.get(ticker) ?? 0) + holding.shares);
+  }
+  const priced = [...combined].flatMap(([ticker, shares]) => {
     const price = closeOnOrBefore(
-      input.prices.filter((item) => item.ticker.toUpperCase() === holding.ticker.toUpperCase()),
+      input.prices.filter((item) => item.ticker.toUpperCase() === ticker),
       input.snapshotDate,
     );
     if (!price) return [];
-    const marketValue = roundMoney(holding.shares * price.price);
-    return [{ ticker: holding.ticker.toUpperCase(), shares: holding.shares, closePrice: price.price, priceDate: price.date, marketValue }];
+    const marketValue = roundMoney(shares * price.price);
+    return [{ ticker, shares, closePrice: price.price, priceDate: price.date, marketValue }];
   });
   const total = priced.reduce((sum, row) => sum + row.marketValue, 0);
   return priced.map((row) => ({

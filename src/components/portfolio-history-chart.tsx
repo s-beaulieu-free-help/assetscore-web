@@ -113,7 +113,7 @@ function ValueChart({ points, hover, onHover, mode, hidden }: { points: HistoryP
   const span = max - min || 1;
   const xFor = (index: number) => pad.left + (points.length <= 1 ? (width - pad.left - pad.right) / 2 : (index / (points.length - 1)) * (width - pad.left - pad.right));
   const yFor = (value: number) => pad.top + ((max - value) / span) * (height - pad.top - pad.bottom);
-  const line = (series: (number | null)[]) => series.map((value, index) => (value == null ? "" : `${series.slice(0, index).every((item) => item == null) ? "M" : "L"} ${xFor(index).toFixed(1)} ${yFor(value).toFixed(1)}`)).join(" ");
+  const line = (series: (number | null)[]) => series.map((value, index) => (value == null ? "" : `${index > 0 && series[index - 1] != null ? "L" : "M"} ${xFor(index).toFixed(1)} ${yFor(value).toFixed(1)}`)).join(" ");
   return (
     <svg viewBox={`0 0 ${width} ${height}`} className="mt-4 h-56 w-full touch-none" role="img" aria-label="Portfolio value over stored dates" onPointerMove={(event) => onHover(indexAt(event, points.length, width, pad.left))} onPointerLeave={() => onHover(null)}>
       {mode === "value" ? <path d={line(points.map((point) => point.value))} fill="none" stroke="#d7f25c" strokeWidth="2" /> : tickersIn(points, hidden).map((ticker) => (
@@ -127,18 +127,19 @@ function ValueChart({ points, hover, onHover, mode, hidden }: { points: HistoryP
 function AllocationChart({ points, hidden, hover, onHover, mode }: { points: HistoryPoint[]; hidden: string[]; hover: number | null; onHover: (index: number | null) => void; mode: "percent" | "dollar" }) {
   const width = 720;
   const height = 180;
-  const tickers = tickersIn(points, hidden);
+  const tickers = tickersIn(points, hidden).sort((left, right) => left.localeCompare(right));
   const scale = mode === "percent" ? 100 : Math.max(1, ...points.map((point) => point.holdings.filter((holding) => !hidden.includes(holding.ticker)).reduce((sum, holding) => sum + (holding.value ?? 0), 0)));
   const xFor = (index: number) => points.length <= 1 ? width / 2 : (index / (points.length - 1)) * width;
   const areas = tickers.map((ticker) => {
     const upper: string[] = [];
     const lower: string[] = [];
     points.forEach((point, index) => {
+      const present = new Map(point.holdings.map((holding) => [holding.ticker, holding]));
       let base = 0;
-      for (const holding of [...point.holdings].sort((left, right) => left.ticker.localeCompare(right.ticker))) {
-        if (hidden.includes(holding.ticker)) continue;
-        const slice = mode === "dollar" ? (holding.value ?? 0) : (holding.percent ?? 0);
-        if (holding.ticker === ticker) {
+      for (const name of tickers) {
+        const holding = present.get(name);
+        const slice = !holding ? 0 : mode === "dollar" ? (holding.value ?? 0) : (holding.percent ?? 0);
+        if (name === ticker) {
           upper.push(`${xFor(index).toFixed(1)},${(height - ((base + slice) / scale) * height).toFixed(1)}`);
           lower.push(`${xFor(index).toFixed(1)},${(height - (base / scale) * height).toFixed(1)}`);
         }
