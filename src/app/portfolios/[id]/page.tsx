@@ -194,7 +194,7 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
     else history.push(fresh);
   }
 
-  const guideCreation = holdings.length < 2 && portfolio.status !== "complete" && owner && access.canUseAdvancedPortfolioAnalysis;
+  const guideCreation = portfolio.status !== "complete" && owner && access.canUseAdvancedPortfolioAnalysis;
 
   return (
     <div>

@@ -58,6 +58,7 @@ export function PortfolioEditor({
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
   const [readyToAdd, setReadyToAdd] = useState(false);
+  const [adjustingSetup, setAdjustingSetup] = useState(false);
   const [mode, setMode] = useState(inputMode);
   const [plan, setPlan] = useState(strategy);
   const modeRef = useRef(inputMode);
@@ -262,16 +263,19 @@ export function PortfolioEditor({
       // Continuing still opens the stock form.
     }
     setReadyToAdd(true);
+    setAdjustingSetup(false);
   }
 
-  if (canEdit && !locked && holdings.length === 0 && !readyToAdd) {
+  if (canEdit && !locked && (adjustingSetup || (holdings.length === 0 && !readyToAdd))) {
     return (
       <div className="mt-8 flex w-full justify-center">
         <section className="w-full max-w-3xl rounded-3xl border border-accent/70 bg-card p-8 text-left shadow-[0_0_0_1px_rgba(215,242,92,0.14)]">
           <p className="text-center font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Next step</p>
           <h2 className="mt-3 text-center text-3xl font-medium tracking-[-0.04em]">Set up this portfolio</h2>
           <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-6 text-muted">
-            Choose how amounts are entered, and whether the weights stay targets or follow the market. Then add the first stock.
+            {holdings.length === 0
+              ? "Choose how amounts are entered, and whether the weights stay targets or follow the market. Then add the first stock."
+              : "Choose how amounts are entered, and whether the weights stay targets or follow the market. Existing holdings stay in place."}
           </p>
           <div className="mt-6">
             <PortfolioSetup mode={mode} plan={plan} editable={editable} bare onMode={chooseMode} onStrategy={chooseStrategy} />
@@ -295,22 +299,34 @@ export function PortfolioEditor({
     );
   }
 
-  if (canEdit && !locked && holdings.length === 1) {
-    const holding = holdings[0];
+  if (canEdit && !locked && holdings.length >= 1) {
+    const allocationReady =
+      mode === "dollar"
+        ? holdings.every((holding) => holding.amount != null && holding.amount > 0)
+        : Math.round(total * 10000) === 1_000_000;
     return (
       <div className="mt-8 flex w-full flex-col items-center">
-        <p className="text-sm text-muted">
-          {holding.ticker} is in this portfolio
-          {mode === "dollar" ? (holding.amount == null ? "" : ` at ${formatMoney(holding.amount)}`) : ` at ${holding.allocation.toFixed(2)}%`}.
-        </p>
-        <section className="mt-6 w-full max-w-lg rounded-3xl border border-accent/70 bg-card p-8 text-center shadow-[0_0_0_1px_rgba(215,242,92,0.14)]">
+        <section className="w-full max-w-lg rounded-3xl border border-accent/70 bg-card p-8 text-center shadow-[0_0_0_1px_rgba(215,242,92,0.14)]">
           <p className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Next step</p>
           <h2 className="mt-3 text-3xl font-medium tracking-[-0.04em]">Add another stock</h2>
           <p className="mt-3 text-sm leading-6 text-muted">
             {mode === "dollar"
-              ? "Enter the next ticker and the dollars invested in it."
-              : "Enter the next ticker and the share of this portfolio it represents."}
+              ? "Enter the next ticker and the dollars invested in it. Keep adding stocks until you mark the portfolio complete."
+              : "Enter the next ticker and the share of this portfolio it represents. Keep adding stocks until you mark the portfolio complete."}
           </p>
+          <ul className="mx-auto mt-6 max-w-sm divide-y divide-line text-left text-sm">
+            {holdings.map((holding) => (
+              <li key={holding.id} className="flex items-center justify-between gap-3 py-2">
+                <span className="font-medium">{holding.ticker}</span>
+                <span className="font-mono text-xs tabular-nums text-muted">
+                  {mode === "dollar" ? (holding.amount == null ? "—" : formatMoney(holding.amount)) : `${holding.allocation.toFixed(2)}%`}
+                </span>
+                <button type="button" onClick={() => void removeHolding(holding.id)} className="text-xs text-muted hover:text-foreground">
+                  Remove
+                </button>
+              </li>
+            ))}
+          </ul>
           <form onSubmit={addStock} className="mx-auto mt-6 flex max-w-sm flex-col gap-3">
             <input name="ticker" autoFocus placeholder="Ticker, such as MSFT" aria-label="Ticker" className={`${inputClass} text-center`} />
             <input
@@ -330,6 +346,24 @@ export function PortfolioEditor({
           <p className="mt-4 text-sm text-muted">
             {mode === "dollar" ? "Percentages are calculated from the dollar amounts." : `Remaining allocation: ${remaining.toFixed(2)}%`}
           </p>
+          <p className="mt-3 text-sm leading-6 text-muted">
+            Allocation {allocationReady ? "is complete" : "is still open"}. Portfolio status is Draft until you mark it complete.
+          </p>
+          <button
+            type="button"
+            onClick={() => void complete()}
+            disabled={pending || !allocationReady}
+            className="mt-4 inline-flex h-11 items-center rounded-full bg-foreground px-5 text-sm font-medium text-background disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Mark portfolio complete
+          </button>
+          <button
+            type="button"
+            onClick={() => setAdjustingSetup(true)}
+            className="mt-4 block w-full text-sm text-muted hover:text-foreground"
+          >
+            Change setup
+          </button>
           <p aria-live="polite" className="mt-4 min-h-5 text-[13px] leading-5 text-muted">
             {message}
           </p>
