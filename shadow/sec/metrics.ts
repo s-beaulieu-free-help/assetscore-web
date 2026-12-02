@@ -1,4 +1,4 @@
-import { annualSeries, conceptFacts, discreteQuarters, instantSeries, type SecFact } from "./facts";
+import { annualSeries, annualSeriesInOneCurrency, conceptFacts, discreteQuarters, instantSeries, type SecFact } from "./facts";
 
 export type IndustryGroup = "general" | "bank" | "insurance" | "reit";
 
@@ -20,8 +20,31 @@ export type MetricResult = {
   reason: string;
 };
 
-const GENERAL_REVENUE = ["Revenues", "SalesRevenueNet", "RevenueFromContractWithCustomerExcludingAssessedTax", "Revenue"];
-const REIT_REVENUE = ["Revenues", "RealEstateRevenueNet", "OperatingLeasesIncomeStatementLeaseRevenue"];
+const TOTAL_REVENUE = [
+  "Revenues",
+  "SalesRevenueNet",
+  "RevenueFromContractWithCustomerExcludingAssessedTax",
+  "RevenueFromContractWithCustomerIncludingAssessedTax",
+  "Revenue",
+];
+const REIT_REVENUE = [
+  "Revenues",
+  "RealEstateRevenueNet",
+  "RevenueFromContractWithCustomerExcludingAssessedTax",
+  "RevenueFromContractWithCustomerIncludingAssessedTax",
+  "OperatingLeasesIncomeStatementLeaseRevenue",
+];
+const EQUITY_CONCEPTS = [
+  "StockholdersEquity",
+  "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+  "Equity",
+  "EquityAttributableToOwnersOfParent",
+];
+const DEBT_FALLBACKS = [
+  "DebtAndCapitalLeaseObligations",
+  "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities",
+  "Borrowings",
+];
 
 function daysBetween(left: string, right: string) {
   return Math.abs(Date.parse(`${left}T00:00:00Z`) - Date.parse(`${right}T00:00:00Z`)) / 86_400_000;
@@ -31,7 +54,7 @@ function currentPool(facts: SecFact[], names: string[]) {
   const series = names
     .map((name) => {
       const found = conceptFacts(facts, [name]);
-      const rows = found ? annualSeries(found.facts) : [];
+      const rows = found ? annualSeriesInOneCurrency(found.facts) : [];
       return found && rows.length ? { ...found, rows } : null;
     })
     .filter((item): item is NonNullable<typeof item> => item != null);
@@ -43,17 +66,32 @@ function currentPool(facts: SecFact[], names: string[]) {
 
 function chooseRevenue(facts: SecFact[], group: IndustryGroup): { result: MetricResult; prior: MetricResult | null } {
   if (group === "bank") return bankRevenue(facts);
+  const names = group === "reit" ? REIT_REVENUE : TOTAL_REVENUE;
+  const partial = group === "reit" ? ["OperatingLeasesIncomeStatementLeaseRevenue"] : [];
+  const chosen = selectRevenue(facts, names, partial);
+  if (chosen) return chosen;
   if (group === "insurance") return componentOrTotal(facts, "insurance_revenue", ["PremiumsEarnedNet"], ["NetInvestmentIncome"], ["Revenues"]);
-  const names = group === "reit" ? REIT_REVENUE : GENERAL_REVENUE;
-  const { newest, pool } = currentPool(facts, names);
-  if (!newest || !pool.length) {
-    return { result: empty("annual_revenue", "no annual revenue fact in the accepted concepts"), prior: null };
-  }
-  const chosen = names.map((name) => pool.find((item) => item.concept === name)).find((item) => item != null);
-  if (!chosen) return { result: empty("annual_revenue", "no annual revenue fact in the accepted concepts"), prior: null };
+  return { result: empty("annual_revenue", "no annual revenue fact in the accepted concepts"), prior: null };
+}
+
+function selectRevenue(facts: SecFact[], names: string[], partialConcepts: string[]): { result: MetricResult; prior: MetricResult | null } | null {
+  const { newest, pool, series } = currentPool(facts, names);
+  if (!newest || !pool.length) return null;
+  const totalNames = ["Revenues", "SalesRevenueNet", "RealEstateRevenueNet", "Revenue"];
+  const contractNames = ["RevenueFromContractWithCustomerExcludingAssessedTax", "RevenueFromContractWithCustomerIncludingAssessedTax"];
+  const byPriority = names.map((name) => pool.find((item) => item.concept === name)).find((item) => item != null);
+  const total = totalNames.map((name) => pool.find((item) => item.concept === name)).find((item) => item != null) ?? null;
+  const contract = contractNames.map((name) => pool.find((item) => item.concept === name)).find((item) => item != null) ?? null;
+  const lastTotal = totalNames.map((name) => series.find((item) => item.concept === name)).find((item) => item != null) ?? null;
+  const contractIsPartial = contract != null && lastTotal != null && contract.rows[0].latest.value < lastTotal.rows[0].latest.value * 0.5;
+  if (contract && !total && contractIsPartial) return null;
+  const chosen = total && contract && !contractIsPartial && contract.rows[0].latest.value > total.rows[0].latest.value
+    ? contract
+    : total ?? (contractIsPartial ? null : contract) ?? byPriority;
+  if (!chosen) return null;
   const latest = chosen.rows[0];
-  const prior = chosen.rows[1] ?? null;
-  const partialOnly = group === "reit" && chosen.concept !== "Revenues" && chosen.concept !== "RealEstateRevenueNet";
+  const prior = chosen.rows.find((row) => row.latest.end < latest.latest.end) ?? null;
+  const partialOnly = partialConcepts.includes(chosen.concept);
   const reason = [
     latest.restated ? "restated" : null,
     partialOnly ? "reit revenue tag is not a total property-revenue concept" : null,
@@ -67,8 +105,8 @@ function chooseRevenue(facts: SecFact[], group: IndustryGroup): { result: Metric
 function bankRevenue(facts: SecFact[]): { result: MetricResult; prior: MetricResult | null } {
   const interest = conceptFacts(facts, ["InterestIncomeExpenseNet"]);
   const other = conceptFacts(facts, ["NoninterestIncome"]);
-  const interestRows = interest ? annualSeries(interest.facts) : [];
-  const otherRows = other ? annualSeries(other.facts) : [];
+  const interestRows = interest ? annualSeriesInOneCurrency(interest.facts) : [];
+  const otherRows = other ? annualSeriesInOneCurrency(other.facts) : [];
   if (interestRows[0] && otherRows[0] && interestRows[0].latest.end === otherRows[0].latest.end) {
     const end = interestRows[0].latest.end;
     const priorInterest = interestRows[1];
@@ -191,20 +229,45 @@ function sameEnd(series: ReturnType<typeof instantSeries>, end: string | null) {
   return series.find((item) => item.latest.end === end) ?? null;
 }
 
+function currentInstant(facts: SecFact[], names: string[]) {
+  const series = names
+    .map((name) => {
+      const found = conceptFacts(facts, [name]);
+      const rows = found ? instantSeries(found.facts) : [];
+      return found && rows.length ? { ...found, rows } : null;
+    })
+    .filter((item): item is NonNullable<typeof item> => item != null);
+  if (!series.length) return null;
+  const newest = series.map((item) => item.rows[0].latest.end).sort().at(-1) ?? null;
+  const pool = series.filter((item) => newest != null && daysBetween(item.rows[0].latest.end, newest) <= 120);
+  return names.map((name) => pool.find((item) => item.concept === name)).find((item) => item != null) ?? null;
+}
+
+function currentInstantOnDate(facts: SecFact[], names: string[], end: string) {
+  for (const name of names) {
+    const found = conceptFacts(facts, [name]);
+    const row = found ? sameEnd(instantSeries(found.facts), end) : null;
+    if (row) return row;
+  }
+  return null;
+}
+
 export function calculateMetrics(facts: SecFact[], group: IndustryGroup): MetricResult[] {
   const revenueChoice = chooseRevenue(facts, group);
   const revenue = revenueChoice.result;
   const prior = revenueChoice.prior;
   const growthValue = growth(revenue.accepted, prior?.accepted ?? null);
   const incomeFound = conceptFacts(facts, ["NetIncomeLoss", "ProfitLoss"]);
-  const incomeRows = incomeFound ? annualSeries(incomeFound.facts) : [];
+  const incomeFacts = (incomeFound?.facts ?? []).filter((fact) => revenue.unit == null || fact.unit === revenue.unit);
+  const incomeRows = annualSeriesInOneCurrency(incomeFacts);
   const income = revenue.end ? incomeRows.find((row) => row.latest.end === revenue.end) ?? null : null;
   const incomeMetric = income
     ? metric("net_income", income.latest, income.latest.value, "same_period_as_revenue", true, income.restated ? "restated" : "latest filed annual fact")
     : empty("net_income", revenue.end ? "no net income fact for the revenue period" : "revenue period is missing");
   const marginValue = revenue.accepted != null && revenue.accepted !== 0 && incomeMetric.accepted != null ? incomeMetric.accepted / revenue.accepted : null;
   const operatingFound = conceptFacts(facts, ["OperatingIncomeLoss", "OperatingProfitLoss"]);
-  const operatingRows = operatingFound ? annualSeries(operatingFound.facts) : [];
+  const operatingFacts = (operatingFound?.facts ?? []).filter((fact) => revenue.unit == null || fact.unit === revenue.unit);
+  const operatingRows = annualSeriesInOneCurrency(operatingFacts);
   const operating = revenue.end ? operatingRows.find((row) => row.latest.end === revenue.end) ?? null : null;
   const operatingMetric = operating
     ? metric("operating_income", operating.latest, operating.latest.value, "same_period_as_revenue", true, operating.restated ? "restated" : "latest filed annual fact")
@@ -238,29 +301,41 @@ export function calculateMetrics(facts: SecFact[], group: IndustryGroup): Metric
           ? "fourth quarter derived as annual minus year-to-date"
           : "four reported quarters";
 
-  const assetRows = instantSeries(conceptFacts(facts, ["AssetsCurrent"])?.facts ?? []);
-  const liabilityRows = instantSeries(conceptFacts(facts, ["LiabilitiesCurrent"])?.facts ?? []);
-  const asset = assetRows[0] ?? null;
-  const liability = asset ? sameEnd(liabilityRows, asset.latest.end) : null;
+  const assetChoice = currentInstant(facts, ["AssetsCurrent", "CurrentAssets"]);
+  const asset = assetChoice?.rows[0] ?? null;
+  const liability = asset ? currentInstantOnDate(facts, ["LiabilitiesCurrent", "CurrentLiabilities"], asset.latest.end) : null;
   const current = asset && liability && liability.latest.value !== 0 ? asset.latest.value / liability.latest.value : null;
 
-  const equityRows = instantSeries(conceptFacts(facts, ["StockholdersEquity", "Equity", "EquityAttributableToOwnersOfParent"])?.facts ?? []);
-  const equity = equityRows[0] ?? null;
+  const equityChoice = currentInstant(facts, EQUITY_CONCEPTS);
+  const equity = equityChoice?.rows[0] ?? null;
   const debtEnd = equity?.latest.end ?? null;
-  const longNoncurrent = debtEnd ? sameEnd(instantSeries(conceptFacts(facts, ["LongTermDebtNoncurrent"])?.facts ?? []), debtEnd) : null;
-  const longTotal = debtEnd ? sameEnd(instantSeries(conceptFacts(facts, ["LongTermDebt"])?.facts ?? []), debtEnd) : null;
-  const currentDebt = debtEnd ? sameEnd(instantSeries(conceptFacts(facts, ["DebtCurrent", "LongTermDebtCurrent", "ShortTermBorrowings"])?.facts ?? []), debtEnd) : null;
+  const longNoncurrent = debtEnd ? currentInstantOnDate(facts, ["LongTermDebtNoncurrent"], debtEnd) : null;
+  const longTotal = debtEnd ? currentInstantOnDate(facts, ["LongTermDebt"], debtEnd) : null;
+  const currentDebt = debtEnd ? currentInstantOnDate(facts, ["DebtCurrent", "LongTermDebtCurrent", "ShortTermBorrowings"], debtEnd) : null;
+  const debtFallback = debtEnd ? currentInstantOnDate(facts, DEBT_FALLBACKS, debtEnd) : null;
+  let debtFact: SecFact | null = null;
   let debtValue: number | null = null;
+  let debtConcept = "none";
   let debtMethod = "none";
-  let debtReason = "no debt fact on the equity date";
+  let debtReason = equity ? "no debt fact on the equity date" : "no current equity fact";
   if (longNoncurrent && currentDebt) {
     debtValue = longNoncurrent.latest.value + currentDebt.latest.value;
+    debtFact = longNoncurrent.latest;
+    debtConcept = `${longNoncurrent.latest.concept}+${currentDebt.latest.concept}`;
     debtMethod = "noncurrent_plus_current";
     debtReason = "current portion is not inside the noncurrent tag";
   } else if (longTotal) {
     debtValue = longTotal.latest.value;
+    debtFact = longTotal.latest;
+    debtConcept = longTotal.latest.concept;
     debtMethod = "long_term_debt_tag";
     debtReason = currentDebt ? "current debt was not added because the long-term tag may already include it" : "only the long-term debt tag is present";
+  } else if (debtFallback) {
+    debtValue = debtFallback.latest.value;
+    debtFact = debtFallback.latest;
+    debtConcept = debtFallback.latest.concept;
+    debtMethod = "debt_carrying_amount_when_long_term_debt_tag_is_absent";
+    debtReason = "plain long-term debt is not on the equity date; the filing's debt carrying amount is used";
   }
   const debtToEquity = debtValue != null && equity && equity.latest.value > 0 ? debtValue / equity.latest.value : null;
   const equityNegative = equity != null && equity.latest.value < 0;
@@ -364,8 +439,8 @@ export function calculateMetrics(facts: SecFact[], group: IndustryGroup): Metric
         }
       : empty("current_ratio", asset && !liability ? "current liabilities are not on the same date as current assets" : "current assets or current liabilities were not reported"),
     equity
-      ? metric("shareholders_equity", equity.latest, equity.latest.value, "latest_annual_instant", true, equityNegative ? "negative equity" : equity.restated ? "restated" : "latest filed instant")
-      : empty("shareholders_equity", "no annual equity fact"),
+      ? metric("shareholders_equity", equity.latest, equity.latest.value, "latest_annual_instant", true, equityNegative ? "negative equity" : equity.restated ? "restated" : "latest current equity carrying amount")
+      : empty("shareholders_equity", "no current equity fact"),
     {
       metric: "debt_to_equity",
       accepted: equityNegative ? null : debtToEquity,
@@ -374,11 +449,11 @@ export function calculateMetrics(facts: SecFact[], group: IndustryGroup): Metric
       currency: null,
       start: null,
       end: equity?.latest.end ?? null,
-      filed: equity?.latest.filed ?? null,
-      form: equity?.latest.form ?? null,
-      accession: equity?.latest.accession ?? null,
-      taxonomy: equity?.latest.taxonomy ?? null,
-      concept: debtMethod,
+      filed: debtFact?.filed ?? equity?.latest.filed ?? null,
+      form: debtFact?.form ?? equity?.latest.form ?? null,
+      accession: debtFact?.accession ?? equity?.latest.accession ?? null,
+      taxonomy: debtFact?.taxonomy ?? equity?.latest.taxonomy ?? null,
+      concept: debtConcept,
       method: debtMethod,
       reliable: !equityNegative && debtToEquity != null,
       reason: equityNegative ? "negative equity; debt-to-equity is not used as a sign of low debt" : debtReason,

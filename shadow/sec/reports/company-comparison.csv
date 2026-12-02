@@ -2,9 +2,9 @@ symbol,bucket,industry_group,cik,reliable,stored_score,shadow_score,headline_eff
 AAPL,large-tech,general,0000320193,true,69,69,0,match
 NVDA,large-tech,general,0001045810,true,83,83,0,match
 MSFT,large-tech,general,0000789019,true,73,73,0,match
-AVGO,large-tech,general,0001730168,false,63,55,-8,quality missing: revenue or net income is missing for the period | health pillar differs by -5
+AVGO,large-tech,general,0001730168,false,63,46,-17,quality missing: revenue or net income is missing for the period | health missing: no debt fact on the equity date
 MU,large-tech,general,0000723125,true,89,89,0,match
-AMD,large-tech,general,0000002488,false,57,49,-8,health missing: no debt fact on the equity date
+AMD,large-tech,general,0000002488,true,57,57,0,match
 ASML,large-tech,general,0000937966,true,63,63,0,match
 PLTR,large-tech,general,0001321655,false,72,65,-7,health missing: no debt fact on the equity date
 CSCO,large-tech,general,0000858877,true,62,62,0,match
@@ -14,37 +14,37 @@ AMAT,large-tech,general,0000006951,false,65,62,-3,growth pillar differs by -13 |
 TXN,large-tech,general,0000097476,true,71,71,0,match
 LRCX,large-tech,general,0000707549,true,66,66,0,match
 ANET,large-tech,general,0001596532,false,74,69,-5,health missing: no debt fact on the equity date
-IBM,large-tech,general,0000051143,false,56,57,1,health missing: no debt fact on the equity date
+IBM,large-tech,general,0000051143,true,56,57,1,match
 DELL,large-tech,general,0001571996,true,54,54,0,match
-APH,large-tech,general,0000820313,false,75,72,-3,health missing: no debt fact on the equity date
+APH,large-tech,general,0000820313,true,75,75,0,match
 KLAC,large-tech,general,0000319201,true,60,60,0,match
 ARM,large-tech,general,0001973239,false,51,39,-12,health missing: no debt fact on the equity date
-MOS,smaller,general,0001285785,false,51,42,-9,health missing: no debt fact on the equity date
-SKYD,smaller,general,0002041610,false,25,17,-8,growth pillar differs by 45 | quality pillar differs by -23 | health missing: no debt fact on the equity date
-ARE,smaller,reit,0001035443,false,37,47,10,growth pillar differs by 20
+MOS,smaller,general,0001285785,true,51,51,0,match
+SKYD,smaller,general,0002041610,false,25,31,6,growth pillar differs by 45 | quality pillar differs by -23
+ARE,smaller,reit,0001035443,true,37,37,0,match
 APTV,smaller,general,0001521332,true,54,54,0,match
-WYNN,smaller,general,0001174922,false,45,49,4,growth pillar differs by 9 | quality pillar differs by 6
+WYNN,smaller,general,0001174922,true,45,45,0,match
 MGM,smaller,general,0000789570,false,47,53,6,health pillar differs by 21
 AOS,smaller,general,0000091142,true,61,61,0,match
-NCLH,smaller,general,0001513761,false,50,63,13,growth pillar differs by 6 | quality pillar differs by 14 | health missing: no debt fact on the equity date
+NCLH,smaller,general,0001513761,true,50,50,0,match
 UHS,smaller,general,0000352915,true,61,61,0,match
-HSIC,smaller,general,0001000228,false,62,59,-3,health missing: no debt fact on the equity date
-PODD,smaller,general,0001145197,false,61,53,-8,health missing: no debt fact on the equity date
+HSIC,smaller,general,0001000228,false,62,62,0,health pillar differs by 3
+PODD,smaller,general,0001145197,true,61,61,0,match
 FRT,smaller,reit,0000034903,true,54,54,0,match
-CPT,smaller,reit,0000906345,true,33,33,0,match
+CPT,smaller,reit,0000906345,false,33,13,-20,growth missing: no annual revenue fact in the accepted concepts
 ALB,smaller,general,0000915913,true,48,48,0,match
 DVA,smaller,general,0000927066,true,52,52,0,match
 BAX,unprofitable,general,0000010456,true,58,58,0,match
 BE,unprofitable,general,0001664703,false,46,51,5,quality missing: revenue or net income is missing for the period | health pillar differs by 5
 CNC,unprofitable,general,0001071739,true,63,63,0,match
 CRL,unprofitable,general,0001100682,false,47,41,-6,health missing: no debt fact on the equity date
-CRWD,unprofitable,general,0001535527,false,54,37,-17,growth missing: no annual revenue fact in the accepted concepts | quality missing: revenue or net income is missing for the period | health missing: no debt fact on the equity date
+CRWD,unprofitable,general,0001535527,false,54,43,-11,health missing: no debt fact on the equity date
 DOW,unprofitable,general,0001751788,false,46,40,-6,quality missing: revenue or net income is missing for the period | health missing: no debt fact on the equity date
-DD,unprofitable,general,0001666700,false,40,41,1,growth pillar differs by 38 | health missing: no debt fact on the equity date
-ECHO,unprofitable,general,0001415404,false,37,43,6,health missing: no debt fact on the equity date
+DD,unprofitable,general,0001666700,false,40,48,8,growth missing: no annual revenue fact in the accepted concepts | quality missing: revenue or net income is missing for the period | health missing: no debt fact on the equity date
+ECHO,unprofitable,general,0001415404,false,37,38,1,health pillar differs by 3
 F,unprofitable,general,0000037996,false,33,35,2,quality missing: revenue or net income is missing for the period | health missing: no debt fact on the equity date
 GIS,unprofitable,general,0000040704,true,37,37,0,match
-HAS,unprofitable,general,0000046080,false,57,64,7,health pillar differs by 32
+HAS,unprofitable,general,0000046080,true,57,57,0,match
 INTC,unprofitable,general,0000050863,true,49,49,0,match
 IFF,unprofitable,general,0000051253,false,44,49,5,quality missing: revenue or net income is missing for the period
 IP,unprofitable,general,0000051434,false,45,48,3,growth pillar differs by 12
@@ -66,7 +66,7 @@ ALL,insurance,insurance,0000899051,true,77,77,0,match
 AIG,insurance,insurance,0000005272,true,66,66,0,match
 AON,insurance,insurance,0000315293,true,67,67,0,match
 ACGL,insurance,insurance,0000947484,true,76,76,0,match
-AJG,insurance,insurance,0000354190,false,66,62,-4,growth pillar differs by -9
+AJG,insurance,insurance,0000354190,true,66,66,0,match
 AIZ,insurance,insurance,0001267238,true,80,80,0,match
 BRK-B,insurance,insurance,0001067983,true,75,75,0,match
 BRO,insurance,insurance,0000079282,true,71,71,0,match
@@ -77,22 +77,22 @@ AMT,reit,reit,0001053507,true,53,53,0,match
 BXP,reit,reit,0001037540,true,53,53,0,match
 CCI,reit,reit,0001051470,false,43,55,12,growth pillar differs by 24
 DLR,reit,reit,0001297996,true,48,48,0,match
-EQIX,reit,reit,0001101239,true,63,64,1,match
+EQIX,reit,reit,0001101239,true,63,63,0,match
 ESS,reit,reit,0000920522,true,55,55,0,match
 EXR,reit,reit,0001289490,true,68,69,1,match
 DOC,reit,reit,0000765880,true,59,59,0,match
-HST,reit,reit,0001070750,false,74,71,-3,growth pillar differs by -7
+HST,reit,reit,0001070750,true,74,74,0,match
 INVH,reit,reit,0001687229,true,52,52,0,match
-IRM,reit,reit,0001020569,false,56,54,-2,growth pillar differs by -3
+IRM,reit,reit,0001020569,true,56,56,0,match
 KIM,reit,reit,0000879101,true,67,67,0,match
 ACN,foreign,general,0001467373,false,66,63,-3,health missing: no debt fact on the equity date
 FCX,foreign,general,0000831259,false,57,62,5,quality missing: revenue or net income is missing for the period
 LIN,foreign,general,0001707925,true,64,64,0,match
 NEM,foreign,general,0001164727,true,75,75,0,match
 MELI,foreign,general,0001099590,true,51,51,0,match
-PDD,foreign,general,0001737806,false,63,66,3,growth pillar differs by 42 | health missing: no debt fact on the equity date
+PDD,foreign,general,0001737806,false,63,53,-10,health missing: no debt fact on the equity date
 SHOP,foreign,general,0001594805,false,54,46,-8,health missing: no debt fact on the equity date
-TRI,foreign,general,0001075124,false,60,57,-3,health missing: no debt fact on the equity date
+TRI,foreign,general,0001075124,true,60,60,0,match
 GOOG,other-profitable,general,0001652044,true,71,71,0,match
 GOOGL,other-profitable,general,0001652044,true,72,72,0,match
 AMZN,other-profitable,general,0001018724,true,68,68,0,match
@@ -100,12 +100,12 @@ TSLA,other-profitable,general,0001318605,true,49,49,0,match
 META,other-profitable,general,0001326801,true,73,73,0,match
 LLY,other-profitable,general,0000059478,true,73,73,0,match
 WMT,other-profitable,general,0000104169,false,54,54,0,health pillar differs by 3
-V,other-profitable,general,0001403161,false,74,77,3,health missing: no debt fact on the equity date
-XOM,other-profitable,general,0002115436,false,64,75,11,growth missing: no annual revenue fact in the accepted concepts | quality missing: revenue or net income is missing for the period | health missing: no debt fact on the equity date
-JNJ,other-profitable,general,0000200406,false,65,63,-2,health missing: no debt fact on the equity date
+V,other-profitable,general,0001403161,true,74,74,0,match
+XOM,other-profitable,general,0002115436,false,64,75,11,growth missing: no annual revenue fact in the accepted concepts | quality missing: revenue or net income is missing for the period | health missing: no current equity fact
+JNJ,other-profitable,general,0000200406,true,65,65,0,match
 MA,other-profitable,general,0001141391,false,71,65,-6,quality missing: revenue or net income is missing for the period
 ABBV,other-profitable,general,0001551152,true,48,48,0,match
 COST,other-profitable,general,0000909832,true,57,57,0,match
-CVX,other-profitable,general,0000093410,false,67,63,-4,health missing: no debt fact on the equity date
-KO,other-profitable,general,0000021344,false,69,69,0,health missing: no debt fact on the equity date
-PG,other-profitable,general,0000080424,false,67,69,2,health missing: no debt fact on the equity date
+CVX,other-profitable,general,0000093410,true,67,67,0,match
+KO,other-profitable,general,0000021344,true,69,69,0,match
+PG,other-profitable,general,0000080424,true,67,67,0,match

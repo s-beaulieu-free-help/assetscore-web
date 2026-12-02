@@ -149,6 +149,33 @@ export function annualSeries(facts: SecFact[]) {
     .sort((left, right) => right.latest.end.localeCompare(left.latest.end));
 }
 
+export function annualSeriesInOneCurrency(facts: SecFact[]) {
+  const byUnit = new Map<string, ReturnType<typeof annualSeries>>();
+  for (const period of annualSeries(facts)) {
+    const rows = byUnit.get(period.latest.unit) ?? [];
+    rows.push(period);
+    byUnit.set(period.latest.unit, rows);
+  }
+  const candidates = [...byUnit.entries()].map(([unit, rows]) => {
+    const ordered = [...rows].sort((left, right) => right.latest.end.localeCompare(left.latest.end));
+    const prior = ordered.find((row) => row.latest.end < ordered[0].latest.end) ?? null;
+    return {
+      unit,
+      rows: ordered,
+      sameFilingPrior: prior != null && prior.latest.filed === ordered[0].latest.filed,
+    };
+  });
+  candidates.sort((left, right) => {
+    const end = right.rows[0].latest.end.localeCompare(left.rows[0].latest.end);
+    if (end !== 0) return end;
+    if (left.sameFilingPrior !== right.sameFilingPrior) return left.sameFilingPrior ? -1 : 1;
+    if (left.unit === "USD") return -1;
+    if (right.unit === "USD") return 1;
+    return left.unit.localeCompare(right.unit);
+  });
+  return candidates[0]?.rows ?? [];
+}
+
 export function instantSeries(facts: SecFact[]) {
   return latestPeriods(facts.filter(isInstant)).sort((left, right) => right.latest.end.localeCompare(left.latest.end));
 }
