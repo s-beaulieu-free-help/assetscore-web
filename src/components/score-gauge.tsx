@@ -51,7 +51,7 @@ export function ScoreGauge({ score, size = 168, id }: ScoreGaugeProps) {
   const radius = (size - stroke) / 2;
   const circ = 2 * Math.PI * radius;
   const offset = circ * (1 - score / 100);
-  const gradientId = `score-gauge-${String(id ?? size).replace(/[^A-Za-z0-9_-]/g, "-")}`;
+  const svgId = `score-gauge-${String(id ?? size).replace(/[^A-Za-z0-9_-]/g, "-")}`;
 
   return (
     <div className="relative grid place-items-center" style={{ width: size, height: size }}>
@@ -59,6 +59,8 @@ export function ScoreGauge({ score, size = 168, id }: ScoreGaugeProps) {
         width={size}
         height={size}
         viewBox={`0 0 ${size} ${size}`}
+        id={svgId}
+        className={scoreTextClass(score)}
         role="img"
         aria-label={`AssetScore ${score} out of 100`}
       >
@@ -76,7 +78,7 @@ export function ScoreGauge({ score, size = 168, id }: ScoreGaugeProps) {
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke={`url(#${gradientId})`}
+          stroke="currentColor"
           strokeWidth={stroke}
           strokeLinecap="round"
           style={{
@@ -86,12 +88,6 @@ export function ScoreGauge({ score, size = 168, id }: ScoreGaugeProps) {
             ["--gauge-offset" as string]: offset,
           }}
         />
-        <defs>
-          <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#4fd6ae" />
-            <stop offset="100%" stopColor="#d7f25c" />
-          </linearGradient>
-        </defs>
       </svg>
       <div className="pointer-events-none absolute text-center">
         <p

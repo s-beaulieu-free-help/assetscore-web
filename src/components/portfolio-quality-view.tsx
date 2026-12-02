@@ -3,7 +3,7 @@
 import { UpgradeLink } from "@/components/upgrade-link";
 import { useEffect, useState } from "react";
 import { ScoreGauge } from "@/components/score-gauge";
-import { scoreTextClass } from "@/lib/score";
+import { scoreFillClass, scoreTextClass } from "@/lib/score";
 import { PRO_MONTHLY_PRICE } from "@/lib/billing/plans";
 import type { PortfolioAnalysis } from "@/lib/portfolio-quality";
 
@@ -24,7 +24,7 @@ function scoreText(score: number | null, status: string) {
   return status === "partial" ? `${score} · partial` : String(score);
 }
 
-function Bar({ label, value, max, suffix = "%" }: { label: string; value: number | null; max: number; suffix?: string }) {
+function Bar({ label, value, max, suffix = "%", tone = "share" }: { label: string; value: number | null; max: number; suffix?: string; tone?: "share" | "score" }) {
   if (value == null) {
     return (
       <div className="grid grid-cols-[8rem_1fr_4rem] items-center gap-3 text-sm">
@@ -39,7 +39,7 @@ function Bar({ label, value, max, suffix = "%" }: { label: string; value: number
     <div className="grid grid-cols-[8rem_1fr_4rem] items-center gap-3 text-sm">
       <span className="truncate text-muted">{label}</span>
       <span className="h-2 overflow-hidden rounded-full bg-white/10">
-        <span className="block h-full rounded-full bg-accent" style={{ width: `${width}%` }} />
+        <span className={`block h-full rounded-full ${tone === "score" ? scoreFillClass(value) : "bg-white/35"}`} style={{ width: `${width}%` }} />
       </span>
       <span className="text-right font-mono tabular-nums">{suffix === "%" ? `${value.toFixed(1)}%` : value.toFixed(0)}</span>
     </div>
@@ -150,7 +150,7 @@ export function PortfolioQualityView({
                 {analysis.company.pillars.map((pillar) => (
                   <div key={pillar.label}>
                     <dt className="text-xs text-muted">{pillar.label}</dt>
-                    <dd className="mt-1 font-mono text-lg tabular-nums">{pillar.score ?? "—"}</dd>
+                    <dd className={`mt-1 font-mono text-lg tabular-nums ${scoreTextClass(pillar.score)}`}>{pillar.score ?? "—"}</dd>
                   </div>
                 ))}
               </dl>
@@ -236,9 +236,9 @@ export function PortfolioQualityView({
                   <div key={point.snapshotDate}>
                     <p className="font-mono text-xs text-muted">{point.snapshotDate} · methodology {analysis.methodologyVersion}</p>
                     <div className="mt-2 space-y-2">
-                      <Bar label="Overall" value={point.ops} max={100} suffix="" />
-                      <Bar label="Company" value={point.cqs} max={100} suffix="" />
-                      <Bar label="Construction" value={point.pcs} max={100} suffix="" />
+                      <Bar label="Overall" value={point.ops} max={100} suffix="" tone="score" />
+                      <Bar label="Company" value={point.cqs} max={100} suffix="" tone="score" />
+                      <Bar label="Construction" value={point.pcs} max={100} suffix="" tone="score" />
                     </div>
                     <p className="mt-2 text-xs text-muted">
                       Coverage {point.coverage == null ? "—" : `${point.coverage.toFixed(1)}%`}

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { headlineScore, scoreSnapshot, type ScoreInput } from "./score";
+import { headlineScore, scoreFillClass, scoreSnapshot, scoreStep, scoreTextClass, type ScoreInput } from "./score";
 
 function input(overrides: Partial<ScoreInput> = {}): ScoreInput {
   return {
@@ -20,6 +20,23 @@ function input(overrides: Partial<ScoreInput> = {}): ScoreInput {
     ...overrides,
   };
 }
+
+describe("score colors", () => {
+  it("uses one step for each ten points and leaves invalid scores uncolored", () => {
+    assert.equal(scoreStep(100), 90);
+    assert.equal(scoreStep(90), 90);
+    assert.equal(scoreStep(89), 80);
+    assert.equal(scoreStep(9), 0);
+    assert.equal(scoreStep(0), 0);
+    assert.equal(scoreStep(null), null);
+    assert.equal(scoreStep(Number.NaN), null);
+    assert.equal(scoreTextClass(92), scoreTextClass(100));
+    assert.notEqual(scoreTextClass(92), scoreTextClass(80));
+    assert.equal(scoreTextClass(null), "text-muted");
+    assert.equal(scoreFillClass(undefined), "bg-white/15");
+    assert.equal(scoreFillClass(55), "bg-score-50");
+  });
+});
 
 describe("headline score", () => {
   it("moves five scores 15% toward the median and rounds the average", () => {

@@ -116,21 +116,48 @@ export function bandFor(score: number) {
   return "Weak";
 }
 
-export function scoreTextClass(score: number) {
-  if (score >= 90) return "text-accent-2";
-  if (score >= 80) return "text-[#9adf6a]";
-  if (score >= 70) return "text-accent";
-  if (score >= 60) return "text-[#e2c15a]";
-  return "text-[#c47b3a]";
+const SCORE_STEPS = [90, 80, 70, 60, 50, 40, 30, 20, 10, 0] as const;
+
+const SCORE_TEXT = {
+  90: "text-score-90",
+  80: "text-score-80",
+  70: "text-score-70",
+  60: "text-score-60",
+  50: "text-score-50",
+  40: "text-score-40",
+  30: "text-score-30",
+  20: "text-score-20",
+  10: "text-score-10",
+  0: "text-score-0",
+} as const;
+
+const SCORE_FILL = {
+  90: "bg-score-90",
+  80: "bg-score-80",
+  70: "bg-score-70",
+  60: "bg-score-60",
+  50: "bg-score-50",
+  40: "bg-score-40",
+  30: "bg-score-30",
+  20: "bg-score-20",
+  10: "bg-score-10",
+  0: "bg-score-0",
+} as const;
+
+export function scoreStep(score: number | null | undefined) {
+  if (typeof score !== "number" || !Number.isFinite(score)) return null;
+  const bounded = Math.min(100, Math.max(0, score));
+  return SCORE_STEPS.find((step) => bounded >= step) ?? 0;
 }
 
-export function scoreFillClass(score: number | null) {
-  if (score == null) return "bg-white/15";
-  if (score >= 90) return "bg-accent-2";
-  if (score >= 80) return "bg-[#9adf6a]";
-  if (score >= 70) return "bg-accent";
-  if (score >= 60) return "bg-[#e2c15a]";
-  return "bg-[#c47b3a]";
+export function scoreTextClass(score: number | null | undefined) {
+  const step = scoreStep(score);
+  return step == null ? "text-muted" : SCORE_TEXT[step];
+}
+
+export function scoreFillClass(score: number | null | undefined) {
+  const step = scoreStep(score);
+  return step == null ? "bg-white/15" : SCORE_FILL[step];
 }
 
 function percent(value: number, digits = 1) {

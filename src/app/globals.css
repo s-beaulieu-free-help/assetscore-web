@@ -10,6 +10,16 @@
   --card: #101216;
   --panel: #1c2128;
   --ink: #12140c;
+  --score-90: #2eae80;
+  --score-80: #49c092;
+  --score-70: #8bc46e;
+  --score-60: #c3c56a;
+  --score-50: #d2b16a;
+  --score-40: #d29a58;
+  --score-30: #d48b62;
+  --score-20: #d47862;
+  --score-10: #d16b6b;
+  --score-0: #c45d68;
 }
 
 @theme inline {
@@ -22,6 +32,16 @@
   --color-card: var(--card);
   --color-panel: var(--panel);
   --color-ink: var(--ink);
+  --color-score-90: var(--score-90);
+  --color-score-80: var(--score-80);
+  --color-score-70: var(--score-70);
+  --color-score-60: var(--score-60);
+  --color-score-50: var(--score-50);
+  --color-score-40: var(--score-40);
+  --color-score-30: var(--score-30);
+  --color-score-20: var(--score-20);
+  --color-score-10: var(--score-10);
+  --color-score-0: var(--score-0);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-instrument);

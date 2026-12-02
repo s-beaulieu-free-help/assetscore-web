@@ -623,7 +623,7 @@ function Results({
                     const scoreColumn = column === "value" || column === "growth" || column === "quality" || column === "health" || column === "momentum";
                     const score = scoreColumn ? row[column] : null;
                     return (
-                      <td key={column} className={`px-4 py-3 font-mono tabular-nums ${typeof score === "number" ? scoreTextClass(score) : ""}`}>
+                      <td key={column} className={`px-4 py-3 font-mono tabular-nums ${scoreColumn ? scoreTextClass(score) : ""}`}>
                         {column === "indexes"
                           ? row.indexes.map((item) => SCREENER_INDEXES.find((index) => index.id === item)?.name ?? item).join(", ")
                           : formatColumn(row, column)}

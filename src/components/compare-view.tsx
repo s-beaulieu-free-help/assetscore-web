@@ -5,7 +5,7 @@ import { ScoreGauge } from "@/components/score-gauge";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import type { StockPageData } from "@/lib/fmp";
-import { industryGroupLabel, type IndustryGroup } from "@/lib/score";
+import { industryGroupLabel, scoreFillClass, scoreTextClass, type IndustryGroup } from "@/lib/score";
 import { formatChange, formatMoney } from "@/lib/stocks";
 
 function formatUpdated(iso: string) {
@@ -135,13 +135,13 @@ export function CompareView({ left, right }: { left: StockPageData; right: Stock
                             <span className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
                               {side === 0 ? left.ticker : right.ticker}
                             </span>
-                            <span className={`font-mono text-sm tabular-nums ${ahead ? "text-accent" : "text-muted"}`}>
+                            <span className={`font-mono text-sm tabular-nums ${scoreTextClass(item.score)} ${ahead ? "font-medium" : ""}`}>
                               {item.score ?? "—"}
                             </span>
                           </div>
                           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/8">
                             <div
-                              className="h-full rounded-full bg-gradient-to-r from-accent-2 to-accent"
+                              className={`h-full rounded-full ${scoreFillClass(item.score)}`}
                               style={{ width: `${item.score ?? 0}%` }}
                             />
                           </div>
