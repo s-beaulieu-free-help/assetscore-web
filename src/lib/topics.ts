@@ -35,13 +35,13 @@ export const TOPIC_PAGES: TopicPage[] = [
     slug: "sp500-value",
     title: "S&P 500 stocks ranked by valuation",
     description:
-      "S&P 500 companies with the strongest AssetScore Value reading, from the annual price-to-earnings ratio. Research from the daily published dataset.",
+      "S&P 500 companies with the strongest AssetScore Value reading, from the trailing twelve-month price-to-earnings ratio. Research from the daily published dataset.",
     h1: "S&P 500 stocks by valuation",
     indexId: "sp500",
     pillar: "value",
     pillarLabel: "Value",
     intro:
-      "Value uses the annual price-to-earnings ratio. A lower positive multiple scores higher. These S&P 500 companies have the highest Value scores in the daily dataset. The overall ranking uses the same AssetScore as the stock page: available pillar scores are moved slightly toward their middle, then averaged.",
+      "Value uses the trailing twelve-month price-to-earnings ratio. A lower positive multiple scores higher. These S&P 500 companies have the highest Value scores in the daily dataset. The overall ranking uses the same AssetScore as the stock page: available pillar scores are moved slightly toward their middle, then averaged.",
     article: { href: "/learn/price-to-earnings-ratio", label: "How the price-to-earnings ratio is scored" },
     rankingHref: "/rankings/sp500",
   },

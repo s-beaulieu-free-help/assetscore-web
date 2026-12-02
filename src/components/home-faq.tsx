@@ -5,12 +5,12 @@ export const homeFaqs = [
   {
     question: "How is the AssetScore calculated?",
     answer:
-      `${HEADLINE_SCORE_SUMMARY} Value comes from the annual price-to-earnings ratio. Growth comes from the change in revenue from the prior year. Quality comes from the net profit margin. Financial health combines the current ratio and debt compared with equity. Momentum comes from where the price sits between the 52-week low and high. The result is informational and is not a buy or sell recommendation.`,
+      `${HEADLINE_SCORE_SUMMARY} Value comes from the trailing twelve-month price-to-earnings ratio. Growth comes from the change in revenue from the prior year. Quality comes from the net profit margin. Financial health combines the current ratio and debt compared with equity. Momentum comes from where the price sits between the 52-week low and high. The result is informational and is not a buy or sell recommendation.`,
   },
   {
     question: "Where does AssetScore get its financial data?",
     answer:
-      "A score is built from the latest quote and the latest annual ratios and income figures. The quote supplies the price and the 52-week range. The annual statements supply earnings, revenue growth, profit margin, and the balance-sheet ratios.",
+      "A score is built from the latest quote and the latest reported results. The quote supplies the price and the 52-week range. Value uses that price with trailing twelve-month diluted earnings. The annual statements supply revenue growth, profit margin, and the balance-sheet ratios.",
   },
   {
     question: "How frequently is financial information updated?",

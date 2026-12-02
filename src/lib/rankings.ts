@@ -77,7 +77,7 @@ export const RANKING_FAQS: Record<RankingSlug, Array<{ question: string; answer:
     {
       question: "Does a high rank mean the shares are undervalued?",
       answer:
-        "No. Value is one pillar, based on the annual price-to-earnings ratio when that pillar applies. The headline rank uses every pillar that has data, after each score is moved slightly toward the middle of that group.",
+        "No. Value is one pillar, based on the trailing twelve-month price-to-earnings ratio when that pillar applies. The headline rank uses every pillar that has data, after each score is moved slightly toward the middle of that group.",
     },
   ],
 };

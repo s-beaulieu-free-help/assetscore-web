@@ -4,7 +4,7 @@ const pillars = [
   {
     title: "Value",
     detail:
-      "Value asks whether the price is high or low compared with the company’s earnings. A lower price-to-earnings reading scores higher. If earnings are negative, value stays low.",
+      "Value asks whether the price is high or low compared with trailing twelve-month earnings. A lower price-to-earnings reading scores higher. If those earnings are zero or negative, Value is left out.",
   },
   {
     title: "Growth",

@@ -61,7 +61,7 @@ const INDUSTRY_OMITTED: Record<Exclude<IndustryGroup, "general">, Partial<Record
   },
   reit: {
     Value:
-      "Value is not scored for real estate investment trusts. Annual price-to-earnings is not used, and funds from operations were not in the returned data.",
+      "Value is not scored for real estate investment trusts. Trailing price-to-earnings is not used, and funds from operations were not in the returned data.",
     Quality: "Quality is not scored for real estate investment trusts. Net profit margin is not used.",
     "Financial Health":
       "Financial Health is not scored for real estate investment trusts. The current ratio and debt-to-equity are not used.",
@@ -160,10 +160,6 @@ function operatingLoss(input: ScoreInput) {
   return typeof input.operatingIncome === "number" && Number.isFinite(input.operatingIncome) && input.operatingIncome < 0;
 }
 
-function annualLoss(input: ScoreInput) {
-  return typeof input.eps === "number" && Number.isFinite(input.eps) && input.eps <= 0;
-}
-
 function negativeEquity(input: ScoreInput) {
   if (typeof input.shareholdersEquity === "number" && Number.isFinite(input.shareholdersEquity)) {
     return input.shareholdersEquity < 0;
@@ -173,31 +169,27 @@ function negativeEquity(input: ScoreInput) {
 
 function valueScore(input: ScoreInput): Pillar {
   const pe = input.pe;
-  if (pe == null || !Number.isFinite(pe)) {
-    return { label: "Value", score: null, note: "Annual price-to-earnings was not returned.", why: null };
-  }
-  if (pe > 0 && (operatingLoss(input) || annualLoss(input))) {
+  if (pe == null || !Number.isFinite(pe) || pe <= 0) {
     return {
       label: "Value",
       score: null,
-      note: "The price-to-earnings ratio is not used. Operating or annual earnings are negative, so a low multiple is not treated as cheap.",
+      note: "Trailing price-to-earnings is not available. Zero or negative trailing earnings are not treated as a cheap valuation.",
       why: null,
     };
   }
-  if (pe <= 0) {
-    const score = 12;
+  if (operatingLoss(input)) {
     return {
       label: "Value",
-      score,
-      note: `Annual price-to-earnings is ${number(pe)}. A negative multiple keeps value low.`,
-      why: valueWhy(score, pe),
+      score: null,
+      note: "The trailing price-to-earnings ratio is not used. Operating earnings are negative, so a low multiple is not treated as cheap.",
+      why: null,
     };
   }
   const score = roundScore(100 - (pe - 8) * 1.6);
   return {
     label: "Value",
     score,
-    note: `Annual price-to-earnings is ${number(pe)}. A lower multiple scores higher.`,
+    note: `Trailing price-to-earnings is ${number(pe)}. A lower multiple scores higher.`,
     why: valueWhy(score, pe),
   };
 }

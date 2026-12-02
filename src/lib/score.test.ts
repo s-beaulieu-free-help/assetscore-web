@@ -89,8 +89,10 @@ describe("distorted annual results", () => {
     assert.equal(pillar("Financial Health")?.score, 80);
   });
 
-  it("still scores a negative multiple as a low value reading", () => {
-    const scored = scoreSnapshot(input({ pe: -4, operatingIncome: -10, eps: -1 }));
-    assert.equal(scored.pillars.find((item) => item.label === "Value")?.score, 12);
+  it("does not score zero or negative trailing earnings as a cheap valuation", () => {
+    const negative = scoreSnapshot(input({ pe: -4, operatingIncome: -10, eps: -1 }));
+    const zero = scoreSnapshot(input({ pe: 0, eps: 0 }));
+    assert.equal(negative.pillars.find((item) => item.label === "Value")?.score, null);
+    assert.equal(zero.pillars.find((item) => item.label === "Value")?.score, null);
   });
 });

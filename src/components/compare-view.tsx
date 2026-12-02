@@ -99,9 +99,9 @@ export function CompareView({ left, right }: { left: StockPageData; right: Stock
           </Link>
         </div>
         <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">
-          Both sides use the same quote, annual ratios, and score as the stock page. Annual figures are the latest
-          annual period returned. Prices are in US dollars. A dash means the figure was not returned. This is not a
-          forecast.
+          Both sides use the same quote, trailing price-to-earnings ratio, annual ratios, and score as the stock page.
+          Annual figures are the latest annual period returned. Prices are in US dollars. A dash means the figure was
+          not returned. This is not a forecast.
         </p>
         <HowItsScored className="mt-4 max-w-2xl" />
         {left.industryGroup !== right.industryGroup ? (

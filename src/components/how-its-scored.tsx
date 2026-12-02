@@ -5,7 +5,7 @@ const sources = [
   {
     pillar: "Value",
     source:
-      "Annual price-to-earnings ratio. A lower positive multiple scores higher. Negative earnings keep Value low. A positive multiple is left out when operating or annual earnings are negative.",
+      "Trailing twelve-month price-to-earnings ratio. A lower positive multiple scores higher. Zero or negative trailing earnings leave Value out. A positive multiple is left out when operating earnings are negative.",
   },
   { pillar: "Growth", source: "Year-over-year revenue growth from the latest annual comparison. Faster growth scores higher." },
   {
@@ -36,7 +36,7 @@ export function HowItsScored({
       <summary className="cursor-pointer text-sm font-medium tracking-[-0.01em] text-foreground">How it&apos;s scored</summary>
       <div className="mt-3 space-y-3 text-sm leading-6 text-muted">
         <p>{summary}</p>
-        <p>The figures are the latest quote and the latest annual statements.</p>
+        <p>Value uses the latest quote and trailing twelve-month earnings. The other statement figures are the latest annual results.</p>
         <ul className="space-y-2">
           {sources.map((item) => (
             <li key={item.pillar}>

@@ -3,6 +3,7 @@ import path from "node:path";
 import { readFileSync, writeFileSync } from "node:fs";
 import { INDEX_LISTS, loadIndexMembers } from "./index-constituents";
 import { scoreSnapshot } from "../src/lib/score";
+import { trailingPriceToEarnings, type QuarterEps } from "../src/lib/trailing-pe";
 import type { ScoreObservation } from "../src/lib/score-history";
 
 const REFRESH_GAP_MS = 20 * 60 * 60 * 1000;
@@ -25,6 +26,13 @@ type Ratios = {
   debtToEquityRatio?: number | null;
 };
 type Growth = { growthRevenue?: number | null };
+type Quarter = {
+  date?: string;
+  epsDiluted?: number | null;
+  netIncome?: number | null;
+  weightedAverageShsOutDil?: number | null;
+  reportedCurrency?: string | null;
+};
 type Profile = { sector?: string; industry?: string };
 
 const key = process.env.FMP_API_KEY;
@@ -64,6 +72,20 @@ async function fmp<T>(endpoint: string, params: Record<string, string> = {}): Pr
     return (await response.json()) as T;
   }
   throw new Error(`${endpoint} stayed rate limited.`);
+}
+
+function quarterRow(row: Quarter): QuarterEps[] {
+  if (!row.date) return [];
+  const diluted = finite(row.epsDiluted);
+  const income = finite(row.netIncome);
+  const shares = finite(row.weightedAverageShsOutDil);
+  return [
+    {
+      date: row.date,
+      epsDiluted: diluted ?? (income != null && shares != null && shares > 0 ? income / shares : null),
+      currency: row.reportedCurrency ?? null,
+    },
+  ];
 }
 
 function finite(value: number | null | undefined) {
@@ -146,6 +168,7 @@ async function main() {
       price: number | null;
       marketCap: number | null;
       pe: number | null;
+      annualPe: number | null;
       revenueGrowth: number | null;
       netMargin: number | null;
       currentRatio: number | null;
@@ -173,13 +196,16 @@ async function main() {
     }
     const ratios = (await optionalRows<Ratios>("ratios", { symbol, limit: "1", period: "annual" }))[0];
     await sleep(220);
+    const quarters = await optionalRows<Quarter>("income-statement", { symbol, limit: "4", period: "quarter" });
+    await sleep(220);
+    const pe = trailingPriceToEarnings(price, quarters.flatMap((row) => quarterRow(row)));
     const growth = (await optionalRows<Growth>("income-statement-growth", { symbol, limit: "1", period: "annual" }))[0];
     await sleep(220);
     const profile = (await optionalRows<Profile>("profile", { symbol }))[0];
     await sleep(220);
     const result = scoreSnapshot({
       price,
-      pe: finite(ratios?.priceToEarningsRatio),
+      pe,
       revenueGrowth: finite(growth?.growthRevenue),
       netMargin: finite(ratios?.netProfitMargin),
       currentRatio: finite(ratios?.currentRatio),
@@ -201,7 +227,8 @@ async function main() {
         indexes: indexesByMarket.get(symbol) ?? [],
         price,
         marketCap: finite(quote.marketCap),
-        pe: finite(ratios?.priceToEarningsRatio),
+        pe,
+        annualPe: finite(ratios?.priceToEarningsRatio),
         revenueGrowth: finite(growth?.growthRevenue),
         netMargin: finite(ratios?.netProfitMargin),
         currentRatio: finite(ratios?.currentRatio),

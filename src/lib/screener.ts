@@ -20,6 +20,7 @@ export type ScreenerRow = {
   price: number | null;
   marketCap: number | null;
   pe: number | null;
+  annualPe?: number | null;
   revenueGrowth: number | null;
   netMargin: number | null;
   currentRatio: number | null;
@@ -192,8 +193,8 @@ export const SCREENER_PRESETS: Array<{
   {
     id: "low-pe",
     name: "Low P/E Stocks",
-    description: "Annual price-to-earnings at or below 20. This is a screen setting, not a separate score.",
-    criteria: "Annual P/E at most 20.",
+    description: "Trailing price-to-earnings at or below 20. This is a screen setting, not a separate score.",
+    criteria: "Trailing P/E at most 20.",
     featured: false,
     requires: ["pe"],
     filters: { peMax: 20 },
@@ -277,6 +278,7 @@ function normalizeRow(raw: Partial<ScreenerRow> & { symbol?: string; indexes?: s
     price: numberOrNull(raw.price),
     marketCap: numberOrNull(raw.marketCap),
     pe: numberOrNull(raw.pe),
+    ...("annualPe" in raw ? { annualPe: numberOrNull(raw.annualPe) } : {}),
     revenueGrowth: numberOrNull(raw.revenueGrowth),
     netMargin: numberOrNull(raw.netMargin),
     currentRatio: numberOrNull(raw.currentRatio),
@@ -590,12 +592,12 @@ export const FILTER_HELP = {
   health: "The existing Financial Health score. It uses the current ratio and debt compared with equity.",
   quality: "The existing Quality score. It is based on the annual net profit margin.",
   momentum: "The existing Momentum score. It places the latest price in the 52-week range.",
-  value: "The existing Value score. It is based on the annual price-to-earnings ratio.",
+  value: "The existing Value score. It is based on the trailing twelve-month price-to-earnings ratio.",
   revenueGrowth: "How much annual revenue changed from the prior year.",
   debtToEquity: "Debt compared with equity from the latest annual figures. A higher number means more debt.",
   currentRatio: "Short-term assets compared with short-term liabilities.",
   netMargin: "Annual profit as a share of revenue.",
-  pe: "The annual price-to-earnings ratio. A lower positive number means a lower price relative to earnings.",
+  pe: "The trailing twelve-month price-to-earnings ratio. A lower positive number means a lower price relative to earnings.",
   marketCap: "The company value from the quote stored in the daily dataset.",
   price: "The share price stored in the daily dataset. It is not a live quote.",
 } as const;

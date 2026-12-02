@@ -5,13 +5,13 @@ export const PILLAR_COPY: Record<
   { measures: string; matters: string; indicators: string; high: string; low: string; watch: string }
 > = {
   Value: {
-    measures: "Value measures how expensive the shares are compared with annual earnings.",
+    measures: "Value measures how expensive the shares are compared with trailing twelve-month earnings.",
     matters: "A cheaper multiple leaves more of the score for the business itself. An expensive multiple pulls the score down even when the business is strong.",
     indicators:
-      "The indicator is the annual price-to-earnings ratio. A lower positive multiple scores higher. Negative earnings keep Value low. A positive multiple is left out when operating or annual earnings are negative, so a one-time gain is not treated as a cheap stock.",
-    high: "A high Value score means the annual multiple is modest.",
-    low: "A low Value score means the annual multiple is high, or earnings are negative.",
-    watch: "Watch the annual price-to-earnings ratio.",
+      "The indicator is the current price divided by trailing twelve-month diluted earnings. A lower positive multiple scores higher. Zero or negative trailing earnings leave Value out. A positive multiple is left out when operating earnings are negative, so a one-time gain is not treated as a cheap stock.",
+    high: "A high Value score means the trailing multiple is modest.",
+    low: "A low Value score means the trailing multiple is high.",
+    watch: "Watch the trailing price-to-earnings ratio.",
   },
   Growth: {
     measures: "Growth measures how revenue changed from the prior year.",

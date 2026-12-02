@@ -84,7 +84,7 @@ export default function MethodologyPage() {
             not fit those industries.
           </p>
           <ul className="mt-4 space-y-3 text-sm leading-7 text-muted">
-            <li>Value uses the annual price-to-earnings ratio. A lower positive multiple scores higher. Negative earnings keep Value low.</li>
+            <li>Value uses the current price divided by trailing twelve-month diluted earnings. A lower positive multiple scores higher. Zero or negative trailing earnings leave Value out.</li>
             <li>Growth uses year-over-year revenue growth. Faster growth scores higher. A decline scores lower.</li>
             <li>Quality uses the annual net profit margin. A wider margin scores higher. A loss scores lower.</li>
             <li>
@@ -100,8 +100,8 @@ export default function MethodologyPage() {
           </ul>
           <h3 className="mt-8 text-xl font-medium tracking-[-0.03em]">Pillar formulas</h3>
           <p className="mt-4 text-sm leading-7 text-muted">
-            Value starts at 100 when the annual price-to-earnings ratio is 8 and falls by 1.6 points for each multiple
-            above 8, with a floor of 0. A negative multiple scores 12. Growth is 50 plus 80 times the revenue growth
+            Value starts at 100 when the trailing price-to-earnings ratio is 8 and falls by 1.6 points for each multiple
+            above 8, with a floor of 0. Zero or negative trailing earnings leave Value out. Growth is 50 plus 80 times the revenue growth
             rate as a decimal, so 15% growth is 0.15. Quality is 35 plus 140 times the net profit margin as a decimal.
             Financial Health scores the current ratio as 20 plus 40 times that ratio, and debt-to-equity as 88 minus 18
             times that ratio. Each of those two parts is rounded and kept between 0 and 100, then the pillar is the
@@ -111,8 +111,7 @@ export default function MethodologyPage() {
             rounded and kept between 0 and 100 before the overall score is calculated.
           </p>
           <p className="mt-4 text-sm leading-7 text-muted">
-            A positive price-to-earnings ratio is left out when operating earnings are negative or annual earnings per
-            share are negative. That multiple is not treated as a cheap stock. When the reported net margin is positive
+            A positive trailing price-to-earnings ratio is left out when operating earnings are negative. That multiple is not treated as a cheap stock. The latest fiscal-year price-to-earnings ratio is shown separately and is not used in Value. When the reported net margin is positive
             only because operating earnings are negative, Quality uses operating income divided by revenue. Negative
             shareholders&apos; equity scores as zero on that part of Financial Health. It is not read as low debt. The
             current ratio is still scored on its own, and the pillar remains the average of the parts that exist.
