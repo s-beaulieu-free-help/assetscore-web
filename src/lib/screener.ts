@@ -30,6 +30,7 @@ export type ScreenerRow = {
   quality: number | null;
   health: number | null;
   momentum: number | null;
+  sector?: string | null;
 };
 
 export type ScreenerFilters = {
@@ -288,6 +289,7 @@ function normalizeRow(raw: Partial<ScreenerRow> & { symbol?: string; indexes?: s
     quality: numberOrNull(raw.quality),
     health: numberOrNull(raw.health),
     momentum: numberOrNull(raw.momentum),
+    sector: typeof raw.sector === "string" && raw.sector.trim() ? raw.sector.trim() : null,
   };
 }
 

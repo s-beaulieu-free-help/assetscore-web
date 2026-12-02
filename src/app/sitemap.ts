@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { LEARN_ARTICLES } from "@/lib/learn-articles";
 import { RANKING_PAGES, rankingSymbols } from "@/lib/rankings";
+import { GICS_SECTORS } from "@/lib/sectors";
 import { TOPIC_PAGES } from "@/lib/topics";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -30,6 +31,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "daily" as const,
       priority: page.slug === "sp500" ? 0.9 : 0.8,
+    })),
+    ...GICS_SECTORS.map((sector) => ({
+      url: `https://assetscore.net/rankings/${sector.slug}`,
+      lastModified,
+      changeFrequency: "daily" as const,
+      priority: 0.75,
     })),
     ...rankingSymbols().map((symbol) => ({
       url: `https://assetscore.net/stocks/${symbol}`,

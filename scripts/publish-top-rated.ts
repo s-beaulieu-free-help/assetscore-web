@@ -3,6 +3,7 @@ import path from "node:path";
 import { readFileSync, writeFileSync } from "node:fs";
 import { INDEX_LISTS, loadIndexMembers } from "./index-constituents";
 import { scoreSnapshot } from "../src/lib/score";
+import { preservePublishedSectors, rankSectors } from "../src/lib/sectors";
 import { trailingPriceToEarnings, type QuarterEps } from "../src/lib/trailing-pe";
 import type { ScoreObservation } from "../src/lib/score-history";
 
@@ -247,8 +248,21 @@ async function main() {
     if (index % 25 === 0) console.log(`${index}/${symbols.length} scored ${scored.size}`);
   }
 
+  if (scored.size === 0) {
+    console.log("No scored companies. The last published rankings were left unchanged.");
+    return;
+  }
+  let previousSectors: ReturnType<typeof rankSectors> | null = null;
+  try {
+    const parsed = JSON.parse(cachedRaw ?? "") as { sectors?: ReturnType<typeof rankSectors> };
+    previousSectors = Array.isArray(parsed.sectors) ? parsed.sectors : null;
+  } catch {
+    previousSectors = null;
+  }
+  const sectors = preservePublishedSectors(previousSectors, rankSectors([...scored.values()]));
   const published = {
     publishedAt: new Date().toISOString(),
+    sectors,
     lists: lists.map((list) => {
       const entries = list.members
         .flatMap((member) => {

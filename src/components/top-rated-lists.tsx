@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CountingNumber } from "@/components/score-gauge";
-import { RANKING_PAGES, rankChanges, rankedIndex } from "@/lib/rankings";
+import { SectorRankings } from "@/components/sector-rankings";
+import { RANKING_PAGES, rankChanges, rankedIndex, rankedSectors } from "@/lib/rankings";
 import { scoreFillClass, scoreTextClass } from "@/lib/score";
 
 export function TopRatedLists() {
@@ -23,6 +24,7 @@ export function TopRatedLists() {
       })),
     };
   });
+  const sectors = rankedSectors().sectors;
   const publishedAt = lists.find((list) => list.publishedAt)?.publishedAt ?? null;
   const publishedLabel = publishedAt
     ? new Intl.DateTimeFormat("en-US", {
@@ -96,6 +98,7 @@ export function TopRatedLists() {
             </article>
           ))}
         </div>
+        <SectorRankings sectors={sectors} />
       </div>
     </section>
   );

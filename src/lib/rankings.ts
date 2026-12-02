@@ -1,6 +1,7 @@
 import { headlineScore, HEADLINE_SCORE_SUMMARY } from "@/lib/score";
 import { loadScoreHistory } from "@/lib/score-history";
 import { loadScreenerDataset, SCREENER_INDEXES, type ScreenerIndexId, type ScreenerRow } from "@/lib/screener";
+import { gicsSector, rankSectors, sectorBySlug } from "@/lib/sectors";
 
 export const RANKING_PAGES = [
   {
@@ -88,12 +89,34 @@ export function rankingPage(slug: string) {
   return RANKING_PAGES.find((page) => page.slug === slug) ?? null;
 }
 
+export function sectorRankingPage(slug: string) {
+  const sector = sectorBySlug(slug);
+  if (!sector) return null;
+  return {
+    slug: sector.slug,
+    name: sector.name,
+    title: `Best quality ${sector.name} stocks`,
+    description: `${sector.name} companies in the daily published universe, ranked by the same AssetScore as the S&P 500, Nasdaq 100, and Dow Jones lists.`,
+    lead: `${sector.name} companies in the daily published universe, ordered by AssetScore. The sector is the company's published classification. A company with no recognized sector is left out. ${HEADLINE_SCORE_SUMMARY} This list describes the latest figures. It is not a forecast and it is not a recommendation to buy or sell.`,
+  };
+}
+
 export function rankedIndex(indexId: ScreenerIndexId) {
   const dataset = loadScreenerDataset();
   const rows = dataset.rows
     .filter((row) => row.indexes.includes(indexId))
     .sort((left, right) => right.score - left.score || left.symbol.localeCompare(right.symbol));
   return { publishedAt: dataset.publishedAt, rows };
+}
+
+export function rankedSectors() {
+  const dataset = loadScreenerDataset();
+  return { publishedAt: dataset.publishedAt, sectors: rankSectors(dataset.rows) };
+}
+
+export function rankedSector(slug: string) {
+  const ranked = rankedSectors();
+  return { publishedAt: ranked.publishedAt, sector: ranked.sectors.find((sector) => sector.slug === slug) ?? null };
 }
 
 export type RankChange = { label: string; direction: "up" | "down" | "new"; title: string };
@@ -165,7 +188,7 @@ export function indexName(id: ScreenerIndexId) {
 
 export function ranksForSymbol(symbol: string) {
   const dataset = loadScreenerDataset();
-  return RANKING_PAGES.flatMap((page) => {
+  const indexRanks = RANKING_PAGES.flatMap((page) => {
     const rows = dataset.rows
       .filter((row) => row.indexes.includes(page.indexId))
       .sort((left, right) => right.score - left.score || left.symbol.localeCompare(right.symbol));
@@ -173,6 +196,15 @@ export function ranksForSymbol(symbol: string) {
     if (index < 0) return [];
     return [{ slug: page.slug, name: page.name, rank: index + 1 }];
   });
+  const company = dataset.rows.find((row) => row.symbol === symbol);
+  const sector = gicsSector(company?.sector);
+  if (!sector) return indexRanks;
+  const peers = dataset.rows
+    .filter((row) => gicsSector(row.sector)?.slug === sector.slug)
+    .sort((left, right) => right.score - left.score || left.symbol.localeCompare(right.symbol));
+  const position = peers.findIndex((row) => row.symbol === symbol);
+  if (position < 0) return indexRanks;
+  return [...indexRanks, { slug: sector.slug, name: sector.name, rank: position + 1 }];
 }
 
 export type RankedRow = ScreenerRow;
