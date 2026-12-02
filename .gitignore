@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# SEC shadow cache and raw filings. Reports stay in the tree.
+/shadow/sec/cache/

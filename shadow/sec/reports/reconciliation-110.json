@@ -1,0 +1,9 @@
+{
+  "companies": 110,
+  "headlineWithin2": 77,
+  "headlineOffBy5OrMore": 22,
+  "headlineShiftOf3Or4": 11,
+  "pillarPass": 58,
+  "unchangedHeadline": 59,
+  "additionCheck": "77+11+22=110"
+}

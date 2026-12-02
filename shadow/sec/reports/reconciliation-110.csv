@@ -1,0 +1,111 @@
+symbol,bucket,headline_within_2,headline_off_by_5_or_more,pillar_pass,score_delta,reason
+AAPL,large-tech,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+NVDA,large-tech,true,false,false,-1,value pillar differs by -5
+MSFT,large-tech,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+AVGO,large-tech,true,false,false,-2,health pillar differs by -8
+MU,large-tech,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+AMD,large-tech,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+ASML,large-tech,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+PLTR,large-tech,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+CSCO,large-tech,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+ORCL,large-tech,false,true,false,6,health pillar differs by 30; headline differs by 6
+PANW,large-tech,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+AMAT,large-tech,false,false,false,-4,value pillar differs by -4; growth pillar differs by -13; quality pillar differs by -6; headline differs by -4
+TXN,large-tech,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+LRCX,large-tech,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+ANET,large-tech,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+IBM,large-tech,true,false,true,1,all compared pillars stay within 2 points and the headline stays within 2 points
+DELL,large-tech,true,false,false,-1,value pillar differs by -9
+APH,large-tech,false,true,false,8,value pillar differs by 31; health pillar differs by 8; headline differs by 8
+KLAC,large-tech,false,false,false,4,value pillar would disappear; headline differs by 4
+ARM,large-tech,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+MOS,smaller,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+SKYD,smaller,false,true,false,8,growth pillar differs by 45; quality pillar differs by -23; health pillar differs by 11; headline differs by 8
+ARE,smaller,false,true,false,10,growth pillar differs by 20; headline differs by 10
+APTV,smaller,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+WYNN,smaller,false,false,false,4,growth pillar differs by 9; quality pillar differs by 6; headline differs by 4
+MGM,smaller,false,true,false,6,health pillar differs by 20; headline differs by 6
+AOS,smaller,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+NCLH,smaller,false,true,false,11,growth pillar differs by 6; quality pillar differs by 14; health pillar differs by 38; headline differs by 11
+UHS,smaller,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+HSIC,smaller,true,false,false,1,health pillar differs by 5
+PODD,smaller,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+FRT,smaller,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+CPT,smaller,false,true,false,24,growth pillar differs by 48; headline differs by 24
+ALB,smaller,false,true,false,-8,value pillar would disappear; headline differs by -8
+DVA,smaller,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+BAX,unprofitable,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+BE,unprofitable,true,false,false,1,health pillar differs by 5
+CNC,unprofitable,false,false,false,-3,value pillar would disappear; headline differs by -3
+CRL,unprofitable,true,false,false,1,health pillar differs by 4
+CRWD,unprofitable,false,true,false,27,value pillar would disappear; headline differs by 27
+DOW,unprofitable,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+DD,unprofitable,false,true,false,11,growth pillar differs by 38; health pillar differs by -3; headline differs by 11
+ECHO,unprofitable,false,false,false,-3,value pillar would disappear; health pillar differs by 41; headline differs by -3
+F,unprofitable,false,true,false,10,health pillar differs by 41; headline differs by 10
+GIS,unprofitable,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+HAS,unprofitable,false,true,false,8,health pillar differs by 34; headline differs by 8
+INTC,unprofitable,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+IFF,unprofitable,false,true,false,11,value pillar would disappear; headline differs by 11
+IP,unprofitable,false,false,false,3,growth pillar differs by 12; headline differs by 3
+IVZ,unprofitable,true,false,false,0,health pillar differs by -5
+BAC,bank,true,false,false,2,growth pillar differs by 5
+BNY,bank,false,true,false,9,growth pillar differs by 4; headline differs by 9
+C,bank,true,false,false,0,value pillar differs by -8; growth pillar differs by 5
+CFG,bank,false,true,false,5,growth pillar differs by 12; headline differs by 5
+FITB,bank,true,false,false,2,growth pillar differs by 6
+HBAN,bank,true,false,false,1,growth pillar differs by 4
+IBKR,bank,false,false,false,3,growth pillar differs by 8; headline differs by 3
+JPM,bank,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+KEY,bank,false,true,false,13,growth pillar differs by 31; headline differs by 13
+MTB,bank,false,true,false,5,growth pillar differs by 11; headline differs by 5
+PNC,bank,true,false,false,2,growth pillar differs by 5
+RF,bank,true,false,false,2,growth pillar differs by 3
+AFL,insurance,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+ALL,insurance,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+AIG,insurance,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+AON,insurance,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+ACGL,insurance,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+AJG,insurance,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+AIZ,insurance,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+BRK-B,insurance,false,true,false,-8,value pillar would disappear; headline differs by -8
+BRO,insurance,true,false,false,-1,value pillar differs by -3
+CB,insurance,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+CINF,insurance,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+ERIE,insurance,false,false,false,-4,value pillar would disappear; headline differs by -4
+AMT,reit,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+BXP,reit,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+CCI,reit,false,true,false,12,growth pillar differs by 24; headline differs by 12
+DLR,reit,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+EQIX,reit,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+ESS,reit,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+EXR,reit,true,false,true,1,all compared pillars stay within 2 points and the headline stays within 2 points
+DOC,reit,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+HST,reit,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+INVH,reit,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+IRM,reit,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+KIM,reit,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+ACN,foreign,true,false,false,1,health pillar differs by 4
+FCX,foreign,false,false,false,4,quality pillar differs by 11; headline differs by 4
+LIN,foreign,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+NEM,foreign,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+MELI,foreign,true,false,false,0,growth pillar differs by -4; quality pillar differs by 4
+PDD,foreign,true,false,false,2,growth pillar differs by 4; health pillar differs by 6
+SHOP,foreign,true,false,false,1,health pillar differs by 6
+TRI,foreign,false,true,false,-6,value pillar would disappear; headline differs by -6
+GOOG,other-profitable,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+GOOGL,other-profitable,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+AMZN,other-profitable,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+TSLA,other-profitable,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+META,other-profitable,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+LLY,other-profitable,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+WMT,other-profitable,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+V,other-profitable,false,true,false,5,value pillar would disappear; headline differs by 5
+XOM,other-profitable,false,true,false,12,headline differs by 12
+JNJ,other-profitable,false,false,false,-3,health pillar differs by -8; headline differs by -3
+MA,other-profitable,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+ABBV,other-profitable,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+COST,other-profitable,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+CVX,other-profitable,true,false,true,0,all compared pillars stay within 2 points and the headline stays within 2 points
+KO,other-profitable,true,false,false,1,health pillar differs by 3
+PG,other-profitable,false,false,false,-3,health pillar differs by -15; headline differs by -3

@@ -1,0 +1,57 @@
+AVGO: quality missing: revenue or net income is missing for the period | health pillar differs by -5
+AMD: health missing: no debt fact on the equity date
+PLTR: health missing: no debt fact on the equity date
+ORCL: health missing: no debt fact on the equity date
+PANW: health missing: no debt fact on the equity date
+AMAT: growth pillar differs by -13 | quality pillar differs by -6
+ANET: health missing: no debt fact on the equity date
+IBM: health missing: no debt fact on the equity date
+APH: health missing: no debt fact on the equity date
+ARM: health missing: no debt fact on the equity date
+MOS: health missing: no debt fact on the equity date
+SKYD: growth pillar differs by 45 | quality pillar differs by -23 | health missing: no debt fact on the equity date
+ARE: growth pillar differs by 20
+WYNN: growth pillar differs by 9 | quality pillar differs by 6
+MGM: health pillar differs by 21
+NCLH: growth pillar differs by 6 | quality pillar differs by 14 | health missing: no debt fact on the equity date
+HSIC: health missing: no debt fact on the equity date
+PODD: health missing: no debt fact on the equity date
+BE: quality missing: revenue or net income is missing for the period | health pillar differs by 5
+CRL: health missing: no debt fact on the equity date
+CRWD: growth missing: no annual revenue fact in the accepted concepts | quality missing: revenue or net income is missing for the period | health missing: no debt fact on the equity date
+DOW: quality missing: revenue or net income is missing for the period | health missing: no debt fact on the equity date
+DD: growth pillar differs by 38 | health missing: no debt fact on the equity date
+ECHO: health missing: no debt fact on the equity date
+F: quality missing: revenue or net income is missing for the period | health missing: no debt fact on the equity date
+HAS: health pillar differs by 32
+IFF: quality missing: revenue or net income is missing for the period
+IP: growth pillar differs by 12
+IVZ: quality missing: revenue or net income is missing for the period | health pillar differs by -5
+BAC: growth pillar differs by 5
+BNY: growth pillar differs by 4
+C: growth pillar differs by 5
+CFG: growth pillar differs by 12
+FITB: growth pillar differs by 6
+HBAN: growth pillar differs by 4
+IBKR: growth pillar differs by 8
+KEY: growth pillar differs by 31
+MTB: growth pillar differs by 11
+PNC: growth pillar differs by 5
+RF: growth pillar differs by 3
+AJG: growth pillar differs by -9
+CCI: growth pillar differs by 24
+HST: growth pillar differs by -7
+IRM: growth pillar differs by -3
+ACN: health missing: no debt fact on the equity date
+FCX: quality missing: revenue or net income is missing for the period
+PDD: growth pillar differs by 42 | health missing: no debt fact on the equity date
+SHOP: health missing: no debt fact on the equity date
+TRI: health missing: no debt fact on the equity date
+WMT: health pillar differs by 3
+V: health missing: no debt fact on the equity date
+XOM: growth missing: no annual revenue fact in the accepted concepts | quality missing: revenue or net income is missing for the period | health missing: no debt fact on the equity date
+JNJ: health missing: no debt fact on the equity date
+MA: quality missing: revenue or net income is missing for the period
+CVX: health missing: no debt fact on the equity date
+KO: health missing: no debt fact on the equity date
+PG: health missing: no debt fact on the equity date
