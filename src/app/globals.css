@@ -101,23 +101,23 @@ body {
 }
 
 .rise {
-  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .bar-fill {
   transform-origin: left center;
-  animation: bar-fill 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: bar-fill 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .gauge-arc {
   transform-box: fill-box;
   transform-origin: center;
   transform: rotate(-90deg);
-  animation: gauge-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: gauge-draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .score-band {
-  animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both;
+  animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
 @media (prefers-reduced-motion: reduce) {

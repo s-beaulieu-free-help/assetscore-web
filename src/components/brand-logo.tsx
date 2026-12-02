@@ -15,7 +15,7 @@ export function BrandLogo({
         src="/logo.png"
         alt=""
         fill
-        quality={100}
+        quality={75}
         priority={priority}
         sizes="(max-width: 640px) 32px, 36px"
         className="object-contain"

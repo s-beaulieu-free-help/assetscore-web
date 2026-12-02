@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { after } from "next/server";
 import { Features } from "@/components/features";
 import { Hero } from "@/components/hero";
 import { HomeCta } from "@/components/home-cta";
@@ -47,19 +49,42 @@ function exampleHolding(stock: StockPageData | null, ticker: string, allocation:
   };
 }
 
-export default async function Home() {
-  await recordDailyCount("homepage_view");
-  const [{ user, profile }, access, example, apple, microsoft, regeneron, coke, exxon, caterpillar] = await Promise.all([
-    loadViewer(),
-    loadAccess(),
-    loadStock("DELL"),
-    loadStock("AAPL"),
-    loadStock("MSFT"),
+function DemoFallback() {
+  return <div className="mx-auto h-80 w-full max-w-6xl animate-pulse px-6" aria-hidden />;
+}
+
+async function HomeEvaluate() {
+  const [example, apple, microsoft] = await Promise.all([loadStock("DELL"), loadStock("AAPL"), loadStock("MSFT")]);
+  return <ProductDemos example={example} left={apple} right={microsoft} part="evaluate" />;
+}
+
+async function HomeCompare() {
+  const [example, apple, microsoft] = await Promise.all([loadStock("DELL"), loadStock("AAPL"), loadStock("MSFT")]);
+  return <ProductDemos example={example} left={apple} right={microsoft} part="compare" />;
+}
+
+async function HomePortfolio() {
+  const [regeneron, coke, exxon, caterpillar] = await Promise.all([
     loadStock("REGN"),
     loadStock("KO"),
     loadStock("XOM"),
     loadStock("CAT"),
   ]);
+  return (
+    <PortfolioPreview
+      holdings={[
+        exampleHolding(regeneron, "REGN", 15),
+        exampleHolding(coke, "KO", 25),
+        exampleHolding(exxon, "XOM", 40),
+        exampleHolding(caterpillar, "CAT", 20),
+      ]}
+    />
+  );
+}
+
+export default async function Home() {
+  after(() => recordDailyCount("homepage_view"));
+  const [{ user, profile }, access] = await Promise.all([loadViewer(), loadAccess()]);
   const name = user ? viewerName(profile) : null;
   const faqSchema = {
     "@context": "https://schema.org",
@@ -86,18 +111,17 @@ export default async function Home() {
           </p>
         ) : null}
         <Hero signedIn={Boolean(user)} />
-        <ProductDemos example={example} left={apple} right={microsoft} part="evaluate" />
+        <Suspense fallback={<DemoFallback />}>
+          <HomeEvaluate />
+        </Suspense>
         <TopRatedLists />
         <ScreenerShowcase />
-        <PortfolioPreview
-          holdings={[
-            exampleHolding(regeneron, "REGN", 15),
-            exampleHolding(coke, "KO", 25),
-            exampleHolding(exxon, "XOM", 40),
-            exampleHolding(caterpillar, "CAT", 20),
-          ]}
-        />
-        <ProductDemos example={example} left={apple} right={microsoft} part="compare" />
+        <Suspense fallback={<DemoFallback />}>
+          <HomePortfolio />
+        </Suspense>
+        <Suspense fallback={<DemoFallback />}>
+          <HomeCompare />
+        </Suspense>
         <Pillars />
         <Trust />
         <Features />

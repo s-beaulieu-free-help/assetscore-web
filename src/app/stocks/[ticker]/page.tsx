@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { after } from "next/server";
 import { notFound } from "next/navigation";
 import { StockView } from "@/components/stock-view";
 import { UpgradeNote } from "@/components/upgrade-note";
@@ -45,7 +46,15 @@ export default async function StockPage({ params, searchParams }: StockPageProps
   const ticker = parseTicker(raw);
   if (!ticker) notFound();
 
-  const [{ user }, access] = await Promise.all([loadViewer(), loadAccess()]);
+  const [{ user }, access, snapshot, scoreHistory] = await Promise.all([
+    loadViewer(),
+    loadAccess(),
+    getFmpSnapshot(ticker).catch((error: unknown) => {
+      if (error instanceof FmpNotFoundError) return null;
+      throw error;
+    }),
+    historyForSymbolResolved(ticker),
+  ]);
   if (access.isFree) {
     const gate = await recordStockEvaluation(ticker);
     if (!gate.allowed) {
@@ -58,26 +67,19 @@ export default async function StockPage({ params, searchParams }: StockPageProps
     }
   }
 
-  let snapshot;
-  try {
-    snapshot = await getFmpSnapshot(ticker);
-  } catch (error) {
-    if (!(error instanceof FmpNotFoundError)) throw error;
-  }
-
   if (!snapshot) notFound();
 
-  await recordDailyCount("stock_page_view");
+  after(() => recordDailyCount("stock_page_view"));
   if (user) {
-    await recordConsentedEvent("first_stock_evaluation");
-    if (access.isFree) await recordConsentedEvent("free_activity");
+    after(() => recordConsentedEvent("first_stock_evaluation"));
+    if (access.isFree) after(() => recordConsentedEvent("free_activity"));
   }
 
   return (
     <StockView
       stock={buildStockPage(snapshot)}
       ranks={ranksForSymbol(snapshot.symbol)}
-      scoreHistory={await historyForSymbolResolved(snapshot.symbol)}
+      scoreHistory={scoreHistory}
       showAds={access.shouldDisplayAds}
       signedIn={Boolean(user)}
       welcome={welcome && Boolean(user)}

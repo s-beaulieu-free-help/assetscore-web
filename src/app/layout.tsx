@@ -7,11 +7,13 @@ import "./globals.css";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const instrument = Instrument_Serif({
@@ -19,6 +21,7 @@ const instrument = Instrument_Serif({
   style: "italic",
   subsets: ["latin"],
   variable: "--font-instrument",
+  display: "swap",
 });
 
 export const metadata: Metadata = {

@@ -4,9 +4,35 @@ import { GUEST_STOCK_COOKIE, guestStockGate, isPrefetchRequest } from "@/lib/gue
 import { supabaseEnv } from "@/lib/supabase/env";
 import { wantsStaySignedIn, withSessionLifetime } from "@/lib/supabase/stay-signed-in";
 
+function hasAuthCookie(request: NextRequest) {
+  return request.cookies.getAll().some((cookie) => cookie.name.startsWith("sb-") && cookie.name.includes("auth-token"));
+}
+
+function applyGuestGate(request: NextRequest) {
+  const response = NextResponse.next({ request });
+  const gate = guestStockGate(request.nextUrl.pathname, request.cookies.get(GUEST_STOCK_COOKIE)?.value, false);
+  if (gate.action === "register") {
+    const register = request.nextUrl.clone();
+    register.pathname = "/register";
+    register.search = `?next=${encodeURIComponent(`/stocks/${gate.ticker}`)}`;
+    return NextResponse.redirect(register);
+  }
+  if (gate.action === "remember") {
+    response.cookies.set(GUEST_STOCK_COOKIE, gate.cookie, {
+      path: "/",
+      maxAge: 60 * 60 * 24 * 30,
+      sameSite: "lax",
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+    });
+  }
+  return response;
+}
+
 export async function middleware(request: NextRequest) {
+  if (isPrefetchRequest((name) => request.headers.get(name))) return NextResponse.next({ request });
   const env = supabaseEnv();
-  if (!env) return NextResponse.next({ request });
+  if (!env || !hasAuthCookie(request)) return applyGuestGate(request);
 
   let response = NextResponse.next({ request });
   const supabase = createServerClient(env.url, env.key, {
@@ -35,7 +61,6 @@ export async function middleware(request: NextRequest) {
     register.search = `?next=${encodeURIComponent(`/stocks/${gate.ticker}`)}`;
     return NextResponse.redirect(register);
   }
-  if (isPrefetchRequest((name) => request.headers.get(name))) return response;
   if (gate.action === "remember") {
     response.cookies.set(GUEST_STOCK_COOKIE, gate.cookie, {
       path: "/",
