@@ -1,0 +1,519 @@
+ticker,class,published,sec,concepts,equity_concept,period_end,unit,currency,filed,accession,negative_equity,cause
+MMM,B,2.7511697150148873,2.6801361122926415,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-03,0000066740-26-000014,no,definition; the SEC carrying amount is not the published ratio
+AOS,B,0.10339074273412271,0.08342303552206674,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-10,0000091142-26-000008,no,definition; the SEC carrying amount is not the published ratio
+ABT,B,0.2890274314214464,0.24801457893727222,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0001628280-26-010185,no,definition; the SEC carrying amount is not the published ratio
+ABBV,D,-21.1217125382263,,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0001551152-26-000008,yes,negative equity; the ratio is not used
+ACN,C,0.424395139064352,,none,StockholdersEquity,2026-08-31,USD,USD,2026-10-16,0001467373-26-000049,no,one side has no usable figure
+ADBE,B,0.5719693710745934,0.5342854684676933,LongTermDebt,StockholdersEquity,2025-11-28,USD,USD,2026-01-15,0000796343-26-000003,no,definition; the SEC carrying amount is not the published ratio
+AMD,B,0.07098525373418625,0.051143668947126145,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-27,USD,USD,2026-02-04,0000002488-26-000018,no,definition; the SEC carrying amount is not the published ratio
+AES,C,1.7595372877184348,,none,StockholdersEquity,2025-12-31,USD,USD,2026-03-02,0000874761-26-000063,no,one side has no usable figure
+AFL,A,0.285147507629705,0.285147507629705,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001628280-26-011402,no,the published figure and the SEC figure agree
+A,B,0.46758903407635155,0.45245512535232163,LongTermDebt,StockholdersEquity,2025-10-31,USD,USD,2025-12-22,0001090872-25-000087,no,definition; the SEC carrying amount is not the published ratio
+APD,B,1.2811047000168059,1.244944260825724,DebtAndCapitalLeaseObligations,StockholdersEquity,2026-09-30,USD,USD,2026-11-19,0000002969-26-000050,no,definition; the SEC carrying amount is not the published ratio
+ABNB,B,0.2769849981705086,0.2438102207586291,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0001559720-26-000004,no,definition; the SEC carrying amount is not the published ratio
+AKAM,C,1.3880436077600002,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0001086222-26-000022,no,one side has no usable figure
+ALB,B,0.3458014038065258,0.33498570546706224,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-11,0000915913-26-000018,no,definition; the SEC carrying amount is not the published ratio
+ARE,B,0.8248894801380989,0.8015836386002132,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-01-26,0001035443-26-000013,no,definition; the SEC carrying amount is not the published ratio
+ALGN,C,0.028264224539143675,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-27,0001097149-26-000014,no,one side has no usable figure
+ALLE,B,1.1021474172954149,0.9576804023989166,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-17,0001579241-26-000007,no,definition; the SEC carrying amount is not the published ratio
+LNT,A,1.6520316334878646,1.640032724297791,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0000352541-26-000007,no,the published figure and the SEC figure agree
+ALL,A,0.24469127736033977,0.24469127736033977,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0000899051-26-000031,no,the published figure and the SEC figure agree
+GOOGL,B,0.14277870757227312,0.11689643962289141,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-05,0001652044-26-000018,no,definition; the SEC carrying amount is not the published ratio
+GOOG,B,0.14277870757227312,0.11689643962289141,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-05,0001652044-26-000018,no,definition; the SEC carrying amount is not the published ratio
+MO,D,-7.341233580810965,,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0000764180-26-000017,yes,negative equity; the ratio is not used
+AMZN,B,0.37217228418863196,0.16638731100920778,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-06,0001018724-26-000004,no,definition; the SEC carrying amount is not the published ratio
+AMCR,B,1.2790500424088211,1.1770144189991518,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2026-06-30,USD,USD,2026-08-14,0001748790-26-000022,no,definition; the SEC carrying amount is not the published ratio
+AEE,B,1.4797403178867248,1.4317588239683605,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0001002910-26-000009,no,definition; the SEC carrying amount is not the published ratio
+AEP,B,1.6134947652386151,1.5197507868199627,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0000004904-26-000013,no,definition; the SEC carrying amount is not the published ratio
+AXP,B,1.7254884387883134,1.6845014040748043,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-06,0000004962-26-000080,no,definition; the SEC carrying amount is not the published ratio
+AIG,A,0.22341330610855878,0.22341330610855878,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0000005272-26-000023,no,the published figure and the SEC figure agree
+AMT,B,12.310444900752909,10.190362765229295,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0001053507-26-000035,no,definition; the SEC carrying amount is not the published ratio
+AWK,B,1.468856694657193,1.1792931623142937,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0001410636-26-000034,no,definition; the SEC carrying amount is not the published ratio
+AMP,C,0.8950984883188273,,none,StockholdersEquity,2025-12-31,USD,USD,2026-03-12,0000820027-26-000016,no,one side has no usable figure
+AME,B,0.22057476742875431,0.21482312279125762,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-17,0001037868-26-000016,no,definition; the SEC carrying amount is not the published ratio
+AMGN,A,6.306768306768307,6.306768306768307,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0000318154-26-000010,no,the published figure and the SEC figure agree
+APH,A,1.1557358105136024,1.1557358105136024,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-11,0001104659-26-013549,no,the published figure and the SEC figure agree
+ADI,B,0.3370019920274665,0.32696388053450287,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-10-31,USD,USD,2026-11-24,0000006281-26-000089,no,definition; the SEC carrying amount is not the published ratio
+AON,B,1.7676432848588537,1.6305603079555175,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0001628280-26-008116,no,definition; the SEC carrying amount is not the published ratio
+APA,B,0.7533234859675036,0.7374035778762514,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-26,0001841666-26-000015,no,definition; the SEC carrying amount is not the published ratio
+APO,A,0.5725547320166231,0.5725547320166231,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001858681-26-000013,no,the published figure and the SEC figure agree
+AAPL,B,0.7146833432952995,0.6968677794331493,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-09-26,USD,USD,2026-11-03,0000320193-26-000026,no,definition; the SEC carrying amount is not the published ratio
+AMAT,B,0.2502106795372711,0.3161890766593191,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-10-26,USD,USD,2025-12-12,0001628280-25-056742,no,definition; the SEC carrying amount is not the published ratio
+APP,A,1.6605561231683945,1.645680762984085,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001751008-26-000010,no,the published figure and the SEC figure agree
+APTV,B,0.8791137178233952,0.820136852394917,LongTermDebtNoncurrent+ShortTermBorrowings,StockholdersEquity,2025-12-31,USD,USD,2026-02-06,0001521332-26-000009,no,definition; the SEC carrying amount is not the published ratio
+ACGL,C,0.11274064281583078,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-26,0000947484-26-000017,no,one side has no usable figure
+ADM,B,0.4292438305547002,0.334740545294635,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-17,0000007084-26-000011,no,definition; the SEC carrying amount is not the published ratio
+ARES,C,3.4878975680528637,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001628280-26-011413,no,one side has no usable figure
+ANET,C,0,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-17,0001596532-26-000013,no,one side has no usable figure
+AJG,B,0.6003173105784486,0.5464602718579821,LongTermDebtNoncurrent+ShortTermBorrowings,StockholdersEquity,2025-12-31,USD,USD,2026-02-17,0001628280-26-008662,no,definition; the SEC carrying amount is not the published ratio
+AIZ,C,0.3758600722120035,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001267238-26-000010,no,one side has no usable figure
+T,B,1.5740638542335772,1.0650402004885724,LongTermDebt,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-09,0000732717-26-000120,no,definition; the SEC carrying amount is not the published ratio
+ATO,B,0.7052368295471659,0.6691249602434926,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2026-09-30,USD,USD,2026-11-16,0000731802-26-000150,no,definition; the SEC carrying amount is not the published ratio
+ADSK,B,0.8978653530377668,0.8210180623973727,LongTermDebt,StockholdersEquity,2026-01-31,USD,USD,2026-03-03,0000769397-26-000015,no,definition; the SEC carrying amount is not the published ratio
+ADP,B,0.873922270858204,0.8232358402971216,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2026-06-30,USD,USD,2026-08-05,0000008670-26-000030,no,definition; the SEC carrying amount is not the published ratio
+AZO,D,-5.093983544258273,,none,StockholdersEquity,2026-08-29,USD,USD,2026-10-26,0001104659-26-118791,yes,negative equity; the ratio is not used
+AVY,B,1.6649123589491994,1.4267873868248517,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0000008818-26-000015,no,definition; the SEC carrying amount is not the published ratio
+AXON,B,0.5889193371610574,0.55840671449163,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001628280-26-011360,no,definition; the SEC carrying amount is not the published ratio
+BKR,C,0.37931400658383774,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-05,0001701605-26-000007,no,one side has no usable figure
+BALL,A,1.2934882862940418,1.289983397897067,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001104659-26-017410,no,the published figure and the SEC figure agree
+BAC,B,1.2066362620076967,1.0480571686733082,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0000070858-26-000157,no,definition; the SEC carrying amount is not the published ratio
+BAX,B,1.6320770109316365,1.5398923152227117,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0001628280-26-007733,no,definition; the SEC carrying amount is not the published ratio
+BDX,B,0.683980228506604,0.6622234826999432,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2026-09-30,USD,USD,2026-11-24,0000010795-26-000039,no,definition; the SEC carrying amount is not the published ratio
+BRK-B,C,0.18869168505434064,,none,StockholdersEquity,2025-12-31,USD,USD,2026-03-02,0001193125-26-083899,no,one side has no usable figure
+BBY,B,1.3943994601889338,0.3967611336032389,DebtAndCapitalLeaseObligations,StockholdersEquity,2026-01-31,USD,USD,2026-03-18,0000764478-26-000009,no,definition; the SEC carrying amount is not the published ratio
+TECH,C,0.1371236696722023,,none,StockholdersEquity,2026-06-30,USD,USD,2026-08-24,0001104659-26-100322,no,one side has no usable figure
+BIIB,B,0.38057052714604966,0.3443538845799921,LongTermDebt,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-06,0000875045-26-000013,no,definition; the SEC carrying amount is not the published ratio
+BLK,B,0.26832235900372176,0.22845691382765532,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001193125-26-071966,no,definition; the SEC carrying amount is not the published ratio
+BX,B,1.5355288299867775,1.4513356719488235,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-27,0001193125-26-082531,no,definition; the SEC carrying amount is not the published ratio
+XYZ,C,0.40381299495529643,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-26,0001628280-26-012254,no,one side has no usable figure
+BE,B,3.8925219966148044,3.4058539682374476,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-09,0001628280-26-006516,no,definition; the SEC carrying amount is not the published ratio
+BNY,B,0.764470922754045,0.7192697402568096,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001390777-26-000033,no,definition; the SEC carrying amount is not the published ratio
+BA,A,9.98038137147048,9.873120645397874,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-01-30,0001628280-26-004357,no,the published figure and the SEC figure agree
+BKNG,D,-3.458766583004661,,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0001075531-26-000009,yes,negative equity; the ratio is not used
+BSX,C,0.5124417117154294,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-17,0000885725-26-000010,no,one side has no usable figure
+BMY,B,2.5517782709900936,2.4419964272181023,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-11,0000014272-26-000004,no,definition; the SEC carrying amount is not the published ratio
+AVGO,C,0.8012596565467697,,none,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-11-02,USD,USD,2025-12-18,0001730168-25-000121,no,one side has no usable figure
+BR,B,1.2383299302964164,1.145784192923781,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-06-30,USD,USD,2026-08-04,0001628280-26-052243,no,definition; the SEC carrying amount is not the published ratio
+BRO,B,0.6310671873754682,0.6055038574723615,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-12,0001193125-26-046984,no,definition; the SEC carrying amount is not the published ratio
+BF-B,B,0.5350746268656716,0.6054726368159205,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-04-30,USD,USD,2026-06-12,0000014693-26-000024,no,definition; the SEC carrying amount is not the published ratio
+BG,B,0.996919014084507,0.883488430583501,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001628280-26-009842,no,definition; the SEC carrying amount is not the published ratio
+BXP,C,3.3724682788084372,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-27,0001037540-26-000006,no,one side has no usable figure
+CHRW,B,0.8827007548030582,0.5902743048914554,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0001043277-26-000009,no,definition; the SEC carrying amount is not the published ratio
+CDNS,C,0.45306320708065734,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0000813672-26-000016,no,one side has no usable figure
+CPT,A,0.8941591826564582,0.8941614749079833,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0001628280-26-007697,no,the published figure and the SEC figure agree
+COF,A,0.44888043937473593,0.44888043937473593,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0000927628-26-000024,no,the published figure and the SEC figure agree
+CAH,D,-3.4505723204994796,,DebtAndCapitalLeaseObligations,StockholdersEquity,2026-06-30,USD,USD,2026-08-11,0000721371-26-000038,yes,negative equity; the ratio is not used
+CCL,B,2.278817974601107,2.1686746987951806,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-11-30,USD,USD,2026-01-27,0000815097-26-000007,no,definition; the SEC carrying amount is not the published ratio
+CARR,B,0.9177774558099102,0.8375566251415628,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-05,0001783180-26-000008,no,definition; the SEC carrying amount is not the published ratio
+CVNA,B,1.6044754431851207,1.4649811101424004,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0001690820-26-000009,no,definition; the SEC carrying amount is not the published ratio
+CASY,B,0.7351420989194829,0.6153256342366449,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-04-30,USD,USD,2026-06-22,0000726958-26-000046,no,definition; the SEC carrying amount is not the published ratio
+CAT,B,2.03255464865372,1.6985645933014355,LongTermDebtNoncurrent+ShortTermBorrowings,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-13,0000018230-26-000008,no,definition; the SEC carrying amount is not the published ratio
+CBOE,B,0.3278710857676663,0.28081272016036435,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0001628280-26-010013,no,definition; the SEC carrying amount is not the published ratio
+CBRE,B,1.125366073439964,0.5768191034016671,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0001138118-26-000005,no,definition; the SEC carrying amount is not the published ratio
+CDW,B,2.4292621158052263,2.16023943824105,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0001402057-26-000011,no,definition; the SEC carrying amount is not the published ratio
+COR,B,3.86034680933803,3.2309104591125637,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2026-09-30,USD,USD,2026-11-24,0001140859-26-000044,no,definition; the SEC carrying amount is not the published ratio
+CNC,B,0.9102390617952187,0.8720994336691225,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-17,0001071739-26-000049,no,definition; the SEC carrying amount is not the published ratio
+CNP,A,2.0604321707163993,2.0604321707163993,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001130310-26-000008,no,the published figure and the SEC figure agree
+CF,B,0.815832988838363,0.6645307978503514,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001324404-26-000007,no,definition; the SEC carrying amount is not the published ratio
+CRL,C,0.9686797508713499,,none,StockholdersEquity,2025-12-27,USD,USD,2026-02-18,0001100682-26-000022,no,one side has no usable figure
+SCHW,B,0.6262215477996965,0.44914516944865956,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0000316709-26-000009,no,definition; the SEC carrying amount is not the published ratio
+CHTR,B,6.049644948299489,5.902329637473527,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-01-30,0001091667-26-000017,no,definition; the SEC carrying amount is not the published ratio
+CVX,B,0.21860016090104586,0.21336015017430945,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0000093410-26-000078,no,definition; the SEC carrying amount is not the published ratio
+CMG,B,1.79318923467652,0,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-04,0001058090-26-000009,no,definition; the SEC carrying amount is not the published ratio
+CB,B,0.23928576270726845,0.2132407771465759,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-27,0000896159-26-000005,no,definition; the SEC carrying amount is not the published ratio
+CHD,A,0.5509719654190195,0.5509719654190195,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0001193125-26-048139,no,the published figure and the SEC figure agree
+CIEN,B,0.5797078616198962,0.5626809285672674,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-11-01,USD,USD,2025-12-12,0001628280-25-056698,no,definition; the SEC carrying amount is not the published ratio
+CI,C,0.7542732481480594,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-26,0001739940-26-000006,no,one side has no usable figure
+CINF,B,0.05568474640186035,0.04965118471497706,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-23,0000020286-26-000008,no,definition; the SEC carrying amount is not the published ratio
+CTAS,B,0.5264623521878983,0.47239812859699054,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-05-31,USD,USD,2026-07-29,0000723254-26-000028,no,definition; the SEC carrying amount is not the published ratio
+CSCO,A,0.5873123197772696,0.5873123197772696,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2026-07-25,USD,USD,2026-09-02,0000858877-26-000132,no,the published figure and the SEC figure agree
+C,B,3.3718009713082515,1.4877079103683153,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0000831001-26-000011,no,definition; the SEC carrying amount is not the published ratio
+CFG,A,0.4286962799711213,0.42649238135045786,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0000759944-26-000028,no,the published figure and the SEC figure agree
+CLX,B,61.333333333333336,7.738317757009346,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-06-30,USD,USD,2025-08-08,0000021076-25-000039,no,definition; the SEC carrying amount is not the published ratio
+CME,C,0.11912685096873456,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-26,0001156375-26-000009,no,one side has no usable figure
+CMS,A,2.0667104111986,2.0512904636920384,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-10,0000811156-26-000004,no,the published figure and the SEC figure agree
+KO,B,1.4676862818241163,1.3659423668749417,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0001628280-26-010047,no,definition; the SEC carrying amount is not the published ratio
+CTSH,B,0.1048951048951049,0.03836163836163836,LongTermDebtNoncurrent+ShortTermBorrowings,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0001058290-26-000008,no,definition; the SEC carrying amount is not the published ratio
+COHR,B,0.3245197984682893,0.29552212386945653,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-06-30,USD,USD,2026-08-14,0000820318-26-000020,no,definition; the SEC carrying amount is not the published ratio
+COIN,B,0.5294009527982653,0.48716222163125433,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0001679788-26-000015,no,definition; the SEC carrying amount is not the published ratio
+CL,B,158.40740740740742,147.88888888888889,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-23,0000021665-26-000006,no,definition; the SEC carrying amount is not the published ratio
+CMCSA,B,1.1397155948154876,1.0206082371030825,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-02-03,0001628280-26-004994,no,definition; the SEC carrying amount is not the published ratio
+FIX,B,0.1973877540352846,0.059305595371398095,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001104659-26-017530,no,definition; the SEC carrying amount is not the published ratio
+COP,A,0.36354614108269884,0.36354614108269884,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-17,0001163165-26-000009,no,the published figure and the SEC figure agree
+ED,B,1.1886316659776768,1.066597767672592,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001047862-26-000031,no,definition; the SEC carrying amount is not the published ratio
+STZ,B,1.386048698406414,1.2739409086409976,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-02-28,USD,USD,2026-04-22,0000016918-26-000011,no,definition; the SEC carrying amount is not the published ratio
+CEG,B,0.6194117241854378,0.5057518771095957,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0001868275-26-000032,no,definition; the SEC carrying amount is not the published ratio
+COO,B,0.33786063673548655,0.3038633798201216,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-10-31,USD,USD,2025-12-05,0001628280-25-055615,no,definition; the SEC carrying amount is not the published ratio
+CPRT,C,0.009713546719107163,,none,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2026-07-31,USD,USD,2026-09-29,0001193125-26-405731,no,one side has no usable figure
+GLW,B,0.8658422969424917,0.7135597526890828,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0000024741-26-000124,no,definition; the SEC carrying amount is not the published ratio
+CPAY,A,2.6046771977597567,2.5751898109717537,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-27,0001175454-26-000018,no,the published figure and the SEC figure agree
+CSGP,B,0.13726901847852171,0.016798656107511398,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-26,0001057352-26-000020,no,definition; the SEC carrying amount is not the published ratio
+COST,B,0.2843616456721504,0.17210848252939698,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-08-30,USD,USD,2026-10-07,0000909832-26-000093,no,definition; the SEC carrying amount is not the published ratio
+CRH,B,0.42303244143879254,0.7354190968171971,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0001628280-26-009043,no,definition; the SEC carrying amount is not the published ratio
+CRWD,C,0.18518626408243177,,none,StockholdersEquity,2026-01-31,USD,USD,2026-03-05,0001535527-26-000010,no,one side has no usable figure
+CCI,D,-18.083180428134558,,LongTermDebt,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-23,0001051470-26-000016,yes,negative equity; the ratio is not used
+CSX,B,1.470516717325228,1.4341185410334347,DebtAndCapitalLeaseObligations,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-12,0000277948-26-000006,no,definition; the SEC carrying amount is not the published ratio
+CMI,B,0.6570572515993198,0.5576160012956515,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-02-10,0000026172-26-000009,no,definition; the SEC carrying amount is not the published ratio
+CVS,B,1.0629670008243146,0.8584837929108943,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-02-10,0000064803-26-000010,no,definition; the SEC carrying amount is not the published ratio
+DHR,A,0.3505919975634827,0.3505919975634827,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0000313616-26-000062,no,the published figure and the SEC figure agree
+DRI,B,2.8651868629671573,0.7418799546998868,LongTermDebt,StockholdersEquity,2026-05-31,USD,USD,2026-07-24,0000940944-26-000025,no,definition; the SEC carrying amount is not the published ratio
+DDOG,C,0.4113363517447858,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0001628280-26-008819,no,one side has no usable figure
+DVA,D,-23.115351097274,,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-11,0000927066-26-000012,yes,negative equity; the ratio is not used
+DECK,C,0.15009933438361875,,none,StockholdersEquity,2026-03-31,USD,USD,2026-05-22,0001628280-26-037664,no,one side has no usable figure
+DE,C,2.167126876239026,,none,StockholdersEquity,2025-11-02,USD,USD,2025-12-18,0001104659-25-122321,no,one side has no usable figure
+DELL,D,-12.75425101214575,,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2026-01-30,USD,USD,2026-03-16,0001571996-26-000008,yes,negative equity; the ratio is not used
+DAL,B,1.0159013154724619,0.6381815566105596,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-11,0000027904-26-000013,no,definition; the SEC carrying amount is not the published ratio
+DVN,B,0.5656233900051519,0.5402498712004121,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0001193125-26-056485,no,definition; the SEC carrying amount is not the published ratio
+DXCM,C,0.506081573197378,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0001093557-26-000027,no,one side has no usable figure
+FANG,B,0.4024396840852537,0.3918911608785027,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001539838-26-000010,no,definition; the SEC carrying amount is not the published ratio
+DLR,C,1.0548104104993605,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0001104659-26-015365,no,one side has no usable figure
+DG,C,1.8466548605362665,,none,StockholdersEquity,2026-01-30,USD,USD,2026-03-20,0001104659-26-032325,no,one side has no usable figure
+DLTR,B,1.879038056938933,0.6476071266877946,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2026-01-31,USD,USD,2026-03-16,0000935703-26-000025,no,definition; the SEC carrying amount is not the published ratio
+D,B,1.682804387442836,1.5930956228724684,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-23,0001193125-26-063120,no,definition; the SEC carrying amount is not the published ratio
+DPZ,D,-1.294052869646888,,LongTermDebt,StockholdersEquity,2025-12-28,USD,USD,2026-02-23,0001193125-26-062321,yes,negative equity; the ratio is not used
+DASH,C,0.3279178710256155,,none,StockholdersEquity,2025-12-31,USD,USD,2026-05-06,0001792789-26-000035,no,one side has no usable figure
+DOV,B,0.5103054526774812,0.44940978009254573,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0000029905-26-000009,no,definition; the SEC carrying amount is not the published ratio
+DOW,C,1.224262868565717,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-03,0001751788-26-000018,no,one side has no usable figure
+DHI,C,0.2649126982409831,,none,StockholdersEquity,2026-09-30,USD,USD,2026-11-18,0000882184-26-000157,no,one side has no usable figure
+DTE,B,2.155978216695115,2.056896691863773,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-17,0000936340-26-000054,no,definition; the SEC carrying amount is not the published ratio
+DUK,B,1.7528066046834614,1.6822653447012075,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-26,0001326160-26-000014,no,definition; the SEC carrying amount is not the published ratio
+DD,C,0.2294705079387887,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-17,0001666700-26-000013,no,one side has no usable figure
+ETN,B,0.5749806949806949,0.5093436293436293,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-26,0001551182-26-000007,no,definition; the SEC carrying amount is not the published ratio
+EBAY,B,1.5982665222101842,1.4617551462621885,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001065088-26-000027,no,definition; the SEC carrying amount is not the published ratio
+ECHO,B,5.377675264976975,4.5058696267498055,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-03-02,0001104659-26-021817,no,definition; the SEC carrying amount is not the published ratio
+ECL,B,0.9650489212756376,0.8315900438039874,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-02-23,0001104659-26-018357,no,definition; the SEC carrying amount is not the published ratio
+EIX,B,2.4227771773138405,2.1615564025257408,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0000827052-26-000012,no,definition; the SEC carrying amount is not the published ratio
+EW,C,0.06823634112366507,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001099800-26-000009,no,one side has no usable figure
+ELV,B,0.7573720432067819,0.7268583929629461,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-06,0001156039-26-000013,no,definition; the SEC carrying amount is not the published ratio
+EME,C,0.12744042914099943,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-26,0000105634-26-000025,no,one side has no usable figure
+EMR,A,0.587029893924783,0.587029893924783,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2026-09-30,USD,USD,2026-11-09,0000032604-26-000054,no,the published figure and the SEC figure agree
+ETR,A,1.8045769440908395,1.7891050657693672,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0000065984-26-000174,no,the published figure and the SEC figure agree
+EOG,B,0.2818355512352093,0.2660141454094459,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0000821189-26-000054,no,definition; the SEC carrying amount is not the published ratio
+EQT,A,0.32839784753524837,0.32839784753524837,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0000033213-26-000018,no,the published figure and the SEC figure agree
+EFX,A,1.1062050691744674,1.1062050691744674,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0000033185-26-000010,no,the published figure and the SEC figure agree
+EQIX,C,1.6053970048036168,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-11,0001101239-26-000032,no,one side has no usable figure
+ERIE,C,0,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-23,0001628280-26-010666,no,one side has no usable figure
+ESS,C,1.24576422589929,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0000920522-26-000003,no,one side has no usable figure
+EL,C,2.4293221229637414,,none,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2026-06-30,USD,USD,2026-08-19,0001001250-26-000041,no,one side has no usable figure
+EG,C,0.23214747736093144,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-26,0001095073-26-000006,no,one side has no usable figure
+EVRG,B,1.4873059199906078,1.311594415583145,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001711269-26-000017,no,definition; the SEC carrying amount is not the published ratio
+P,C,0.14951081437785163,,none,StockholdersEquity,2026-02-01,USD,USD,2026-03-25,0001474432-26-000027,no,one side has no usable figure
+ES,B,1.8695370349733607,1.745070573925694,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-17,0001628280-26-008461,no,definition; the SEC carrying amount is not the published ratio
+EXC,B,1.7554344051670254,1.7163691923050213,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0001109357-26-000018,no,definition; the SEC carrying amount is not the published ratio
+EXE,A,0.27236516309613523,0.26961998062224135,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0000895126-26-000011,no,the published figure and the SEC figure agree
+EXPE,B,5.19392523364486,4.798286604361371,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0001324424-26-000008,no,definition; the SEC carrying amount is not the published ratio
+EXPD,C,0.24222321558578946,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001193125-26-071569,no,one side has no usable figure
+EXR,C,1.1145360669256972,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0001289490-26-000011,no,one side has no usable figure
+XOM,C,0.16784637567177874,,none,,,,,,,no,one side has no usable figure
+FFIV,C,0.0530431176473085,,none,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2026-09-30,USD,USD,2026-11-17,0001048695-26-000077,no,one side has no usable figure
+FDS,B,0.7704881345704457,0.6843724804757162,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-08-31,USD,USD,2026-10-20,0001628280-26-066391,no,definition; the SEC carrying amount is not the published ratio
+FICO,D,-1.3626729863154887,,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-09-30,USD,USD,2026-11-06,0000814547-26-000042,yes,negative equity; the ratio is not used
+FAST,B,0.11205497514960949,0.031696926665990464,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-05,0000815556-26-000009,no,definition; the SEC carrying amount is not the published ratio
+FRT,A,1.5477757315087028,1.5278587239140453,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0000034903-26-000017,no,the published figure and the SEC figure agree
+FDX,B,1.3569374664265175,0.7595664675956647,LongTermDebtNoncurrent+ShortTermBorrowings,StockholdersEquity,2026-05-31,USD,USD,2026-07-20,0001048911-26-000105,no,definition; the SEC carrying amount is not the published ratio
+FDXF,D,-12.806841046277667,,LongTermDebt,StockholdersEquity,2026-05-31,USD,USD,2026-08-05,0001628280-26-053359,yes,negative equity; the ratio is not used
+FERG,B,1.033704241251411,0.7119341563786008,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-07-31,USD,USD,2025-09-26,0002011641-25-000027,no,definition; the SEC carrying amount is not the published ratio
+FIS,B,0.9591337506295416,0.74487373192316,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0001136893-26-000013,no,definition; the SEC carrying amount is not the published ratio
+FITB,B,0.6681550359049899,0.6255293684404345,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0000035527-26-000124,no,definition; the SEC carrying amount is not the published ratio
+FSLR,A,0.0522722128229702,0.0522722128229702,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0001274494-26-000021,no,the published figure and the SEC figure agree
+FE,C,2.1638689048760993,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0001031296-26-000046,no,one side has no usable figure
+FISV,A,1.1291485732009925,1.1242633374689825,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0000798354-26-000009,no,the published figure and the SEC figure agree
+FLEX,B,0.8390357698289269,0.729199066874028,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-03-31,USD,USD,2026-05-20,0000866374-26-000012,no,definition; the SEC carrying amount is not the published ratio
+F,C,4.661020249221184,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-11,0000037996-26-000015,no,one side has no usable figure
+FTNT,A,0.8050909090909091,0.8050909090909091,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001262039-26-000007,no,the published figure and the SEC figure agree
+FTV,A,0.4967923885083832,0.4967923885083832,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001659166-26-000007,no,the published figure and the SEC figure agree
+FOXA,B,0.6508427932576539,0.5681114551083591,LongTermDebt,StockholdersEquity,2026-06-30,USD,USD,2026-08-06,0001628280-26-053960,no,definition; the SEC carrying amount is not the published ratio
+FOX,B,0.6508427932576539,0.5681114551083591,LongTermDebt,StockholdersEquity,2026-06-30,USD,USD,2026-08-06,0001628280-26-053960,no,definition; the SEC carrying amount is not the published ratio
+BEN,B,1.539174304212562,0.2217943328008072,LongTermDebt,StockholdersEquity,2026-09-30,USD,USD,2026-11-09,0000038777-26-000289,no,definition; the SEC carrying amount is not the published ratio
+FCX,B,0.5551616487644849,0.49626964389650247,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0000831259-26-000012,no,definition; the SEC carrying amount is not the published ratio
+GRMN,C,0.021843031713120128,,none,StockholdersEquity,2025-12-27,USD,USD,2026-02-18,0001193125-26-056028,no,one side has no usable figure
+IT,B,11.309970366480362,9.320410868124586,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0000749251-26-000112,no,definition; the SEC carrying amount is not the published ratio
+GE,A,1.0972854312791134,1.0959468865449484,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-01-29,0000040545-26-000008,no,the published figure and the SEC figure agree
+GEHC,A,0.9637730031794971,0.9631949128047018,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-04,0001932393-26-000007,no,the published figure and the SEC figure agree
+GEV,C,0,,none,StockholdersEquity,2025-12-31,USD,USD,2026-01-29,0001996810-26-000015,no,one side has no usable figure
+GEN,A,3.163538873994638,3.1390271926464957,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-04-03,USD,USD,2026-05-21,0000849399-26-000017,no,the published figure and the SEC figure agree
+GNRC,B,0.5064028487833637,0.4583151941444039,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0001437749-26-004568,no,definition; the SEC carrying amount is not the published ratio
+GD,B,0.38205448442744516,0.3127390523768636,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-01-30,0000040533-26-000006,no,definition; the SEC carrying amount is not the published ratio
+GIS,A,1.8373052494435698,1.828022365778188,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-05-31,USD,USD,2026-07-01,0001628280-26-046466,no,the published figure and the SEC figure agree
+GM,A,2.1315302933621294,2.1527511903008882,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-01-27,0001467858-26-000013,no,the published figure and the SEC figure agree
+GPC,B,1.8708396648331411,0.8709515800506942,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0000040987-26-000003,no,definition; the SEC carrying amount is not the published ratio
+GILD,A,1.0984054268346402,1.0983570453244065,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0000882095-26-000006,no,the published figure and the SEC figure agree
+GPN,A,0.9552885046188814,0.9415623392907098,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0001123360-26-000008,no,the published figure and the SEC figure agree
+GL,A,0.43943665319347186,0.43943665319347186,LongTermDebtNoncurrent+ShortTermBorrowings,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0000320335-26-000090,no,the published figure and the SEC figure agree
+GDDY,B,17.95722919572292,17.574616457461644,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001609711-26-000010,no,definition; the SEC carrying amount is not the published ratio
+GS,C,4.877364529654643,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0000886982-26-000091,no,one side has no usable figure
+HAL,B,0.7774591339260108,0.6842558072841984,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-06,0000045012-26-000015,no,definition; the SEC carrying amount is not the published ratio
+HIG,A,0.2303071816217925,0.2303071816217925,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0000874766-26-000012,no,the published figure and the SEC figure agree
+HAS,B,6.315877437325906,5.773474801061008,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-28,USD,USD,2026-02-25,0000046080-26-000011,no,definition; the SEC carrying amount is not the published ratio
+HCA,D,-8.32885349261656,,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-10,0001193125-26-044769,yes,negative equity; the ratio is not used
+DOC,B,1.3920377531268275,1.3130360766145064,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-03,0001628280-26-005044,no,definition; the SEC carrying amount is not the published ratio
+HSIC,B,1.1362095531587058,0.7220338983050848,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-27,USD,USD,2026-02-24,0001000228-26-000013,no,definition; the SEC carrying amount is not the published ratio
+HSY,B,1.165270286299671,1.118136841537715,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-02-17,0001628280-26-008586,no,definition; the SEC carrying amount is not the published ratio
+HPE,B,0.6766221512556249,0.8809138042773818,LongTermDebt,StockholdersEquity,2025-10-31,USD,USD,2025-12-18,0001645590-25-000130,no,definition; the SEC carrying amount is not the published ratio
+HLT,D,-2.430029695619896,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-11,0001585689-26-000007,yes,negative equity; the ratio is not used
+HD,B,5.100288769218762,3.8552251619448996,LongTermDebt,StockholdersEquity,2026-02-01,USD,USD,2026-03-18,0001628280-26-019436,no,definition; the SEC carrying amount is not the published ratio
+HONA,C,0.03226574592213359,,none,,,,,,,no,one side has no usable figure
+HON,B,2.239637305699482,2.0890391254315306,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-17,0000773840-26-000013,no,definition; the SEC carrying amount is not the published ratio
+HRL,A,0.3616456345521442,0.3616456345521442,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-10-26,USD,USD,2025-12-05,0000048465-25-000059,no,the published figure and the SEC figure agree
+HST,B,0.8600182982616651,0.19426654467825558,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001070750-26-000054,no,definition; the SEC carrying amount is not the published ratio
+HWM,A,0.5697739585279282,0.5697739585279282,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0000004281-26-000012,no,the published figure and the SEC figure agree
+HPQ,D,17.599620493358636,,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-10-31,USD,USD,2025-12-10,0000047217-25-000071,yes,negative equity; the ratio is not used
+HUBB,B,0.6779022323864965,0.604329634346007,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0001628280-26-007500,no,definition; the SEC carrying amount is not the published ratio
+HUM,B,0.7326839213909497,0.7005153763379962,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0000049071-26-000009,no,definition; the SEC carrying amount is not the published ratio
+HBAN,B,0.7592638238435626,0.7074603565853258,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0000049196-26-000015,no,definition; the SEC carrying amount is not the published ratio
+HII,B,0.6201458702937118,0.5322294500295683,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-05,0001501585-26-000006,no,definition; the SEC carrying amount is not the published ratio
+IBM,B,2.0569100710610146,1.8763783386424895,LongTermDebtNoncurrent+ShortTermBorrowings,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0000051143-26-000010,no,definition; the SEC carrying amount is not the published ratio
+IEX,B,0.4589944134078212,0.45209186840471755,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0000832101-26-000003,no,definition; the SEC carrying amount is not the published ratio
+IDXX,B,0.6710006272646465,0.2802054089273401,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0000874716-26-000038,no,definition; the SEC carrying amount is not the published ratio
+ITW,A,2.7810852713178296,2.7802231866088034,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-13,0000049826-26-000008,no,the published figure and the SEC figure agree
+ILMN,C,0.9375688578773411,,none,StockholdersEquity,2025-12-28,USD,USD,2026-02-12,0001110803-26-000024,no,one side has no usable figure
+INCY,C,0.007820449356533303,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-10,0000879169-26-000010,no,one side has no usable figure
+IR,A,0.48063390751055524,0.47421158001149677,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-17,0001628280-26-008617,no,the published figure and the SEC figure agree
+PODD,B,0.6935058078141499,0.6264519535374868,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0001145197-26-000028,no,definition; the SEC carrying amount is not the published ratio
+INTC,A,0.4076355649670549,0.4076355649670549,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-27,USD,USD,2026-01-23,0000050863-26-000011,no,the published figure and the SEC figure agree
+IBKR,C,0.0035427932127540555,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-27,0001381197-26-000062,no,one side has no usable figure
+ICE,B,0.7013314888466194,0.6793705689088708,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-05,0001571949-26-000004,no,definition; the SEC carrying amount is not the published ratio
+IFF,B,0.4699025010597711,0.42348452734209413,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-27,0000051253-26-000006,no,definition; the SEC carrying amount is not the published ratio
+IP,B,0.7286032238483847,0.6630471437242867,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-27,0000051434-26-000055,no,definition; the SEC carrying amount is not the published ratio
+INTU,B,0.4433972198820556,0.403801600673968,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-07-31,USD,USD,2026-09-09,0000896878-26-000037,no,definition; the SEC carrying amount is not the published ratio
+ISRG,C,0,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-03,0001035267-26-000010,no,one side has no usable figure
+IVZ,B,0.7999754721609026,0.14921919712206688,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0000914208-26-000079,no,definition; the SEC carrying amount is not the published ratio
+INVH,A,0.8793183557163742,0.8793183557163742,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001687229-26-000016,no,the published figure and the SEC figure agree
+IQV,B,2.4871597724127326,2.4179609411041056,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-17,0001628280-26-008322,no,definition; the SEC carrying amount is not the published ratio
+IRM,D,-19.42038741823453,,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0001020569-26-000013,yes,negative equity; the ratio is not used
+JBHT,A,0.4114339489801786,0.4114339489801786,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0001437749-26-005294,no,the published figure and the SEC figure agree
+JBL,B,2.4922504649721016,2.0948543087414757,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-08-31,USD,USD,2026-10-23,0001628280-26-067038,no,definition; the SEC carrying amount is not the published ratio
+JKHY,A,0.01949366187951065,0.01949366187951065,LongTermDebt,StockholdersEquity,2026-06-30,USD,USD,2026-08-28,0000779152-26-000067,no,the published figure and the SEC figure agree
+J,C,1.213589037459373,,none,StockholdersEquity,2026-10-02,USD,USD,2026-11-23,0001628280-26-075495,no,one side has no usable figure
+JNJ,A,0.5878176199352497,0.5878789365250662,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-28,USD,USD,2026-02-11,0000200406-26-000016,no,the published figure and the SEC figure agree
+JCI,B,0.782749246932628,0.6341194621996914,LongTermDebt,StockholdersEquity,2026-09-30,USD,USD,2026-11-12,0000833444-26-000108,no,definition; the SEC carrying amount is not the published ratio
+JPM,B,2.6001081564295134,1.200773649562132,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0001628280-26-008131,no,definition; the SEC carrying amount is not the published ratio
+KDP,A,0.6325834770340178,0.6325834770340178,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0001418135-26-000016,no,the published figure and the SEC figure agree
+KEY,B,0.5397674304499288,0.48658063883028313,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-23,0001628280-26-010546,no,definition; the SEC carrying amount is not the published ratio
+KEYS,B,0.3925489067894131,0.4308791021935045,LongTermDebt,StockholdersEquity,2025-10-31,USD,USD,2025-12-17,0001601046-25-000127,no,definition; the SEC carrying amount is not the published ratio
+KMB,B,4.857523302263648,4.584553928095872,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0001628280-26-007567,no,definition; the SEC carrying amount is not the published ratio
+KIM,B,0.8314736683681305,0.7427657634319864,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0001193125-26-060760,no,definition; the SEC carrying amount is not the published ratio
+KMI,A,1.0339195173608882,1.0269879982029395,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0001506307-26-000011,no,the published figure and the SEC figure agree
+KKR,C,1.772210173778154,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-27,0001404912-26-000007,no,one side has no usable figure
+KLAC,B,0.9688011628676089,0.9271782507220677,LongTermDebt,StockholdersEquity,2026-06-30,USD,USD,2026-08-06,0000319201-26-000027,no,definition; the SEC carrying amount is not the published ratio
+KHC,A,0.509288594470046,0.509288594470046,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-27,USD,USD,2026-02-12,0001637459-26-000009,no,the published figure and the SEC figure agree
+KR,B,4.163995275856251,2.6784207862324956,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-01-31,USD,USD,2026-03-31,0001104659-26-037723,no,definition; the SEC carrying amount is not the published ratio
+LHX,B,0.5728545963840082,0.5318563789152024,LongTermDebtNoncurrent+ShortTermBorrowings,StockholdersEquity,2026-01-02,USD,USD,2026-02-12,0000202058-26-000015,no,definition; the SEC carrying amount is not the published ratio
+LH,B,0.7570941321144342,0.647892062460846,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0000920148-26-000111,no,definition; the SEC carrying amount is not the published ratio
+LRCX,B,0.33049403488322954,0.2984591915865717,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-06-28,USD,USD,2026-08-07,0000707549-26-000037,no,definition; the SEC carrying amount is not the published ratio
+LVS,B,10.149685534591194,9.927044025157233,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-06,0001300514-26-000013,no,definition; the SEC carrying amount is not the published ratio
+LDOS,B,1.2060618388934092,0.9454841334418226,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2026-01-02,USD,USD,2026-02-17,0001336920-26-000030,no,definition; the SEC carrying amount is not the published ratio
+LEN,B,0.287640150009447,0.26753875114261916,LongTermDebt,StockholdersEquity,2025-11-30,USD,USD,2026-01-28,0001628280-26-003870,no,definition; the SEC carrying amount is not the published ratio
+LII,B,1.7746539420514142,1.1937064740778953,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-02-17,0001069202-26-000028,no,definition; the SEC carrying amount is not the published ratio
+LLY,A,1.6017712455247786,1.6017712455247786,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0000059478-26-000013,no,the published figure and the SEC figure agree
+LIN,B,0.705687017910838,0.5877631062884037,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001628280-26-011430,no,definition; the SEC carrying amount is not the published ratio
+LYV,C,45.90789167807473,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001335258-26-000009,no,one side has no usable figure
+LMT,A,3.228686207409612,3.228686207409612,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-01-29,0001628280-26-004195,no,the published figure and the SEC figure agree
+L,A,0.5078133361875201,0.5078133361875201,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-10,0000060086-26-000008,no,the published figure and the SEC figure agree
+LOW,D,-4.505092265806192,,LongTermDebt,StockholdersEquity,2026-01-30,USD,USD,2026-03-23,0000060667-26-000029,yes,negative equity; the ratio is not used
+LULU,C,0.3624544523805685,,none,StockholdersEquity,2026-02-01,USD,USD,2026-03-17,0001397187-26-000020,no,one side has no usable figure
+LITE,B,0.35986993690647945,0.35259157173927086,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-06-27,USD,USD,2026-08-17,0001628280-26-057358,no,definition; the SEC carrying amount is not the published ratio
+LYB,B,1.5832176155524698,1.2608609402896251,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0001489393-26-000012,no,definition; the SEC carrying amount is not the published ratio
+MTB,B,0.447612845734654,0.3739589402611646,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0000036270-26-000010,no,definition; the SEC carrying amount is not the published ratio
+MPC,B,1.9844056832621,1.9235878479842903,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-02-26,0001510295-26-000009,no,definition; the SEC carrying amount is not the published ratio
+MAR,D,-4.530098117210289,,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-10,0001048286-26-000007,yes,negative equity; the ratio is not used
+MRSH,B,1.4204635761589404,1.2789422135161606,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-09,0000062709-26-000022,no,definition; the SEC carrying amount is not the published ratio
+MLM,A,0.5306020733652312,0.5306020733652312,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001193125-26-059193,no,the published figure and the SEC figure agree
+MRVL,B,0.334789354505046,0.31244583601241227,LongTermDebtNoncurrent+ShortTermBorrowings,StockholdersEquity,2026-01-31,USD,USD,2026-03-11,0001835632-26-000011,no,definition; the SEC carrying amount is not the published ratio
+MAS,D,-18.473118279569892,,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-10,0000062996-26-000005,yes,negative equity; the ratio is not used
+MA,A,2.455732195941579,2.455732195941579,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-11,0001141391-26-000013,no,the published figure and the SEC figure agree
+MKC,B,0.6966442953020134,0.6301577617013858,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-11-30,USD,USD,2026-01-22,0000063754-26-000037,no,definition; the SEC carrying amount is not the published ratio
+MCD,D,-30.605248464544946,,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0000063908-26-000035,yes,negative equity; the ratio is not used
+MCK,D,-3.965930018416206,,LongTermDebt,StockholdersEquity,2026-03-31,USD,USD,2026-05-08,0000927653-26-000069,yes,negative equity; the ratio is not used
+MDT,C,0.5652912277864263,,none,StockholdersEquity,2026-04-24,USD,USD,2026-06-18,0001628280-26-044354,no,one side has no usable figure
+MRK,B,0.9606128578489146,0.9378968178534768,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0000310158-26-000063,no,definition; the SEC carrying amount is not the published ratio
+META,B,0.38618965858508675,0.27040687156778354,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-01-29,0001628280-26-003942,no,definition; the SEC carrying amount is not the published ratio
+MET,B,0.7107190647228678,0.5219381646594831,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001099219-26-000013,no,definition; the SEC carrying amount is not the published ratio
+MTD,D,-99.14393298358436,,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-06,0001037646-26-000011,yes,negative equity; the ratio is not used
+MGM,B,23.110100056915524,2.5639316075405043,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-11,0000789570-26-000018,no,definition; the SEC carrying amount is not the published ratio
+MCHP,A,0.8605186244636528,0.8544866612772838,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-03-31,USD,USD,2026-05-21,0000827054-26-000016,no,the published figure and the SEC figure agree
+MU,B,0.03742646952550261,0.02017661767043894,LongTermDebt,StockholdersEquity,2026-09-03,USD,USD,2026-10-09,0000723125-26-000023,no,definition; the SEC carrying amount is not the published ratio
+MSFT,B,0.29116655778763845,0.09108314665666034,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-06-30,USD,USD,2026-07-29,0001193125-26-323660,no,definition; the SEC carrying amount is not the published ratio
+MAA,C,0.9511052912830029,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-06,0001193125-26-041208,no,one side has no usable figure
+MRNA,C,0.1508670520231214,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0001682852-26-000033,no,one side has no usable figure
+MDLZ,B,0.8670562737053952,0.7166576360399411,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-04,0001628280-26-005345,no,definition; the SEC carrying amount is not the published ratio
+MPWR,C,0.0068251509204170354,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-27,0001437749-26-006113,no,one side has no usable figure
+MNST,C,0,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-27,0001104659-26-020831,no,one side has no usable figure
+MCO,B,1.8132708436112481,1.7252096694622594,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0001628280-26-009136,no,definition; the SEC carrying amount is not the published ratio
+MS,B,4.260068797477426,3.0607800630643545,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0000895421-26-000086,no,definition; the SEC carrying amount is not the published ratio
+MOS,B,0.43686749580054446,0.35531944823705613,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-27,0001285785-26-000017,no,definition; the SEC carrying amount is not the published ratio
+MSI,B,4.052282157676348,3.490871369294606,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0000068505-26-000010,no,definition; the SEC carrying amount is not the published ratio
+MSCI,D,-2.3877605912888864,,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-06,0001408198-26-000011,yes,negative equity; the ratio is not used
+NDAQ,B,0.8119735012676863,0.7364030424470435,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0001628280-26-007703,no,definition; the SEC carrying amount is not the published ratio
+NTAP,B,2.0229459659511475,1.840858623242043,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-04-24,USD,USD,2026-06-05,0001193125-26-259683,no,definition; the SEC carrying amount is not the published ratio
+NFLX,A,0.5433992418249104,0.5433992418249104,LongTermDebtNoncurrent+ShortTermBorrowings,StockholdersEquity,2025-12-31,USD,USD,2026-01-23,0001065280-26-000034,no,the published figure and the SEC figure agree
+NEM,B,0.16865975728585347,0.15103197803171228,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001164727-26-000010,no,definition; the SEC carrying amount is not the published ratio
+NWSA,B,0.34189537884119164,0.23328641801548206,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-06-30,USD,USD,2026-08-07,0001564708-26-000175,no,definition; the SEC carrying amount is not the published ratio
+NWS,B,0.34189537884119164,0.23328641801548206,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-06-30,USD,USD,2026-08-07,0001564708-26-000175,no,definition; the SEC carrying amount is not the published ratio
+NEE,B,1.751007178435394,1.70407266334603,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0000753308-26-000015,no,definition; the SEC carrying amount is not the published ratio
+NKE,B,0.7422132526067945,0.5342751429532459,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-05-31,USD,USD,2026-07-15,0000320187-26-000088,no,definition; the SEC carrying amount is not the published ratio
+NI,C,1.7156961301996805,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-11,0001111711-26-000027,no,one side has no usable figure
+NDSN,B,0.7086442208839551,0.6558920426039018,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-10-31,USD,USD,2025-12-17,0000072331-25-000144,no,definition; the SEC carrying amount is not the published ratio
+NSC,A,1.09905447996398,1.09905447996398,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-02-09,0001628280-26-006268,no,the published figure and the SEC figure agree
+NTRS,C,1.2677594363284175,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0000073124-26-000016,no,one side has no usable figure
+NOC,B,1.0725680700491784,0.9413458078445484,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-01-27,0001133421-26-000003,no,definition; the SEC carrying amount is not the published ratio
+NCLH,A,6.609464371045048,6.609464371045048,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-03-02,0001104659-26-022067,no,the published figure and the SEC figure agree
+NRG,A,9.9738251041047,9.875074360499703,DebtAndCapitalLeaseObligations,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-24,0001013871-26-000004,no,the published figure and the SEC figure agree
+NUE,C,0.34013183034008404,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001193125-26-071575,no,one side has no usable figure
+NVDA,B,0.07255249756823254,0.05383583503398117,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2026-01-25,USD,USD,2026-02-25,0001045810-26-000021,no,definition; the SEC carrying amount is not the published ratio
+NVR,C,0.3096161862148497,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-11,0000906163-26-000018,no,one side has no usable figure
+NXPI,A,1.2153937947494033,1.2153937947494033,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001413447-26-000008,no,the published figure and the SEC figure agree
+ORLY,D,-11.12396247078674,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-27,0000898173-26-000009,yes,negative equity; the ratio is not used
+OXY,B,0.6648165621357607,0.593800299716934,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0001628280-26-009059,no,definition; the SEC carrying amount is not the published ratio
+OKTA,C,0.060294327761108726,,none,StockholdersEquity,2026-01-31,USD,USD,2026-03-05,0001660134-26-000020,no,one side has no usable figure
+ODFL,A,0.009277307166200772,0.009277307166200772,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0001193125-26-067161,no,the published figure and the SEC figure agree
+OMC,B,1.0610254196483422,0.7698035829915821,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0000029989-26-000006,no,definition; the SEC carrying amount is not the published ratio
+ON,B,0.45191768860855175,0.38842479767505506,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-09,0001097864-26-000006,no,definition; the SEC carrying amount is not the published ratio
+OKE,B,1.459461863464532,1.4229931065154549,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0001039684-26-000006,no,definition; the SEC carrying amount is not the published ratio
+ORCL,C,3.674343652959443,,none,StockholdersEquity,2026-05-31,USD,USD,2026-06-22,0001193125-26-277521,no,one side has no usable figure
+OTIS,D,-1.6227744807121662,,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-05,0001781335-26-000011,yes,negative equity; the ratio is not used
+PCAR,C,0.8116850083056478,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0001193125-26-057025,no,one side has no usable figure
+PKG,B,0.9493040452370596,0.8683123096998695,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-26,0001193125-26-074129,no,definition; the SEC carrying amount is not the published ratio
+PLTR,C,0.031045035864408873,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-17,0001321655-26-000011,no,one side has no usable figure
+PANW,C,0.09093554488578495,,none,StockholdersEquity,2026-07-31,USD,USD,2026-09-10,0001327567-26-000023,no,one side has no usable figure
+PH,B,0.5531030901064659,0.485068813295248,LongTermDebt,StockholdersEquity,2026-06-30,USD,USD,2026-08-21,0000076334-26-000105,no,definition; the SEC carrying amount is not the published ratio
+PAYX,B,1.2396722979304435,1.2198066986158336,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-05-31,USD,USD,2026-07-17,0001193125-26-307785,no,definition; the SEC carrying amount is not the published ratio
+PYPL,C,0.49303909952606634,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-03,0001633917-26-000024,no,one side has no usable figure
+PNR,B,0.45639925566008477,0.4234983976015714,LongTermDebt,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-24,0000077360-26-000007,no,definition; the SEC carrying amount is not the published ratio
+PEP,A,2.4454082132706065,2.410173478388709,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-27,USD,USD,2026-02-03,0000077476-26-000007,no,the published figure and the SEC figure agree
+PFE,B,0.7795920255330959,0.7492830380683658,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-26,0000078003-26-000026,no,definition; the SEC carrying amount is not the published ratio
+PCG,B,1.8849108789182545,1.7888137676705593,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0001004980-26-000009,no,definition; the SEC carrying amount is not the published ratio
+PM,D,-4.886431859115469,,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-06,0001628280-26-005939,yes,negative equity; the ratio is not used
+PSX,B,0.7865122194342281,0.6776887911181384,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0001534701-26-000006,no,definition; the SEC carrying amount is not the published ratio
+PNW,B,2.5329033395217855,1.3915751715258928,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0000764622-26-000011,no,definition; the SEC carrying amount is not the published ratio
+PNC,A,0.9424940166707931,0.9424940166707931,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0000713676-26-000020,no,the published figure and the SEC figure agree
+PPG,B,0.994333207404609,0.9202871174914998,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0000079879-26-000046,no,definition; the SEC carrying amount is not the published ratio
+PPL,B,1.3003158389893152,1.2696727370472414,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-20,0000922224-26-000008,no,definition; the SEC carrying amount is not the published ratio
+PFG,A,0.3327190568752682,0.33038817223302114,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0001104659-26-017031,no,the published figure and the SEC figure agree
+PG,B,0.6449153946714293,0.6285651157224135,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2026-06-30,USD,USD,2026-08-04,0000080424-26-000103,no,definition; the SEC carrying amount is not the published ratio
+PGR,C,0.2274511097186954,,none,StockholdersEquity,2025-12-31,USD,USD,2026-03-02,0000080661-26-000086,no,one side has no usable figure
+PLD,A,0.6586760618062715,0.6586760618062715,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0001193125-26-051453,no,the published figure and the SEC figure agree
+PRU,B,0.7077501695542265,0.6257784080399531,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0001137774-26-000048,no,definition; the SEC carrying amount is not the published ratio
+PTC,B,0.5265929543031409,0.4644426938539621,LongTermDebt,StockholdersEquity,2026-09-30,USD,USD,2026-11-20,0001193125-26-470217,no,definition; the SEC carrying amount is not the published ratio
+PEG,B,1.4351666470380402,1.3275821458014367,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-26,0001193125-26-077446,no,definition; the SEC carrying amount is not the published ratio
+PSA,A,1.1087520631202337,1.1087520631202337,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0001628280-26-007696,no,the published figure and the SEC figure agree
+PHM,B,0.1850646285278545,0.003380708950838947,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-04,0000822416-26-000007,no,definition; the SEC carrying amount is not the published ratio
+Q,B,0.7019027484143763,0.5778717406624383,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-26,0002058873-26-000010,no,definition; the SEC carrying amount is not the published ratio
+QCOM,B,0.5260353277852702,0.49708891154896223,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2026-09-27,USD,USD,2026-11-04,0000804328-26-000128,no,definition; the SEC carrying amount is not the published ratio
+PWR,B,0.7181444598377155,0.6707025056026074,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001050915-26-000006,no,definition; the SEC carrying amount is not the published ratio
+DGX,B,0.9649930264993026,0.7909344490934449,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-26,0001022079-26-000015,no,definition; the SEC carrying amount is not the published ratio
+RL,B,1.0591257830646865,0.43601745618357146,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-03-28,USD,USD,2026-05-21,0001628280-26-037074,no,definition; the SEC carrying amount is not the published ratio
+RJF,C,0.298750761730652,,none,StockholdersEquity,2026-09-30,USD,USD,2026-11-24,0000720005-26-000086,no,one side has no usable figure
+RDDT,C,0.007925469044785353,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-06,0001713445-26-000022,no,one side has no usable figure
+O,C,0.8330212498156949,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0000726728-26-000011,no,one side has no usable figure
+REG,B,0.8595684888567793,0.6861700417988414,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0001193125-26-051668,no,definition; the SEC carrying amount is not the published ratio
+REGN,C,0.0865696854134607,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-04,0000872589-26-000008,no,one side has no usable figure
+RF,B,0.25647219450716796,0.21708764375361025,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0001281761-26-000019,no,definition; the SEC carrying amount is not the published ratio
+RSG,A,1.1535762032085561,1.1455548128342246,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0001060391-26-000094,no,the published figure and the SEC figure agree
+RMD,B,0.12541681263365756,0.06065165738779751,LongTermDebt,StockholdersEquity,2026-06-30,USD,USD,2026-08-13,0000943819-26-000047,no,definition; the SEC carrying amount is not the published ratio
+RVTY,B,0.4849800561627285,0.44412470553186323,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-28,USD,USD,2026-02-24,0000031791-26-000012,no,definition; the SEC carrying amount is not the published ratio
+HOOD,C,1.2719912472647703,,none,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-20,0001783879-26-000029,no,one side has no usable figure
+ROK,B,1.0244932432432432,0.7238175675675675,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-09-30,USD,USD,2026-11-12,0001024478-26-000048,no,definition; the SEC carrying amount is not the published ratio
+ROL,B,0.7552857010843901,0.3537361358809186,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0000084839-26-000008,no,definition; the SEC carrying amount is not the published ratio
+ROP,A,0.4678218444282373,0.4678218444282373,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0000882835-26-000009,no,the published figure and the SEC figure agree
+ROST,B,0.842405820950593,0.24527191604027707,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-01-31,USD,USD,2026-03-31,0000745732-26-000006,no,definition; the SEC carrying amount is not the published ratio
+RCL,C,2.2551559230845872,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-11,0000884887-26-000007,no,one side has no usable figure
+RTX,B,0.6055023373438577,0.5778220553299104,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-06,0000101829-26-000006,no,definition; the SEC carrying amount is not the published ratio
+SPGI,B,0.45461821674403713,0.4204709737526906,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-11,0000064040-26-000013,no,definition; the SEC carrying amount is not the published ratio
+CRM,B,0.29041966791789253,0.24414121943796288,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-01-31,USD,USD,2026-03-02,0001108524-26-000060,no,definition; the SEC carrying amount is not the published ratio
+SNDK,B,0.024974580579562786,0,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-07-03,USD,USD,2026-08-17,0001628280-26-057406,no,definition; the SEC carrying amount is not the published ratio
+SBAC,D,-3.15629340278672,,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-27,0001034054-26-000002,yes,negative equity; the ratio is not used
+SLB,C,0.47140832663066373,,none,StockholdersEquity,2025-12-31,USD,USD,2026-01-23,0001193125-26-021017,no,one side has no usable figure
+STX,B,1.7803414859252422,1.6451315182279649,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-07-03,USD,USD,2026-08-04,0001137789-26-000159,no,definition; the SEC carrying amount is not the published ratio
+SRE,C,1.1478142595052825,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-26,0001032208-26-000010,no,one side has no usable figure
+NOW,C,0.1853594569577291,,none,StockholdersEquity,2025-12-31,USD,USD,2026-01-29,0001373715-26-000007,no,one side has no usable figure
+SHW,B,2.8146488919818196,2.103125067959898,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0000089800-26-000008,no,definition; the SEC carrying amount is not the published ratio
+SPG,B,5.603919383564747,5.45866207345705,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001104659-26-019419,no,definition; the SEC carrying amount is not the published ratio
+SKYD,B,1.2663987000769692,1.1680492602411698,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0002041610-26-000011,no,definition; the SEC carrying amount is not the published ratio
+SWKS,B,0.4638451983134174,0.4326329233514705,LongTermDebt,StockholdersEquity,2026-10-02,USD,USD,2026-11-10,0000004127-26-000055,no,definition; the SEC carrying amount is not the published ratio
+SJM,B,1.278725783758433,1.1802013059634187,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-04-30,USD,USD,2026-06-09,0000091419-26-000050,no,definition; the SEC carrying amount is not the published ratio
+SW,B,0.7515141537132626,0.7215037922191302,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-27,0001628280-26-012555,no,definition; the SEC carrying amount is not the published ratio
+SNA,B,0.22357463164638053,0.20273778616945953,LongTermDebt,StockholdersEquity,2026-01-03,USD,USD,2026-02-12,0000091440-26-000045,no,definition; the SEC carrying amount is not the published ratio
+SOLV,A,0.9972271736977619,0.9972271736977619,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-27,0001964738-26-000007,no,the published figure and the SEC figure agree
+SO,C,2.0567247889826743,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0000092122-26-000006,no,one side has no usable figure
+LUV,B,0.7494048364866558,0.6175917804786367,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-05,0000092380-26-000004,no,definition; the SEC carrying amount is not the published ratio
+SWK,B,0.6622931990369536,0.5807103571665231,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-01-03,USD,USD,2026-02-24,0000093556-26-000009,no,definition; the SEC carrying amount is not the published ratio
+SBUX,D,-2.9225854402733047,,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-09-27,USD,USD,2026-11-12,0000829224-26-000162,yes,negative equity; the ratio is not used
+STT,B,1.070543443123451,0.9030925613304119,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0000093751-26-000124,no,definition; the SEC carrying amount is not the published ratio
+STLD,A,0.4701437349380642,0.4701437349380642,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-27,0001104659-26-021395,no,the published figure and the SEC figure agree
+STE,B,0.29053677821704993,0.26890417061083577,LongTermDebtNoncurrent+ShortTermBorrowings,StockholdersEquity,2026-03-31,USD,USD,2026-05-29,0001628280-26-039136,no,definition; the SEC carrying amount is not the published ratio
+SYK,B,0.7297056199821588,0.7073595004460304,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-11,0000310764-26-000010,no,definition; the SEC carrying amount is not the published ratio
+SMCI,C,0.6022525576244184,,none,StockholdersEquity,2026-06-30,USD,USD,2026-08-31,0001375365-26-000022,no,one side has no usable figure
+SYF,A,0.9055230824287248,0.9055230824287248,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-06,0001601712-26-000006,no,the published figure and the SEC figure agree
+SNPS,B,0.5045756432189353,0.4760203493398418,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-10-31,USD,USD,2025-12-22,0000883241-25-000028,no,definition; the SEC carrying amount is not the published ratio
+SYY,B,5.614028507126782,5.069767441860465,DebtAndCapitalLeaseObligations,StockholdersEquity,2026-06-27,USD,USD,2026-08-21,0000096021-26-000033,no,definition; the SEC carrying amount is not the published ratio
+TMUS,B,2.065250071786903,1.4573923618735538,LongTermDebtNoncurrent+ShortTermBorrowings,StockholdersEquity,2025-12-31,USD,USD,2026-02-11,0001283699-26-000010,no,definition; the SEC carrying amount is not the published ratio
+TROW,C,0.04117825802708999,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0001628280-26-008002,no,one side has no usable figure
+TTWO,B,0.8426044603947705,0.7171950212196303,LongTermDebtNoncurrent+ShortTermBorrowings,StockholdersEquity,2026-03-31,USD,USD,2026-05-22,0001628280-26-037434,no,definition; the SEC carrying amount is not the published ratio
+TPR,B,5.711602369599769,3.462794393873718,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-06-27,USD,USD,2026-08-13,0001116132-26-000018,no,definition; the SEC carrying amount is not the published ratio
+TRGP,A,5.719319404152678,5.682225626650151,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001193125-26-059296,no,the published figure and the SEC figure agree
+TGT,B,1.2551809464893289,0.8906897618311166,LongTermDebt,StockholdersEquity,2026-01-31,USD,USD,2026-03-11,0000027419-26-000016,no,definition; the SEC carrying amount is not the published ratio
+TEL,A,0.4154571575922788,0.4154571575922788,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2026-09-25,USD,USD,2026-11-09,0001104659-26-124497,no,the published figure and the SEC figure agree
+TDY,B,0.2512959035181997,0.23544070230837272,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-28,USD,USD,2026-02-20,0001094285-26-000017,no,definition; the SEC carrying amount is not the published ratio
+TER,C,0.12416623505947595,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001193125-26-059002,no,one side has no usable figure
+TSLA,B,0.1019759669819935,0.08015875914630434,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-01-29,0001628280-26-003952,no,definition; the SEC carrying amount is not the published ratio
+TXN,B,0.9457997910649543,0.8632704479813188,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-06,0000097476-26-000059,no,definition; the SEC carrying amount is not the published ratio
+TPL,C,0.022174134471902595,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0001811074-26-000018,no,one side has no usable figure
+TXT,C,0.5437460317460318,,none,StockholdersEquity,2026-01-03,USD,USD,2026-02-11,0000217346-26-000006,no,one side has no usable figure
+TMO,A,0.7374501469844776,0.7334619057426929,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-26,0000097745-26-000018,no,the published figure and the SEC figure agree
+TJX,B,1.3237487733071638,0.2815505397448479,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-01-31,USD,USD,2026-03-31,0000109198-26-000008,no,definition; the SEC carrying amount is not the published ratio
+TKO,B,1.087146144378445,1.0066204114592545,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001193125-26-071651,no,definition; the SEC carrying amount is not the published ratio
+TSCO,B,2.3022837779360965,0.058110412107420586,LongTermDebt,StockholdersEquity,2025-12-27,USD,USD,2026-02-19,0000916365-26-000014,no,definition; the SEC carrying amount is not the published ratio
+TT,A,0.5365833808089852,0.5379406005221932,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-05,0001628280-26-005731,no,the published figure and the SEC figure agree
+TDG,D,-3.4859,,LongTermDebt,StockholdersEquity,2026-09-30,USD,USD,2026-11-10,0001260221-26-000077,yes,negative equity; the ratio is not used
+TRV,C,0.2817231105976774,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0000086312-26-000065,no,one side has no usable figure
+TRMB,A,0.2385456290051746,0.2385456290051746,LongTermDebt,StockholdersEquity,2026-01-02,USD,USD,2026-02-25,0000864749-26-000015,no,the published figure and the SEC figure agree
+TFC,B,1.0707634723649695,0.6437128963475433,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0000092230-26-000030,no,definition; the SEC carrying amount is not the published ratio
+TWLO,B,0.13828110197140053,0.12686583956675573,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0001447669-26-000021,no,definition; the SEC carrying amount is not the published ratio
+TYL,B,0.1735470209077536,0.1619490065461467,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0000860731-26-000016,no,definition; the SEC carrying amount is not the published ratio
+TSN,A,0.4399909163165664,0.4399909163165664,DebtAndCapitalLeaseObligations,StockholdersEquity,2026-10-03,USD,USD,2026-11-16,0000100493-26-000079,no,the published figure and the SEC figure agree
+USB,B,1.1953123801635146,0.9320632583252804,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquity,2025-12-31,USD,USD,2026-02-23,0000036104-26-000011,no,definition; the SEC carrying amount is not the published ratio
+UBER,B,0.44672904108575867,0.3890758477866943,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0001543151-26-000015,no,definition; the SEC carrying amount is not the published ratio
+UDR,B,1.8815163441146652,1.7702406170422527,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-17,0000074208-26-000013,no,definition; the SEC carrying amount is not the published ratio
+ULTA,C,0.7783481858609264,,none,StockholdersEquity,2026-01-31,USD,USD,2026-03-26,0001104659-26-035243,no,one side has no usable figure
+UNP,A,1.7227486868468078,1.7227486868468078,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-06,0000100885-26-000037,no,the published figure and the SEC figure agree
+UAL,B,2.0308860096845964,1.3915717837979322,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0000100517-26-000023,no,definition; the SEC carrying amount is not the published ratio
+UPS,B,1.7618783508966538,1.4534417945399642,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-17,0001628280-26-008432,no,definition; the SEC carrying amount is not the published ratio
+URI,B,1.8373104371097235,1.5947814451382694,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-01-28,0001067701-26-000007,no,definition; the SEC carrying amount is not the published ratio
+UNH,B,0.832950802252683,0.783185133379958,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-03-02,0000731766-26-000062,no,definition; the SEC carrying amount is not the published ratio
+UHS,B,0.7569235074339673,0.6532005038076955,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001193125-26-071676,no,definition; the SEC carrying amount is not the published ratio
+VLO,B,0.49327713382507904,0.3481981032665964,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001628280-26-011499,no,definition; the SEC carrying amount is not the published ratio
+VEEV,C,0.013286527381675767,,none,StockholdersEquity,2026-01-31,USD,USD,2026-03-20,0001393052-26-000014,no,one side has no usable figure
+VTR,B,1.0552687009674029,1.0386168460076604,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-06,0000740260-26-000006,no,definition; the SEC carrying amount is not the published ratio
+VLTO,A,0.8608695652173913,0.8608695652173913,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0001967680-26-000011,no,the published figure and the SEC figure agree
+VRSN,D,-0.8346485934453626,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-05,0001014473-26-000006,yes,negative equity; the ratio is not used
+VRSK,B,16.301941747572815,15.44822006472492,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-18,0001437749-26-004452,no,definition; the SEC carrying amount is not the published ratio
+VZ,B,1.7388761248324718,1.4914649946567557,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-17,0000732712-26-000007,no,definition; the SEC carrying amount is not the published ratio
+VRTX,C,0.10878183629954248,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0000875320-26-000056,no,one side has no usable figure
+VRT,B,0.8189937330322482,0.739096237282115,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0001674101-26-000008,no,definition; the SEC carrying amount is not the published ratio
+VTRS,B,0.9993270479155479,0.9795531326259406,LongTermDebtNoncurrent+DebtCurrent,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-26,0001792044-26-000013,no,definition; the SEC carrying amount is not the published ratio
+VICI,B,0.6363756059866953,0.6034052171335408,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001705696-26-000034,no,definition; the SEC carrying amount is not the published ratio
+V,A,0.6111988036886268,0.6111988036886268,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2026-09-30,USD,USD,2026-11-05,0001403161-26-000134,no,the published figure and the SEC figure agree
+VST,B,3.99119373776908,3.3437316068275456,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-27,0001692819-26-000006,no,definition; the SEC carrying amount is not the published ratio
+VMRK,B,0.7955586465207306,0.7463879677931411,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0001193125-26-051433,no,definition; the SEC carrying amount is not the published ratio
+VMC,B,0.6342799497953103,0.5116772823779193,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001628280-26-009546,no,definition; the SEC carrying amount is not the published ratio
+VYLR,C,0.008463049720417108,,none,,,,,,,no,one side has no usable figure
+WRB,C,0.29273046870892744,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-27,0000011544-26-000005,no,one side has no usable figure
+GWW,B,0.846627408993576,0.6659528907922913,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0000277135-26-000011,no,definition; the SEC carrying amount is not the published ratio
+WAB,A,0.4973074851911686,0.4973074851911686,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0001628280-26-008067,no,the published figure and the SEC figure agree
+WMT,B,0.6735296184386199,0.38312737785719303,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-01-31,USD,USD,2026-03-13,0000104169-26-000055,no,definition; the SEC carrying amount is not the published ratio
+DIS,B,0.4239964157706093,0.3985035842293907,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-10-03,USD,USD,2026-11-17,0001744489-26-000066,no,definition; the SEC carrying amount is not the published ratio
+WM,A,2.292992992992993,2.292992992992993,DebtAndCapitalLeaseObligations,StockholdersEquity,2025-12-31,USD,USD,2026-02-09,0001104659-26-012049,no,the published figure and the SEC figure agree
+WAT,B,0.5821722429977332,0.5505141646123248,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-23,0001193125-26-062604,no,definition; the SEC carrying amount is not the published ratio
+WEC,B,1.6354588097332161,1.4244492200842536,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-20,0000783325-26-000018,no,definition; the SEC carrying amount is not the published ratio
+WFC,B,2.3505358414726394,0.9646361191936704,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0000072971-26-000133,no,definition; the SEC carrying amount is not the published ratio
+WELL,B,0.5074899064783539,0.455673647001443,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0000766704-26-000010,no,definition; the SEC carrying amount is not the published ratio
+WST,B,0.13120277078085643,0.06385390428211588,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-17,0000105770-26-000010,no,definition; the SEC carrying amount is not the published ratio
+WDC,A,0.11868231046931407,0.11868231046931407,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2026-07-03,USD,USD,2026-08-14,0001628280-26-057139,no,the published figure and the SEC figure agree
+WY,A,0.5911309144918311,0.5911309144918311,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-13,0001193125-26-051422,no,the published figure and the SEC figure agree
+WSM,C,0.6995744178196152,,none,StockholdersEquity,2026-02-01,USD,USD,2026-03-26,0000719955-26-000059,no,one side has no usable figure
+WMB,C,2.2950730069493246,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-24,0000107263-26-000006,no,one side has no usable figure
+WTW,B,0.8657221664994985,0.7906218655967904,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001193125-26-069307,no,definition; the SEC carrying amount is not the published ratio
+WDAY,C,0.48955797565663034,,none,StockholdersEquity,2026-01-31,USD,USD,2026-03-06,0001327811-26-000014,no,one side has no usable figure
+WYNN,D,-44.19703294469531,,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-03-02,0001174922-26-000013,yes,negative equity; the ratio is not used
+XEL,B,1.4732093693083146,1.348299377356093,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0000072903-26-000009,no,definition; the SEC carrying amount is not the published ratio
+XYL,B,0.17970383275261323,0.1691637630662021,LongTermDebtNoncurrent+ShortTermBorrowings,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001524472-26-000012,no,definition; the SEC carrying amount is not the published ratio
+YUM,D,-1.625938566552901,,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,2025-12-31,USD,USD,2026-02-20,0001041061-26-000084,yes,negative equity; the ratio is not used
+ZBRA,B,0.7848383500557413,0.697324414715719,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0001628280-26-007668,no,definition; the SEC carrying amount is not the published ratio
+ZBH,A,0.5921623601124613,0.5921623601124613,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0001193125-26-059853,no,the published figure and the SEC figure agree
+ZTS,B,2.7910537376163314,2.7145001501050734,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0001555280-26-000011,no,definition; the SEC carrying amount is not the published ratio
+ALNY,C,1.619903544963354,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-12,0001628280-26-007497,no,one side has no usable figure
+ARM,C,0.05515327057687666,,none,StockholdersEquity,2026-03-31,USD,USD,2026-05-26,0001973239-26-000097,no,one side has no usable figure
+ASML,A,0.22388615249691518,0.22388615249691518,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,EUR,EUR,2026-02-25,0001628280-26-011378,no,the published figure and the SEC figure agree
+ALAB,C,0.025774511342486327,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-20,0001736297-26-000010,no,one side has no usable figure
+CCEP,C,1.3649010848755585,,none,Equity,2025-12-31,EUR,EUR,2026-03-13,0001650107-26-000029,no,one side has no usable figure
+CRWV,B,8.942128935532233,6.408695652173913,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-03-02,0001769628-26-000104,no,definition; the SEC carrying amount is not the published ratio
+FER,B,1.8165199729180772,1.3603392041748206,Borrowings,Equity,2025-12-31,EUR,EUR,2026-02-25,0001628280-26-011789,no,currency
+MELI,B,1.6882039122703023,1.3623295791345584,LongTermDebt,StockholdersEquity,2025-12-31,USD,USD,2026-02-25,0001099590-26-000006,no,definition; the SEC carrying amount is not the published ratio
+MSTR,B,0.16226376865359643,0.18561906458011518,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-19,0001050446-26-000020,no,definition; the SEC carrying amount is not the published ratio
+NBIS,B,1.0780152605566635,0.8984980409229429,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-04-30,0001104659-26-052948,no,definition; the SEC carrying amount is not the published ratio
+PDD,C,0.012963853840223097,,none,StockholdersEquity,2025-12-31,CNY,,2026-04-29,0001104659-26-050727,no,one side has no usable figure
+RKLB,B,0.14748927609425655,0.0009966001763215696,LongTermDebtNoncurrent+LongTermDebtCurrent,StockholdersEquity,2025-12-31,USD,USD,2026-02-26,0001819994-26-000013,no,definition; the SEC carrying amount is not the published ratio
+SHOP,C,0.01395383359311215,,none,StockholdersEquity,2025-12-31,USD,USD,2026-02-11,0001594805-26-000007,no,one side has no usable figure
+SPCX,C,0.5540471869328494,,none,,,,,,,no,one side has no usable figure
+TRI,A,0.17786943578982709,0.17819372167198255,Borrowings,Equity,2025-12-31,USD,USD,2026-03-05,0001193125-26-094222,no,the published figure and the SEC figure agree

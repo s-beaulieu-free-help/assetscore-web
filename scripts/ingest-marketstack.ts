@@ -218,21 +218,23 @@ async function storeSymbol(db: ReturnType<typeof requireAdmin>, symbol: string, 
     retrieved_at: retrievedAt,
   }));
   await writeChunks(db, "corporate_actions", actionRows, "ticker,action_date,source");
-  const { count, error: countError } = await db.from("normalization_decisions").select("id", { head: true, count: "exact" }).eq("ticker", symbol).eq("normalization_version", NORMALIZATION_VERSION);
-  if (countError) throw new Error(`normalization_decisions: ${countError.message}`);
-  if (count) {
-    const { error: cleared } = await db.from("normalization_decisions").delete().eq("ticker", symbol).eq("normalization_version", NORMALIZATION_VERSION);
-    if (cleared) throw new Error(`normalization_decisions: ${cleared.message}`);
-  }
+  const { data: priorVersions, error: versionError } = await db.from("normalization_decisions").select("normalization_version").eq("ticker", symbol);
+  if (versionError) throw new Error(`normalization_decisions: ${versionError.message}`);
+  const usedVersions = new Set((priorVersions ?? []).map((row) => String(row.normalization_version)));
+  const version = usedVersions.has(NORMALIZATION_VERSION)
+    ? String(Math.max(...[...usedVersions].map((item) => Number(item)).filter((item) => Number.isInteger(item)), 1) + 1)
+    : NORMALIZATION_VERSION;
   await insertChunks(db, "normalization_decisions", decisions.map((decision) => ({
     ticker: symbol,
     published_date: decision.publishedDate,
     effective_date: decision.effectiveDate || null,
+    raw_bar_date: decision.effectiveDate || null,
     factor: decision.factor,
     action: decision.action,
     reason: decision.reason,
     observed_jump: decision.observedJump,
-    normalization_version: NORMALIZATION_VERSION,
+    validation_result: decision.action === "apply" || decision.action === "already-reflected" ? "accepted" : "rejected",
+    normalization_version: version,
     decided_at: retrievedAt,
   })));
   const latest = normalized.at(-1);
