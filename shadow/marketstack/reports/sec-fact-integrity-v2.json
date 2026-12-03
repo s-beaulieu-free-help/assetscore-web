@@ -1,0 +1,44 @@
+{
+  "version": "sec-fact-integrity-v2",
+  "created": "2026-12-03T22:45:00.000Z",
+  "migration": "supabase/migrations/20261203180000_sec_fact_versions.sql",
+  "migrationApplied": false,
+  "productionSourceChanged": false,
+  "selectionRuleVersion": "sec-fact-selection-1",
+  "existing": {
+    "table": "sec_statement_facts",
+    "primaryKey": ["ticker", "concept", "period_end", "method"],
+    "rows": 218905,
+    "valid": 218165,
+    "notValid": 740,
+    "missingAccessionAndFiled": 40,
+    "overwrite": "A newer filing replaces the row unless the new value is null or the new filing date is older.",
+    "checkpoint": "shadow/sec/cache/ingest-sec.json is a set of tickers and does not mean every metric is present."
+  },
+  "proposedTables": ["sec_fact_observations", "sec_fact_decisions", "sec_fact_selections"],
+  "sourceIdentity": ["cik", "taxonomy", "concept", "unit", "periodStart", "periodEnd", "accession", "form", "filed", "frame", "fiscalYear", "fiscalPeriod", "value"],
+  "selection": {
+    "eligibleStatus": "accepted",
+    "rejectedPendingAndMissingAreStoredButNotSelected": true,
+    "historicalCutoffExcludesLaterFilings": true,
+    "mixedUnitsOrDurationsReturnNull": true
+  },
+  "provenanceRepair": {
+    "rows": 40,
+    "recovered": 0,
+    "missingProvenance": 40,
+    "reason": "Each row is an unsupported calculated net-margin metric with a null value, not a company-facts observation."
+  },
+  "storageEstimate": {
+    "cachedCompanyFactFiles": 515,
+    "rawFactRows": 13024252,
+    "collapsedRows": 218905
+  },
+  "rollback": "Drop sec_fact_selections, sec_fact_decisions, and sec_fact_observations. Do not modify sec_statement_facts.",
+  "limitations": [
+    "The new tables are not created until the migration is authorized.",
+    "The current ingestion script still upserts sec_statement_facts.",
+    "The 40 calculated rows were not rewritten.",
+    "SEC fundamentals are not a production source."
+  ]
+}

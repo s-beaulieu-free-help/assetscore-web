@@ -14,6 +14,7 @@ export type SecFact = {
   form: string | null;
   fiscalYear: number | null;
   fiscalPeriod: string | null;
+  frame?: string | null;
 };
 
 type RawFact = {
@@ -25,6 +26,7 @@ type RawFact = {
   fp?: string;
   form?: string;
   filed?: string;
+  frame?: string;
 };
 
 type CompanyFacts = {
@@ -65,6 +67,7 @@ export function extractFacts(tree: CompanyFacts, ticker: string): SecFact[] {
             form: row.form ?? null,
             fiscalYear: row.fy ?? null,
             fiscalPeriod: row.fp ?? null,
+            frame: row.frame ?? null,
           });
         }
       }
