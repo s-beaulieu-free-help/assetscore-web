@@ -179,7 +179,8 @@ async function main() {
 
 async function storeSymbol(db: ReturnType<typeof requireAdmin>, symbol: string, held: Held[], events: SplitEvent[]) {
   const bars = held.sort((left, right) => left.date.localeCompare(right.date));
-  const decisions = planAdjustments(bars, events);
+  const uniqueEvents = [...new Map(events.map((event) => [`${event.date}:${event.factor}`, event])).values()];
+  const decisions = planAdjustments(bars, uniqueEvents);
   const normalized = normalizeBars(bars, decisions);
   const retrievedAt = held.reduce((latest, bar) => bar.retrievedAt > latest ? bar.retrievedAt : latest, held[0].retrievedAt);
   await writeChunks(db, "raw_price_bars", bars.map((bar) => ({
@@ -209,7 +210,7 @@ async function storeSymbol(db: ReturnType<typeof requireAdmin>, symbol: string, 
     retrieved_at: retrievedAt,
     validation_status: "valid",
   })), "ticker,trading_date,normalization_version");
-  const actionRows = events.filter((event) => event.factor != null).map((event) => ({
+  const actionRows = uniqueEvents.filter((event) => event.factor != null).map((event) => ({
     ticker: symbol,
     action_date: event.date,
     factor: event.factor,
@@ -217,8 +218,12 @@ async function storeSymbol(db: ReturnType<typeof requireAdmin>, symbol: string, 
     retrieved_at: retrievedAt,
   }));
   await writeChunks(db, "corporate_actions", actionRows, "ticker,action_date,source");
-  const { error: cleared } = await db.from("normalization_decisions").delete().eq("ticker", symbol).eq("normalization_version", NORMALIZATION_VERSION);
-  if (cleared) throw new Error(`normalization_decisions: ${cleared.message}`);
+  const { count, error: countError } = await db.from("normalization_decisions").select("id", { head: true, count: "exact" }).eq("ticker", symbol).eq("normalization_version", NORMALIZATION_VERSION);
+  if (countError) throw new Error(`normalization_decisions: ${countError.message}`);
+  if (count) {
+    const { error: cleared } = await db.from("normalization_decisions").delete().eq("ticker", symbol).eq("normalization_version", NORMALIZATION_VERSION);
+    if (cleared) throw new Error(`normalization_decisions: ${cleared.message}`);
+  }
   await insertChunks(db, "normalization_decisions", decisions.map((decision) => ({
     ticker: symbol,
     published_date: decision.publishedDate,

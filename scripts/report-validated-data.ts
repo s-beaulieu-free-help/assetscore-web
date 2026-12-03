@@ -63,7 +63,7 @@ function pillarGap(left: number | null, right: number | null) {
 
 async function main() {
   const db = requireAdmin();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
   const dataset = JSON.parse(readFileSync(path.join(process.cwd(), "src", "data", "top-rated.json"), "utf8")) as { universe: Published[] };
   const latest = await pages<{ ticker: string; trading_date: string; close: number }>(db, "latest_prices", "ticker,trading_date,close", (query) => query);
   const decisions = await pages<{ ticker: string; action: string }>(db, "normalization_decisions", "ticker,action", (query) => query.eq("normalization_version", "1"));

@@ -1,0 +1,519 @@
+ticker,published_score,shadow_score,headline,price,revenue_growth,net_margin,current_ratio,debt_to_equity,pe,value,growth,quality,health,momentum,missing_pillars
+MMM,64,65,differs,differs,match,match,match,differs,match,match,match,match,1,2,
+AOS,61,61,match,match,match,match,match,differs,match,match,match,match,match,-1,
+ABT,58,59,differs,differs,match,match,match,differs,differs,-1,match,match,1,3,
+ABBV,48,48,match,match,match,match,match,one-missing,match,-1,match,match,match,1,
+ACN,66,67,differs,differs,match,match,match,one-missing,differs,-1,match,match,-2,5,
+ADBE,64,64,match,match,match,match,match,differs,match,match,match,match,match,match,
+AMD,57,56,differs,differs,match,match,match,differs,match,match,match,match,match,-2,
+AES,57,56,differs,match,match,match,match,one-missing,match,match,match,-1,-3,match,
+AFL,68,59,differs,match,match,match,one-missing,match,one-missing,one-missing,match,both-missing,both-missing,1,Value|Quality|Financial Health
+A,69,69,match,differs,differs,differs,differs,differs,differs,-2,-2,-1,4,5,
+APD,51,52,differs,differs,match,match,match,differs,differs,match,match,match,1,7,
+ABNB,68,72,differs,match,match,match,match,differs,one-missing,one-missing,match,match,1,match,Value
+AKAM,52,55,differs,differs,match,match,differs,one-missing,match,1,match,match,18,-2,
+ALB,48,40,differs,differs,match,match,match,differs,differs,one-missing,match,match,match,match,Value
+ARE,37,28,differs,differs,match,differs,one-missing,differs,both-missing,both-missing,match,both-missing,both-missing,-18,Value|Quality|Financial Health
+ALGN,57,56,differs,differs,match,match,match,one-missing,match,match,match,match,-6,-2,
+ALLE,73,73,match,differs,match,match,match,differs,match,match,match,match,2,3,
+LNT,63,60,differs,differs,match,match,match,match,one-missing,one-missing,match,match,match,5,Value
+ALL,77,80,differs,differs,differs,match,one-missing,match,differs,match,match,both-missing,both-missing,5,Quality|Financial Health
+GOOGL,72,71,differs,differs,match,match,match,differs,differs,match,match,match,match,-6,
+GOOG,71,71,match,differs,match,match,match,differs,differs,1,match,match,match,-6,
+MO,68,67,differs,differs,differs,differs,differs,one-missing,differs,-1,-1,-6,1,7,
+AMZN,68,68,match,match,match,match,match,differs,match,match,match,match,2,match,
+AMCR,69,69,match,differs,match,match,match,differs,match,match,match,match,1,-3,
+AEE,66,70,differs,differs,match,one-missing,match,differs,differs,match,match,one-missing,match,3,Quality
+AEP,59,63,differs,differs,differs,one-missing,match,differs,differs,3,2,one-missing,1,8,Quality
+AXP,53,60,differs,differs,differs,differs,one-missing,differs,differs,-1,-2,18,14,7,
+AIG,66,68,differs,differs,match,match,one-missing,match,match,match,match,both-missing,both-missing,4,Quality|Financial Health
+AMT,53,54,differs,match,match,one-missing,match,differs,match,both-missing,match,both-missing,both-missing,2,Value|Quality|Financial Health
+AWK,67,68,differs,differs,match,match,match,differs,differs,-1,match,match,3,7,
+AMP,69,64,differs,differs,match,match,one-missing,one-missing,match,match,match,match,one-missing,-3,Financial Health
+AME,64,64,match,match,match,match,match,differs,match,match,match,match,match,-1,
+AMGN,63,64,differs,differs,match,match,match,match,differs,-1,match,match,match,8,
+APH,75,78,differs,differs,match,match,match,match,one-missing,one-missing,match,match,match,-6,Value
+ADI,73,72,differs,differs,match,match,match,differs,differs,3,match,match,match,-9,
+AON,67,68,differs,match,match,match,match,differs,match,match,match,both-missing,both-missing,1,Quality|Financial Health
+APA,69,82,differs,differs,one-missing,one-missing,match,differs,match,match,one-missing,one-missing,match,1,Growth|Quality
+APO,57,60,differs,differs,match,match,one-missing,match,both-missing,both-missing,match,match,13,-2,Value
+AAPL,69,69,match,match,match,match,match,differs,match,match,match,match,match,match,
+AMAT,65,61,differs,differs,differs,differs,differs,differs,differs,-2,-13,-6,-1,-3,
+APP,77,77,match,differs,match,match,match,match,match,match,match,match,match,-2,
+APTV,54,54,match,differs,match,match,match,differs,differs,match,match,match,match,-2,
+ACGL,76,77,differs,differs,match,match,one-missing,one-missing,match,match,match,both-missing,both-missing,2,Quality|Financial Health
+ADM,55,55,match,differs,match,match,match,differs,match,match,match,match,1,-2,
+ARES,51,59,differs,match,differs,differs,one-missing,one-missing,one-missing,one-missing,-15,2,one-missing,1,Value|Financial Health
+ANET,74,86,differs,differs,match,match,match,one-missing,one-missing,one-missing,match,match,6,3,Value
+AJG,66,68,differs,differs,match,match,match,differs,differs,-2,match,both-missing,both-missing,7,Quality|Financial Health
+AIZ,80,79,differs,differs,match,match,one-missing,one-missing,match,match,match,both-missing,both-missing,-3,Quality|Financial Health
+T,58,60,differs,differs,match,match,match,differs,match,match,match,match,5,3,
+ATO,62,62,match,match,match,match,match,differs,match,-1,match,match,1,1,
+ADSK,61,61,match,match,match,match,match,differs,match,match,match,match,1,-1,
+ADP,66,70,differs,differs,match,match,differs,differs,differs,-1,match,match,18,4,
+AZO,51,51,match,differs,match,match,match,one-missing,match,1,match,match,match,-3,
+AVY,62,62,match,match,match,match,match,differs,match,match,match,match,2,-2,
+AXON,44,54,differs,differs,match,match,match,differs,match,one-missing,match,-9,match,1,Value
+BKR,55,48,differs,differs,match,match,match,one-missing,one-missing,one-missing,match,match,-4,-1,Value
+BALL,62,69,differs,differs,match,one-missing,match,match,one-missing,one-missing,match,one-missing,match,2,Value|Quality
+BAC,52,54,differs,match,differs,differs,one-missing,differs,match,match,5,both-missing,both-missing,-2,Quality|Financial Health
+BAX,58,58,match,match,match,match,match,differs,both-missing,both-missing,match,match,match,match,Value
+BDX,52,56,differs,differs,differs,match,match,differs,differs,-1,13,match,match,3,
+BRK-B,75,67,differs,match,match,match,one-missing,one-missing,one-missing,one-missing,match,both-missing,both-missing,1,Value|Quality|Financial Health
+BBY,67,70,differs,match,match,match,match,differs,match,match,match,match,9,match,
+TECH,60,66,differs,match,match,one-missing,match,one-missing,match,-1,match,one-missing,7,match,Quality
+BIIB,56,57,differs,differs,match,match,match,differs,differs,match,match,match,match,4,
+BLK,74,72,differs,match,match,match,one-missing,differs,match,match,match,match,-8,match,
+BX,60,58,differs,differs,differs,differs,one-missing,differs,differs,-1,-10,-2,3,3,
+XYZ,52,53,differs,match,match,match,match,one-missing,match,match,match,match,9,1,
+BE,46,51,differs,differs,match,one-missing,match,differs,match,match,match,one-missing,5,-1,Quality
+BNY,62,79,differs,match,differs,differs,one-missing,differs,one-missing,one-missing,4,both-missing,both-missing,18,Quality|Financial Health
+BA,48,49,differs,match,match,match,match,match,differs,1,match,match,match,match,
+BKNG,53,52,differs,match,match,one-missing,match,one-missing,differs,13,match,one-missing,match,1,Quality
+BSX,60,62,differs,differs,match,one-missing,match,one-missing,match,match,match,one-missing,3,-1,Quality
+BMY,62,64,differs,differs,match,match,match,differs,differs,-1,match,match,1,7,
+AVGO,63,57,differs,match,match,one-missing,match,one-missing,match,match,match,one-missing,7,match,Quality
+BR,61,61,match,differs,match,match,match,differs,match,match,match,match,match,2,
+BRO,71,74,differs,differs,match,match,match,differs,one-missing,one-missing,match,both-missing,both-missing,10,Value|Quality|Financial Health
+BF-B,69,67,differs,differs,match,match,match,differs,one-missing,one-missing,match,match,match,5,Value
+BG,62,62,match,differs,match,match,match,differs,match,match,match,match,1,1,
+BXP,53,54,differs,differs,match,match,one-missing,one-missing,differs,both-missing,match,both-missing,both-missing,2,Value|Quality|Financial Health
+CHRW,50,50,match,differs,match,match,match,differs,match,match,match,match,2,-1,
+CDNS,54,55,differs,differs,match,match,match,one-missing,differs,1,match,match,10,-3,
+CPT,33,14,differs,match,one-missing,one-missing,one-missing,match,match,both-missing,one-missing,both-missing,both-missing,1,Value|Growth|Quality|Financial Health
+COF,54,64,differs,match,differs,differs,one-missing,match,differs,match,6,1,27,match,
+CAH,53,52,differs,differs,match,match,match,one-missing,differs,-6,match,match,match,4,
+CCL,60,59,differs,differs,match,match,match,differs,differs,match,match,match,1,-5,
+CARR,44,45,differs,differs,match,match,match,differs,both-missing,both-missing,match,match,1,5,Value
+CVNA,67,63,differs,match,match,match,match,differs,differs,-13,match,match,1,-1,
+CASY,54,55,differs,differs,match,match,match,differs,match,-1,match,match,1,2,
+CAT,52,54,differs,differs,match,one-missing,match,differs,match,match,match,one-missing,3,match,Quality
+CBOE,75,76,differs,differs,match,match,match,differs,match,match,match,match,match,3,
+CBRE,54,54,match,match,match,match,match,differs,match,match,match,match,5,-1,
+CDW,64,64,match,match,match,match,match,differs,match,-1,match,match,2,match,
+COR,57,58,differs,differs,match,match,match,differs,match,match,match,match,6,4,
+CNC,63,60,differs,differs,match,match,match,differs,one-missing,one-missing,match,match,match,2,Value
+CNP,57,58,differs,differs,match,match,match,match,differs,-3,match,match,match,6,
+CF,75,80,differs,differs,match,one-missing,match,differs,match,match,match,one-missing,1,1,Quality
+CRL,47,49,differs,differs,match,match,match,one-missing,match,match,match,match,match,8,
+SCHW,62,72,differs,differs,differs,differs,one-missing,differs,match,1,13,7,21,-4,
+CHTR,47,47,match,differs,match,match,match,differs,differs,-2,match,match,match,3,
+CVX,67,67,match,differs,differs,match,match,differs,match,match,-1,match,match,2,
+CMG,60,62,differs,differs,match,match,match,differs,match,1,match,match,16,-2,
+CB,80,82,differs,differs,match,match,one-missing,differs,match,match,match,both-missing,both-missing,3,Quality|Financial Health
+CHD,63,66,differs,differs,match,match,match,match,one-missing,one-missing,match,match,match,5,Value
+CIEN,44,44,match,differs,match,match,match,differs,differs,2,match,match,match,-1,
+CI,55,53,differs,differs,match,match,match,one-missing,match,match,match,match,-10,3,
+CINF,79,80,differs,differs,match,match,one-missing,differs,match,match,match,both-missing,both-missing,3,Quality|Financial Health
+CTAS,64,64,match,match,match,match,match,differs,match,match,match,match,match,-1,
+CSCO,62,62,match,match,match,match,match,match,match,1,match,match,match,match,
+C,58,58,match,match,differs,differs,one-missing,differs,differs,-8,5,both-missing,both-missing,match,Quality|Financial Health
+CFG,54,59,differs,match,differs,differs,one-missing,match,match,match,12,both-missing,both-missing,match,Quality|Financial Health
+CLX,51,53,differs,differs,differs,differs,differs,differs,differs,-4,4,4,4,2,
+CME,78,75,differs,differs,match,match,match,one-missing,differs,-1,match,match,-13,4,
+CMS,57,59,differs,differs,match,match,match,match,differs,6,match,match,match,3,
+KO,69,70,differs,differs,match,match,match,differs,one-missing,one-missing,match,match,1,2,Value
+CTSH,67,62,differs,differs,match,match,differs,differs,one-missing,one-missing,match,match,1,3,Value
+COHR,54,54,match,differs,match,match,match,differs,differs,1,match,match,1,-2,
+COIN,55,55,match,differs,match,match,match,differs,both-missing,both-missing,match,match,1,-1,Value
+CL,52,53,differs,differs,match,match,match,differs,one-missing,one-missing,match,match,match,6,Value
+CMCSA,61,61,match,match,match,match,match,differs,match,match,match,match,2,match,
+FIX,62,62,match,differs,match,match,match,differs,differs,-1,match,match,2,2,
+COP,72,72,match,match,match,match,match,match,match,match,match,match,match,1,
+ED,68,69,differs,differs,differs,match,match,differs,differs,4,-1,match,1,5,
+STZ,63,56,differs,match,match,match,match,differs,one-missing,one-missing,match,match,1,match,Value
+CEG,56,56,match,differs,match,match,match,differs,differs,-8,match,match,1,5,
+COO,58,58,match,differs,match,match,match,differs,differs,-1,match,match,1,2,
+CPRT,68,64,differs,differs,match,match,match,one-missing,one-missing,one-missing,match,match,6,-3,Value
+GLW,50,50,match,differs,match,match,match,differs,differs,1,match,match,2,-1,
+CPAY,67,69,differs,differs,match,match,match,match,differs,-1,match,match,1,7,
+CSGP,40,51,differs,differs,match,match,match,differs,match,one-missing,match,-3,1,1,Value
+COST,57,58,differs,differs,match,match,match,differs,match,-1,match,match,1,5,
+CRH,47,59,differs,differs,differs,differs,differs,differs,one-missing,one-missing,21,2,4,-3,
+CRWD,54,67,differs,differs,match,match,match,one-missing,one-missing,one-missing,match,match,3,3,Value
+CCI,43,54,differs,match,differs,match,match,one-missing,match,both-missing,24,both-missing,both-missing,-1,Value|Quality|Financial Health
+CSX,66,65,differs,differs,match,match,match,differs,one-missing,one-missing,match,match,match,3,Value
+CMI,55,59,differs,differs,match,one-missing,match,differs,differs,1,match,one-missing,1,-3,Quality
+CVS,56,58,differs,differs,match,match,match,differs,differs,-1,match,match,2,8,
+DHR,64,70,differs,differs,match,match,match,match,one-missing,one-missing,match,match,match,5,Value
+DRI,62,65,differs,differs,match,match,match,differs,match,match,match,match,19,1,
+DDOG,48,62,differs,differs,match,match,match,one-missing,differs,one-missing,match,-6,9,1,Value
+DVA,52,52,match,match,match,match,match,one-missing,differs,1,match,match,match,1,
+DECK,63,64,differs,match,match,match,match,one-missing,match,1,match,match,7,-1,
+DE,56,54,differs,differs,differs,differs,one-missing,one-missing,match,match,-14,1,one-missing,-3,Financial Health
+DELL,54,47,differs,differs,match,match,match,one-missing,one-missing,one-missing,match,match,match,1,Value
+DAL,60,61,differs,differs,match,match,match,differs,match,match,match,match,4,-1,
+DVN,65,65,match,differs,match,match,match,differs,match,match,match,match,match,1,
+DXCM,68,70,differs,match,match,match,match,one-missing,match,-1,match,match,8,1,
+FANG,64,64,match,differs,match,match,match,differs,match,match,match,match,match,1,
+DLR,48,49,differs,differs,match,match,one-missing,one-missing,differs,both-missing,match,both-missing,both-missing,2,Value|Quality|Financial Health
+DG,60,60,match,differs,match,match,match,one-missing,match,match,match,match,5,-1,
+DLTR,64,65,differs,differs,match,match,match,differs,one-missing,one-missing,match,match,11,7,Value
+D,65,67,differs,differs,differs,match,match,differs,differs,4,2,match,match,7,
+DPZ,54,54,match,match,match,match,match,one-missing,match,match,match,match,match,match,
+DASH,45,45,match,differs,match,match,match,one-missing,differs,-1,match,match,-3,7,
+DOV,62,63,differs,match,match,match,match,differs,match,match,match,match,match,2,
+DOW,46,56,differs,differs,match,one-missing,match,one-missing,both-missing,both-missing,match,one-missing,16,-2,Value|Quality
+DHI,61,55,differs,match,match,match,one-missing,one-missing,match,match,match,match,one-missing,-1,Financial Health
+DTE,59,58,differs,differs,differs,match,match,differs,differs,-3,-7,match,1,4,
+DUK,64,64,match,differs,differs,match,match,differs,differs,-1,match,match,1,4,
+DD,40,97,differs,match,one-missing,one-missing,match,one-missing,one-missing,one-missing,one-missing,one-missing,8,-1,Value|Growth|Quality
+ETN,55,55,match,match,match,match,match,differs,match,match,match,match,match,1,
+EBAY,63,63,match,match,match,match,match,differs,match,match,match,match,1,match,
+ECHO,37,,one-missing,one-missing,match,match,match,differs,one-missing,one-missing,one-missing,one-missing,one-missing,one-missing,all
+ECL,59,60,differs,differs,match,match,match,differs,match,-1,match,match,1,4,
+EIX,61,62,differs,differs,match,differs,match,differs,differs,match,match,-1,2,4,
+EW,63,77,differs,differs,match,match,match,one-missing,one-missing,one-missing,match,match,6,3,Value
+ELV,63,65,differs,differs,match,match,differs,differs,differs,match,match,match,6,4,
+EME,59,58,differs,differs,match,match,match,one-missing,match,match,match,match,-9,3,
+EMR,64,64,match,differs,match,match,match,match,differs,1,match,match,match,-5,
+ETR,60,59,differs,differs,match,one-missing,differs,match,one-missing,one-missing,match,one-missing,match,2,Value|Quality
+EOG,75,76,differs,differs,differs,match,match,differs,match,match,-1,match,match,2,
+EQT,69,70,differs,differs,differs,differs,match,match,match,match,match,2,match,2,
+EFX,55,55,match,differs,match,match,match,match,differs,-1,match,match,match,5,
+EQIX,63,63,match,match,match,match,match,one-missing,match,both-missing,match,both-missing,both-missing,match,Value|Quality|Financial Health
+ERIE,67,66,differs,differs,match,match,differs,one-missing,one-missing,one-missing,match,both-missing,both-missing,6,Value|Quality|Financial Health
+ESS,55,54,differs,match,differs,one-missing,one-missing,one-missing,differs,both-missing,-1,both-missing,both-missing,-1,Value|Quality|Financial Health
+EL,49,55,differs,differs,match,one-missing,match,one-missing,match,match,match,one-missing,12,2,Quality
+EG,81,82,differs,differs,match,match,one-missing,one-missing,match,match,match,both-missing,both-missing,2,Quality|Financial Health
+EVRG,64,64,match,differs,match,match,match,differs,differs,-7,1,match,1,5,
+P,49,48,differs,match,match,match,match,one-missing,differs,match,match,match,-1,-4,
+ES,62,67,differs,differs,match,one-missing,match,differs,match,match,match,one-missing,2,6,Quality
+EXC,59,64,differs,differs,match,one-missing,match,differs,differs,5,match,one-missing,match,4,Quality
+EXE,69,69,match,match,differs,differs,match,match,match,match,match,-1,match,match,
+EXPE,51,52,differs,differs,match,match,match,differs,differs,-1,match,match,1,4,
+EXPD,70,72,differs,differs,match,match,match,one-missing,differs,match,match,match,4,4,
+EXR,68,72,differs,differs,differs,match,one-missing,one-missing,match,both-missing,2,both-missing,both-missing,5,Value|Quality|Financial Health
+XOM,64,77,differs,differs,one-missing,one-missing,one-missing,one-missing,differs,2,one-missing,one-missing,one-missing,2,Growth|Quality|Financial Health
+FFIV,64,64,match,match,match,match,match,one-missing,match,match,match,match,1,-1,
+FDS,68,69,differs,differs,match,match,match,differs,differs,match,match,match,1,4,
+FICO,57,57,match,differs,match,match,match,one-missing,differs,1,match,match,match,-1,
+FAST,65,72,differs,match,match,match,match,differs,one-missing,one-missing,match,match,1,-1,Value
+FRT,54,54,match,match,match,match,one-missing,match,differs,both-missing,match,both-missing,both-missing,match,Value|Quality|Financial Health
+FDX,68,69,differs,match,match,match,match,differs,match,match,match,match,5,-2,
+FDXF,42,42,match,match,match,match,match,one-missing,one-missing,one-missing,match,match,match,2,Value
+FERG,58,68,differs,match,differs,differs,differs,differs,differs,3,53,-3,2,2,
+FIS,51,40,differs,differs,match,match,match,differs,one-missing,one-missing,match,match,2,1,Value
+FITB,59,61,differs,match,differs,differs,one-missing,differs,match,match,6,both-missing,both-missing,match,Quality|Financial Health
+FSLR,70,70,match,differs,match,match,match,match,differs,1,match,match,match,-2,
+FE,53,52,differs,differs,match,match,match,one-missing,differs,-5,match,match,-3,2,
+FISV,47,56,differs,differs,match,match,match,match,both-missing,both-missing,match,match,match,43,Value
+FLEX,53,53,match,differs,match,match,match,differs,differs,1,match,match,1,-2,
+F,33,42,differs,differs,match,one-missing,match,one-missing,both-missing,both-missing,match,one-missing,29,-13,Value|Quality
+FTNT,60,60,match,differs,match,match,match,match,differs,-1,match,match,match,2,
+FTV,61,64,differs,match,differs,differs,match,match,match,match,16,3,match,2,
+FOXA,70,76,differs,match,match,one-missing,match,differs,match,match,match,one-missing,1,match,Quality
+FOX,71,77,differs,match,match,one-missing,match,differs,match,match,match,one-missing,1,match,Quality
+BEN,71,75,differs,differs,match,match,differs,differs,match,match,match,match,20,-3,
+FCX,57,63,differs,differs,match,one-missing,match,differs,differs,2,match,one-missing,1,1,Quality
+GRMN,74,74,match,differs,match,match,match,one-missing,differs,1,match,match,6,-6,
+IT,53,54,differs,differs,match,match,match,differs,differs,match,match,match,match,3,
+GE,60,60,match,match,match,match,match,match,match,-1,match,match,match,1,
+GEHC,68,69,differs,differs,match,match,differs,match,match,match,match,match,4,-2,
+GEV,60,57,differs,differs,match,match,match,one-missing,differs,-1,match,match,-15,2,
+GEN,70,71,differs,differs,match,match,match,match,differs,-1,match,match,match,8,
+GNRC,54,54,match,match,match,match,match,differs,match,match,match,match,match,match,
+GD,66,64,differs,differs,match,match,match,differs,differs,-13,match,match,match,4,
+GIS,37,37,match,match,match,match,match,match,both-missing,both-missing,match,match,match,1,Value
+GM,58,54,differs,differs,match,match,match,match,differs,3,match,match,-1,-16,
+GPC,42,43,differs,differs,match,match,match,differs,differs,match,match,match,9,-4,
+GILD,74,74,match,match,match,match,match,match,both-missing,both-missing,match,match,match,-1,Value
+GPN,63,68,differs,differs,differs,match,match,match,both-missing,both-missing,19,match,match,4,Value
+GL,61,61,match,differs,match,match,one-missing,match,match,-1,match,both-missing,both-missing,2,Quality|Financial Health
+GDDY,56,57,differs,differs,match,match,match,differs,differs,-1,match,match,match,3,
+GS,49,56,differs,match,one-missing,one-missing,one-missing,one-missing,match,match,one-missing,one-missing,one-missing,-1,Growth|Quality|Financial Health
+HAL,59,57,differs,differs,match,match,match,differs,differs,-8,match,match,1,-4,
+HIG,69,72,differs,differs,match,match,one-missing,match,match,match,match,both-missing,both-missing,5,Quality|Financial Health
+HAS,57,58,differs,differs,differs,differs,match,differs,differs,match,-1,2,match,4,
+HCA,55,54,differs,differs,match,match,differs,one-missing,differs,1,match,match,3,-4,
+DOC,59,60,differs,differs,match,match,one-missing,differs,match,both-missing,match,both-missing,both-missing,2,Value|Quality|Financial Health
+HSIC,62,58,differs,match,match,match,match,differs,one-missing,one-missing,match,match,3,-1,Value
+HSY,54,40,differs,differs,match,match,match,differs,differs,-81,match,match,match,3,
+HPE,67,53,differs,differs,differs,differs,differs,differs,differs,one-missing,-18,-15,-2,-1,Value
+HLT,51,51,match,match,match,match,match,one-missing,match,match,match,match,match,1,
+HD,54,56,differs,match,match,match,match,differs,match,match,match,match,10,1,
+HONA,55,16,differs,differs,one-missing,one-missing,one-missing,one-missing,one-missing,one-missing,one-missing,one-missing,one-missing,1,Value|Growth|Quality|Financial Health
+HON,64,67,differs,differs,match,match,match,differs,differs,-1,match,match,match,17,
+HRL,55,55,match,differs,match,match,match,match,match,1,match,match,match,-1,
+HST,74,75,differs,match,match,match,one-missing,differs,match,both-missing,match,both-missing,both-missing,1,Value|Quality|Financial Health
+HWM,57,57,match,differs,match,match,match,match,match,-1,match,match,match,2,
+HPQ,46,57,differs,differs,differs,match,differs,one-missing,differs,-1,53,-1,match,6,
+HUBB,58,58,match,match,match,match,match,differs,match,match,match,match,match,match,
+HUM,58,63,differs,differs,match,match,differs,differs,differs,-3,match,match,26,7,
+HBAN,53,54,differs,match,differs,differs,one-missing,differs,differs,-1,4,both-missing,both-missing,-1,Quality|Financial Health
+HII,56,56,match,differs,match,match,match,differs,match,-1,match,match,1,2,
+IBM,56,57,differs,differs,match,match,differs,differs,differs,-1,match,match,2,4,
+IEX,69,69,match,differs,match,match,match,differs,match,match,match,match,match,-2,
+IDXX,65,66,differs,differs,match,match,differs,differs,match,-1,match,match,4,4,
+ITW,62,62,match,match,match,match,match,match,match,match,match,match,match,-1,
+ILMN,60,62,differs,differs,match,match,match,one-missing,differs,-3,match,match,14,3,
+INCY,63,63,match,differs,match,match,match,one-missing,match,1,match,match,6,-2,
+IR,64,62,differs,differs,match,match,match,match,one-missing,one-missing,match,match,match,2,Value
+PODD,61,61,match,differs,match,match,match,differs,differs,1,match,match,1,-2,
+INTC,49,49,match,differs,match,match,match,match,both-missing,both-missing,match,match,match,-2,Value
+IBKR,55,59,differs,differs,differs,one-missing,one-missing,one-missing,match,match,8,both-missing,both-missing,2,Quality|Financial Health
+ICE,73,73,match,differs,match,match,match,differs,match,match,match,match,1,1,
+IFF,44,64,differs,match,match,one-missing,match,differs,differs,one-missing,match,one-missing,match,1,Value|Quality
+IP,45,47,differs,differs,differs,differs,match,differs,both-missing,both-missing,12,-1,1,-4,Value
+INTU,61,61,match,differs,match,match,match,differs,match,match,match,match,1,1,
+ISRG,61,62,differs,differs,match,match,match,one-missing,match,-1,match,match,6,1,
+IVZ,59,66,differs,differs,match,one-missing,differs,differs,both-missing,both-missing,match,one-missing,-5,-2,Value|Quality
+INVH,52,55,differs,differs,match,match,one-missing,match,match,both-missing,match,both-missing,both-missing,5,Value|Quality|Financial Health
+IQV,57,57,match,differs,match,match,match,differs,one-missing,one-missing,match,match,match,7,Value
+IRM,56,56,match,match,match,one-missing,match,one-missing,match,both-missing,match,both-missing,both-missing,1,Value|Quality|Financial Health
+JBHT,53,53,match,differs,match,match,match,match,match,match,match,match,match,-2,
+JBL,51,51,match,differs,match,match,match,differs,match,match,match,match,3,-1,
+JKHY,70,71,differs,differs,differs,match,match,match,differs,-1,2,match,match,6,
+J,62,63,differs,differs,match,match,match,one-missing,match,-1,match,match,2,3,
+JNJ,65,65,match,differs,match,match,match,match,match,match,match,match,match,2,
+JCI,61,61,match,match,match,match,match,differs,one-missing,one-missing,match,match,2,1,Value
+JPM,63,63,match,match,differs,differs,one-missing,differs,match,match,-1,both-missing,both-missing,2,Quality|Financial Health
+KDP,61,62,differs,differs,match,match,match,match,differs,-1,match,match,match,5,
+KEY,65,78,differs,match,differs,differs,one-missing,differs,match,match,31,both-missing,both-missing,match,Quality|Financial Health
+KEYS,68,60,differs,match,differs,differs,differs,differs,differs,-11,-21,-8,-1,-1,
+KMB,54,57,differs,differs,differs,match,match,differs,differs,match,12,match,2,7,
+KIM,67,68,differs,differs,match,match,one-missing,differs,differs,both-missing,match,both-missing,both-missing,3,Value|Quality|Financial Health
+KMI,66,65,differs,differs,match,match,match,match,one-missing,one-missing,match,match,1,8,Value
+KKR,52,39,differs,match,match,match,one-missing,one-missing,one-missing,one-missing,match,match,one-missing,match,Value|Financial Health
+KLAC,60,63,differs,differs,match,match,match,differs,one-missing,one-missing,match,match,match,-3,Value
+KHC,45,48,differs,differs,match,match,match,match,both-missing,both-missing,match,match,match,10,Value
+KR,46,47,differs,differs,match,match,match,differs,one-missing,one-missing,match,match,13,3,Value
+LHX,53,50,differs,differs,differs,match,match,differs,one-missing,one-missing,6,match,match,-1,Value
+LH,67,67,match,differs,match,match,match,differs,differs,-1,match,match,1,4,
+LRCX,66,66,match,differs,match,match,match,differs,differs,2,match,match,1,-3,
+LVS,49,38,differs,differs,match,match,match,differs,one-missing,one-missing,match,match,match,-4,Value
+LDOS,59,52,differs,differs,match,match,match,differs,one-missing,one-missing,match,match,3,2,Value
+LEN,56,54,differs,differs,match,match,one-missing,differs,differs,1,match,match,-9,-2,
+LII,54,56,differs,differs,match,match,match,differs,differs,-2,match,match,6,6,
+LLY,73,74,differs,differs,match,match,match,match,differs,-1,match,match,match,6,
+LIN,64,64,match,match,match,match,match,differs,match,match,match,match,1,-1,
+LYV,55,62,differs,differs,match,match,match,one-missing,both-missing,both-missing,match,match,30,-2,Value
+LMT,57,58,differs,differs,match,match,match,match,match,-1,match,match,match,2,
+L,60,60,match,match,match,match,one-missing,match,match,match,match,both-missing,both-missing,2,Quality|Financial Health
+LOW,52,52,match,match,match,match,match,one-missing,match,match,match,match,match,match,
+LULU,61,55,differs,match,match,match,match,one-missing,one-missing,one-missing,match,match,9,match,Value
+LITE,55,56,differs,differs,match,match,match,differs,both-missing,both-missing,match,match,match,1,Value
+LYB,50,50,match,differs,differs,one-missing,match,differs,match,one-missing,12,one-missing,2,-3,Value|Quality
+MTB,54,60,differs,differs,differs,differs,one-missing,differs,match,match,11,both-missing,both-missing,2,Quality|Financial Health
+MPC,62,62,match,match,match,match,match,differs,match,match,match,match,1,-1,
+MAR,52,52,match,match,match,match,match,one-missing,match,match,match,match,match,match,
+MRSH,72,74,differs,differs,match,match,match,differs,differs,match,match,both-missing,both-missing,5,Quality|Financial Health
+MLM,63,65,differs,match,differs,match,match,match,match,match,12,match,match,match,
+MRVL,61,61,match,match,match,match,match,differs,match,match,match,match,match,match,
+MAS,62,62,match,match,match,match,match,one-missing,match,match,match,match,match,1,
+MA,71,66,differs,differs,match,one-missing,match,match,differs,match,match,one-missing,match,4,Quality
+MKC,56,55,differs,differs,match,match,match,differs,match,match,match,match,1,-3,
+MCD,55,56,differs,differs,match,match,match,one-missing,differs,match,match,match,match,6,
+MCK,56,56,match,differs,match,match,match,one-missing,match,-1,match,match,match,2,
+MDT,67,71,differs,differs,match,match,match,one-missing,match,match,match,match,11,5,
+MRK,58,58,match,differs,match,match,match,differs,match,match,match,match,match,3,
+META,73,73,match,match,match,match,match,differs,match,1,match,match,1,match,
+MET,79,79,match,match,differs,match,one-missing,differs,match,match,-1,both-missing,both-missing,match,Quality|Financial Health
+MTD,57,58,differs,match,match,match,match,one-missing,match,match,match,match,match,1,
+MGM,47,52,differs,differs,match,match,match,differs,differs,match,match,match,21,-4,
+MCHP,47,47,match,differs,match,match,match,match,differs,3,match,match,match,-5,
+MU,89,89,match,differs,match,match,match,differs,differs,match,match,match,match,-1,
+MSFT,73,73,match,match,match,match,match,differs,match,match,match,match,2,1,
+MAA,33,34,differs,differs,match,match,one-missing,one-missing,match,both-missing,match,both-missing,both-missing,2,Value|Quality|Financial Health
+MRNA,49,95,differs,differs,one-missing,one-missing,match,one-missing,both-missing,both-missing,one-missing,one-missing,7,5,Value|Growth|Quality
+MDLZ,63,65,differs,differs,match,match,match,differs,match,match,match,match,2,3,
+MPWR,60,60,match,differs,match,match,match,one-missing,differs,match,match,match,6,-6,
+MNST,63,58,differs,differs,match,match,match,one-missing,one-missing,one-missing,match,match,6,-44,Value
+MCO,66,67,differs,differs,match,match,match,differs,differs,-1,match,match,1,5,
+MS,55,51,differs,match,differs,differs,one-missing,differs,match,1,-5,-7,-6,match,
+MOS,51,52,differs,differs,match,match,match,differs,both-missing,both-missing,match,match,1,3,Value
+MSI,58,60,differs,differs,match,match,match,differs,differs,-1,match,match,5,3,
+MSCI,62,64,differs,differs,match,match,match,one-missing,differs,-2,match,match,match,13,
+NDAQ,70,70,match,differs,differs,match,match,differs,match,-1,match,match,1,-1,
+NTAP,63,62,differs,differs,match,match,match,differs,differs,3,match,match,1,-8,
+NFLX,61,61,match,differs,match,match,match,match,match,match,match,match,match,-1,
+NEM,75,76,differs,differs,differs,match,match,differs,differs,match,-1,match,match,5,
+NWSA,59,59,match,differs,match,match,match,differs,match,match,match,match,1,2,
+NWS,57,57,match,differs,match,match,match,differs,match,match,match,match,1,2,
+NEE,62,62,match,differs,differs,differs,match,differs,differs,-11,-1,2,1,7,
+NKE,54,48,differs,match,match,match,match,differs,one-missing,one-missing,match,match,1,match,Value
+NI,62,62,match,match,differs,match,match,one-missing,match,match,2,match,-5,1,
+NDSN,68,68,match,match,match,match,match,differs,match,match,match,match,match,-1,
+NSC,63,65,differs,differs,match,match,match,match,differs,-1,match,match,match,9,
+NTRS,58,66,differs,differs,differs,differs,one-missing,one-missing,differs,-7,6,13,one-missing,5,Financial Health
+NOC,56,56,match,differs,match,match,match,differs,differs,-1,match,match,1,3,
+NCLH,50,50,match,differs,match,match,match,match,match,match,match,match,match,1,
+NRG,48,48,match,match,match,match,match,match,match,match,match,match,match,match,
+NUE,74,73,differs,differs,match,match,match,one-missing,differs,1,match,match,9,-8,
+NVDA,83,82,differs,differs,match,match,match,differs,differs,-4,match,match,match,-4,
+NVR,58,50,differs,match,match,match,one-missing,one-missing,match,1,match,match,one-missing,-1,Financial Health
+NXPI,64,63,differs,differs,match,match,match,match,differs,1,match,match,match,-4,
+ORLY,52,52,match,match,match,match,match,one-missing,match,match,match,match,match,2,
+OXY,64,68,differs,match,match,one-missing,match,differs,match,match,match,one-missing,match,match,Quality
+OKTA,55,54,differs,differs,match,match,differs,one-missing,differs,match,match,match,-4,3,
+ODFL,58,57,differs,differs,match,match,match,match,one-missing,one-missing,match,match,match,2,Value
+OMC,61,53,differs,differs,match,match,match,differs,differs,-54,match,match,3,2,
+ON,46,46,match,differs,match,match,match,differs,differs,3,match,match,1,-3,
+OKE,70,67,differs,differs,match,match,match,differs,one-missing,one-missing,match,match,match,5,Value
+ORCL,56,59,differs,differs,match,match,match,one-missing,differs,1,match,match,21,-2,
+OTIS,51,51,match,differs,match,match,match,one-missing,match,-1,match,match,match,1,
+PCAR,54,46,differs,differs,match,match,one-missing,one-missing,match,1,match,match,one-missing,-4,Financial Health
+PKG,66,65,differs,differs,match,match,match,differs,differs,1,match,match,match,-6,
+PLTR,72,73,differs,differs,match,match,match,one-missing,differs,match,match,match,6,3,
+PANW,56,64,differs,differs,match,match,match,one-missing,one-missing,one-missing,match,match,-16,3,Value
+PH,60,60,match,match,match,one-missing,match,differs,match,match,match,one-missing,1,-1,Quality
+PAYX,70,71,differs,differs,match,match,match,differs,match,match,match,match,match,4,
+PYPL,73,71,differs,differs,match,match,match,one-missing,match,match,match,match,-4,-2,
+PNR,61,61,match,differs,match,match,match,differs,match,match,match,match,match,match,
+PEP,53,53,match,match,match,match,match,match,match,match,match,match,1,match,
+PFE,55,56,differs,differs,match,match,match,differs,match,-1,match,match,1,5,
+PCG,57,60,differs,differs,match,one-missing,match,differs,match,match,match,one-missing,1,3,Quality
+PM,56,57,differs,differs,match,match,match,one-missing,differs,-2,match,match,match,9,
+PSX,67,67,match,differs,match,match,match,differs,match,match,match,match,1,1,
+PNW,58,64,differs,differs,match,one-missing,differs,differs,match,-1,match,one-missing,12,4,Quality
+PNC,60,63,differs,differs,differs,one-missing,one-missing,match,match,match,5,both-missing,both-missing,2,Quality|Financial Health
+PPG,68,63,differs,match,match,match,match,differs,one-missing,one-missing,match,match,match,-1,Value
+PPL,58,59,differs,differs,differs,match,match,differs,differs,-4,2,match,match,5,
+PFG,70,67,differs,differs,match,match,one-missing,match,match,match,match,match,-9,-2,
+PG,67,68,differs,differs,match,match,match,differs,match,match,match,match,match,6,
+PGR,76,78,differs,differs,match,match,one-missing,one-missing,match,-1,match,both-missing,both-missing,5,Quality|Financial Health
+PLD,38,38,match,match,match,match,one-missing,match,differs,both-missing,match,both-missing,both-missing,match,Value|Quality|Financial Health
+PRU,72,72,match,match,match,match,one-missing,differs,match,match,match,both-missing,both-missing,1,Quality|Financial Health
+PTC,77,78,differs,match,match,match,match,differs,match,match,match,match,1,1,
+PEG,60,62,differs,differs,match,match,match,differs,differs,3,match,match,1,5,
+PSA,67,70,differs,differs,match,match,one-missing,match,differs,both-missing,match,both-missing,both-missing,6,Value|Quality|Financial Health
+PHM,66,64,differs,match,match,match,one-missing,differs,match,match,match,match,-5,-1,
+Q,57,56,differs,differs,match,one-missing,match,differs,differs,1,match,one-missing,1,-2,Quality
+QCOM,70,69,differs,differs,match,match,match,differs,differs,1,match,match,match,-3,
+PWR,53,54,differs,differs,differs,match,match,differs,differs,-4,match,match,1,7,
+DGX,68,69,differs,differs,match,match,match,differs,differs,-1,match,match,1,3,
+RL,72,73,differs,match,match,match,match,differs,match,match,match,match,5,1,
+RJF,68,62,differs,differs,match,match,one-missing,one-missing,match,match,match,match,one-missing,-4,Financial Health
+RDDT,72,73,differs,differs,match,match,match,one-missing,differs,match,match,match,6,-1,
+O,48,50,differs,differs,match,match,one-missing,one-missing,match,both-missing,match,both-missing,both-missing,4,Value|Quality|Financial Health
+REG,47,51,differs,differs,differs,match,one-missing,differs,differs,both-missing,2,both-missing,both-missing,6,Value|Quality|Financial Health
+REGN,79,81,differs,differs,match,match,match,one-missing,differs,match,match,match,7,1,
+RF,58,60,differs,match,differs,differs,one-missing,differs,match,match,3,both-missing,both-missing,1,Quality|Financial Health
+RSG,60,61,differs,differs,match,differs,match,match,match,match,match,-2,match,3,
+RMD,72,72,match,differs,match,match,match,differs,match,-1,match,match,1,2,
+RVTY,53,54,differs,differs,match,match,match,differs,differs,-4,match,match,1,5,
+HOOD,66,67,differs,differs,match,match,match,one-missing,differs,-1,match,match,2,2,
+ROK,56,56,match,differs,match,match,match,differs,differs,1,match,match,2,-5,
+ROL,52,52,match,differs,match,match,match,differs,match,-1,match,match,4,1,
+ROP,69,70,differs,differs,match,match,match,match,match,match,match,match,match,3,
+ROST,60,56,differs,differs,match,match,match,differs,one-missing,one-missing,match,match,6,-7,Value
+RCL,65,64,differs,match,match,match,match,one-missing,match,1,match,match,-10,match,
+RTX,58,61,differs,differs,match,match,match,differs,differs,-1,match,match,1,18,
+SPGI,66,64,differs,differs,match,match,match,differs,differs,-1,match,match,match,-11,
+CRM,61,61,match,differs,match,match,match,differs,match,1,match,match,match,-2,
+SNDK,86,82,differs,differs,match,match,match,differs,differs,match,match,match,match,-25,
+SBAC,42,43,differs,differs,match,match,differs,one-missing,match,both-missing,match,both-missing,both-missing,2,Value|Quality|Financial Health
+SLB,60,60,match,differs,match,match,match,one-missing,match,match,match,match,-4,2,
+STX,65,66,differs,differs,match,match,differs,differs,differs,1,match,match,3,-1,
+SRE,57,52,differs,differs,differs,match,match,one-missing,one-missing,one-missing,-2,match,8,3,Value
+NOW,44,42,differs,differs,match,match,match,one-missing,match,match,match,match,-13,-1,
+SHW,56,58,differs,differs,match,match,match,differs,match,match,match,match,7,3,
+SPG,73,71,differs,differs,match,differs,one-missing,differs,match,both-missing,match,both-missing,both-missing,-3,Value|Quality|Financial Health
+SKYD,25,32,differs,differs,differs,differs,match,differs,one-missing,both-missing,45,-23,1,3,Value
+SWKS,51,49,differs,differs,match,match,match,differs,differs,4,match,match,match,-17,
+SJM,50,51,differs,differs,match,match,match,differs,differs,-2,match,match,1,6,
+SW,54,60,differs,differs,match,match,match,differs,one-missing,one-missing,match,match,match,-2,Value
+SNA,64,63,differs,differs,match,match,match,differs,match,match,match,match,match,-5,
+SOLV,52,52,match,match,match,match,match,match,differs,match,match,match,match,match,
+SO,61,62,differs,differs,match,match,match,one-missing,differs,-4,match,match,-3,10,
+LUV,56,56,match,match,match,match,match,differs,match,match,match,match,1,match,
+SWK,65,60,differs,match,match,match,match,differs,one-missing,one-missing,match,match,1,1,Value
+SBUX,49,53,differs,match,match,match,match,one-missing,one-missing,one-missing,match,match,match,match,Value
+STT,62,69,differs,match,differs,differs,one-missing,differs,match,match,4,12,14,1,
+STLD,63,63,match,differs,match,match,match,match,differs,1,match,match,match,-4,
+STE,69,68,differs,differs,match,match,match,differs,differs,-3,match,-1,match,4,
+SYK,59,59,match,match,match,match,match,differs,match,match,match,match,match,match,
+SMCI,73,77,differs,match,match,match,match,one-missing,match,match,match,match,11,match,
+SYF,54,64,differs,match,one-missing,one-missing,one-missing,match,match,match,one-missing,one-missing,21,1,Growth|Quality
+SNPS,51,50,differs,differs,match,match,match,differs,differs,match,match,match,match,-4,
+SYY,52,53,differs,differs,match,match,match,differs,match,match,match,match,match,5,
+TMUS,57,58,differs,differs,match,match,match,differs,differs,match,match,match,5,4,
+TROW,74,68,differs,differs,match,match,one-missing,one-missing,match,match,match,match,one-missing,-2,Financial Health
+TTWO,60,60,match,match,match,match,match,differs,both-missing,both-missing,match,match,1,match,Value
+TPR,59,62,differs,differs,match,match,match,differs,match,1,match,match,13,-2,
+TRGP,56,57,differs,differs,differs,match,match,match,differs,-1,1,1,match,5,
+TGT,66,68,differs,differs,match,match,match,differs,differs,match,match,match,3,5,
+TEL,66,64,differs,differs,match,match,match,match,differs,1,match,match,match,-14,
+TDY,68,68,match,differs,match,match,match,differs,match,match,match,match,match,2,
+TER,60,60,match,differs,match,match,match,one-missing,differs,1,match,match,2,-3,
+TSLA,49,49,match,match,match,match,match,differs,match,match,match,match,1,match,
+TXN,71,69,differs,differs,match,match,match,differs,differs,2,match,match,match,-6,
+TPL,64,65,differs,match,match,match,match,one-missing,match,match,match,match,6,match,
+TXT,62,56,differs,match,match,match,one-missing,one-missing,match,match,match,match,one-missing,-1,Financial Health
+TMO,65,66,differs,differs,match,match,match,match,differs,-2,match,match,match,8,
+TJX,54,52,differs,match,match,match,match,differs,one-missing,one-missing,match,match,10,match,Value
+TKO,59,49,differs,differs,differs,match,match,differs,differs,-2,-52,match,1,2,
+TSCO,55,53,differs,differs,match,match,match,differs,one-missing,one-missing,match,match,20,-3,Value
+TT,58,59,differs,differs,match,match,match,match,differs,-2,match,match,match,8,
+TDG,55,55,match,differs,match,match,match,one-missing,match,match,match,match,match,3,
+TRV,81,83,differs,differs,match,match,one-missing,one-missing,differs,match,match,both-missing,both-missing,5,Quality|Financial Health
+TRMB,49,49,match,match,match,match,match,match,both-missing,both-missing,match,match,match,-1,Value
+TFC,65,75,differs,match,differs,one-missing,one-missing,differs,match,match,22,both-missing,both-missing,1,Quality|Financial Health
+TWLO,61,62,differs,differs,match,match,match,differs,match,match,match,match,match,1,
+TYL,57,58,differs,differs,match,match,match,differs,differs,-2,match,match,match,5,
+TSN,53,54,differs,differs,match,match,match,match,differs,-2,match,match,match,6,
+USB,64,66,differs,differs,differs,differs,one-missing,differs,match,match,4,both-missing,both-missing,2,Quality|Financial Health
+UBER,53,54,differs,match,match,match,match,differs,match,1,match,match,match,1,
+UDR,44,46,differs,differs,match,match,one-missing,differs,differs,both-missing,match,both-missing,both-missing,5,Value|Quality|Financial Health
+ULTA,67,68,differs,differs,match,match,match,one-missing,match,match,match,match,1,2,
+UNP,70,68,differs,match,match,match,match,match,one-missing,one-missing,match,match,match,1,Value
+UAL,56,48,differs,match,match,match,match,differs,one-missing,one-missing,match,match,6,-1,Value
+UPS,62,64,differs,differs,match,match,match,differs,differs,match,match,match,3,8,
+URI,64,64,match,match,match,match,match,differs,differs,-1,match,match,2,1,
+UNH,58,58,match,differs,match,match,match,differs,differs,-1,match,match,match,4,
+UHS,61,61,match,differs,match,match,match,differs,match,match,match,match,1,-2,
+VLO,66,66,match,differs,match,match,match,differs,differs,match,match,match,1,1,
+VEEV,68,70,differs,differs,match,match,match,one-missing,differs,-1,match,match,6,4,
+VTR,57,59,differs,differs,match,one-missing,one-missing,differs,differs,both-missing,match,both-missing,both-missing,4,Value|Quality|Financial Health
+VLTO,70,70,match,differs,match,match,match,match,differs,-1,match,match,match,7,
+VRSN,65,42,differs,differs,match,one-missing,match,one-missing,differs,-56,match,one-missing,match,-3,Quality
+VRSK,59,60,differs,differs,match,match,match,differs,differs,-1,match,match,match,5,
+VZ,62,64,differs,differs,match,match,match,differs,differs,-1,match,match,2,8,
+VRTX,71,76,differs,differs,match,match,match,one-missing,differs,-2,match,match,7,13,
+VRT,55,56,differs,match,match,match,match,differs,match,match,match,match,1,match,
+VTRS,52,70,differs,differs,match,one-missing,differs,differs,both-missing,both-missing,match,one-missing,2,3,Value|Quality
+VICI,39,40,differs,match,match,match,one-missing,differs,match,both-missing,match,both-missing,both-missing,1,Value|Quality|Financial Health
+V,74,81,differs,differs,match,match,match,match,one-missing,one-missing,match,match,match,6,Value
+VST,47,49,differs,differs,match,match,match,differs,differs,-1,match,match,6,4,
+VMRK,51,65,differs,differs,one-missing,one-missing,one-missing,differs,differs,both-missing,one-missing,both-missing,both-missing,17,Value|Growth|Quality|Financial Health
+VMC,61,61,match,match,match,match,match,differs,match,match,match,match,1,match,
+VYLR,50,42,differs,differs,one-missing,one-missing,one-missing,one-missing,one-missing,one-missing,one-missing,one-missing,one-missing,22,Value|Growth|Quality|Financial Health
+WRB,76,78,differs,differs,match,match,one-missing,one-missing,match,match,match,both-missing,both-missing,3,Quality|Financial Health
+GWW,67,67,match,match,match,match,match,differs,match,match,match,match,1,1,
+WAB,63,67,differs,match,match,match,match,match,one-missing,one-missing,match,match,match,match,Value
+WMT,54,54,match,differs,match,match,match,differs,match,match,match,match,3,-2,
+DIS,68,69,differs,match,match,match,match,differs,match,-1,match,match,1,1,
+WM,62,62,match,differs,match,match,match,match,match,-1,match,match,match,5,
+WAT,60,61,differs,differs,match,match,match,differs,differs,match,match,match,match,5,
+WEC,66,68,differs,differs,match,one-missing,differs,differs,one-missing,one-missing,match,one-missing,4,6,Value|Quality
+WFC,58,59,differs,match,differs,differs,one-missing,differs,match,-1,2,both-missing,both-missing,1,Quality|Financial Health
+WELL,81,83,differs,differs,match,one-missing,one-missing,differs,differs,both-missing,match,both-missing,both-missing,4,Value|Quality|Financial Health
+WST,63,67,differs,differs,match,match,match,differs,one-missing,one-missing,match,match,1,-2,Value
+WDC,77,76,differs,differs,match,match,match,match,differs,1,match,match,match,-3,
+WY,37,37,match,match,match,match,match,match,match,both-missing,match,both-missing,both-missing,-1,Value|Quality|Financial Health
+WSM,58,52,differs,differs,match,match,match,one-missing,one-missing,one-missing,match,match,match,-7,Value
+WMB,59,60,differs,differs,differs,differs,match,one-missing,differs,-2,3,-6,-3,9,
+WTW,74,74,match,differs,match,match,match,differs,differs,-1,match,both-missing,both-missing,4,Quality|Financial Health
+WDAY,58,58,match,differs,match,match,match,one-missing,match,-1,match,match,-3,2,
+WYNN,45,45,match,differs,match,match,match,one-missing,differs,1,match,match,match,-3,
+XEL,64,64,match,differs,differs,differs,match,differs,match,-1,-6,-4,1,6,
+XYL,57,57,match,match,match,match,match,differs,match,match,match,match,match,match,
+YUM,65,66,differs,differs,match,match,match,one-missing,match,match,match,match,match,5,
+ZBRA,62,62,match,match,match,match,match,differs,differs,1,match,match,match,-1,
+ZBH,68,68,match,match,match,match,match,match,match,match,match,match,match,1,
+ZTS,62,62,match,differs,match,match,match,differs,differs,1,match,match,1,-2,
+ALNY,69,75,differs,match,match,match,match,one-missing,match,match,match,match,20,match,
+ARM,51,52,differs,differs,match,match,match,one-missing,differs,match,match,match,6,-2,
+ASML,63,62,differs,differs,match,match,match,match,both-missing,both-missing,match,match,match,-3,Value
+ALAB,61,61,match,differs,match,match,match,one-missing,differs,match,match,match,6,-5,
+CCEP,60,60,match,differs,match,match,match,one-missing,both-missing,both-missing,match,match,-6,8,Value
+CRWV,31,32,differs,differs,match,match,match,differs,both-missing,both-missing,match,match,match,1,Value
+FER,53,56,differs,differs,match,differs,match,differs,both-missing,both-missing,match,4,5,4,Value
+MELI,51,51,match,differs,match,match,match,differs,differs,1,match,match,2,-3,
+MSTR,38,38,match,differs,match,match,match,differs,both-missing,both-missing,match,match,match,-1,Value
+NBIS,52,50,differs,differs,match,match,match,differs,one-missing,one-missing,match,-57,1,match,Value
+PDD,63,63,match,differs,match,match,match,one-missing,both-missing,both-missing,match,match,6,-3,Value
+RKLB,47,48,differs,differs,match,match,match,differs,both-missing,both-missing,match,match,1,match,Value
+SHOP,54,56,differs,differs,match,match,match,one-missing,differs,match,match,match,6,2,
+SPCX,46,65,differs,differs,one-missing,one-missing,one-missing,one-missing,both-missing,both-missing,one-missing,one-missing,one-missing,38,Value|Growth|Quality|Financial Health
+TRI,60,59,differs,differs,match,match,match,match,one-missing,one-missing,match,match,match,8,Value
