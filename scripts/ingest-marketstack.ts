@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { NORMALIZATION_VERSION, normalizeBars, planAdjustments, type RawBar, type SplitEvent } from "../src/lib/corporate-actions.ts";
+import { nextAuditVersion } from "../src/lib/data-eligibility.ts";
 import { marketstackPage } from "../src/lib/marketstack.ts";
 import { finishRun, insertChunks, requireAdmin, startRun, writeChunks } from "./ingest-db.ts";
 
@@ -221,9 +222,7 @@ async function storeSymbol(db: ReturnType<typeof requireAdmin>, symbol: string, 
   const { data: priorVersions, error: versionError } = await db.from("normalization_decisions").select("normalization_version").eq("ticker", symbol);
   if (versionError) throw new Error(`normalization_decisions: ${versionError.message}`);
   const usedVersions = new Set((priorVersions ?? []).map((row) => String(row.normalization_version)));
-  const version = usedVersions.has(NORMALIZATION_VERSION)
-    ? String(Math.max(...[...usedVersions].map((item) => Number(item)).filter((item) => Number.isInteger(item)), 1) + 1)
-    : NORMALIZATION_VERSION;
+  const version = nextAuditVersion([...usedVersions]);
   await insertChunks(db, "normalization_decisions", decisions.map((decision) => ({
     ticker: symbol,
     published_date: decision.publishedDate,

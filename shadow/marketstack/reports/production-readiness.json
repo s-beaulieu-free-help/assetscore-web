@@ -1,0 +1,19 @@
+{
+  "source": "SEC and Marketstack eligibility gates. Production still reads the current source.",
+  "features": [
+    { "feature": "Latest stock price", "status": "READY WITH LIMITATIONS", "reason": "516 closes are the December 2 session. AES is December 1. EchoStar has no price. The live site has not been switched." },
+    { "feature": "Stock dashboard", "status": "BLOCKED", "reason": "Each pillar is not independently ready, and the page still uses the current source." },
+    { "feature": "Value pillar", "status": "READY WITH LIMITATIONS", "reason": "Trailing price to earnings matches 352 companies, differs for 67, and is missing for 69. The formula is unchanged." },
+    { "feature": "Growth pillar", "status": "READY WITH LIMITATIONS", "reason": "Revenue growth matches 437 companies. Eleven have no SEC growth figure and stay null." },
+    { "feature": "Quality pillar", "status": "READY WITH LIMITATIONS", "reason": "Net margin matches 423 companies. Fifty-one are missing and 44 differ, so those inputs stay null." },
+    { "feature": "Financial Health pillar", "status": "BLOCKED", "reason": "Only 89 debt ratios may be used. 293 differ by definition, 105 are missing, and 31 have negative equity. Current ratio is usable for 408 companies and stays null for the other 110. The pillar calculation is unchanged." },
+    { "feature": "Momentum pillar", "status": "BLOCKED", "reason": "Eleven histories are blocked. Thirty-five published ranges were not stored, so those Momentum gaps are not explained." },
+    { "feature": "52-week high and low", "status": "BLOCKED", "reason": "The published high and low were not stored. Blocked histories cannot supply a range." },
+    { "feature": "Historical stock chart", "status": "READY WITH LIMITATIONS", "reason": "The eleven blocked histories are excluded by the central gate. The other normalized series are not yet the live chart source." },
+    { "feature": "Portfolio current valuation", "status": "READY WITH LIMITATIONS", "reason": "A latest close can be used when its own status is safe, including names whose history is blocked. EchoStar cannot be valued." },
+    { "feature": "Portfolio historical graph", "status": "BLOCKED", "reason": "Blocked histories are excluded. The live graph still uses stored snapshot closes from the current source." },
+    { "feature": "Top Rated", "status": "BLOCKED", "reason": "Only 60 companies match on price, growth, margin, current ratio, and debt together. The ranking cannot be rebuilt from the new inputs alone." },
+    { "feature": "Sector rankings", "status": "BLOCKED", "reason": "Sector and industry labels are not supplied by the SEC facts or by a verified Marketstack field." },
+    { "feature": "Stock comparison", "status": "BLOCKED", "reason": "Compared companies do not share a complete set of eligible fields." }
+  ]
+}
