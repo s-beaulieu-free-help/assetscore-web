@@ -1,0 +1,57 @@
+import { readFileSync } from "node:fs";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+
+export function loadLocalEnv() {
+  const text = readFileSync(new URL("../.env.local", import.meta.url), "utf8");
+  for (const line of text.split(/\r?\n/)) {
+    const match = line.match(/^([A-Za-z0-9_]+)=(.*)$/);
+    if (!match || process.env[match[1]]) continue;
+    process.env[match[1]] = match[2].trim().replace(/^"|"$/g, "");
+  }
+}
+
+export function requireAdmin(): SupabaseClient {
+  loadLocalEnv();
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) {
+    throw new Error("SUPABASE_SERVICE_ROLE_KEY is not set. Ingestion does not use the public key, and no rows were written.");
+  }
+  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+}
+
+export async function insertChunks(db: SupabaseClient, table: string, rows: Record<string, unknown>[]) {
+  for (let index = 0; index < rows.length; index += 400) {
+    const slice = rows.slice(index, index + 400);
+    if (!slice.length) continue;
+    const { error } = await db.from(table).insert(slice);
+    if (error) throw new Error(`${table}: ${error.message}`);
+  }
+}
+
+export async function writeChunks(db: SupabaseClient, table: string, rows: Record<string, unknown>[], onConflict: string) {
+  for (let index = 0; index < rows.length; index += 400) {
+    const slice = rows.slice(index, index + 400);
+    if (!slice.length) continue;
+    const { error } = await db.from(table).upsert(slice, { onConflict });
+    if (error) throw new Error(`${table}: ${error.message}`);
+  }
+}
+
+export async function startRun(db: SupabaseClient, job: string, mode: string) {
+  const { data, error } = await db.from("ingestion_runs").insert({ job, mode, status: "running" }).select("id").single();
+  if (error) throw new Error(`ingestion_runs: ${error.message}. Apply both validated-data migrations before ingesting.`);
+  return data.id as number;
+}
+
+export async function finishRun(db: SupabaseClient, id: number, status: string, seen: number, written: number, requests: number, detail: string) {
+  const { error } = await db.from("ingestion_runs").update({
+    status,
+    finished_at: new Date().toISOString(),
+    symbols_seen: seen,
+    symbols_written: written,
+    api_requests: requests,
+    detail: detail.slice(0, 4000),
+  }).eq("id", id);
+  if (error) throw new Error(`ingestion_runs: ${error.message}`);
+}
