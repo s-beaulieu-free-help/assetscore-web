@@ -1,0 +1,519 @@
+ticker,price_date,price_agreement,growth_input,margin_input,current_input,debt_input,pe_input,value_replay,growth_replay,quality_replay,health_replay,value,growth,quality,health,momentum,headline,categories,reason
+MMM,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+AOS,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+ABT,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+ABBV,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,match,match,match,E,price bar 2026-12-02; debt ratio missing
+ACN,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+ADBE,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+AMD,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+AES,2026-12-01,match,match,match,match,one-missing,match,match,match,match,match,match,match,differs,differs,match,differs,A|E,price bar 2026-12-01; debt ratio missing
+AFL,2026-12-02,match,match,match,one-missing,match,one-missing,match,match,both-missing,both-missing,one-missing,match,both-missing,both-missing,match,differs,E,price bar 2026-12-02; current ratio missing
+A,2026-12-02,match,differs,differs,differs,differs,differs,match,match,match,match,differs,differs,differs,differs,match,match,B,price bar 2026-12-02; debt ratio differs; current ratio differs
+APD,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+ABNB,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+AKAM,2026-12-02,match,match,match,differs,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,B|E,price bar 2026-12-02; debt ratio missing; current ratio differs
+ALB,2026-12-02,match,match,match,match,differs,differs,match,match,match,match,one-missing,match,match,match,match,differs,B,price bar 2026-12-02; debt ratio differs
+ARE,2026-12-02,match,match,differs,one-missing,differs,both-missing,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+ALGN,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+ALLE,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+LNT,2026-12-02,match,match,match,match,match,one-missing,match,match,match,match,one-missing,match,match,match,match,differs,,price bar 2026-12-02
+ALL,2026-12-02,match,differs,match,one-missing,match,match,match,match,both-missing,both-missing,match,match,both-missing,both-missing,match,match,B|E,price bar 2026-12-02; current ratio missing
+GOOGL,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+GOOG,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+MO,2026-12-02,match,differs,differs,differs,one-missing,match,match,match,match,match,match,differs,differs,differs,match,differs,B|E,price bar 2026-12-02; debt ratio missing; current ratio differs
+AMZN,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+AMCR,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+AEE,2026-12-02,match,match,one-missing,match,differs,match,match,match,match,match,match,match,one-missing,match,match,differs,B|E,price bar 2026-12-02; debt ratio differs
+AEP,2026-12-02,match,differs,one-missing,match,differs,differs,match,match,match,match,differs,differs,one-missing,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs
+AXP,2026-12-02,match,differs,differs,one-missing,differs,match,match,match,match,match,match,differs,differs,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+AIG,2026-12-02,match,match,match,one-missing,match,match,match,match,both-missing,both-missing,match,match,both-missing,both-missing,match,match,E,price bar 2026-12-02; current ratio missing
+AMT,2026-12-02,match,match,one-missing,match,differs,match,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,B|E,price bar 2026-12-02; debt ratio differs
+AWK,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+AMP,2026-12-02,match,match,match,one-missing,one-missing,match,match,match,match,match,match,match,match,one-missing,match,differs,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+AME,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+AMGN,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+APH,2026-12-02,match,match,match,match,match,one-missing,match,match,match,match,one-missing,match,match,match,match,differs,,price bar 2026-12-02
+ADI,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,differs,match,B|C,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+AON,2026-12-02,match,match,match,match,differs,match,match,match,both-missing,both-missing,match,match,both-missing,both-missing,match,match,B,price bar 2026-12-02; debt ratio differs
+APA,2026-12-02,match,one-missing,one-missing,match,differs,match,match,match,match,match,match,one-missing,one-missing,match,match,differs,B|E,price bar 2026-12-02; debt ratio differs
+APO,2026-12-02,match,match,match,one-missing,match,both-missing,both-missing,match,match,match,both-missing,match,match,differs,match,differs,E,price bar 2026-12-02; current ratio missing
+AAPL,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+AMAT,2026-12-02,match,differs,differs,differs,differs,differs,match,match,match,match,differs,differs,differs,differs,match,differs,B,price bar 2026-12-02; debt ratio differs; current ratio differs
+APP,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+APTV,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+ACGL,2026-12-02,match,match,match,one-missing,one-missing,match,match,match,both-missing,both-missing,match,match,both-missing,both-missing,match,match,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+ADM,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+ARES,2026-12-02,match,differs,differs,one-missing,one-missing,one-missing,match,match,match,match,one-missing,differs,differs,one-missing,match,differs,B|E,price bar 2026-12-02; debt ratio missing; current ratio missing
+ANET,2026-12-02,match,match,match,match,one-missing,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+AJG,2026-12-02,match,match,match,match,differs,match,match,match,both-missing,both-missing,match,match,both-missing,both-missing,match,match,B,price bar 2026-12-02; debt ratio differs
+AIZ,2026-12-02,match,match,match,one-missing,one-missing,match,match,match,both-missing,both-missing,match,match,both-missing,both-missing,match,match,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+T,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+ATO,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+ADSK,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+ADP,2026-12-02,match,match,match,differs,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs; current ratio differs
+AZO,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,differs,match,match,match,differs,match,C|E,price bar 2026-12-02; debt ratio missing; momentum differs; the published 52-week range was not stored
+AVY,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+AXON,2026-12-02,match,match,match,match,differs,match,match,match,match,match,one-missing,match,differs,match,match,differs,B,price bar 2026-12-02; debt ratio differs
+BKR,2026-12-02,match,match,match,match,one-missing,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+BALL,2026-12-02,match,match,one-missing,match,match,one-missing,match,match,match,match,one-missing,match,one-missing,match,match,differs,E,price bar 2026-12-02
+BAC,2026-12-02,match,differs,differs,one-missing,differs,match,match,match,both-missing,both-missing,match,differs,both-missing,both-missing,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+BAX,2026-12-02,match,match,match,match,differs,both-missing,both-missing,match,match,match,both-missing,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+BDX,2026-12-02,match,differs,match,match,differs,match,match,match,match,match,match,differs,match,match,match,differs,B,price bar 2026-12-02; debt ratio differs
+BRK-B,2026-12-02,match,match,match,one-missing,one-missing,one-missing,match,match,both-missing,both-missing,one-missing,match,both-missing,both-missing,match,differs,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+BBY,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+TECH,2026-12-02,match,match,one-missing,match,one-missing,match,match,match,match,match,differs,match,one-missing,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+BIIB,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+BLK,2026-12-02,match,match,match,one-missing,differs,match,match,match,match,match,match,match,match,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+BX,2026-12-02,match,differs,differs,one-missing,differs,match,match,match,match,match,differs,differs,differs,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+XYZ,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+BE,2026-12-02,match,match,one-missing,match,differs,match,match,match,match,match,match,match,one-missing,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs
+BNY,2026-12-02,match,differs,differs,one-missing,differs,one-missing,both-missing,match,both-missing,both-missing,one-missing,differs,both-missing,both-missing,differs,differs,B|D|E,price bar 2026-12-02; debt ratio differs; current ratio missing; momentum differs; the published 52-week range was not stored
+BA,2026-12-02,match,match,match,match,match,differs,match,match,match,match,differs,match,match,match,match,differs,,price bar 2026-12-02
+BKNG,2026-12-02,match,match,one-missing,match,one-missing,differs,match,match,match,match,differs,match,one-missing,match,match,differs,E,price bar 2026-12-02; debt ratio missing
+BSX,2026-12-02,match,match,one-missing,match,one-missing,match,match,match,match,match,match,match,one-missing,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+BMY,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,differs,differs,B|C,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+AVGO,2026-12-02,match,match,one-missing,match,one-missing,match,match,match,match,match,match,match,one-missing,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+BR,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+BRO,2026-12-02,match,match,match,match,differs,one-missing,match,match,both-missing,both-missing,one-missing,match,both-missing,both-missing,match,differs,B,price bar 2026-12-02; debt ratio differs
+BF-B,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,match,match,differs,B,price bar 2026-12-02; debt ratio differs
+BG,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+BXP,2026-12-02,match,match,match,one-missing,one-missing,differs,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+CHRW,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+CDNS,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+CPT,2026-12-02,match,one-missing,one-missing,one-missing,match,match,both-missing,match,both-missing,both-missing,both-missing,one-missing,both-missing,both-missing,match,differs,E,price bar 2026-12-02; current ratio missing
+COF,2026-12-02,match,differs,differs,one-missing,match,differs,match,match,match,match,match,differs,differs,differs,match,differs,B|E,price bar 2026-12-02; current ratio missing
+CAH,2026-12-02,match,match,match,match,one-missing,differs,match,match,match,match,differs,match,match,match,match,differs,E,price bar 2026-12-02; debt ratio missing
+CCL,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+CARR,2026-12-02,match,match,match,match,differs,both-missing,both-missing,match,match,match,both-missing,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+CVNA,2026-12-02,match,match,match,match,differs,differs,match,match,match,match,differs,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+CASY,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+CAT,2026-12-02,match,match,one-missing,match,differs,match,match,match,match,match,match,match,one-missing,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs
+CBOE,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+CBRE,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+CDW,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+COR,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+CNC,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,match,match,differs,B,price bar 2026-12-02; debt ratio differs
+CNP,2026-12-02,match,match,match,match,match,differs,match,match,match,match,differs,match,match,match,match,differs,,price bar 2026-12-02
+CF,2026-12-02,match,match,one-missing,match,differs,match,match,match,match,match,match,match,one-missing,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs
+CRL,2026-12-02,match,match,match,match,one-missing,differs,match,match,match,match,match,match,match,match,match,match,E,price bar 2026-12-02; debt ratio missing
+SCHW,2026-12-02,match,differs,differs,one-missing,differs,match,match,match,match,match,match,differs,differs,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+CHTR,2026-12-02,match,match,match,match,differs,match,match,match,match,match,differs,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+CVX,2026-12-02,match,differs,match,match,differs,match,match,match,match,match,match,differs,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+CMG,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+CB,2026-12-02,match,match,match,one-missing,differs,match,match,match,both-missing,both-missing,match,match,both-missing,both-missing,match,match,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+CHD,2026-12-02,match,match,match,match,match,one-missing,match,match,match,match,one-missing,match,match,match,match,differs,,price bar 2026-12-02
+CIEN,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+CI,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,differs,differs,C|E,price bar 2026-12-02; debt ratio missing; momentum differs; the published 52-week range was not stored
+CINF,2026-12-02,match,match,match,one-missing,differs,match,match,match,both-missing,both-missing,match,match,both-missing,both-missing,match,match,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+CTAS,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+CSCO,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+C,2026-12-02,match,differs,differs,one-missing,differs,differs,match,match,both-missing,both-missing,differs,differs,both-missing,both-missing,match,match,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+CFG,2026-12-02,match,differs,differs,one-missing,match,match,match,match,both-missing,both-missing,match,differs,both-missing,both-missing,differs,differs,B|C|E,price bar 2026-12-02; current ratio missing; momentum differs; the published 52-week range was not stored
+CLX,2026-12-02,match,differs,differs,differs,differs,differs,match,match,match,match,differs,differs,differs,differs,match,differs,B,price bar 2026-12-02; debt ratio differs; current ratio differs
+CME,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+CMS,2026-12-02,match,match,match,match,match,differs,match,match,match,match,differs,match,match,match,match,differs,,price bar 2026-12-02
+KO,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+CTSH,2026-12-02,match,match,match,differs,differs,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs; current ratio differs
+COHR,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+COIN,2026-12-02,match,match,match,match,differs,both-missing,both-missing,match,match,match,both-missing,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+CL,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+CMCSA,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+FIX,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+COP,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+ED,2026-12-02,match,differs,match,match,differs,differs,match,match,match,match,differs,differs,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+STZ,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+CEG,2026-12-02,match,match,match,match,differs,differs,match,match,match,match,differs,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+COO,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+CPRT,2026-12-02,match,match,match,match,one-missing,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+GLW,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+CPAY,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,differs,match,match,,price bar 2026-12-02
+CSGP,2026-12-02,match,match,match,match,differs,match,match,match,match,match,one-missing,match,differs,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+COST,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+CRH,2026-12-02,match,differs,differs,differs,differs,match,match,match,match,match,match,differs,differs,differs,match,differs,B,price bar 2026-12-02; debt ratio differs; current ratio differs
+CRWD,2026-12-02,match,match,match,match,one-missing,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+CCI,2026-12-02,match,differs,match,match,one-missing,match,both-missing,match,both-missing,both-missing,both-missing,differs,both-missing,both-missing,match,differs,B|E,price bar 2026-12-02; debt ratio missing
+CSX,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,match,match,differs,B,price bar 2026-12-02; debt ratio differs
+CMI,2026-12-02,match,match,one-missing,match,differs,match,match,match,match,match,match,match,one-missing,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs
+CVS,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+DHR,2026-12-02,match,match,match,match,match,one-missing,match,match,match,match,one-missing,match,match,match,match,differs,,price bar 2026-12-02
+DRI,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+DDOG,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,one-missing,match,differs,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+DVA,2026-12-02,match,match,match,match,one-missing,differs,match,match,match,match,differs,match,match,match,match,match,E,price bar 2026-12-02; debt ratio missing
+DECK,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+DE,2026-12-02,match,differs,differs,one-missing,one-missing,match,match,match,match,match,match,differs,differs,one-missing,match,differs,B|E,price bar 2026-12-02; debt ratio missing; current ratio missing
+DELL,2026-12-02,match,match,match,match,one-missing,one-missing,match,match,match,match,one-missing,match,match,match,match,differs,E,price bar 2026-12-02; debt ratio missing
+DAL,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+DVN,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+DXCM,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+FANG,2026-12-02,match,match,match,match,differs,differs,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+DLR,2026-12-02,match,match,match,one-missing,one-missing,differs,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+DG,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+DLTR,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+D,2026-12-02,match,differs,match,match,differs,differs,match,match,match,match,differs,differs,match,match,match,differs,B,price bar 2026-12-02; debt ratio differs
+DPZ,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,match,match,match,E,price bar 2026-12-02; debt ratio missing
+DASH,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+DOV,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+DOW,2026-12-02,match,match,one-missing,match,one-missing,both-missing,both-missing,match,match,match,both-missing,match,one-missing,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+DHI,2026-12-02,match,match,match,one-missing,one-missing,match,match,match,match,match,match,match,match,one-missing,match,differs,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+DTE,2026-12-02,match,differs,match,match,differs,differs,match,match,match,match,differs,differs,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+DUK,2026-12-02,match,differs,match,match,differs,differs,match,match,match,match,differs,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+DD,2026-12-02,match,one-missing,one-missing,match,one-missing,one-missing,match,match,match,match,one-missing,one-missing,one-missing,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+ETN,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+EBAY,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+ECHO,,one-missing,match,match,match,differs,one-missing,match,match,match,match,one-missing,one-missing,one-missing,one-missing,one-missing,one-missing,A|B|E,no price on or before the published session; price one-missing; debt ratio differs
+ECL,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+EIX,2026-12-02,match,match,differs,match,differs,differs,match,match,match,match,match,match,differs,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+EW,2026-12-02,match,match,match,match,one-missing,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+ELV,2026-12-02,match,match,match,differs,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs; current ratio differs
+EME,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+EMR,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+ETR,2026-12-02,match,match,one-missing,differs,match,one-missing,match,match,match,match,one-missing,match,one-missing,match,match,differs,B|E,price bar 2026-12-02; current ratio differs
+EOG,2026-12-02,match,differs,match,match,differs,match,match,match,match,match,match,differs,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+EQT,2026-12-02,match,differs,differs,match,match,match,match,match,match,match,match,match,differs,match,match,match,B,price bar 2026-12-02
+EFX,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+EQIX,2026-12-02,match,match,match,match,one-missing,match,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,E,price bar 2026-12-02; debt ratio missing
+ERIE,2026-12-02,match,match,match,differs,one-missing,one-missing,match,match,both-missing,both-missing,one-missing,match,both-missing,both-missing,match,differs,B|E,price bar 2026-12-02; debt ratio missing; current ratio differs
+ESS,2026-12-02,match,differs,one-missing,one-missing,one-missing,differs,both-missing,match,both-missing,both-missing,both-missing,differs,both-missing,both-missing,match,differs,B|E,price bar 2026-12-02; debt ratio missing; current ratio missing
+EL,2026-12-02,match,match,one-missing,match,one-missing,match,match,match,match,match,match,match,one-missing,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+EG,2026-12-02,match,match,match,one-missing,one-missing,match,match,match,both-missing,both-missing,match,match,both-missing,both-missing,match,match,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+EVRG,2026-12-02,match,match,match,match,differs,differs,match,match,match,match,differs,differs,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+P,2026-12-02,match,match,match,match,one-missing,differs,match,match,match,match,match,match,match,differs,differs,differs,C|E,price bar 2026-12-02; debt ratio missing; momentum differs; the published 52-week range was not stored
+ES,2026-12-02,match,match,one-missing,match,differs,differs,match,match,match,match,differs,match,one-missing,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs
+EXC,2026-12-02,match,match,one-missing,match,differs,differs,match,match,match,match,differs,match,one-missing,match,match,differs,B|E,price bar 2026-12-02; debt ratio differs
+EXE,2026-12-02,match,differs,differs,match,match,match,match,match,match,match,match,match,differs,match,match,match,B,price bar 2026-12-02
+EXPE,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+EXPD,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+EXR,2026-12-02,match,differs,match,one-missing,one-missing,match,both-missing,match,both-missing,both-missing,both-missing,differs,both-missing,both-missing,match,differs,B|E,price bar 2026-12-02; debt ratio missing; current ratio missing
+XOM,2026-12-02,match,one-missing,one-missing,one-missing,one-missing,differs,match,match,match,match,differs,one-missing,one-missing,one-missing,match,differs,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+FFIV,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,match,E,price bar 2026-12-02; debt ratio missing
+FDS,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+FICO,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,match,match,match,E,price bar 2026-12-02; debt ratio missing
+FAST,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+FRT,2026-12-02,match,match,match,one-missing,match,differs,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,E,price bar 2026-12-02; current ratio missing
+FDX,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,differs,differs,B|D,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+FDXF,2026-12-02,match,match,match,match,one-missing,one-missing,match,match,match,match,one-missing,match,match,match,differs,match,C|E,price bar 2026-12-02; debt ratio missing; momentum differs; the published 52-week range was not stored
+FERG,2026-12-02,match,differs,differs,differs,differs,differs,match,match,match,match,differs,differs,differs,differs,match,differs,B,price bar 2026-12-02; debt ratio differs; current ratio differs
+FIS,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+FITB,2026-12-02,match,differs,differs,one-missing,differs,match,match,match,both-missing,both-missing,match,differs,both-missing,both-missing,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+FSLR,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+FE,2026-12-02,match,match,match,match,one-missing,differs,match,match,match,match,differs,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+FISV,2026-12-02,match,match,match,match,match,both-missing,both-missing,match,match,match,both-missing,match,match,match,differs,differs,C,price bar 2026-12-02; momentum differs; the published 52-week range was not stored
+FLEX,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+F,2026-12-02,match,match,one-missing,match,one-missing,both-missing,both-missing,match,match,match,both-missing,match,one-missing,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+FTNT,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+FTV,2026-12-02,match,differs,differs,match,match,match,match,match,match,match,match,differs,differs,match,match,differs,B,price bar 2026-12-02
+FOXA,2026-12-02,match,match,one-missing,match,differs,match,match,match,match,match,match,match,one-missing,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs
+FOX,2026-12-02,match,match,one-missing,match,differs,match,match,match,match,match,match,match,one-missing,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs
+BEN,2026-12-02,match,match,match,differs,differs,differs,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs; current ratio differs
+FCX,2026-12-02,match,match,one-missing,match,differs,differs,match,match,match,match,differs,match,one-missing,differs,differs,differs,B|C|E,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+GRMN,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+IT,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,differs,match,B|C,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+GE,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+GEHC,2026-12-02,match,match,match,differs,match,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; current ratio differs
+GEV,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+GEN,2026-12-02,match,match,match,match,match,match,match,match,match,match,differs,match,match,match,match,match,,price bar 2026-12-02
+GNRC,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+GD,2026-12-02,match,match,match,match,differs,differs,match,match,match,match,differs,match,match,match,differs,differs,B|C,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+GIS,2026-12-02,match,match,match,match,match,both-missing,both-missing,match,match,match,both-missing,match,match,match,match,match,,price bar 2026-12-02
+GM,2026-12-02,match,match,match,match,match,differs,match,match,match,match,differs,match,match,differs,match,match,,price bar 2026-12-02
+GPC,2026-12-02,match,match,match,match,differs,differs,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+GILD,2026-12-02,match,match,match,match,match,both-missing,both-missing,match,match,match,both-missing,match,match,match,match,match,,price bar 2026-12-02
+GPN,2026-12-02,match,differs,match,match,match,both-missing,both-missing,match,match,match,both-missing,differs,match,match,match,differs,B,price bar 2026-12-02
+GL,2026-12-02,match,match,match,one-missing,match,match,match,match,both-missing,both-missing,differs,match,both-missing,both-missing,match,match,E,price bar 2026-12-02; current ratio missing
+GDDY,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+GS,2026-12-02,match,one-missing,one-missing,one-missing,one-missing,match,match,match,match,match,match,one-missing,one-missing,one-missing,match,differs,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+HAL,2026-12-02,match,match,match,match,differs,differs,match,match,match,match,differs,match,match,differs,differs,differs,B|C,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+HIG,2026-12-02,match,match,match,one-missing,match,match,match,match,both-missing,both-missing,differs,match,both-missing,both-missing,match,differs,E,price bar 2026-12-02; current ratio missing
+HAS,2026-12-02,match,differs,differs,match,differs,match,match,match,match,match,match,differs,differs,match,match,match,B,price bar 2026-12-02; debt ratio differs
+HCA,2026-12-02,match,match,match,differs,one-missing,match,match,match,match,match,match,match,match,differs,match,match,B|E,price bar 2026-12-02; debt ratio missing; current ratio differs
+DOC,2026-12-02,match,match,match,one-missing,differs,match,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+HSIC,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+HSY,2026-12-02,match,match,match,match,differs,differs,match,match,match,match,differs,match,match,match,match,differs,B,price bar 2026-12-02; debt ratio differs
+HPE,2026-12-02,match,differs,differs,differs,differs,differs,match,match,match,match,one-missing,differs,differs,differs,match,differs,B,price bar 2026-12-02; debt ratio differs; current ratio differs
+HLT,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,match,match,match,E,price bar 2026-12-02; debt ratio missing
+HD,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+HONA,2026-12-02,match,one-missing,one-missing,one-missing,one-missing,one-missing,match,match,match,match,one-missing,one-missing,one-missing,one-missing,differs,differs,C|E,price bar 2026-12-02; debt ratio missing; current ratio missing; momentum differs; the published 52-week range was not stored
+HON,2026-12-02,match,match,match,match,differs,differs,match,match,match,match,differs,match,match,match,differs,differs,B|D,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+HRL,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+HST,2026-12-02,match,match,match,one-missing,differs,match,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+HWM,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+HPQ,2026-12-02,match,differs,differs,differs,one-missing,match,match,match,match,match,match,differs,match,match,match,differs,B|E,price bar 2026-12-02; debt ratio missing; current ratio differs
+HUBB,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+HUM,2026-12-02,match,match,match,differs,differs,match,match,match,match,match,differs,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs; current ratio differs
+HBAN,2026-12-02,match,differs,differs,one-missing,differs,differs,match,match,both-missing,both-missing,differs,differs,both-missing,both-missing,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+HII,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+IBM,2026-12-02,match,match,match,differs,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs; current ratio differs
+IEX,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+IDXX,2026-12-02,match,match,match,differs,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs; current ratio differs
+ITW,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,differs,differs,C,price bar 2026-12-02; momentum differs; the published 52-week range was not stored
+ILMN,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,differs,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+INCY,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+IR,2026-12-02,match,match,match,match,match,one-missing,match,match,match,match,one-missing,match,match,match,match,differs,,price bar 2026-12-02
+PODD,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+INTC,2026-12-02,match,match,match,match,match,both-missing,both-missing,match,match,match,both-missing,match,match,match,match,match,,price bar 2026-12-02
+IBKR,2026-12-02,match,differs,one-missing,one-missing,one-missing,match,match,match,both-missing,both-missing,match,differs,both-missing,both-missing,match,differs,B|E,price bar 2026-12-02; debt ratio missing; current ratio missing
+ICE,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+IFF,2026-12-02,match,match,one-missing,match,differs,differs,match,match,match,match,one-missing,match,one-missing,match,match,differs,B|E,price bar 2026-12-02; debt ratio differs
+IP,2026-12-02,match,differs,differs,match,differs,both-missing,both-missing,match,match,match,both-missing,differs,differs,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+INTU,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+ISRG,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+IVZ,2026-12-02,match,match,one-missing,differs,differs,both-missing,both-missing,match,match,match,both-missing,match,one-missing,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio differs
+INVH,2026-12-02,match,match,match,one-missing,match,match,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,E,price bar 2026-12-02; current ratio missing
+IQV,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,match,match,differs,B,price bar 2026-12-02; debt ratio differs
+IRM,2026-12-02,match,match,one-missing,match,one-missing,match,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,E,price bar 2026-12-02; debt ratio missing
+JBHT,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,differs,differs,C,price bar 2026-12-02; momentum differs; the published 52-week range was not stored
+JBL,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+JKHY,2026-12-02,match,differs,match,match,match,match,match,match,match,match,match,differs,match,match,match,differs,B,price bar 2026-12-02
+J,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+JNJ,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+JCI,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+JPM,2026-12-02,match,differs,differs,one-missing,differs,match,match,match,both-missing,both-missing,match,differs,both-missing,both-missing,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+KDP,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+KEY,2026-12-02,match,differs,differs,one-missing,differs,match,match,match,both-missing,both-missing,match,differs,both-missing,both-missing,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+KEYS,2026-12-02,match,differs,differs,differs,differs,differs,match,match,match,match,differs,differs,differs,differs,match,differs,B,price bar 2026-12-02; debt ratio differs; current ratio differs
+KMB,2026-12-02,match,differs,match,match,differs,match,match,match,match,match,match,differs,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+KIM,2026-12-02,match,match,match,one-missing,differs,differs,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+KMI,2026-12-02,match,match,match,match,match,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,,price bar 2026-12-02
+KKR,2026-12-02,match,match,match,one-missing,one-missing,one-missing,match,match,match,match,one-missing,match,match,one-missing,match,differs,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+KLAC,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,match,match,differs,B,price bar 2026-12-02; debt ratio differs
+KHC,2026-12-02,match,match,match,match,match,both-missing,both-missing,match,match,match,both-missing,match,match,match,match,match,,price bar 2026-12-02
+KR,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+LHX,2026-12-02,match,differs,match,match,differs,one-missing,match,match,match,match,one-missing,differs,match,match,match,differs,B,price bar 2026-12-02; debt ratio differs
+LH,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+LRCX,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+LVS,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,match,match,differs,B,price bar 2026-12-02; debt ratio differs
+LDOS,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+LEN,2026-12-02,match,match,match,one-missing,differs,differs,match,match,match,match,differs,match,match,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+LII,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+LLY,2026-12-02,match,match,match,match,match,match,match,match,match,match,differs,match,match,match,match,match,,price bar 2026-12-02
+LIN,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+LYV,2026-12-02,match,match,match,match,one-missing,both-missing,both-missing,match,match,match,both-missing,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+LMT,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+L,2026-12-02,match,match,match,one-missing,match,match,match,match,both-missing,both-missing,match,match,both-missing,both-missing,match,match,E,price bar 2026-12-02; current ratio missing
+LOW,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,match,match,match,E,price bar 2026-12-02; debt ratio missing
+LULU,2026-12-02,match,match,match,match,one-missing,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+LITE,2026-12-02,match,match,match,match,differs,both-missing,both-missing,match,match,match,both-missing,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+LYB,2026-12-02,match,differs,one-missing,match,differs,match,match,match,match,match,one-missing,differs,one-missing,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs
+MTB,2026-12-02,match,differs,differs,one-missing,differs,match,match,match,both-missing,both-missing,match,differs,both-missing,both-missing,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+MPC,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+MAR,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,match,match,match,E,price bar 2026-12-02; debt ratio missing
+MRSH,2026-12-02,match,match,match,match,differs,match,match,match,both-missing,both-missing,match,match,both-missing,both-missing,match,match,B,price bar 2026-12-02; debt ratio differs
+MLM,2026-12-02,match,differs,match,match,match,match,match,match,match,match,match,differs,match,match,match,differs,B,price bar 2026-12-02
+MRVL,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+MAS,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,match,match,match,E,price bar 2026-12-02; debt ratio missing
+MA,2026-12-02,match,match,one-missing,match,match,match,match,match,match,match,match,match,one-missing,match,match,differs,E,price bar 2026-12-02
+MKC,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+MCD,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,match,match,match,E,price bar 2026-12-02; debt ratio missing
+MCK,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,match,match,match,E,price bar 2026-12-02; debt ratio missing
+MDT,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+MRK,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+META,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+MET,2026-12-02,match,differs,match,one-missing,differs,match,match,match,both-missing,both-missing,match,differs,both-missing,both-missing,match,match,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+MTD,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,match,match,match,E,price bar 2026-12-02; debt ratio missing
+MGM,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+MCHP,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+MU,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+MSFT,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+MAA,2026-12-02,match,match,match,one-missing,one-missing,match,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+MRNA,2026-12-02,match,one-missing,one-missing,match,one-missing,both-missing,both-missing,match,match,match,both-missing,one-missing,one-missing,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+MDLZ,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+MPWR,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+MNST,2026-12-02,match,match,match,match,one-missing,one-missing,match,match,match,match,one-missing,match,match,differs,differs,differs,D|E,price bar 2026-12-02; debt ratio missing; momentum differs; the published 52-week range was not stored
+MCO,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+MS,2026-12-02,match,differs,differs,one-missing,differs,match,match,match,match,match,differs,differs,differs,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+MOS,2026-12-02,match,match,match,match,differs,both-missing,both-missing,match,match,match,both-missing,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+MSI,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+MSCI,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,match,match,match,E,price bar 2026-12-02; debt ratio missing
+NDAQ,2026-12-02,match,differs,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+NTAP,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+NFLX,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+NEM,2026-12-02,match,differs,match,match,differs,match,match,match,match,match,match,differs,match,match,differs,match,B|C,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+NWSA,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+NWS,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+NEE,2026-12-02,match,differs,differs,match,differs,differs,match,match,match,match,differs,differs,differs,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+NKE,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+NI,2026-12-02,match,differs,match,match,one-missing,match,match,match,match,match,match,differs,match,differs,match,differs,B|E,price bar 2026-12-02; debt ratio missing
+NDSN,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+NSC,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+NTRS,2026-12-02,match,differs,differs,one-missing,one-missing,differs,match,match,match,match,differs,differs,differs,one-missing,differs,differs,B|C|E,price bar 2026-12-02; debt ratio missing; current ratio missing; momentum differs; the published 52-week range was not stored
+NOC,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+NCLH,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+NRG,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+NUE,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+NVDA,2026-12-02,match,match,match,match,differs,differs,match,match,match,match,differs,match,match,match,match,differs,B,price bar 2026-12-02; debt ratio differs
+NVR,2026-12-02,match,match,match,one-missing,one-missing,match,match,match,match,match,match,match,match,one-missing,match,differs,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+NXPI,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+ORLY,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,match,match,match,E,price bar 2026-12-02; debt ratio missing
+OXY,2026-12-02,match,match,one-missing,match,differs,match,match,match,match,match,match,match,one-missing,match,match,differs,B|E,price bar 2026-12-02; debt ratio differs
+OKTA,2026-12-02,match,match,match,differs,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,B|E,price bar 2026-12-02; debt ratio missing; current ratio differs
+ODFL,2026-12-02,match,match,match,match,match,one-missing,match,match,match,match,one-missing,match,match,match,differs,differs,D,price bar 2026-12-02; momentum differs; the published 52-week range was not stored
+OMC,2026-12-02,match,match,match,match,differs,differs,match,match,match,match,differs,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+ON,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,differs,match,B|C,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+OKE,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,match,match,differs,B,price bar 2026-12-02; debt ratio differs
+ORCL,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+OTIS,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,match,match,match,E,price bar 2026-12-02; debt ratio missing
+PCAR,2026-12-02,match,match,match,one-missing,one-missing,match,match,match,match,match,match,match,match,one-missing,match,differs,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+PKG,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,differs,match,B|C,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+PLTR,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+PANW,2026-12-02,match,match,match,match,one-missing,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+PH,2026-12-02,match,match,one-missing,match,differs,match,match,match,match,match,match,match,one-missing,differs,match,match,B|E,price bar 2026-12-02; debt ratio differs
+PAYX,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+PYPL,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+PNR,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+PEP,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,differs,match,match,,price bar 2026-12-02
+PFE,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+PCG,2026-12-02,match,match,one-missing,match,differs,differs,match,match,match,match,differs,match,one-missing,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs
+PM,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,match,match,match,E,price bar 2026-12-02; debt ratio missing
+PSX,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+PNW,2026-12-02,match,match,one-missing,differs,differs,match,match,match,match,match,match,match,one-missing,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio differs
+PNC,2026-12-02,match,differs,one-missing,one-missing,match,match,match,match,both-missing,both-missing,match,differs,both-missing,both-missing,differs,differs,B|C|E,price bar 2026-12-02; current ratio missing; momentum differs; the published 52-week range was not stored
+PPG,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,match,match,differs,B,price bar 2026-12-02; debt ratio differs
+PPL,2026-12-02,match,differs,match,match,differs,differs,match,match,match,match,differs,differs,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+PFG,2026-12-02,match,match,match,one-missing,match,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; current ratio missing
+PG,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+PGR,2026-12-02,match,match,match,one-missing,one-missing,match,match,match,both-missing,both-missing,match,match,both-missing,both-missing,differs,match,C|E,price bar 2026-12-02; debt ratio missing; current ratio missing; momentum differs; the published 52-week range was not stored
+PLD,2026-12-02,match,match,match,one-missing,match,differs,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,E,price bar 2026-12-02; current ratio missing
+PRU,2026-12-02,match,match,match,one-missing,differs,match,match,match,both-missing,both-missing,match,match,both-missing,both-missing,match,match,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+PTC,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+PEG,2026-12-02,match,match,match,match,differs,differs,match,match,match,match,differs,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+PSA,2026-12-02,match,match,match,one-missing,match,match,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,E,price bar 2026-12-02; current ratio missing
+PHM,2026-12-02,match,match,match,one-missing,differs,match,match,match,match,match,match,match,match,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+Q,2026-12-02,match,match,one-missing,match,differs,match,match,match,match,match,match,match,one-missing,differs,match,match,B|E,price bar 2026-12-02; debt ratio differs
+QCOM,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+PWR,2026-12-02,match,differs,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+DGX,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+RL,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+RJF,2026-12-02,match,match,match,one-missing,one-missing,match,match,match,match,match,match,match,match,one-missing,match,differs,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+RDDT,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+O,2026-12-02,match,match,match,one-missing,one-missing,match,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+REG,2026-12-02,match,differs,match,one-missing,differs,differs,both-missing,match,both-missing,both-missing,both-missing,differs,both-missing,both-missing,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+REGN,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+RF,2026-12-02,match,differs,differs,one-missing,differs,match,match,match,both-missing,both-missing,match,differs,both-missing,both-missing,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+RSG,2026-12-02,match,match,differs,match,match,match,match,match,match,match,match,match,differs,match,match,match,B,price bar 2026-12-02
+RMD,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+RVTY,2026-12-02,match,match,match,match,differs,match,match,match,match,match,differs,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+HOOD,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+ROK,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+ROL,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+ROP,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+ROST,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+RCL,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,differs,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+RTX,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,differs,differs,B|D,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+SPGI,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,differs,differs,B|D,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+CRM,2026-12-02,match,match,match,match,differs,differs,match,match,match,match,match,match,match,match,differs,match,B|C,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+SNDK,2026-12-02,match,match,match,match,differs,differs,match,match,match,match,match,match,match,match,differs,differs,B|D,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+SBAC,2026-12-02,match,match,match,differs,one-missing,match,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,differs,differs,B|C|E,price bar 2026-12-02; debt ratio missing; current ratio differs; momentum differs; the published 52-week range was not stored
+SLB,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,differs,match,C|E,price bar 2026-12-02; debt ratio missing; momentum differs; the published 52-week range was not stored
+STX,2026-12-02,match,match,match,differs,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs; current ratio differs
+SRE,2026-12-02,match,differs,match,match,one-missing,one-missing,match,match,match,match,one-missing,differs,match,differs,match,differs,B|E,price bar 2026-12-02; debt ratio missing
+NOW,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+SHW,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+SPG,2026-12-02,match,match,differs,one-missing,differs,match,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+SKYD,2026-12-02,match,differs,differs,match,differs,one-missing,both-missing,match,match,match,both-missing,differs,differs,differs,differs,differs,B|D,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+SWKS,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+SJM,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+SW,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,match,differs,differs,B|C,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+SNA,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+SOLV,2026-12-02,match,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+SO,2026-12-02,match,match,match,match,one-missing,differs,match,match,match,match,differs,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+LUV,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,differs,match,B|C,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+SWK,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+SBUX,2026-12-02,match,match,match,match,one-missing,one-missing,match,match,match,match,one-missing,match,match,match,match,differs,E,price bar 2026-12-02; debt ratio missing
+STT,2026-12-02,match,differs,differs,one-missing,differs,match,match,match,match,match,match,differs,differs,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+STLD,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,differs,match,C,price bar 2026-12-02; momentum differs; the published 52-week range was not stored
+STE,2026-12-02,match,match,match,match,differs,differs,match,match,match,match,differs,match,differs,match,match,differs,B,price bar 2026-12-02; debt ratio differs
+SYK,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+SMCI,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+SYF,2026-12-02,match,one-missing,one-missing,one-missing,match,match,match,match,match,match,match,one-missing,one-missing,differs,match,differs,E,price bar 2026-12-02; current ratio missing
+SNPS,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+SYY,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,differs,differs,B|C,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+TMUS,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+TROW,2026-12-02,match,match,match,one-missing,one-missing,match,match,match,match,match,match,match,match,one-missing,match,differs,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+TTWO,2026-12-02,match,match,match,match,differs,both-missing,both-missing,match,match,match,both-missing,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+TPR,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,differs,differs,B|C,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+TRGP,2026-12-02,match,differs,match,match,match,match,match,match,match,match,match,differs,differs,match,match,match,B,price bar 2026-12-02
+TGT,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+TEL,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+TDY,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+TER,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,differs,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+TSLA,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+TXN,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,differs,match,B|C,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+TPL,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+TXT,2026-12-02,match,match,match,one-missing,one-missing,match,match,match,match,match,match,match,match,one-missing,match,differs,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+TMO,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+TJX,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+TKO,2026-12-02,match,differs,match,match,differs,match,match,match,match,match,differs,differs,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+TSCO,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+TT,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+TDG,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,match,match,match,E,price bar 2026-12-02; debt ratio missing
+TRV,2026-12-02,match,match,match,one-missing,one-missing,match,match,match,both-missing,both-missing,match,match,both-missing,both-missing,match,match,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+TRMB,2026-12-02,match,match,match,match,match,both-missing,both-missing,match,match,match,both-missing,match,match,match,match,match,,price bar 2026-12-02
+TFC,2026-12-02,match,differs,one-missing,one-missing,differs,match,match,match,both-missing,both-missing,match,differs,both-missing,both-missing,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+TWLO,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+TYL,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+TSN,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+USB,2026-12-02,match,differs,differs,one-missing,differs,match,match,match,both-missing,both-missing,match,differs,both-missing,both-missing,differs,differs,B|C|E,price bar 2026-12-02; debt ratio differs; current ratio missing; momentum differs; the published 52-week range was not stored
+UBER,2026-12-02,match,match,match,match,differs,match,match,match,match,match,differs,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+UDR,2026-12-02,match,match,match,one-missing,differs,match,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+ULTA,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,match,E,price bar 2026-12-02; debt ratio missing
+UNP,2026-12-02,match,match,match,match,match,one-missing,match,match,match,match,one-missing,match,match,match,match,differs,,price bar 2026-12-02
+UAL,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+UPS,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+URI,2026-12-02,match,match,match,match,differs,differs,match,match,match,match,differs,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+UNH,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+UHS,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+VLO,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+VEEV,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,differs,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+VTR,2026-12-02,match,match,one-missing,one-missing,differs,differs,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+VLTO,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+VRSN,2026-12-02,match,match,one-missing,match,one-missing,differs,match,match,match,match,differs,match,one-missing,match,match,differs,E,price bar 2026-12-02; debt ratio missing
+VRSK,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+VZ,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+VRTX,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+VRT,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+VTRS,2026-12-02,match,match,one-missing,differs,differs,both-missing,both-missing,match,match,match,both-missing,match,one-missing,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio differs
+VICI,2026-12-02,match,match,match,one-missing,differs,match,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+V,2026-12-02,match,match,match,match,match,one-missing,match,match,match,match,one-missing,match,match,match,match,differs,,price bar 2026-12-02
+VST,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+VMRK,2026-12-02,match,one-missing,one-missing,one-missing,differs,differs,both-missing,match,both-missing,both-missing,both-missing,one-missing,both-missing,both-missing,differs,differs,B|C|E,price bar 2026-12-02; debt ratio differs; current ratio missing; momentum differs; the published 52-week range was not stored
+VMC,2026-12-02,match,match,match,match,differs,match,match,match,match,match,differs,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+VYLR,2026-12-02,match,one-missing,one-missing,one-missing,one-missing,one-missing,match,match,match,match,one-missing,one-missing,one-missing,one-missing,match,differs,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+WRB,2026-12-02,match,match,match,one-missing,one-missing,match,match,match,both-missing,both-missing,match,match,both-missing,both-missing,match,match,E,price bar 2026-12-02; debt ratio missing; current ratio missing
+GWW,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,differs,match,B|C,price bar 2026-12-02; debt ratio differs; momentum differs; the published 52-week range was not stored
+WAB,2026-12-02,match,match,match,match,match,one-missing,match,match,match,match,one-missing,match,match,match,match,differs,,price bar 2026-12-02
+WMT,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+DIS,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+WM,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+WAT,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+WEC,2026-12-02,match,match,one-missing,differs,differs,one-missing,match,match,match,match,one-missing,match,one-missing,differs,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio differs
+WFC,2026-12-02,match,differs,differs,one-missing,differs,match,match,match,both-missing,both-missing,match,differs,both-missing,both-missing,match,differs,B|E,price bar 2026-12-02; debt ratio differs; current ratio missing
+WELL,2026-12-02,match,match,one-missing,one-missing,differs,match,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,differs,match,B|C|E,price bar 2026-12-02; debt ratio differs; current ratio missing; momentum differs; the published 52-week range was not stored
+WST,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+WDC,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+WY,2026-12-02,match,match,match,match,match,match,both-missing,match,both-missing,both-missing,both-missing,match,both-missing,both-missing,match,match,,price bar 2026-12-02
+WSM,2026-12-02,match,match,match,match,one-missing,one-missing,match,match,match,match,one-missing,match,match,match,match,differs,E,price bar 2026-12-02; debt ratio missing
+WMB,2026-12-02,match,differs,differs,match,one-missing,differs,match,match,match,match,differs,differs,differs,differs,match,differs,B|E,price bar 2026-12-02; debt ratio missing
+WTW,2026-12-02,match,match,match,match,differs,match,match,match,both-missing,both-missing,match,match,both-missing,both-missing,match,match,B,price bar 2026-12-02; debt ratio differs
+WDAY,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,match,E,price bar 2026-12-02; debt ratio missing
+WYNN,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,match,match,match,E,price bar 2026-12-02; debt ratio missing
+XEL,2026-12-02,match,differs,differs,match,differs,match,match,match,match,match,match,differs,differs,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+XYL,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+YUM,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,match,match,match,E,price bar 2026-12-02; debt ratio missing
+ZBRA,2026-12-02,match,match,match,match,differs,differs,match,match,match,match,differs,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+ZBH,2026-12-02,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,match,,price bar 2026-12-02
+ZTS,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,match,B,price bar 2026-12-02; debt ratio differs
+ALNY,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,differs,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+ARM,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+ASML,2026-12-02,match,match,match,match,match,both-missing,both-missing,match,match,match,both-missing,match,match,match,match,match,,price bar 2026-12-02
+ALAB,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+CCEP,2026-12-02,match,match,match,match,one-missing,both-missing,both-missing,match,match,match,both-missing,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+CRWV,2026-12-02,match,match,match,match,differs,both-missing,both-missing,match,match,match,both-missing,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+FER,2026-12-02,match,match,differs,match,differs,both-missing,both-missing,match,match,match,both-missing,match,differs,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+MELI,2026-12-02,match,match,match,match,differs,match,match,match,match,match,match,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+MSTR,2026-12-02,match,match,match,match,differs,both-missing,both-missing,match,match,match,both-missing,match,match,match,match,match,B,price bar 2026-12-02; debt ratio differs
+NBIS,2026-12-02,match,match,match,match,differs,one-missing,match,match,match,match,one-missing,match,differs,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+PDD,2026-12-02,match,match,match,match,one-missing,both-missing,both-missing,match,match,match,both-missing,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+RKLB,2026-12-02,match,match,match,match,differs,both-missing,both-missing,match,match,match,both-missing,match,match,differs,match,differs,B,price bar 2026-12-02; debt ratio differs
+SHOP,2026-12-02,match,match,match,match,one-missing,match,match,match,match,match,match,match,match,differs,match,differs,E,price bar 2026-12-02; debt ratio missing
+SPCX,2026-12-02,match,one-missing,one-missing,one-missing,one-missing,both-missing,both-missing,match,match,match,both-missing,one-missing,one-missing,one-missing,differs,differs,C|E,price bar 2026-12-02; debt ratio missing; current ratio missing; momentum differs; the published 52-week range was not stored
+TRI,2026-12-02,match,match,match,match,match,one-missing,match,match,match,match,one-missing,match,match,match,differs,differs,D,price bar 2026-12-02; momentum differs; the published 52-week range was not stored

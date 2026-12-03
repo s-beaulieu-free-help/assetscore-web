@@ -1,0 +1,47 @@
+{
+  "publishedAt": "2026-12-03T08:49:04.673Z",
+  "alignedSession": "2026-12-02",
+  "companies": 518,
+  "headlineMatch": 236,
+  "replayMatches": {
+    "value": 459,
+    "growth": 518,
+    "quality": 452,
+    "health": 452
+  },
+  "inputMatches": {
+    "price": 517,
+    "growth": 437,
+    "margin": 423,
+    "current": 408,
+    "debt": 89,
+    "pe": 352
+  },
+  "pillarMatches": {
+    "value": 321,
+    "growth": 441,
+    "quality": 374,
+    "health": 179,
+    "momentum": 472
+  },
+  "companiesByCategory": {
+    "B": 324,
+    "E": 215,
+    "A": 2,
+    "C": 35,
+    "D": 10
+  },
+  "inconclusiveStoredInputs": 0,
+  "zztestRawBars": 1,
+  "zztestNormalizedBars": 0,
+  "missingFromPublishedFile": [
+    "per-company price date",
+    "52-week high",
+    "52-week low",
+    "statement period",
+    "filing date",
+    "shares outstanding date",
+    "operating income",
+    "shareholders equity"
+  ]
+}
