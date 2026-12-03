@@ -1,0 +1,1373 @@
+ticker,metric,status,reason
+MMM,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+MMM,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+AOS,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+AOS,shares_outstanding,C,No common shares outstanding fact.
+AOS,market_cap,C,No accepted share count.
+ABT,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ABT,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+ABBV,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+ABBV,market_cap,B,"Price date 2026-12-02. Share date 2026-02-10 is more than 120 days earlier, so this is not an exact current market cap."
+ACN,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ACN,shares_outstanding,C,No common shares outstanding fact.
+ACN,market_cap,C,No accepted share count.
+ADBE,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ADBE,market_cap,B,"Price date 2026-12-02. Share date 2025-11-28 is more than 120 days earlier, so this is not an exact current market cap."
+AMD,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+AMD,market_cap,B,"Price date 2026-12-02. Share date 2025-12-27 is more than 120 days earlier, so this is not an exact current market cap."
+AES,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+AES,market_cap,B,"Price date 2026-12-01. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+AFL,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+AFL,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+AFL,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+A,annual_revenue_growth,B,SEC growth 0.06728110599078341 and published growth 0.08678756476683938 use RevenueFromContractWithCustomerExcludingAssessedTax.
+A,net_margin,B,Net income and revenue do not reproduce the published margin.
+A,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+A,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+A,market_cap,B,"Price date 2026-12-02. Share date 2025-10-31 is more than 120 days earlier, so this is not an exact current market cap."
+A,value_pe,B,The reconstructed multiple differs from the published multiple.
+APD,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ABNB,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ABNB,shares_outstanding,C,No common shares outstanding fact.
+ABNB,market_cap,C,No accepted share count.
+ABNB,value_pe,C,only 0 discrete quarters are available
+AKAM,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+AKAM,debt_to_equity,C,No accepted debt fact on the equity date.
+AKAM,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ALB,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ALB,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ALB,value_pe,B,The reconstructed multiple differs from the published multiple.
+ARE,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ARE,value_pe,B,The reconstructed multiple differs from the published multiple.
+ALGN,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ALGN,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ALLE,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ALLE,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+LNT,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+LNT,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+LNT,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+ALL,annual_revenue_growth,B,SEC growth 0.055829407543755656 and published growth 0.04636699992127844 use Revenues.
+ALL,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+GOOGL,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+GOOGL,shares_outstanding,B,More than one ticker uses CIK 0001652044. The share count on 2025-12-31 is not assigned to one class.
+GOOGL,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+GOOG,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+GOOG,shares_outstanding,B,More than one ticker uses CIK 0001652044. The share count on 2025-12-31 is not assigned to one class.
+GOOG,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+MO,annual_revenue_growth,B,SEC growth -0.03076859022399867 and published growth -0.01491880258266484 use RevenueFromContractWithCustomerExcludingAssessedTax.
+MO,net_margin,B,Net income and revenue do not reproduce the published margin.
+MO,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+MO,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+MO,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+AMZN,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+AMZN,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+AMCR,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+AMCR,shares_outstanding,C,No common shares outstanding fact.
+AMCR,market_cap,C,No accepted share count.
+AEE,net_margin,C,revenue or net income is missing for the period
+AEE,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+AEE,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+AEP,annual_revenue_growth,B,SEC growth 0.10927437756706049 and published growth 0.09371626540807873 use Revenues.
+AEP,net_margin,C,revenue or net income is missing for the period
+AEP,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+AEP,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+AEP,value_pe,B,The reconstructed multiple differs from the published multiple.
+AXP,annual_revenue_growth,B,SEC growth 0.06385061171925306 and published growth 0.08440587054082829 use RevenueFromContractWithCustomerExcludingAssessedTax.
+AXP,net_margin,B,Net income and revenue do not reproduce the published margin.
+AXP,current_ratio,C,current assets or current liabilities were not reported
+AXP,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+AXP,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+AIG,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+AMT,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+AWK,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+AWK,market_cap,B,"Price date 2026-12-02. Share date 2014-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+AMP,current_ratio,C,current assets or current liabilities were not reported
+AMP,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+AMP,shares_outstanding,C,No common shares outstanding fact.
+AMP,market_cap,C,No accepted share count.
+AME,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+AME,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+AMGN,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+APH,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+APH,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+APH,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+ADI,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+AON,market_cap,B,"Price date 2026-12-02. Share date 2015-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+APA,annual_revenue_growth,C,no annual revenue fact in the accepted concepts
+APA,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+APA,net_margin,C,revenue or net income is missing for the period
+APA,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+APA,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+APO,current_ratio,C,current assets or current liabilities were not reported
+APO,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+APO,value_pe,B,The reconstructed multiple differs from the published multiple.
+AAPL,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+AMAT,annual_revenue_growth,B,SEC growth 0.04386223138062997 and published growth 0.21425549915397632 use RevenueFromContractWithCustomerExcludingAssessedTax.
+AMAT,net_margin,B,Net income and revenue do not reproduce the published margin.
+AMAT,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+AMAT,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+AMAT,market_cap,B,"Price date 2026-12-02. Share date 2025-10-26 is more than 120 days earlier, so this is not an exact current market cap."
+AMAT,value_pe,B,The reconstructed multiple differs from the published multiple.
+APP,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+APTV,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+APTV,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ACGL,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ADM,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+ADM,market_cap,B,"Price date 2026-12-02. Share date 2026-02-10 is more than 120 days earlier, so this is not an exact current market cap."
+ARES,annual_revenue_growth,B,SEC growth 0.4419041897085061 and published growth 0.6655095872843283 use RevenueFromContractWithCustomerExcludingAssessedTax.
+ARES,net_margin,B,Net income and revenue do not reproduce the published margin.
+ARES,current_ratio,C,current assets or current liabilities were not reported
+ARES,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ARES,market_cap,B,"Price date 2026-12-02. Share date 2024-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ARES,value_pe,C,only 0 discrete quarters are available
+ANET,debt_to_equity,C,No accepted debt fact on the equity date.
+ANET,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+ANET,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+ANET,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+AJG,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+AIZ,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+T,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+T,market_cap,B,"Price date 2026-12-02. Share date 2026-01-28 is more than 120 days earlier, so this is not an exact current market cap."
+ATO,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+ADSK,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ADSK,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+ADP,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+ADP,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ADP,market_cap,B,"Price date 2026-12-02. Share date 2026-06-30 is more than 120 days earlier, so this is not an exact current market cap."
+AZO,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+AVY,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+AVY,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+AXON,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+AXON,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+BKR,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+BKR,shares_outstanding,C,No common shares outstanding fact.
+BKR,market_cap,C,No accepted share count.
+BKR,value_pe,B,The reconstructed multiple differs from the published multiple.
+BALL,net_margin,C,revenue or net income is missing for the period
+BALL,shares_outstanding,B,Share count on 2026-02-17 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+BALL,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-02-17."
+BALL,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+BAC,annual_revenue_growth,B,SEC growth 0.06840424727932286 and published growth -0.004505440826465178 use InterestIncomeExpenseNet+NoninterestIncome.
+BAC,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+BAC,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+BAX,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+BAX,market_cap,B,"Price date 2026-12-02. Share date 2026-02-05 is more than 120 days earlier, so this is not an exact current market cap."
+BAX,value_pe,B,The reconstructed multiple differs from the published multiple.
+BDX,annual_revenue_growth,B,SEC growth 0.04923425366695427 and published growth -0.1090709281560511 use Revenues.
+BDX,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+BRK-B,market_cap,B,"Price date 2026-12-02. Share date 2011-02-17 is more than 120 days earlier, so this is not an exact current market cap."
+BRK-B,value_pe,C,only 0 discrete quarters are available
+BBY,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+BBY,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+TECH,net_margin,C,revenue or net income is missing for the period
+TECH,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+TECH,market_cap,B,"Price date 2026-12-02. Share date 2026-06-30 is more than 120 days earlier, so this is not an exact current market cap."
+BIIB,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+BIIB,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+BLK,current_ratio,C,current assets or current liabilities were not reported
+BLK,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+BLK,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+BX,annual_revenue_growth,B,SEC growth 0.09223733572144695 and published growth 0.21580963560779687 use Revenues.
+BX,net_margin,B,Net income and revenue do not reproduce the published margin.
+BX,current_ratio,C,current assets or current liabilities were not reported
+BX,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+BX,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+XYZ,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+XYZ,shares_outstanding,C,No common shares outstanding fact.
+XYZ,market_cap,C,No accepted share count.
+BE,net_margin,C,revenue or net income is missing for the period
+BE,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+BE,market_cap,C,No accepted share count.
+BNY,annual_revenue_growth,B,SEC growth 0.07846823137655083 and published growth 0.02245088868101029 use InterestIncomeExpenseNet+NoninterestIncome.
+BNY,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+BNY,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+BNY,value_pe,B,The reconstructed multiple differs from the published multiple.
+BA,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+BA,value_pe,B,The reconstructed multiple differs from the published multiple.
+BKNG,net_margin,C,revenue or net income is missing for the period
+BKNG,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+BKNG,market_cap,B,"Price date 2026-12-02. Share date 2026-02-10 is more than 120 days earlier, so this is not an exact current market cap."
+BKNG,value_pe,B,The reconstructed multiple differs from the published multiple.
+BSX,net_margin,C,revenue or net income is missing for the period
+BSX,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+BSX,market_cap,B,"Price date 2026-12-02. Share date 2019-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+BMY,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+BMY,market_cap,B,"Price date 2026-12-02. Share date 2026-02-04 is more than 120 days earlier, so this is not an exact current market cap."
+AVGO,net_margin,C,revenue or net income is missing for the period
+AVGO,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+AVGO,market_cap,B,"Price date 2026-12-02. Share date 2025-11-02 is more than 120 days earlier, so this is not an exact current market cap."
+BR,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+BR,market_cap,B,"Price date 2026-12-02. Share date 2026-06-30 is more than 120 days earlier, so this is not an exact current market cap."
+BRO,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+BRO,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+BRO,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+BF-B,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+BF-B,shares_outstanding,B,Share count on 2025-04-30 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+BF-B,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-04-30."
+BF-B,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+BG,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+BG,market_cap,B,"Price date 2026-12-02. Share date 2026-02-17 is more than 120 days earlier, so this is not an exact current market cap."
+BXP,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+BXP,value_pe,B,The reconstructed multiple differs from the published multiple.
+CHRW,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CHRW,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CDNS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CDNS,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CPT,annual_revenue_growth,C,no annual revenue fact in the accepted concepts
+CPT,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+CPT,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+COF,annual_revenue_growth,B,SEC growth 0.3661791777459603 and published growth 0.2839185731766102 use Revenues.
+COF,net_margin,B,Net income and revenue do not reproduce the published margin.
+COF,current_ratio,C,current assets or current liabilities were not reported
+COF,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+COF,value_pe,B,The reconstructed multiple differs from the published multiple.
+CAH,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+CAH,market_cap,B,"Price date 2026-12-02. Share date 2026-07-31 is more than 120 days earlier, so this is not an exact current market cap."
+CAH,value_pe,B,The reconstructed multiple differs from the published multiple.
+CCL,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CCL,market_cap,B,"Price date 2026-12-02. Share date 2026-01-13 is more than 120 days earlier, so this is not an exact current market cap."
+CARR,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CARR,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CARR,value_pe,B,The reconstructed multiple differs from the published multiple.
+CVNA,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CVNA,shares_outstanding,C,No common shares outstanding fact.
+CVNA,market_cap,C,No accepted share count.
+CVNA,value_pe,B,The reconstructed multiple differs from the published multiple.
+CASY,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CASY,market_cap,B,"Price date 2026-12-02. Share date 2026-04-30 is more than 120 days earlier, so this is not an exact current market cap."
+CAT,net_margin,C,revenue or net income is missing for the period
+CAT,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CAT,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CBOE,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CBOE,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CBRE,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CBRE,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CDW,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CDW,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+COR,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CNC,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CNC,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+CNC,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+CNC,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+CNP,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CNP,value_pe,B,The reconstructed multiple differs from the published multiple.
+CF,net_margin,C,revenue or net income is missing for the period
+CF,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+CF,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CRL,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CRL,market_cap,B,"Price date 2026-12-02. Share date 2025-12-27 is more than 120 days earlier, so this is not an exact current market cap."
+CRL,value_pe,B,The reconstructed multiple differs from the published multiple.
+SCHW,annual_revenue_growth,B,SEC growth 0.22008568805467715 and published growth 0.06446401784684026 use Revenues.
+SCHW,net_margin,B,Net income and revenue do not reproduce the published margin.
+SCHW,current_ratio,C,current assets or current liabilities were not reported
+SCHW,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+SCHW,market_cap,B,"Price date 2026-12-02. Share date 2026-01-30 is more than 120 days earlier, so this is not an exact current market cap."
+CHTR,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+CHTR,market_cap,B,"Price date 2026-12-02. Share date 2015-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CVX,annual_revenue_growth,B,SEC growth -0.06785770641839915 and published growth -0.04643924431530293 use Revenues.
+CVX,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+CVX,market_cap,B,"Price date 2026-12-02. Share date 2026-02-06 is more than 120 days earlier, so this is not an exact current market cap."
+CMG,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CMG,market_cap,B,"Price date 2026-12-02. Share date 2026-01-30 is more than 120 days earlier, so this is not an exact current market cap."
+CB,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CHD,shares_outstanding,B,Share count on 2026-02-09 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+CHD,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-02-09."
+CHD,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+CIEN,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CIEN,market_cap,B,"Price date 2026-12-02. Share date 2025-11-01 is more than 120 days earlier, so this is not an exact current market cap."
+CI,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CI,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CINF,market_cap,B,"Price date 2026-12-02. Share date 2019-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CTAS,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+CTAS,market_cap,B,"Price date 2026-12-02. Share date 2026-05-31 is more than 120 days earlier, so this is not an exact current market cap."
+CSCO,market_cap,B,"Price date 2026-12-02. Share date 2026-07-25 is more than 120 days earlier, so this is not an exact current market cap."
+C,annual_revenue_growth,B,SEC growth 0.05578404895815267 and published growth -0.014188053213986538 use InterestIncomeExpenseNet+NoninterestIncome.
+C,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+C,shares_outstanding,C,No common shares outstanding fact.
+C,market_cap,C,No accepted share count.
+C,value_pe,B,The reconstructed multiple differs from the published multiple.
+CFG,annual_revenue_growth,B,SEC growth 0.05608912792931233 and published growth -0.09710860937879646 use InterestIncomeExpenseNet+NoninterestIncome.
+CFG,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+CFG,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CLX,annual_revenue_growth,B,SEC growth 0.0015508247568024813 and published growth -0.05405405405405406 use RevenueFromContractWithCustomerExcludingAssessedTax.
+CLX,net_margin,B,Net income and revenue do not reproduce the published margin.
+CLX,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+CLX,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CLX,market_cap,B,"Price date 2026-12-02. Share date 2025-06-30 is more than 120 days earlier, so this is not an exact current market cap."
+CLX,value_pe,B,The reconstructed multiple differs from the published multiple.
+CME,debt_to_equity,C,No accepted debt fact on the equity date.
+CME,market_cap,B,"Price date 2026-12-02. Share date 2010-02-17 is more than 120 days earlier, so this is not an exact current market cap."
+CMS,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CMS,value_pe,B,The reconstructed multiple differs from the published multiple.
+KO,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+KO,shares_outstanding,B,Share count on 2026-02-18 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+KO,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-02-18."
+KO,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+CTSH,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+CTSH,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+CTSH,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+CTSH,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+CTSH,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+COHR,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+COIN,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+COIN,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+COIN,value_pe,B,The reconstructed multiple differs from the published multiple.
+CL,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CL,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+CL,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+CL,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+CMCSA,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CMCSA,market_cap,B,"Price date 2026-12-02. Share date 2009-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+FIX,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+FIX,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+COP,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+ED,annual_revenue_growth,B,SEC growth 0.10213976339776328 and published growth 0.10894074462506555 use RevenueFromContractWithCustomerExcludingAssessedTax.
+ED,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+ED,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ED,value_pe,B,The reconstructed multiple differs from the published multiple.
+STZ,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+STZ,shares_outstanding,C,No common shares outstanding fact.
+STZ,market_cap,C,No accepted share count.
+STZ,value_pe,C,only 0 discrete quarters are available
+CEG,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+CEG,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CEG,value_pe,B,The reconstructed multiple differs from the published multiple.
+COO,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+COO,market_cap,B,"Price date 2026-12-02. Share date 2025-10-31 is more than 120 days earlier, so this is not an exact current market cap."
+CPRT,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CPRT,shares_outstanding,B,Share count on 2026-07-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+CPRT,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-07-31."
+CPRT,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+GLW,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+GLW,market_cap,B,"Price date 2026-12-02. Share date 2026-01-30 is more than 120 days earlier, so this is not an exact current market cap."
+CPAY,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CSGP,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+CSGP,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+COST,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CRH,annual_revenue_growth,B,SEC growth 0.052709996626560215 and published growth -0.2110716479290731 use RevenueFromContractWithCustomerExcludingAssessedTax.
+CRH,net_margin,B,Net income and revenue do not reproduce the published margin.
+CRH,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+CRH,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+CRH,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CRWD,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CRWD,market_cap,C,No accepted share count.
+CRWD,value_pe,B,The reconstructed multiple differs from the published multiple.
+CCI,annual_revenue_growth,B,SEC growth -0.04394618834080718 and published growth -0.3506394640682095 use Revenues.
+CCI,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CSX,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CSX,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+CSX,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+CSX,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+CMI,net_margin,C,revenue or net income is missing for the period
+CMI,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CMI,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+CVS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CVS,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+DHR,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+DHR,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+DHR,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+DRI,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+DRI,market_cap,B,"Price date 2026-12-02. Share date 2026-05-31 is more than 120 days earlier, so this is not an exact current market cap."
+DDOG,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+DDOG,market_cap,C,No accepted share count.
+DVA,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+DVA,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+DVA,value_pe,B,The reconstructed multiple differs from the published multiple.
+DECK,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+DECK,market_cap,B,"Price date 2026-12-02. Share date 2026-03-31 is more than 120 days earlier, so this is not an exact current market cap."
+DE,annual_revenue_growth,B,SEC growth -0.11663701755742903 and published growth 0.06803985223329229 use Revenues.
+DE,net_margin,B,Net income and revenue do not reproduce the published margin.
+DE,current_ratio,C,current assets or current liabilities were not reported
+DE,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+DE,market_cap,B,"Price date 2026-12-02. Share date 2025-11-02 is more than 120 days earlier, so this is not an exact current market cap."
+DELL,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+DELL,shares_outstanding,B,Share count on 2026-01-30 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+DELL,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-01-30."
+DELL,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+DAL,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+DAL,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+DVN,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+DVN,market_cap,B,"Price date 2026-12-02. Share date 2026-03-31 is more than 120 days earlier, so this is not an exact current market cap."
+DXCM,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+DXCM,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+FANG,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+FANG,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+FANG,value_pe,B,The reconstructed multiple differs from the published multiple.
+DLR,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+DLR,value_pe,B,The reconstructed multiple differs from the published multiple.
+DG,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+DG,market_cap,B,"Price date 2026-12-02. Share date 2026-01-30 is more than 120 days earlier, so this is not an exact current market cap."
+DLTR,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+DLTR,shares_outstanding,B,Share count on 2026-01-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+DLTR,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-01-31."
+DLTR,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+D,annual_revenue_growth,B,SEC growth 0.16506839655901848 and published growth 0.14157272287156789 use RevenueFromContractWithCustomerExcludingAssessedTax.
+D,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+D,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+D,value_pe,B,The reconstructed multiple differs from the published multiple.
+DPZ,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+DPZ,market_cap,B,"Price date 2026-12-02. Share date 2025-12-28 is more than 120 days earlier, so this is not an exact current market cap."
+DASH,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+DASH,shares_outstanding,C,No common shares outstanding fact.
+DASH,market_cap,C,No accepted share count.
+DOV,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+DOV,market_cap,B,"Price date 2026-12-02. Share date 2026-02-02 is more than 120 days earlier, so this is not an exact current market cap."
+DOW,net_margin,C,revenue or net income is missing for the period
+DOW,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+DOW,market_cap,B,"Price date 2026-12-02. Share date 2026-01-15 is more than 120 days earlier, so this is not an exact current market cap."
+DOW,value_pe,B,The reconstructed multiple differs from the published multiple.
+DHI,current_ratio,C,current assets or current liabilities were not reported
+DHI,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+DTE,annual_revenue_growth,B,SEC growth 0.18598306679209783 and published growth 0.26948703540178215 use Revenues.
+DTE,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+DTE,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+DTE,value_pe,B,The reconstructed multiple differs from the published multiple.
+DUK,annual_revenue_growth,B,SEC growth 0.05627287853577371 and published growth 0.06192970319860329 use RevenueFromContractWithCustomerIncludingAssessedTax.
+DUK,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+DUK,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+DUK,value_pe,B,The reconstructed multiple differs from the published multiple.
+DD,annual_revenue_growth,C,no annual revenue fact in the accepted concepts
+DD,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+DD,net_margin,C,revenue or net income is missing for the period
+DD,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+DD,shares_outstanding,B,Share count on 2020-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+DD,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2020-12-31."
+DD,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+ETN,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+ETN,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+EBAY,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+EBAY,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ECHO,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ECHO,shares_outstanding,C,No common shares outstanding fact.
+ECHO,market_cap,C,No validated latest price.
+ECHO,value_pe,C,fourth quarter derived as annual minus year-to-date
+ECL,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ECL,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+EIX,net_margin,B,Net income and revenue do not reproduce the published margin.
+EIX,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+EIX,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+EIX,value_pe,B,The reconstructed multiple differs from the published multiple.
+EW,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+EW,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+EW,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+EW,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+ELV,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+ELV,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+ELV,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+EME,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+EME,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+EMR,market_cap,B,Reconstructed market cap differs from the published market cap. Price date 2026-12-02. Share date 2026-09-30.
+ETR,net_margin,C,revenue or net income is missing for the period
+ETR,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+ETR,shares_outstanding,B,Share count on 2026-01-30 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+ETR,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-01-30."
+ETR,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+EOG,annual_revenue_growth,B,SEC growth -0.04498269896193772 and published growth -0.03404910599709128 use Revenues.
+EOG,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+EOG,market_cap,B,"Price date 2026-12-02. Share date 2012-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+EQT,annual_revenue_growth,B,SEC growth 0.639238474362113 and published growth 0.7374276931985649 use Revenues.
+EQT,net_margin,B,Net income and revenue do not reproduce the published margin.
+EQT,market_cap,B,"Price date 2026-12-02. Share date 2026-02-11 is more than 120 days earlier, so this is not an exact current market cap."
+EFX,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+EQIX,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ERIE,shares_outstanding,C,No common shares outstanding fact.
+ERIE,market_cap,C,No accepted share count.
+ERIE,value_pe,C,only 0 discrete quarters are available
+ESS,annual_revenue_growth,B,SEC growth 0.06362253092507537 and published growth 0.07106878187607428 use Revenues.
+ESS,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ESS,value_pe,B,The reconstructed multiple differs from the published multiple.
+EL,net_margin,C,revenue or net income is missing for the period
+EL,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+EL,shares_outstanding,C,No common shares outstanding fact.
+EL,market_cap,C,No accepted share count.
+EG,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+EVRG,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+EVRG,market_cap,B,"Price date 2026-12-02. Share date 2018-06-04 is more than 120 days earlier, so this is not an exact current market cap."
+EVRG,value_pe,B,The reconstructed multiple differs from the published multiple.
+P,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+P,market_cap,B,"Price date 2026-12-02. Share date 2019-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+P,value_pe,B,The reconstructed multiple differs from the published multiple.
+ES,net_margin,C,revenue or net income is missing for the period
+ES,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ES,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ES,value_pe,B,The reconstructed multiple differs from the published multiple.
+EXC,net_margin,C,revenue or net income is missing for the period
+EXC,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+EXC,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+EXC,value_pe,B,The reconstructed multiple differs from the published multiple.
+EXE,annual_revenue_growth,B,SEC growth 1.8628099173553718 and published growth 1.7595356550580432 use Revenues.
+EXE,net_margin,B,Net income and revenue do not reproduce the published margin.
+EXE,market_cap,B,"Price date 2026-12-02. Share date 2019-02-01 is more than 120 days earlier, so this is not an exact current market cap."
+EXPE,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+EXPE,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+EXPD,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+EXPD,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+EXR,annual_revenue_growth,B,SEC growth 0.03704133560051853 and published growth 0.011875116839789281 use Revenues.
+EXR,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+XOM,annual_revenue_growth,C,no annual revenue fact in the accepted concepts
+XOM,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+XOM,net_margin,C,revenue or net income is missing for the period
+XOM,current_ratio,C,current assets or current liabilities were not reported
+XOM,debt_to_equity,C,No accepted debt fact on the equity date.
+XOM,shares_outstanding,C,No common shares outstanding fact.
+XOM,market_cap,C,No accepted share count.
+XOM,value_pe,B,The reconstructed multiple differs from the published multiple.
+FFIV,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+FDS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+FICO,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+FAST,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+FAST,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+FAST,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+FAST,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+FRT,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+FRT,value_pe,B,The reconstructed multiple differs from the published multiple.
+FDX,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+FDX,market_cap,B,"Price date 2026-12-02. Share date 2026-07-16 is more than 120 days earlier, so this is not an exact current market cap."
+FDXF,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+FDXF,market_cap,B,"Price date 2026-12-02. Share date 2026-05-31 is more than 120 days earlier, so this is not an exact current market cap."
+FDXF,value_pe,C,only 2 discrete quarters are available
+FERG,annual_revenue_growth,B,SEC growth 0.038029357179011306 and published growth -0.715525648527404 use Revenues.
+FERG,net_margin,B,Net income and revenue do not reproduce the published margin.
+FERG,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+FERG,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+FERG,market_cap,B,"Price date 2026-12-02. Share date 2025-09-19 is more than 120 days earlier, so this is not an exact current market cap."
+FERG,value_pe,B,The reconstructed multiple differs from the published multiple.
+FIS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+FIS,shares_outstanding,B,Share count on 2026-02-20 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+FIS,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-02-20."
+FIS,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+FITB,annual_revenue_growth,B,SEC growth 0.06345087864134921 and published growth -0.014024063146601273 use InterestIncomeExpenseNet+NoninterestIncome.
+FITB,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+FITB,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+FSLR,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+FE,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+FE,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+FE,value_pe,B,The reconstructed multiple differs from the published multiple.
+FISV,shares_outstanding,B,Share count on 2026-02-13 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+FISV,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-02-13."
+FISV,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+FLEX,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+FLEX,market_cap,B,"Price date 2026-12-02. Share date 2026-03-31 is more than 120 days earlier, so this is not an exact current market cap."
+F,net_margin,C,revenue or net income is missing for the period
+F,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+F,market_cap,B,"Price date 2026-12-02. Share date 2011-02-14 is more than 120 days earlier, so this is not an exact current market cap."
+F,value_pe,B,The reconstructed multiple differs from the published multiple.
+FTNT,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+FTV,annual_revenue_growth,B,SEC growth 0.019162439657918598 and published growth -0.1747809623222825 use RevenueFromContractWithCustomerExcludingAssessedTax.
+FTV,net_margin,B,Net income and revenue do not reproduce the published margin.
+FTV,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+FOXA,net_margin,C,revenue or net income is missing for the period
+FOXA,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+FOXA,shares_outstanding,C,No common shares outstanding fact.
+FOXA,market_cap,C,No accepted share count.
+FOX,net_margin,C,revenue or net income is missing for the period
+FOX,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+FOX,shares_outstanding,C,No common shares outstanding fact.
+FOX,market_cap,C,No accepted share count.
+BEN,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+BEN,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+BEN,value_pe,B,The reconstructed multiple differs from the published multiple.
+FCX,net_margin,C,revenue or net income is missing for the period
+FCX,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+FCX,market_cap,B,"Price date 2026-12-02. Share date 2011-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+FCX,value_pe,B,The reconstructed multiple differs from the published multiple.
+GRMN,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+GRMN,market_cap,B,"Price date 2026-12-02. Share date 2025-12-27 is more than 120 days earlier, so this is not an exact current market cap."
+IT,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+IT,market_cap,B,"Price date 2026-12-02. Share date 2026-02-05 is more than 120 days earlier, so this is not an exact current market cap."
+GE,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+GEHC,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+GEHC,market_cap,B,"Price date 2026-12-02. Share date 2023-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+GEV,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+GEV,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+GEN,market_cap,B,"Price date 2026-12-02. Share date 2026-04-03 is more than 120 days earlier, so this is not an exact current market cap."
+GNRC,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+GNRC,market_cap,B,"Price date 2026-12-02. Share date 2012-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+GD,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+GD,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+GD,value_pe,B,The reconstructed multiple differs from the published multiple.
+GIS,market_cap,B,"Price date 2026-12-02. Share date 2026-06-15 is more than 120 days earlier, so this is not an exact current market cap."
+GIS,value_pe,B,The reconstructed multiple differs from the published multiple.
+GM,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+GM,value_pe,B,The reconstructed multiple differs from the published multiple.
+GPC,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+GPC,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+GPC,value_pe,B,The reconstructed multiple differs from the published multiple.
+GILD,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+GILD,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+GILD,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+GPN,annual_revenue_growth,B,SEC growth -0.0038898806484513253 and published growth -0.2374867577277181 use RevenueFromContractWithCustomerExcludingAssessedTax.
+GPN,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+GPN,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+GPN,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+GL,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+GDDY,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+GDDY,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+GS,annual_revenue_growth,C,no annual revenue fact in the accepted concepts
+GS,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+GS,net_margin,C,revenue or net income is missing for the period
+GS,current_ratio,C,current assets or current liabilities were not reported
+GS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+GS,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+HAL,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+HAL,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+HAL,value_pe,B,The reconstructed multiple differs from the published multiple.
+HIG,shares_outstanding,C,No common shares outstanding fact.
+HIG,market_cap,C,No accepted share count.
+HAS,annual_revenue_growth,B,SEC growth 0.13063907794095955 and published growth 0.13681537903518318 use Revenues.
+HAS,net_margin,B,Net income and revenue do not reproduce the published margin.
+HAS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+HAS,market_cap,B,"Price date 2026-12-02. Share date 2026-02-13 is more than 120 days earlier, so this is not an exact current market cap."
+HCA,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+HCA,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+HCA,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+DOC,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+HSIC,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+HSIC,shares_outstanding,B,Share count on 2025-12-27 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+HSIC,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-27."
+HSIC,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+HSY,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+HSY,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+HSY,value_pe,B,The reconstructed multiple differs from the published multiple.
+HPE,annual_revenue_growth,B,SEC growth 0.13838085438311148 and published growth 0.36281198973641243 use Revenues.
+HPE,net_margin,B,Net income and revenue do not reproduce the published margin.
+HPE,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+HPE,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+HPE,market_cap,B,"Price date 2026-12-02. Share date 2025-10-31 is more than 120 days earlier, so this is not an exact current market cap."
+HPE,value_pe,B,The reconstructed multiple differs from the published multiple.
+HLT,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+HLT,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+HD,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+HD,market_cap,B,"Price date 2026-12-02. Share date 2026-02-01 is more than 120 days earlier, so this is not an exact current market cap."
+HONA,annual_revenue_growth,C,no annual revenue fact in the accepted concepts
+HONA,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+HONA,net_margin,C,revenue or net income is missing for the period
+HONA,current_ratio,C,current assets or current liabilities were not reported
+HONA,debt_to_equity,C,No accepted debt fact on the equity date.
+HONA,shares_outstanding,C,No common shares outstanding fact.
+HONA,market_cap,C,No accepted share count.
+HONA,value_pe,C,only 2 discrete quarters are available
+HON,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+HON,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+HON,value_pe,B,The reconstructed multiple differs from the published multiple.
+HRL,shares_outstanding,C,No common shares outstanding fact.
+HRL,market_cap,C,No accepted share count.
+HST,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+HWM,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+HPQ,annual_revenue_growth,B,SEC growth 0.032412853115256074 and published growth 0.09461976670585044 use Revenues.
+HPQ,net_margin,B,Net income and revenue do not reproduce the published margin.
+HPQ,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+HPQ,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+HPQ,market_cap,B,"Price date 2026-12-02. Share date 2025-10-31 is more than 120 days earlier, so this is not an exact current market cap."
+HUBB,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+HUBB,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+HUM,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+HUM,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+HUM,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+HBAN,annual_revenue_growth,B,SEC growth 0.1057549085985105 and published growth 0.04380904606638241 use InterestIncomeExpenseNet+NoninterestIncome.
+HBAN,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+HBAN,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+HBAN,value_pe,B,The reconstructed multiple differs from the published multiple.
+HII,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+HII,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+IBM,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+IBM,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+IBM,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+IEX,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+IEX,market_cap,B,"Price date 2026-12-02. Share date 2026-02-13 is more than 120 days earlier, so this is not an exact current market cap."
+IDXX,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+IDXX,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+IDXX,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ITW,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ILMN,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ILMN,market_cap,B,"Price date 2026-12-02. Share date 2025-12-28 is more than 120 days earlier, so this is not an exact current market cap."
+INCY,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+INCY,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+IR,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+IR,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+IR,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+PODD,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+PODD,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+INTC,market_cap,B,"Price date 2026-12-02. Share date 2025-12-27 is more than 120 days earlier, so this is not an exact current market cap."
+INTC,value_pe,B,The reconstructed multiple differs from the published multiple.
+IBKR,annual_revenue_growth,B,SEC growth 0.19672131147540983 and published growth 0.09832546157148991 use InterestIncomeExpenseNet+NoninterestIncome.
+IBKR,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+IBKR,market_cap,B,"Price date 2026-12-02. Share date 2015-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ICE,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ICE,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+IFF,net_margin,C,revenue or net income is missing for the period
+IFF,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+IFF,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+IFF,value_pe,B,The reconstructed multiple differs from the published multiple.
+IP,annual_revenue_growth,B,SEC growth 0.4925165772023998 and published growth 0.33712873945969174 use RevenueFromContractWithCustomerExcludingAssessedTax.
+IP,net_margin,B,Net income and revenue do not reproduce the published margin.
+IP,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+IP,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+IP,value_pe,B,The reconstructed multiple differs from the published multiple.
+INTU,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+INTU,market_cap,B,"Price date 2026-12-02. Share date 2026-07-31 is more than 120 days earlier, so this is not an exact current market cap."
+ISRG,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ISRG,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+IVZ,net_margin,C,revenue or net income is missing for the period
+IVZ,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+IVZ,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+IVZ,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+IVZ,value_pe,B,The reconstructed multiple differs from the published multiple.
+INVH,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+IQV,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+IQV,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+IQV,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+IQV,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+IRM,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+JBHT,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+JBL,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+JKHY,annual_revenue_growth,B,SEC growth 0.0711707380326091 and published growth 0.05095297917557787 use RevenueFromContractWithCustomerExcludingAssessedTax.
+J,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+JNJ,market_cap,B,"Price date 2026-12-02. Share date 2026-02-06 is more than 120 days earlier, so this is not an exact current market cap."
+JCI,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+JCI,shares_outstanding,B,Share count on 2016-09-02 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+JCI,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2016-09-02."
+JCI,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+JPM,annual_revenue_growth,B,SEC growth 0.027546238933069005 and published growth 0.03307372160612137 use InterestIncomeExpenseNet+NoninterestIncome.
+JPM,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+JPM,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+KDP,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+KEY,annual_revenue_growth,B,SEC growth 0.634892872759073 and published growth 0.23556046383213694 use InterestIncomeExpenseNet+NoninterestIncome.
+KEY,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+KEY,market_cap,B,"Price date 2026-12-02. Share date 2026-02-19 is more than 120 days earlier, so this is not an exact current market cap."
+KEYS,annual_revenue_growth,B,SEC growth 0.07953404298051818 and published growth 0.3315348837209302 use Revenues.
+KEYS,net_margin,B,Net income and revenue do not reproduce the published margin.
+KEYS,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+KEYS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+KEYS,market_cap,B,"Price date 2026-12-02. Share date 2015-10-31 is more than 120 days earlier, so this is not an exact current market cap."
+KEYS,value_pe,B,The reconstructed multiple differs from the published multiple.
+KMB,annual_revenue_growth,B,SEC growth -0.021303183576316574 and published growth -0.1800279190347991 use Revenues.
+KMB,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+KMB,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+KIM,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+KIM,value_pe,B,The reconstructed multiple differs from the published multiple.
+KMI,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+KMI,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+KMI,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+KKR,current_ratio,C,current assets or current liabilities were not reported
+KKR,debt_to_equity,C,No accepted debt fact on the equity date.
+KKR,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+KKR,value_pe,C,only 0 discrete quarters are available
+KLAC,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+KLAC,market_cap,B,"Price date 2026-12-02. Share date 2026-06-30 is more than 120 days earlier, so this is not an exact current market cap."
+KLAC,value_pe,B,The reconstructed multiple differs from the published multiple.
+KHC,market_cap,B,"Price date 2026-12-02. Share date 2025-12-27 is more than 120 days earlier, so this is not an exact current market cap."
+KHC,value_pe,B,The reconstructed multiple differs from the published multiple.
+KR,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+KR,shares_outstanding,B,Share count on 2026-03-25 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+KR,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-03-25."
+KR,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+LHX,annual_revenue_growth,B,SEC growth 0.09815129512333282 and published growth 0.025322391559202812 use RevenueFromContractWithCustomerExcludingAssessedTax.
+LHX,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+LHX,shares_outstanding,B,Share count on 2026-01-02 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+LHX,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-01-02."
+LHX,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+LH,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+LH,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+LRCX,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+LRCX,market_cap,B,"Price date 2026-12-02. Share date 2026-06-28 is more than 120 days earlier, so this is not an exact current market cap."
+LVS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+LVS,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+LVS,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+LVS,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+LDOS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+LDOS,shares_outstanding,B,Share count on 2026-01-02 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+LDOS,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-01-02."
+LDOS,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+LEN,current_ratio,C,current assets or current liabilities were not reported
+LEN,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+LEN,shares_outstanding,C,No common shares outstanding fact.
+LEN,market_cap,C,No accepted share count.
+LEN,value_pe,B,The reconstructed multiple differs from the published multiple.
+LII,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+LII,market_cap,B,"Price date 2026-12-02. Share date 2026-02-03 is more than 120 days earlier, so this is not an exact current market cap."
+LLY,market_cap,B,"Price date 2026-12-02. Share date 2026-02-09 is more than 120 days earlier, so this is not an exact current market cap."
+LIN,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+LIN,market_cap,B,"Price date 2026-12-02. Share date 2021-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+LYV,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+LYV,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+LYV,value_pe,B,The reconstructed multiple differs from the published multiple.
+LMT,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+L,market_cap,B,"Price date 2026-12-02. Share date 2016-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+LOW,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+LOW,market_cap,B,"Price date 2026-12-02. Share date 2026-01-30 is more than 120 days earlier, so this is not an exact current market cap."
+LULU,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+LULU,shares_outstanding,B,Share count on 2026-02-01 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+LULU,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-02-01."
+LULU,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+LITE,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+LITE,market_cap,B,"Price date 2026-12-02. Share date 2026-06-27 is more than 120 days earlier, so this is not an exact current market cap."
+LITE,value_pe,B,The reconstructed multiple differs from the published multiple.
+LYB,annual_revenue_growth,B,SEC growth -0.09705336287955921 and published growth -0.25182373083221676 use Revenues.
+LYB,net_margin,C,revenue or net income is missing for the period
+LYB,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+LYB,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+MTB,annual_revenue_growth,B,SEC growth 0.044293566117038476 and published growth -0.08176053711301753 use InterestIncomeExpenseNet+NoninterestIncome.
+MTB,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+MTB,market_cap,B,"Price date 2026-12-02. Share date 2026-02-13 is more than 120 days earlier, so this is not an exact current market cap."
+MPC,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+MPC,market_cap,B,"Price date 2026-12-02. Share date 2011-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+MAR,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+MAR,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+MRSH,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+MLM,annual_revenue_growth,B,SEC growth 0.0861886259272342 and published growth -0.059057527539779685 use RevenueFromContractWithCustomerExcludingAssessedTax.
+MLM,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+MRVL,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+MRVL,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+MAS,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+MAS,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+MA,net_margin,C,revenue or net income is missing for the period
+MA,market_cap,B,"Price date 2026-12-02. Share date 2010-02-11 is more than 120 days earlier, so this is not an exact current market cap."
+MKC,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+MKC,shares_outstanding,C,No common shares outstanding fact.
+MKC,market_cap,C,No accepted share count.
+MCD,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+MCD,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+MCK,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+MCK,market_cap,B,"Price date 2026-12-02. Share date 2026-04-30 is more than 120 days earlier, so this is not an exact current market cap."
+MDT,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+MDT,market_cap,B,"Price date 2026-12-02. Share date 2026-04-24 is more than 120 days earlier, so this is not an exact current market cap."
+MRK,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+MRK,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+META,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+META,shares_outstanding,C,No common shares outstanding fact.
+META,market_cap,C,No accepted share count.
+MET,annual_revenue_growth,B,SEC growth 0.08590426281238554 and published growth 0.10216045411001015 use Revenues.
+MET,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+MTD,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+MTD,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+MGM,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+MGM,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+MCHP,market_cap,B,"Price date 2026-12-02. Share date 2026-03-31 is more than 120 days earlier, so this is not an exact current market cap."
+MU,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+MSFT,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+MSFT,market_cap,B,"Price date 2026-12-02. Share date 2026-06-30 is more than 120 days earlier, so this is not an exact current market cap."
+MAA,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+MRNA,annual_revenue_growth,C,no annual revenue fact in the accepted concepts
+MRNA,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+MRNA,net_margin,C,revenue or net income is missing for the period
+MRNA,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+MRNA,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+MRNA,value_pe,B,The reconstructed multiple differs from the published multiple.
+MDLZ,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+MDLZ,shares_outstanding,C,No common shares outstanding fact.
+MDLZ,market_cap,C,No accepted share count.
+MPWR,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+MPWR,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+MNST,debt_to_equity,C,No accepted debt fact on the equity date.
+MNST,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+MNST,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+MNST,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+MCO,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+MCO,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+MS,annual_revenue_growth,B,SEC growth 0.054842581479087806 and published growth 0.1147704687575743 use Revenues.
+MS,net_margin,B,Net income and revenue do not reproduce the published margin.
+MS,current_ratio,C,current assets or current liabilities were not reported
+MS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+MS,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+MOS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+MOS,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+MOS,value_pe,B,The reconstructed multiple differs from the published multiple.
+MSI,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+MSI,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+MSCI,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+MSCI,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+NDAQ,annual_revenue_growth,B,SEC growth 0.11648648648648649 and published growth 0.11054054054054054 use RevenueFromContractWithCustomerExcludingAssessedTax.
+NDAQ,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+NDAQ,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+NTAP,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+NTAP,market_cap,B,"Price date 2026-12-02. Share date 2026-04-24 is more than 120 days earlier, so this is not an exact current market cap."
+NFLX,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+NEM,annual_revenue_growth,B,SEC growth 0.21341398137244405 and published growth 0.22158754108961579 use RevenueFromContractWithCustomerExcludingAssessedTax.
+NEM,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+NEM,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+NWSA,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+NWSA,shares_outstanding,B,More than one ticker uses CIK 0001564708. The share count on 2013-06-30 is not assigned to one class.
+NWSA,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2013-06-30."
+NWS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+NWS,shares_outstanding,B,More than one ticker uses CIK 0001564708. The share count on 2013-06-30 is not assigned to one class.
+NWS,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2013-06-30."
+NEE,annual_revenue_growth,B,SEC growth 0.09787234042553192 and published growth 0.10742132266795944 use RevenueFromContractWithCustomerIncludingAssessedTax.
+NEE,net_margin,B,Net income and revenue do not reproduce the published margin.
+NEE,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+NEE,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+NEE,value_pe,B,The reconstructed multiple differs from the published multiple.
+NKE,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+NKE,shares_outstanding,B,Share count on 2015-07-17 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+NKE,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2015-07-17."
+NKE,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+NI,annual_revenue_growth,B,SEC growth 0.23470063790721005 and published growth 0.21761287602427087 use RevenueFromContractWithCustomerExcludingAssessedTax.
+NI,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+NI,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+NDSN,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+NDSN,market_cap,B,"Price date 2026-12-02. Share date 2025-10-31 is more than 120 days earlier, so this is not an exact current market cap."
+NSC,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+NTRS,annual_revenue_growth,B,SEC growth -0.024606774100164045 and published growth -0.09925294162110408 use Revenues.
+NTRS,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+NTRS,net_margin,B,Net income and revenue do not reproduce the published margin.
+NTRS,current_ratio,C,current assets or current liabilities were not reported
+NTRS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+NTRS,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+NTRS,value_pe,B,The reconstructed multiple differs from the published multiple.
+NOC,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+NOC,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+NCLH,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+NRG,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+NUE,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+NUE,market_cap,B,"Price date 2026-12-02. Share date 2026-02-18 is more than 120 days earlier, so this is not an exact current market cap."
+NVDA,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+NVDA,market_cap,B,"Price date 2026-12-02. Share date 2026-01-25 is more than 120 days earlier, so this is not an exact current market cap."
+NVDA,value_pe,B,The reconstructed multiple differs from the published multiple.
+NVR,current_ratio,C,current assets or current liabilities were not reported
+NVR,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+NVR,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+NXPI,market_cap,B,"Price date 2026-12-02. Share date 2010-08-02 is more than 120 days earlier, so this is not an exact current market cap."
+ORLY,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+ORLY,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+OXY,net_margin,C,revenue or net income is missing for the period
+OXY,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+OXY,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+OKTA,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+OKTA,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+OKTA,shares_outstanding,C,No common shares outstanding fact.
+OKTA,market_cap,C,No accepted share count.
+ODFL,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+ODFL,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+ODFL,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+OMC,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+OMC,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+OMC,value_pe,B,The reconstructed multiple differs from the published multiple.
+ON,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ON,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+OKE,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+OKE,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+OKE,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+OKE,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+ORCL,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ORCL,market_cap,B,"Price date 2026-12-02. Share date 2026-05-31 is more than 120 days earlier, so this is not an exact current market cap."
+OTIS,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+OTIS,market_cap,B,"Price date 2026-12-02. Share date 2024-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+PCAR,current_ratio,C,current assets or current liabilities were not reported
+PCAR,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+PCAR,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+PKG,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+PKG,market_cap,B,"Price date 2026-12-02. Share date 2026-02-20 is more than 120 days earlier, so this is not an exact current market cap."
+PLTR,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+PLTR,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+PANW,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+PANW,shares_outstanding,B,Share count on 2026-07-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+PANW,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-07-31."
+PANW,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+PH,net_margin,C,revenue or net income is missing for the period
+PH,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+PH,market_cap,B,"Price date 2026-12-02. Share date 2026-07-31 is more than 120 days earlier, so this is not an exact current market cap."
+PAYX,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+PAYX,market_cap,B,"Price date 2026-12-02. Share date 2026-05-31 is more than 120 days earlier, so this is not an exact current market cap."
+PYPL,debt_to_equity,D,Rejected proposal. The debt input stays null.
+PYPL,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+PNR,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+PNR,market_cap,B,"Price date 2026-12-02. Share date 2011-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+PEP,market_cap,B,"Price date 2026-12-02. Share date 2026-01-23 is more than 120 days earlier, so this is not an exact current market cap."
+PFE,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+PFE,market_cap,B,"Price date 2026-12-02. Share date 2026-02-19 is more than 120 days earlier, so this is not an exact current market cap."
+PCG,net_margin,C,revenue or net income is missing for the period
+PCG,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+PCG,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+PCG,value_pe,B,The reconstructed multiple differs from the published multiple.
+PM,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+PM,market_cap,B,"Price date 2026-12-02. Share date 2010-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+PSX,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+PSX,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+PNW,net_margin,C,revenue or net income is missing for the period
+PNW,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+PNW,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+PNW,market_cap,B,"Price date 2026-12-02. Share date 2026-02-19 is more than 120 days earlier, so this is not an exact current market cap."
+PNC,annual_revenue_growth,B,SEC growth 0.07163071213175597 and published growth 0.008310084881581291 use InterestIncomeExpenseNet+NoninterestIncome.
+PNC,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+PNC,market_cap,B,"Price date 2026-12-02. Share date 2014-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+PPG,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+PPG,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+PPG,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+PPG,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+PPL,annual_revenue_growth,B,SEC growth 0.08597820937944102 and published growth 0.0685417159064051 use RevenueFromContractWithCustomerExcludingAssessedTax.
+PPL,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+PPL,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+PPL,value_pe,B,The reconstructed multiple differs from the published multiple.
+PFG,current_ratio,C,current assets or current liabilities were not reported
+PFG,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+PG,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+PG,market_cap,B,"Price date 2026-12-02. Share date 2026-07-31 is more than 120 days earlier, so this is not an exact current market cap."
+PGR,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+PLD,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+PLD,value_pe,B,The reconstructed multiple differs from the published multiple.
+PRU,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+PTC,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+PEG,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+PEG,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+PEG,value_pe,B,The reconstructed multiple differs from the published multiple.
+PSA,market_cap,B,"Price date 2026-12-02. Share date 2023-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+PHM,current_ratio,C,current assets or current liabilities were not reported
+PHM,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+PHM,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+Q,net_margin,C,revenue or net income is missing for the period
+Q,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+Q,market_cap,B,"Price date 2026-12-02. Share date 2026-02-24 is more than 120 days earlier, so this is not an exact current market cap."
+QCOM,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+PWR,annual_revenue_growth,B,SEC growth 0.20305595515865363 and published growth 0.19763982242063094 use RevenueFromContractWithCustomerExcludingAssessedTax.
+PWR,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+PWR,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+DGX,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+DGX,market_cap,B,"Price date 2026-12-02. Share date 2026-02-02 is more than 120 days earlier, so this is not an exact current market cap."
+RL,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+RL,shares_outstanding,C,No common shares outstanding fact.
+RL,market_cap,C,No accepted share count.
+RJF,current_ratio,C,current assets or current liabilities were not reported
+RJF,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+RDDT,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+RDDT,shares_outstanding,C,No common shares outstanding fact.
+RDDT,market_cap,C,No accepted share count.
+O,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+REG,annual_revenue_growth,B,SEC growth 0.0685189668643872 and published growth 0.033851064098700784 use Revenues.
+REG,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+REG,value_pe,B,The reconstructed multiple differs from the published multiple.
+REGN,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+REGN,market_cap,B,"Price date 2026-12-02. Share date 2011-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+RF,annual_revenue_growth,B,SEC growth 0.0625441197232811 and published growth 0.025072015363277498 use InterestIncomeExpenseNet+NoninterestIncome.
+RF,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+RF,market_cap,B,"Price date 2026-12-02. Share date 2026-02-23 is more than 120 days earlier, so this is not an exact current market cap."
+RSG,net_margin,B,Net income and revenue do not reproduce the published margin.
+RSG,shares_outstanding,C,No common shares outstanding fact.
+RSG,market_cap,C,No accepted share count.
+RMD,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+RMD,market_cap,B,"Price date 2026-12-02. Share date 2026-06-30 is more than 120 days earlier, so this is not an exact current market cap."
+RVTY,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+RVTY,market_cap,B,"Price date 2026-12-02. Share date 2025-12-28 is more than 120 days earlier, so this is not an exact current market cap."
+HOOD,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+HOOD,market_cap,C,No accepted share count.
+ROK,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ROL,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ROL,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ROP,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ROST,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ROST,shares_outstanding,B,Share count on 2026-01-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+ROST,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-01-31."
+ROST,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+RCL,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+RCL,market_cap,B,"Price date 2026-12-02. Share date 2026-02-09 is more than 120 days earlier, so this is not an exact current market cap."
+RTX,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+RTX,market_cap,B,"Price date 2026-12-02. Share date 2009-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+SPGI,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+SPGI,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CRM,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CRM,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+CRM,value_pe,B,The reconstructed multiple differs from the published multiple.
+SNDK,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+SNDK,market_cap,B,"Price date 2026-12-02. Share date 2026-07-03 is more than 120 days earlier, so this is not an exact current market cap."
+SNDK,value_pe,B,The reconstructed multiple differs from the published multiple.
+SBAC,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+SLB,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+SLB,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+STX,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+STX,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+STX,market_cap,B,"Price date 2026-12-02. Share date 2026-07-03 is more than 120 days earlier, so this is not an exact current market cap."
+SRE,annual_revenue_growth,B,SEC growth 0.03921122487675389 and published growth 0.05826966118700316 use Revenues.
+SRE,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+SRE,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+SRE,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+SRE,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+NOW,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+NOW,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+SHW,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+SHW,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+SPG,market_cap,B,"Price date 2026-12-02. Share date 2012-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+SKYD,annual_revenue_growth,B,SEC growth -0.014805072170511264 and published growth -0.5800157464142677 use RevenueFromContractWithCustomerExcludingAssessedTax.
+SKYD,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+SKYD,net_margin,B,Net income and revenue do not reproduce the published margin.
+SKYD,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+SKYD,shares_outstanding,C,No common shares outstanding fact.
+SKYD,market_cap,C,No accepted share count.
+SKYD,value_pe,B,The reconstructed multiple differs from the published multiple.
+SWKS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+SWKS,market_cap,B,Reconstructed market cap differs from the published market cap. Price date 2026-12-02. Share date 2026-10-02.
+SJM,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+SJM,market_cap,B,"Price date 2026-12-02. Share date 2026-04-30 is more than 120 days earlier, so this is not an exact current market cap."
+SW,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+SW,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+SW,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+SW,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+SNA,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+SNA,market_cap,B,"Price date 2026-12-02. Share date 2026-02-06 is more than 120 days earlier, so this is not an exact current market cap."
+SOLV,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+SOLV,value_pe,B,The reconstructed multiple differs from the published multiple.
+SO,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+SO,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+SO,value_pe,B,The reconstructed multiple differs from the published multiple.
+LUV,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+LUV,shares_outstanding,C,No common shares outstanding fact.
+LUV,market_cap,C,No accepted share count.
+SWK,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+SWK,shares_outstanding,B,Share count on 2026-01-03 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+SWK,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-01-03."
+SWK,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+SBUX,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+SBUX,shares_outstanding,B,Share count on 2026-09-27 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+SBUX,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-09-27."
+SBUX,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+STT,annual_revenue_growth,B,SEC growth 0.07261538461538461 and published growth 0.02980931142766122 use Revenues.
+STT,net_margin,B,Net income and revenue do not reproduce the published margin.
+STT,current_ratio,C,current assets or current liabilities were not reported
+STT,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+STT,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+STLD,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+STE,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+STE,market_cap,B,"Price date 2026-12-02. Share date 2026-03-31 is more than 120 days earlier, so this is not an exact current market cap."
+STE,value_pe,B,The reconstructed multiple differs from the published multiple.
+SYK,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+SYK,market_cap,B,"Price date 2026-12-02. Share date 2017-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+SMCI,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+SMCI,market_cap,B,"Price date 2026-12-02. Share date 2026-06-30 is more than 120 days earlier, so this is not an exact current market cap."
+SYF,annual_revenue_growth,C,no annual revenue fact in the accepted concepts
+SYF,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+SYF,net_margin,C,revenue or net income is missing for the period
+SYF,current_ratio,C,current assets or current liabilities were not reported
+SYF,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+SNPS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+SNPS,market_cap,B,"Price date 2026-12-02. Share date 2025-10-31 is more than 120 days earlier, so this is not an exact current market cap."
+SYY,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+SYY,market_cap,B,Reconstructed market cap differs from the published market cap. Price date 2026-12-02. Share date 2026-08-04.
+TMUS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+TMUS,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+TROW,current_ratio,C,current assets or current liabilities were not reported
+TROW,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+TROW,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+TTWO,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+TTWO,market_cap,B,"Price date 2026-12-02. Share date 2026-03-31 is more than 120 days earlier, so this is not an exact current market cap."
+TTWO,value_pe,B,The reconstructed multiple differs from the published multiple.
+TPR,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+TPR,market_cap,B,"Price date 2026-12-02. Share date 2026-06-27 is more than 120 days earlier, so this is not an exact current market cap."
+TRGP,annual_revenue_growth,B,SEC growth 0.03948356377621097 and published growth 0.03063108577064877 use Revenues.
+TRGP,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+TGT,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+TGT,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+TDY,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+TDY,market_cap,B,"Price date 2026-12-02. Share date 2025-12-28 is more than 120 days earlier, so this is not an exact current market cap."
+TER,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+TER,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+TSLA,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+TSLA,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+TXN,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+TXN,market_cap,B,"Price date 2026-12-02. Share date 2026-01-27 is more than 120 days earlier, so this is not an exact current market cap."
+TPL,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+TPL,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+TXT,current_ratio,C,current assets or current liabilities were not reported
+TXT,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+TXT,market_cap,B,"Price date 2026-12-02. Share date 2026-01-03 is more than 120 days earlier, so this is not an exact current market cap."
+TMO,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+TJX,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+TJX,shares_outstanding,B,Share count on 2026-01-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+TJX,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-01-31."
+TJX,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+TKO,annual_revenue_growth,B,SEC growth -0.030524701790923092 and published growth 0.688507567375009 use Revenues.
+TKO,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+TKO,shares_outstanding,C,No common shares outstanding fact.
+TKO,market_cap,C,No accepted share count.
+TSCO,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+TSCO,shares_outstanding,B,Share count on 2025-12-27 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+TSCO,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-27."
+TSCO,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+TT,market_cap,B,"Price date 2026-12-02. Share date 2024-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+TDG,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+TDG,market_cap,B,"Price date 2026-12-02. Share date 2012-09-30 is more than 120 days earlier, so this is not an exact current market cap."
+TRV,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+TRMB,shares_outstanding,B,Share count on 2026-01-02 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+TRMB,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-01-02."
+TRMB,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+TFC,annual_revenue_growth,B,SEC growth 0.5302756439222774 and published growth 0.25501999752607923 use InterestIncomeExpenseNet+NoninterestIncome.
+TFC,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+TFC,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+TWLO,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+TWLO,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+TYL,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+TYL,shares_outstanding,C,No common shares outstanding fact.
+TYL,market_cap,C,No accepted share count.
+TSN,shares_outstanding,C,No common shares outstanding fact.
+TSN,market_cap,C,No accepted share count.
+USB,annual_revenue_growth,B,SEC growth 0.04408267788549479 and published growth 0.0034884809889492415 use InterestIncomeExpenseNet+NoninterestIncome.
+USB,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+USB,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+UBER,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+UBER,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+UDR,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ULTA,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ULTA,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+UNP,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+UNP,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+UNP,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+UAL,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+UAL,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+UAL,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+UAL,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+UPS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+UPS,market_cap,B,"Price date 2026-12-02. Share date 2010-02-17 is more than 120 days earlier, so this is not an exact current market cap."
+URI,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+URI,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+URI,value_pe,B,The reconstructed multiple differs from the published multiple.
+UNH,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+UNH,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+UHS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+UHS,shares_outstanding,C,No common shares outstanding fact.
+UHS,market_cap,C,No accepted share count.
+VLO,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+VLO,market_cap,B,"Price date 2026-12-02. Share date 2026-02-20 is more than 120 days earlier, so this is not an exact current market cap."
+VEEV,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+VEEV,market_cap,B,"Price date 2026-12-02. Share date 2026-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+VTR,shares_outstanding,C,No common shares outstanding fact.
+VTR,market_cap,C,No accepted share count.
+VTR,value_pe,B,The reconstructed multiple differs from the published multiple.
+VLTO,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+VRSN,net_margin,C,revenue or net income is missing for the period
+VRSN,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+VRSN,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+VRSN,value_pe,B,The reconstructed multiple differs from the published multiple.
+VRSK,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+VRSK,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+VZ,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+VZ,market_cap,B,"Price date 2026-12-02. Share date 2026-01-30 is more than 120 days earlier, so this is not an exact current market cap."
+VRTX,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+VRTX,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+VRT,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+VRT,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+VTRS,net_margin,C,revenue or net income is missing for the period
+VTRS,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+VTRS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+VTRS,market_cap,B,"Price date 2026-12-02. Share date 2019-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+VTRS,value_pe,B,The reconstructed multiple differs from the published multiple.
+VICI,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+V,market_cap,B,"Price date 2026-12-02. Share date 2009-11-13 is more than 120 days earlier, so this is not an exact current market cap."
+V,value_pe,C,only 0 discrete quarters are available
+VST,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+VST,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+VMRK,annual_revenue_growth,C,reit revenue tag is not a total property-revenue concept
+VMRK,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+VMRK,value_pe,B,The reconstructed multiple differs from the published multiple.
+VMC,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+VMC,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+VYLR,annual_revenue_growth,C,no annual revenue fact in the accepted concepts
+VYLR,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+VYLR,net_margin,C,revenue or net income is missing for the period
+VYLR,current_ratio,C,current assets or current liabilities were not reported
+VYLR,debt_to_equity,C,No accepted debt fact on the equity date.
+VYLR,shares_outstanding,C,No common shares outstanding fact.
+VYLR,market_cap,C,No accepted share count.
+VYLR,value_pe,C,only 2 discrete quarters are available
+WRB,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+GWW,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+GWW,market_cap,B,"Price date 2026-12-02. Share date 2026-02-12 is more than 120 days earlier, so this is not an exact current market cap."
+WAB,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+WAB,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+WAB,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+WMT,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+WMT,market_cap,B,"Price date 2026-12-02. Share date 2012-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+DIS,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+DIS,market_cap,B,Reconstructed market cap differs from the published market cap. Price date 2026-12-02. Share date 2026-10-03.
+WM,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+WAT,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+WAT,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+WEC,net_margin,C,revenue or net income is missing for the period
+WEC,current_ratio,B,The current-asset and current-liability pair does not reproduce the published ratio.
+WEC,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+WEC,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+WEC,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+WEC,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+WFC,annual_revenue_growth,B,SEC growth 0.01704821619519782 and published growth -0.01489668811853553 use InterestIncomeExpenseNet+NoninterestIncome.
+WFC,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+WFC,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+WELL,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+WST,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+WST,shares_outstanding,B,Share count on 2025-12-31 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+WST,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2025-12-31."
+WST,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+WDC,market_cap,B,"Price date 2026-12-02. Share date 2026-07-03 is more than 120 days earlier, so this is not an exact current market cap."
+WY,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+WSM,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+WSM,shares_outstanding,B,Share count on 2026-02-01 has a split-sized jump in the stored series. Diluted weighted-average shares are not used.
+WSM,market_cap,B,"A market cap can be multiplied, but the share count is not a single common class. Price date 2026-12-02. Share date 2026-02-01."
+WSM,value_pe,C,"share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
+WMB,annual_revenue_growth,B,SEC growth 0.1794648511716276 and published growth 0.1377701609064077 use RevenueFromContractWithCustomerExcludingAssessedTax.
+WMB,net_margin,B,Net income and revenue do not reproduce the published margin.
+WMB,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+WMB,market_cap,B,"Price date 2026-12-02. Share date 2026-02-19 is more than 120 days earlier, so this is not an exact current market cap."
+WMB,value_pe,B,The reconstructed multiple differs from the published multiple.
+WTW,market_cap,B,"Price date 2026-12-02. Share date 2026-02-20 is more than 120 days earlier, so this is not an exact current market cap."
+WDAY,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+WDAY,market_cap,B,"Price date 2026-12-02. Share date 2012-01-31 is more than 120 days earlier, so this is not an exact current market cap."
+WYNN,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+WYNN,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+XEL,annual_revenue_growth,B,SEC growth 0.011662574535250788 and published growth 0.09136224983260174 use Revenues.
+XEL,net_margin,B,Net income and revenue do not reproduce the published margin.
+XEL,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+XEL,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+XYL,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+XYL,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+YUM,debt_to_equity,D,Negative equity. The existing rule does not use the ratio.
+YUM,market_cap,B,"Price date 2026-12-02. Share date 2026-02-17 is more than 120 days earlier, so this is not an exact current market cap."
+ZBRA,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ZBRA,market_cap,B,"Price date 2026-12-02. Share date 2014-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ZBRA,value_pe,B,The reconstructed multiple differs from the published multiple.
+ZBH,market_cap,B,"Price date 2026-12-02. Share date 2026-02-10 is more than 120 days earlier, so this is not an exact current market cap."
+ZTS,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+ZTS,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ALNY,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ALNY,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ARM,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ARM,market_cap,B,"Price date 2026-12-02. Share date 2026-03-31 is more than 120 days earlier, so this is not an exact current market cap."
+ASML,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+ASML,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+ASML,value_pe,C,diluted EPS is not reported in USD
+ALAB,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+ALAB,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CCEP,debt_to_equity,C,No accepted debt fact on the equity date.
+CCEP,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+CCEP,value_pe,C,only 0 discrete quarters are available
+CRWV,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+CRWV,shares_outstanding,C,No common shares outstanding fact.
+CRWV,market_cap,C,No accepted share count.
+CRWV,value_pe,B,The reconstructed multiple differs from the published multiple.
+FER,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+FER,net_margin,B,Net income and revenue do not reproduce the published margin.
+FER,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+FER,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+FER,value_pe,C,only 0 discrete quarters are available
+MELI,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+MELI,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+MSTR,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+MSTR,shares_outstanding,C,No common shares outstanding fact.
+MSTR,market_cap,C,No accepted share count.
+MSTR,value_pe,B,The reconstructed multiple differs from the published multiple.
+NBIS,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+NBIS,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+NBIS,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+NBIS,value_pe,C,only 0 discrete quarters are available
+PDD,debt_to_equity,B,The available debt carrying amount is not the approved mapping.
+PDD,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+PDD,value_pe,C,only 1 discrete quarters are available
+RKLB,debt_to_equity,B,An earlier period or a second debt assembly is closer and was not selected.
+RKLB,market_cap,B,"Price date 2026-12-02. Share date 2025-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+RKLB,value_pe,B,The reconstructed multiple differs from the published multiple.
+SHOP,debt_to_equity,C,No accepted debt fact on the equity date.
+SHOP,market_cap,C,No accepted share count.
+SPCX,annual_revenue_growth,C,no annual revenue fact in the accepted concepts
+SPCX,quarterly_revenue_growth,C,no discrete quarter about one year earlier
+SPCX,net_margin,C,revenue or net income is missing for the period
+SPCX,current_ratio,C,current assets or current liabilities were not reported
+SPCX,debt_to_equity,C,No accepted debt fact on the equity date.
+SPCX,shares_outstanding,C,No common shares outstanding fact.
+SPCX,market_cap,C,No accepted share count.
+SPCX,value_pe,B,The reconstructed multiple differs from the published multiple.
+TRI,market_cap,B,"Price date 2026-12-02. Share date 2021-12-31 is more than 120 days earlier, so this is not an exact current market cap."
+TRI,value_pe,C,only 0 discrete quarters are available

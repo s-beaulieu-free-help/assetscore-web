@@ -1,0 +1,9 @@
+metric,total,verified,calculable_not_equivalent,unsupported,special,not_applicable,readiness
+annual_revenue_growth,518,437,70,11,0,0,Ready with limitations
+quarterly_revenue_growth,518,488,0,30,0,0,Ready with limitations
+net_margin,518,381,30,41,0,66,Ready with limitations
+current_ratio,518,398,26,28,0,66,Ready with limitations
+debt_to_equity,518,75,337,11,29,66,Blocked
+shares_outstanding,518,420,59,39,0,0,Ready with limitations
+market_cap,518,23,451,44,0,0,Ready with limitations
+value_pe,518,352,94,72,0,0,Ready with limitations

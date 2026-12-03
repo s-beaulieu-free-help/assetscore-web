@@ -1,0 +1,183 @@
+{
+  "auditVersion": "sec-fundamental-readiness-1",
+  "created": "2026-12-03T17:38:07.084Z",
+  "universe": 518,
+  "cutoff": "2026-12-02",
+  "publishedAt": "2026-12-03T08:49:04.673Z",
+  "sources": [
+    "SEC company facts cached through the cutoff",
+    "Supabase latest_prices",
+    "sec-debt-mapping-1",
+    "src/data/top-rated.json"
+  ],
+  "annualRevenueFacts": 507,
+  "quarterlyRevenueFacts": 490,
+  "metrics": {
+    "annual_revenue_growth": {
+      "verified": 437,
+      "calculableNotEquivalent": 70,
+      "unsupported": 11,
+      "special": 0,
+      "notApplicable": 0,
+      "readiness": "Ready with limitations"
+    },
+    "quarterly_revenue_growth": {
+      "verified": 488,
+      "calculableNotEquivalent": 0,
+      "unsupported": 30,
+      "special": 0,
+      "notApplicable": 0,
+      "readiness": "Ready with limitations"
+    },
+    "net_margin": {
+      "verified": 381,
+      "calculableNotEquivalent": 30,
+      "unsupported": 41,
+      "special": 0,
+      "notApplicable": 66,
+      "readiness": "Ready with limitations"
+    },
+    "current_ratio": {
+      "verified": 398,
+      "calculableNotEquivalent": 26,
+      "unsupported": 28,
+      "special": 0,
+      "notApplicable": 66,
+      "readiness": "Ready with limitations"
+    },
+    "debt_to_equity": {
+      "verified": 75,
+      "calculableNotEquivalent": 337,
+      "unsupported": 11,
+      "special": 29,
+      "notApplicable": 66,
+      "readiness": "Blocked"
+    },
+    "shares_outstanding": {
+      "verified": 420,
+      "calculableNotEquivalent": 59,
+      "unsupported": 39,
+      "special": 0,
+      "notApplicable": 0,
+      "readiness": "Ready with limitations"
+    },
+    "market_cap": {
+      "verified": 23,
+      "calculableNotEquivalent": 451,
+      "unsupported": 44,
+      "special": 0,
+      "notApplicable": 0,
+      "readiness": "Ready with limitations"
+    },
+    "value_pe": {
+      "verified": 352,
+      "calculableNotEquivalent": 94,
+      "unsupported": 72,
+      "special": 0,
+      "notApplicable": 0,
+      "readiness": "Ready with limitations"
+    }
+  },
+  "companiesWithABlockedInput": 199,
+  "companiesWithAnUnverifiedInput": 517,
+  "debtEligible": 89,
+  "debtUsedByFinancialHealth": 75,
+  "debtApprovedButPillarOmitted": 14,
+  "marketCapLimits": {
+    "exactCurrent": 23,
+    "shareCountOlderThan120Days": 388,
+    "shareCountNotASingleClass": 59,
+    "freshButDifferent": 4
+  },
+  "inputs": {
+    "growth": {
+      "match": 437,
+      "differs": 70,
+      "missing": 11
+    },
+    "margin": {
+      "match": 381,
+      "differs": 30,
+      "missing": 107
+    },
+    "current": {
+      "match": 398,
+      "differs": 26,
+      "missing": 94
+    },
+    "debt": {
+      "match": 89,
+      "differs": 0,
+      "missing": 429
+    },
+    "value": {
+      "match": 352,
+      "differs": 70,
+      "missing": 96
+    }
+  },
+  "pillars": {
+    "growth": {
+      "match": 436,
+      "differs": 1,
+      "missing": 81
+    },
+    "quality": {
+      "match": 374,
+      "differs": 3,
+      "missing": 141
+    },
+    "health": {
+      "match": 113,
+      "differs": 294,
+      "missing": 111
+    },
+    "value": {
+      "match": 321,
+      "differs": 9,
+      "missing": 188
+    },
+    "fundamentalHeadline": {
+      "match": 28,
+      "differs": 469,
+      "missing": 21
+    },
+    "headlineWithPublishedMomentum": {
+      "match": 157,
+      "differs": 361,
+      "missing": 0
+    }
+  },
+  "limitations": [
+    "Debt inputs used for a score are limited to the 89 frozen mappings. The specification is not active.",
+    "14 approved debt mappings belong to companies whose Financial Health pillar is omitted.",
+    "Quarterly growth is calculated from discrete quarters. No published quarterly growth is stored, so a quarterly number is not confirmed against a published figure.",
+    "A share count older than 120 days can still be the latest common shares. It is not treated as an exact current market cap.",
+    "A pillar or headline match is not treated as proof that the inputs match.",
+    "Filings after 2026-12-02 are excluded.",
+    "A later filed SEC fact can replace the stored fact. The database does not keep a separate snapshot of the replaced value."
+  ],
+  "blockers": [
+    "Do not replace production fundamentals until debt, current ratio, margin, and growth gaps are accepted company by company.",
+    "EchoStar still has no validated price, so its market cap cannot be reconstructed.",
+    "Share counts more than 120 days old are not current market-cap inputs.",
+    "Banks, insurers, and real estate investment trusts keep the existing omitted pillars."
+  ],
+  "storage": {
+    "table": "sec_statement_facts",
+    "rows": 218905,
+    "nullValues": 740,
+    "nullAccession": 40,
+    "nullFiled": 40,
+    "valid": 218165,
+    "notValid": 740,
+    "notValidWithAValue": 0,
+    "writes": "none",
+    "findings": [
+      "The primary key is ticker, concept, period end, and method. A later filing of the same key replaces the row.",
+      "keep_newer_sec_fact keeps a valid value when the new value is null or the new filing date is older.",
+      "A newer filed value, including a rejected value, can replace the stored row. No history table keeps the replaced value.",
+      "A company checkpoint does not mean every metric is present."
+    ]
+  }
+}
