@@ -1,0 +1,519 @@
+ticker,company,cik,status,concept,reporting_date,unit,accession,ratio
+MMM,3M,0000066740,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0000066740-26-000014,2.6801361122926415
+AOS,A. O. Smith,0000091142,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000091142-26-000008,0.08342303552206674
+ABT,Abbott Laboratories,0000001800,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001628280-26-010185,0.24801457893727222
+ABBV,AbbVie,0001551152,negative-equity,LongTermDebt,2025-12-31,USD,0001551152-26-000008,
+ACN,Accenture,0001467373,definition-mismatch,none,2026-08-31,USD,0001467373-26-000049,
+ADBE,Adobe Inc.,0000796343,definition-mismatch,LongTermDebt,2025-11-28,USD,0000796343-26-000003,0.5342854684676933
+AMD,Advanced Micro Devices,0000002488,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-27,USD,0000002488-26-000018,0.051143668947126145
+AES,AES Corporation,0000874761,definition-mismatch,none,2025-12-31,USD,0000874761-26-000063,
+AFL,Aflac,0000004977,approved,DebtAndCapitalLeaseObligations,2025-12-31,USD,0001628280-26-011402,0.285147507629705
+A,Agilent Technologies,0001090872,unresolved,LongTermDebt,2025-10-31,USD,0001090872-25-000087,0.45245512535232163
+APD,Air Products,0000002969,definition-mismatch,DebtAndCapitalLeaseObligations,2026-09-30,USD,0000002969-26-000050,1.244944260825724
+ABNB,Airbnb,0001559720,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001559720-26-000004,0.2438102207586291
+AKAM,Akamai Technologies,0001086222,unavailable,none,2025-12-31,USD,0001086222-26-000022,
+ALB,Albemarle Corporation,0000915913,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000915913-26-000018,0.33498570546706224
+ARE,Alexandria Real Estate Equities,0001035443,unresolved,LongTermDebt,2025-12-31,USD,0001035443-26-000013,0.8015836386002132
+ALGN,Align Technology,0001097149,definition-mismatch,none,2025-12-31,USD,0001097149-26-000014,
+ALLE,Allegion,0001579241,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001579241-26-000007,0.9576804023989166
+LNT,Alliant Energy,0000352541,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000352541-26-000007,1.640032724297791
+ALL,Allstate,0000899051,approved,LongTermDebt,2025-12-31,USD,0000899051-26-000031,0.24469127736033977
+GOOGL,Alphabet Inc. (Class A),0001652044,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001652044-26-000018,0.11689643962289141
+GOOG,Alphabet Inc. (Class C),0001652044,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001652044-26-000018,0.11689643962289141
+MO,Altria,0000764180,negative-equity,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000764180-26-000017,
+AMZN,Amazon,0001018724,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001018724-26-000004,0.16638731100920778
+AMCR,Amcor,0001748790,definition-mismatch,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2026-06-30,USD,0001748790-26-000022,1.1770144189991518
+AEE,Ameren,0001002910,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001002910-26-000009,1.4317588239683605
+AEP,American Electric Power,0000004904,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000004904-26-000013,1.5197507868199627
+AXP,American Express,0000004962,unresolved,LongTermDebt,2025-12-31,USD,0000004962-26-000080,1.6845014040748043
+AIG,American International Group,0000005272,approved,LongTermDebt,2025-12-31,USD,0000005272-26-000023,0.22341330610855878
+AMT,American Tower,0001053507,definition-mismatch,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0001053507-26-000035,10.190362765229295
+AWK,American Water Works,0001410636,definition-mismatch,DebtAndCapitalLeaseObligations,2025-12-31,USD,0001410636-26-000034,1.1792931623142937
+AMP,Ameriprise Financial,0000820027,definition-mismatch,none,2025-12-31,USD,0000820027-26-000016,
+AME,Ametek,0001037868,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001037868-26-000016,0.21482312279125762
+AMGN,Amgen,0000318154,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000318154-26-000010,6.306768306768307
+APH,Amphenol,0000820313,approved,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0001104659-26-013549,1.1557358105136024
+ADI,Analog Devices,0000006281,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-10-31,USD,0000006281-26-000089,0.32696388053450287
+AON,Aon plc,0000315293,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001628280-26-008116,1.6305603079555175
+APA,APA Corporation,0001841666,definition-mismatch,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0001841666-26-000015,0.7374035778762514
+APO,Apollo Global Management,0001858681,approved,LongTermDebt,2025-12-31,USD,0001858681-26-000013,0.5725547320166231
+AAPL,Apple Inc.,0000320193,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-09-26,USD,0000320193-26-000026,0.6968677794331493
+AMAT,Applied Materials,0000006951,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-10-26,USD,0001628280-25-056742,0.3161890766593191
+APP,AppLovin,0001751008,approved,LongTermDebt,2025-12-31,USD,0001751008-26-000010,1.645680762984085
+APTV,Aptiv,0001521332,unresolved,LongTermDebtNoncurrent+ShortTermBorrowings,2025-12-31,USD,0001521332-26-000009,0.820136852394917
+ACGL,Arch Capital Group,0000947484,definition-mismatch,none,2025-12-31,USD,0000947484-26-000017,
+ADM,Archer Daniels Midland,0000007084,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000007084-26-000011,0.334740545294635
+ARES,Ares Management,0001176948,definition-mismatch,none,2025-12-31,USD,0001628280-26-011413,
+ANET,Arista Networks,0001596532,unavailable,none,2025-12-31,USD,0001596532-26-000013,
+AJG,Arthur J. Gallagher & Co.,0000354190,definition-mismatch,LongTermDebtNoncurrent+ShortTermBorrowings,2025-12-31,USD,0001628280-26-008662,0.5464602718579821
+AIZ,Assurant,0001267238,definition-mismatch,none,2025-12-31,USD,0001267238-26-000010,
+T,AT&T,0000732717,definition-mismatch,LongTermDebt,2025-12-31,USD,0000732717-26-000120,1.0650402004885724
+ATO,Atmos Energy,0000731802,unresolved,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2026-09-30,USD,0000731802-26-000150,0.6691249602434926
+ADSK,Autodesk,0000769397,definition-mismatch,LongTermDebt,2026-01-31,USD,0000769397-26-000015,0.8210180623973727
+ADP,Automatic Data Processing,0000008670,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2026-06-30,USD,0000008670-26-000030,0.8232358402971216
+AZO,AutoZone,0000866787,negative-equity,none,2026-08-29,USD,0001104659-26-118791,
+AVY,Avery Dennison,0000008818,definition-mismatch,LongTermDebt,2025-12-31,USD,0000008818-26-000015,1.4267873868248517
+AXON,Axon Enterprise,0001069183,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001628280-26-011360,0.55840671449163
+BKR,Baker Hughes,0001701605,definition-mismatch,none,2025-12-31,USD,0001701605-26-000007,
+BALL,Ball Corporation,0000009389,approved,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0001104659-26-017410,1.289983397897067
+BAC,Bank of America,0000070858,definition-mismatch,LongTermDebt,2025-12-31,USD,0000070858-26-000157,1.0480571686733082
+BAX,Baxter International,0000010456,unresolved,LongTermDebt,2025-12-31,USD,0001628280-26-007733,1.5398923152227117
+BDX,Becton Dickinson,0000010795,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2026-09-30,USD,0000010795-26-000039,0.6622234826999432
+BRK-B,Berkshire Hathaway,0001067983,definition-mismatch,none,2025-12-31,USD,0001193125-26-083899,
+BBY,Best Buy,0000764478,definition-mismatch,DebtAndCapitalLeaseObligations,2026-01-31,USD,0000764478-26-000009,0.3967611336032389
+TECH,Bio-Techne,0000842023,definition-mismatch,none,2026-06-30,USD,0001104659-26-100322,
+BIIB,Biogen,0000875045,unresolved,LongTermDebt,2025-12-31,USD,0000875045-26-000013,0.3443538845799921
+BLK,BlackRock,0002012383,definition-mismatch,LongTermDebt,2025-12-31,USD,0001193125-26-071966,0.22845691382765532
+BX,Blackstone Inc.,0001393818,definition-mismatch,LongTermDebt,2025-12-31,USD,0001193125-26-082531,1.4513356719488235
+XYZ,"""Block",0001512673,definition-mismatch,none,2025-12-31,USD,0001628280-26-012254,
+BE,Bloom Energy,0001664703,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001628280-26-006516,3.4058539682374476
+BNY,BNY Mellon,0001390777,unresolved,LongTermDebt,2025-12-31,USD,0001390777-26-000033,0.7192697402568096
+BA,Boeing,0000012927,approved,LongTermDebt,2025-12-31,USD,0001628280-26-004357,9.873120645397874
+BKNG,Booking Holdings,0001075531,negative-equity,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001075531-26-000009,
+BSX,Boston Scientific,0000885725,definition-mismatch,none,2025-12-31,USD,0000885725-26-000010,
+BMY,Bristol Myers Squibb,0000014272,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0000014272-26-000004,2.4419964272181023
+AVGO,Broadcom,0001730168,definition-mismatch,none,2025-11-02,USD,0001730168-25-000121,
+BR,Broadridge Financial Solutions,0001383312,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-06-30,USD,0001628280-26-052243,1.145784192923781
+BRO,Brown & Brown,0000079282,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001193125-26-046984,0.6055038574723615
+BF-B,Brown–Forman,0000014693,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-04-30,USD,0000014693-26-000024,0.6054726368159205
+BG,Bunge Global,0001996862,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001628280-26-009842,0.883488430583501
+BXP,"""BXP",0001037540,definition-mismatch,none,2025-12-31,USD,0001037540-26-000006,
+CHRW,C.H. Robinson,0001043277,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001043277-26-000009,0.5902743048914554
+CDNS,Cadence Design Systems,0000813672,definition-mismatch,none,2025-12-31,USD,0000813672-26-000016,
+CPT,Camden Property Trust,0000906345,approved,LongTermDebt,2025-12-31,USD,0001628280-26-007697,0.8941614749079833
+COF,Capital One,0000927628,approved,DebtAndCapitalLeaseObligations,2025-12-31,USD,0000927628-26-000024,0.44888043937473593
+CAH,Cardinal Health,0000721371,negative-equity,DebtAndCapitalLeaseObligations,2026-06-30,USD,0000721371-26-000038,
+CCL,Carnival Corporation,0000815097,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-11-30,USD,0000815097-26-000007,2.1686746987951806
+CARR,Carrier Global,0001783180,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001783180-26-000008,0.8375566251415628
+CVNA,Carvana,0001690820,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001690820-26-000009,1.4649811101424004
+CASY,Casey's,0000726958,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-04-30,USD,0000726958-26-000046,0.6153256342366449
+CAT,Caterpillar Inc.,0000018230,definition-mismatch,LongTermDebtNoncurrent+ShortTermBorrowings,2025-12-31,USD,0000018230-26-000008,1.6985645933014355
+CBOE,Cboe Global Markets,0001374310,definition-mismatch,LongTermDebt,2025-12-31,USD,0001628280-26-010013,0.28081272016036435
+CBRE,CBRE Group,0001138118,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001138118-26-000005,0.5768191034016671
+CDW,CDW Corporation,0001402057,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001402057-26-000011,2.16023943824105
+COR,Cencora,0001140859,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2026-09-30,USD,0001140859-26-000044,3.2309104591125637
+CNC,Centene Corporation,0001071739,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001071739-26-000049,0.8720994336691225
+CNP,CenterPoint Energy,0001130310,approved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001130310-26-000008,2.0604321707163993
+CF,CF Industries,0001324404,unresolved,LongTermDebt,2025-12-31,USD,0001324404-26-000007,0.6645307978503514
+CRL,Charles River Laboratories,0001100682,definition-mismatch,none,2025-12-27,USD,0001100682-26-000022,
+SCHW,Charles Schwab Corporation,0000316709,definition-mismatch,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0000316709-26-000009,0.44914516944865956
+CHTR,Charter Communications,0001091667,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001091667-26-000017,5.902329637473527
+CVX,Chevron Corporation,0000093410,unresolved,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0000093410-26-000078,0.21336015017430945
+CMG,Chipotle Mexican Grill,0001058090,definition-mismatch,LongTermDebt,2025-12-31,USD,0001058090-26-000009,0
+CB,Chubb Limited,0000896159,unresolved,LongTermDebt,2025-12-31,USD,0000896159-26-000005,0.2132407771465759
+CHD,Church & Dwight,0000313927,approved,LongTermDebt,2025-12-31,USD,0001193125-26-048139,0.5509719654190195
+CIEN,Ciena,0000936395,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-11-01,USD,0001628280-25-056698,0.5626809285672674
+CI,Cigna,0001739940,definition-mismatch,none,2025-12-31,USD,0001739940-26-000006,
+CINF,Cincinnati Financial,0000020286,unresolved,LongTermDebt,2025-12-31,USD,0000020286-26-000008,0.04965118471497706
+CTAS,Cintas,0000723254,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-05-31,USD,0000723254-26-000028,0.47239812859699054
+CSCO,Cisco,0000858877,approved,LongTermDebtNoncurrent+DebtCurrent,2026-07-25,USD,0000858877-26-000132,0.5873123197772696
+C,Citigroup,0000831001,definition-mismatch,LongTermDebt,2025-12-31,USD,0000831001-26-000011,1.4877079103683153
+CFG,Citizens Financial Group,0000759944,approved,LongTermDebt,2025-12-31,USD,0000759944-26-000028,0.42649238135045786
+CLX,Clorox,0000021076,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-06-30,USD,0000021076-25-000039,7.738317757009346
+CME,CME Group,0001156375,unavailable,none,2025-12-31,USD,0001156375-26-000009,
+CMS,CMS Energy,0000811156,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000811156-26-000004,2.0512904636920384
+KO,Coca-Cola Company (The),0000021344,unresolved,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0001628280-26-010047,1.3659423668749417
+CTSH,Cognizant,0001058290,unresolved,LongTermDebtNoncurrent+ShortTermBorrowings,2025-12-31,USD,0001058290-26-000008,0.03836163836163836
+COHR,Coherent Corp.,0000820318,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-06-30,USD,0000820318-26-000020,0.29552212386945653
+COIN,Coinbase,0001679788,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001679788-26-000015,0.48716222163125433
+CL,Colgate-Palmolive,0000021665,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000021665-26-000006,147.88888888888889
+CMCSA,Comcast,0001166691,definition-mismatch,DebtAndCapitalLeaseObligations,2025-12-31,USD,0001628280-26-004994,1.0206082371030825
+FIX,Comfort Systems USA,0001035983,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001104659-26-017530,0.059305595371398095
+COP,ConocoPhillips,0001163165,approved,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0001163165-26-000009,0.36354614108269884
+ED,Consolidated Edison,0001047862,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001047862-26-000031,1.066597767672592
+STZ,Constellation Brands,0000016918,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-02-28,USD,0000016918-26-000011,1.2739409086409976
+CEG,Constellation Energy,0001868275,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001868275-26-000032,0.5057518771095957
+COO,Cooper Companies (The),0000711404,unresolved,LongTermDebtNoncurrent+DebtCurrent,2025-10-31,USD,0001628280-25-055615,0.3038633798201216
+CPRT,Copart,0000900075,definition-mismatch,none,2026-07-31,USD,0001193125-26-405731,
+GLW,Corning Inc.,0000024741,definition-mismatch,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0000024741-26-000124,0.7135597526890828
+CPAY,Corpay,0001175454,approved,LongTermDebt,2025-12-31,USD,0001175454-26-000018,2.5751898109717537
+CSGP,CoStar Group,0001057352,unresolved,LongTermDebt,2025-12-31,USD,0001057352-26-000020,0.016798656107511398
+COST,Costco,0000909832,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-08-30,USD,0000909832-26-000093,0.17210848252939698
+CRH,CRH plc,0000849395,unresolved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001628280-26-009043,0.7354190968171971
+CRWD,CrowdStrike,0001535527,definition-mismatch,none,2026-01-31,USD,0001535527-26-000010,
+CCI,Crown Castle,0001051470,negative-equity,LongTermDebt,2025-12-31,USD,0001051470-26-000016,
+CSX,CSX Corporation,0000277948,definition-mismatch,DebtAndCapitalLeaseObligations,2025-12-31,USD,0000277948-26-000006,1.4341185410334347
+CMI,Cummins,0000026172,definition-mismatch,DebtAndCapitalLeaseObligations,2025-12-31,USD,0000026172-26-000009,0.5576160012956515
+CVS,CVS Health,0000064803,definition-mismatch,DebtAndCapitalLeaseObligations,2025-12-31,USD,0000064803-26-000010,0.8584837929108943
+DHR,Danaher Corporation,0000313616,approved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0000313616-26-000062,0.3505919975634827
+DRI,Darden Restaurants,0000940944,definition-mismatch,LongTermDebt,2026-05-31,USD,0000940944-26-000025,0.7418799546998868
+DDOG,Datadog,0001561550,definition-mismatch,none,2025-12-31,USD,0001628280-26-008819,
+DVA,DaVita,0000927066,negative-equity,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0000927066-26-000012,
+DECK,Deckers Brands,0000910521,definition-mismatch,none,2026-03-31,USD,0001628280-26-037664,
+DE,Deere & Company,0000315189,definition-mismatch,none,2025-11-02,USD,0001104659-25-122321,
+DELL,Dell Technologies,0001571996,negative-equity,LongTermDebtNoncurrent+DebtCurrent,2026-01-30,USD,0001571996-26-000008,
+DAL,Delta Air Lines,0000027904,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000027904-26-000013,0.6381815566105596
+DVN,Devon Energy,0001090012,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001193125-26-056485,0.5402498712004121
+DXCM,Dexcom,0001093557,definition-mismatch,none,2025-12-31,USD,0001093557-26-000027,
+FANG,Diamondback Energy,0001539838,unresolved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001539838-26-000010,0.3918911608785027
+DLR,Digital Realty,0001297996,definition-mismatch,none,2025-12-31,USD,0001104659-26-015365,
+DG,Dollar General,0000029534,definition-mismatch,none,2026-01-30,USD,0001104659-26-032325,
+DLTR,Dollar Tree,0000935703,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2026-01-31,USD,0000935703-26-000025,0.6476071266877946
+D,Dominion Energy,0000715957,definition-mismatch,LongTermDebt,2025-12-31,USD,0001193125-26-063120,1.5930956228724684
+DPZ,Domino's,0001286681,negative-equity,LongTermDebt,2025-12-28,USD,0001193125-26-062321,
+DASH,DoorDash,0001792789,definition-mismatch,none,2025-12-31,USD,0001792789-26-000035,
+DOV,Dover Corporation,0000029905,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000029905-26-000009,0.44940978009254573
+DOW,Dow Inc.,0001751788,unresolved,none,2025-12-31,USD,0001751788-26-000018,
+DHI,D. R. Horton,0000882184,definition-mismatch,none,2026-09-30,USD,0000882184-26-000157,
+DTE,DTE Energy,0000936340,definition-mismatch,LongTermDebt,2025-12-31,USD,0000936340-26-000054,2.056896691863773
+DUK,Duke Energy,0001326160,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001326160-26-000014,1.6822653447012075
+DD,DuPont,0001666700,definition-mismatch,none,2025-12-31,USD,0001666700-26-000013,
+ETN,Eaton Corporation,0001551182,unresolved,LongTermDebt,2025-12-31,USD,0001551182-26-000007,0.5093436293436293
+EBAY,eBay Inc.,0001065088,definition-mismatch,DebtAndCapitalLeaseObligations,2025-12-31,USD,0001065088-26-000027,1.4617551462621885
+ECHO,EchoStar,0001415404,definition-mismatch,DebtAndCapitalLeaseObligations,2025-12-31,USD,0001104659-26-021817,4.5058696267498055
+ECL,Ecolab,0000031462,definition-mismatch,DebtAndCapitalLeaseObligations,2025-12-31,USD,0001104659-26-018357,0.8315900438039874
+EIX,Edison International,0000827052,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000827052-26-000012,2.1615564025257408
+EW,Edwards Lifesciences,0001099800,definition-mismatch,none,2025-12-31,USD,0001099800-26-000009,
+ELV,Elevance Health,0001156039,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001156039-26-000013,0.7268583929629461
+EME,Emcor,0000105634,definition-mismatch,none,2025-12-31,USD,0000105634-26-000025,
+EMR,Emerson Electric,0000032604,approved,LongTermDebtNoncurrent+DebtCurrent,2026-09-30,USD,0000032604-26-000054,0.587029893924783
+ETR,Entergy,0000065984,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000065984-26-000174,1.7891050657693672
+EOG,EOG Resources,0000821189,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000821189-26-000054,0.2660141454094459
+EQT,EQT Corporation,0000033213,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000033213-26-000018,0.32839784753524837
+EFX,Equifax,0000033185,approved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0000033185-26-000010,1.1062050691744674
+EQIX,Equinix,0001101239,definition-mismatch,none,2025-12-31,USD,0001101239-26-000032,
+ERIE,Erie Indemnity,0000922621,unresolved,none,2025-12-31,USD,0001628280-26-010666,
+ESS,Essex Property Trust,0000920522,definition-mismatch,none,2025-12-31,USD,0000920522-26-000003,
+EL,Estée Lauder Companies (The),0001001250,definition-mismatch,none,2026-06-30,USD,0001001250-26-000041,
+EG,Everest Group,0001095073,definition-mismatch,none,2025-12-31,USD,0001095073-26-000006,
+EVRG,Evergy,0001711269,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001711269-26-000017,1.311594415583145
+P,Everpure,0001474432,definition-mismatch,none,2026-02-01,USD,0001474432-26-000027,
+ES,Eversource Energy,0000072741,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001628280-26-008461,1.745070573925694
+EXC,Exelon,0001109357,definition-mismatch,LongTermDebt,2025-12-31,USD,0001109357-26-000018,1.7163691923050213
+EXE,Expand Energy,0000895126,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000895126-26-000011,0.26961998062224135
+EXPE,Expedia Group,0001324424,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001324424-26-000008,4.798286604361371
+EXPD,Expeditors International,0000746515,definition-mismatch,none,2025-12-31,USD,0001193125-26-071569,
+EXR,Extra Space Storage,0001289490,definition-mismatch,none,2025-12-31,USD,0001289490-26-000011,
+XOM,ExxonMobil,0002115436,unavailable,none,,,,
+FFIV,"""F5",0001048695,definition-mismatch,none,2026-09-30,USD,0001048695-26-000077,
+FDS,FactSet,0001013237,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-08-31,USD,0001628280-26-066391,0.6843724804757162
+FICO,Fair Isaac,0000814547,negative-equity,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-09-30,USD,0000814547-26-000042,
+FAST,Fastenal,0000815556,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000815556-26-000009,0.031696926665990464
+FRT,Federal Realty Investment Trust,0000034903,approved,LongTermDebt,2025-12-31,USD,0000034903-26-000017,1.5278587239140453
+FDX,FedEx,0001048911,definition-mismatch,LongTermDebtNoncurrent+ShortTermBorrowings,2026-05-31,USD,0001048911-26-000105,0.7595664675956647
+FDXF,FedEx Freight,0002082247,negative-equity,LongTermDebt,2026-05-31,USD,0001628280-26-053359,
+FERG,Ferguson Enterprises,0002011641,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2025-07-31,USD,0002011641-25-000027,0.7119341563786008
+FIS,Fidelity National Information Services,0001136893,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001136893-26-000013,0.74487373192316
+FITB,Fifth Third Bancorp,0000035527,unresolved,LongTermDebt,2025-12-31,USD,0000035527-26-000124,0.6255293684404345
+FSLR,First Solar,0001274494,approved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001274494-26-000021,0.0522722128229702
+FE,FirstEnergy,0001031296,definition-mismatch,none,2025-12-31,USD,0001031296-26-000046,
+FISV,Fiserv,0000798354,approved,DebtAndCapitalLeaseObligations,2025-12-31,USD,0000798354-26-000009,1.1242633374689825
+FLEX,Flex Ltd.,0000866374,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-03-31,USD,0000866374-26-000012,0.729199066874028
+F,Ford Motor Company,0000037996,definition-mismatch,none,2025-12-31,USD,0000037996-26-000015,
+FTNT,Fortinet,0001262039,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001262039-26-000007,0.8050909090909091
+FTV,Fortive,0001659166,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001659166-26-000007,0.4967923885083832
+FOXA,Fox Corporation (Class A),0001754301,definition-mismatch,LongTermDebt,2026-06-30,USD,0001628280-26-053960,0.5681114551083591
+FOX,Fox Corporation (Class B),0001754301,definition-mismatch,LongTermDebt,2026-06-30,USD,0001628280-26-053960,0.5681114551083591
+BEN,Franklin Resources,0000038777,definition-mismatch,LongTermDebt,2026-09-30,USD,0000038777-26-000289,0.2217943328008072
+FCX,Freeport-McMoRan,0000831259,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000831259-26-000012,0.49626964389650247
+GRMN,Garmin,0001121788,definition-mismatch,none,2025-12-27,USD,0001193125-26-056028,
+IT,Gartner,0000749251,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000749251-26-000112,9.320410868124586
+GE,GE Aerospace,0000040545,approved,LongTermDebt,2025-12-31,USD,0000040545-26-000008,1.0959468865449484
+GEHC,GE HealthCare,0001932393,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001932393-26-000007,0.9631949128047018
+GEV,GE Vernova,0001996810,definition-mismatch,none,2025-12-31,USD,0001996810-26-000015,
+GEN,Gen Digital,0000849399,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-04-03,USD,0000849399-26-000017,3.1390271926464957
+GNRC,Generac,0001474735,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001437749-26-004568,0.4583151941444039
+GD,General Dynamics,0000040533,unresolved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0000040533-26-000006,0.3127390523768636
+GIS,General Mills,0000040704,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-05-31,USD,0001628280-26-046466,1.828022365778188
+GM,General Motors,0001467858,approved,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0001467858-26-000013,2.1527511903008882
+GPC,Genuine Parts Company,0000040987,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000040987-26-000003,0.8709515800506942
+GILD,Gilead Sciences,0000882095,approved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0000882095-26-000006,1.0983570453244065
+GPN,Global Payments,0001123360,approved,LongTermDebt,2025-12-31,USD,0001123360-26-000008,0.9415623392907098
+GL,Globe Life,0000320335,approved,LongTermDebtNoncurrent+ShortTermBorrowings,2025-12-31,USD,0000320335-26-000090,0.43943665319347186
+GDDY,GoDaddy,0001609711,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001609711-26-000010,17.574616457461644
+GS,Goldman Sachs,0000886982,definition-mismatch,none,2025-12-31,USD,0000886982-26-000091,
+HAL,Halliburton,0000045012,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000045012-26-000015,0.6842558072841984
+HIG,Hartford (The),0000874766,approved,LongTermDebt,2025-12-31,USD,0000874766-26-000012,0.2303071816217925
+HAS,Hasbro,0000046080,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-28,USD,0000046080-26-000011,5.773474801061008
+HCA,HCA Healthcare,0000860730,negative-equity,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001193125-26-044769,
+DOC,Healthpeak Properties,0000765880,unresolved,LongTermDebt,2025-12-31,USD,0001628280-26-005044,1.3130360766145064
+HSIC,Henry Schein,0001000228,definition-mismatch,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-27,USD,0001000228-26-000013,0.7220338983050848
+HSY,Hershey Company (The),0000047111,unresolved,DebtAndCapitalLeaseObligations,2025-12-31,USD,0001628280-26-008586,1.118136841537715
+HPE,Hewlett Packard Enterprise,0001645590,definition-mismatch,LongTermDebt,2025-10-31,USD,0001645590-25-000130,0.8809138042773818
+HLT,Hilton Worldwide,0001585689,negative-equity,none,2025-12-31,USD,0001585689-26-000007,
+HD,Home Depot (The),0000354950,definition-mismatch,LongTermDebt,2026-02-01,USD,0001628280-26-019436,3.8552251619448996
+HONA,Honeywell Aerospace,0002089271,unavailable,none,,,,
+HON,Honeywell Technologies,0000773840,definition-mismatch,LongTermDebt,2025-12-31,USD,0000773840-26-000013,2.0890391254315306
+HRL,Hormel Foods,0000048465,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-10-26,USD,0000048465-25-000059,0.3616456345521442
+HST,Host Hotels & Resorts,0001070750,definition-mismatch,LongTermDebt,2025-12-31,USD,0001070750-26-000054,0.19426654467825558
+HWM,Howmet Aerospace,0000004281,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000004281-26-000012,0.5697739585279282
+HPQ,HP Inc.,0000047217,negative-equity,LongTermDebtNoncurrent+DebtCurrent,2025-10-31,USD,0000047217-25-000071,
+HUBB,Hubbell Incorporated,0000048898,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001628280-26-007500,0.604329634346007
+HUM,Humana,0000049071,unresolved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0000049071-26-000009,0.7005153763379962
+HBAN,Huntington Bancshares,0000049196,definition-mismatch,LongTermDebt,2025-12-31,USD,0000049196-26-000015,0.7074603565853258
+HII,Huntington Ingalls Industries,0001501585,definition-mismatch,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0001501585-26-000006,0.5322294500295683
+IBM,IBM,0000051143,definition-mismatch,LongTermDebtNoncurrent+ShortTermBorrowings,2025-12-31,USD,0000051143-26-000010,1.8763783386424895
+IEX,IDEX Corporation,0000832101,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000832101-26-000003,0.45209186840471755
+IDXX,Idexx Laboratories,0000874716,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000874716-26-000038,0.2802054089273401
+ITW,Illinois Tool Works,0000049826,approved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0000049826-26-000008,2.7802231866088034
+ILMN,"""Illumina",0001110803,definition-mismatch,none,2025-12-28,USD,0001110803-26-000024,
+INCY,Incyte,0000879169,definition-mismatch,none,2025-12-31,USD,0000879169-26-000010,
+IR,Ingersoll Rand,0001699150,approved,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0001628280-26-008617,0.47421158001149677
+PODD,Insulet Corporation,0001145197,definition-mismatch,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0001145197-26-000028,0.6264519535374868
+INTC,Intel,0000050863,approved,LongTermDebtNoncurrent+DebtCurrent,2025-12-27,USD,0000050863-26-000011,0.4076355649670549
+IBKR,Interactive Brokers,0001381197,definition-mismatch,none,2025-12-31,USD,0001381197-26-000062,
+ICE,Intercontinental Exchange,0001571949,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001571949-26-000004,0.6793705689088708
+IFF,International Flavors & Fragrances,0000051253,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0000051253-26-000006,0.42348452734209413
+IP,International Paper,0000051434,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0000051434-26-000055,0.6630471437242867
+INTU,Intuit,0000896878,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-07-31,USD,0000896878-26-000037,0.403801600673968
+ISRG,Intuitive Surgical,0001035267,definition-mismatch,none,2025-12-31,USD,0001035267-26-000010,
+IVZ,Invesco,0000914208,definition-mismatch,LongTermDebt,2025-12-31,USD,0000914208-26-000079,0.14921919712206688
+INVH,Invitation Homes,0001687229,approved,LongTermDebt,2025-12-31,USD,0001687229-26-000016,0.8793183557163742
+IQV,IQVIA,0001478242,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001628280-26-008322,2.4179609411041056
+IRM,Iron Mountain,0001020569,negative-equity,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001020569-26-000013,
+JBHT,J.B. Hunt,0000728535,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001437749-26-005294,0.4114339489801786
+JBL,Jabil,0000898293,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-08-31,USD,0001628280-26-067038,2.0948543087414757
+JKHY,Jack Henry & Associates,0000779152,approved,LongTermDebt,2026-06-30,USD,0000779152-26-000067,0.01949366187951065
+J,Jacobs Solutions,0000052988,definition-mismatch,none,2026-10-02,USD,0001628280-26-075495,
+JNJ,Johnson & Johnson,0000200406,approved,LongTermDebtNoncurrent+DebtCurrent,2025-12-28,USD,0000200406-26-000016,0.5878789365250662
+JCI,Johnson Controls,0000833444,unresolved,LongTermDebt,2026-09-30,USD,0000833444-26-000108,0.6341194621996914
+JPM,JPMorgan Chase,0000019617,definition-mismatch,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0001628280-26-008131,1.200773649562132
+KDP,Keurig Dr Pepper,0001418135,approved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001418135-26-000016,0.6325834770340178
+KEY,KeyCorp,0000091576,definition-mismatch,LongTermDebt,2025-12-31,USD,0001628280-26-010546,0.48658063883028313
+KEYS,Keysight Technologies,0001601046,definition-mismatch,LongTermDebt,2025-10-31,USD,0001601046-25-000127,0.4308791021935045
+KMB,Kimberly-Clark,0000055785,definition-mismatch,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0001628280-26-007567,4.584553928095872
+KIM,Kimco Realty,0000879101,unresolved,LongTermDebt,2025-12-31,USD,0001193125-26-060760,0.7427657634319864
+KMI,Kinder Morgan,0001506307,approved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001506307-26-000011,1.0269879982029395
+KKR,KKR & Co.,0001404912,unavailable,none,2025-12-31,USD,0001404912-26-000007,
+KLAC,KLA Corporation,0000319201,definition-mismatch,LongTermDebt,2026-06-30,USD,0000319201-26-000027,0.9271782507220677
+KHC,Kraft Heinz,0001637459,approved,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-27,USD,0001637459-26-000009,0.509288594470046
+KR,Kroger,0000056873,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-01-31,USD,0001104659-26-037723,2.6784207862324956
+LHX,L3Harris,0000202058,definition-mismatch,LongTermDebtNoncurrent+ShortTermBorrowings,2026-01-02,USD,0000202058-26-000015,0.5318563789152024
+LH,Labcorp,0000920148,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000920148-26-000111,0.647892062460846
+LRCX,Lam Research,0000707549,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-06-28,USD,0000707549-26-000037,0.2984591915865717
+LVS,Las Vegas Sands,0001300514,definition-mismatch,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0001300514-26-000013,9.927044025157233
+LDOS,Leidos,0001336920,definition-mismatch,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2026-01-02,USD,0001336920-26-000030,0.9454841334418226
+LEN,Lennar,0000920760,definition-mismatch,LongTermDebt,2025-11-30,USD,0001628280-26-003870,0.26753875114261916
+LII,Lennox International,0001069202,definition-mismatch,DebtAndCapitalLeaseObligations,2025-12-31,USD,0001069202-26-000028,1.1937064740778953
+LLY,Lilly (Eli),0000059478,approved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0000059478-26-000013,1.6017712455247786
+LIN,Linde plc,0001707925,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001628280-26-011430,0.5877631062884037
+LYV,Live Nation Entertainment,0001335258,definition-mismatch,none,2025-12-31,USD,0001335258-26-000009,
+LMT,Lockheed Martin,0000936468,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001628280-26-004195,3.228686207409612
+L,Loews Corporation,0000060086,approved,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0000060086-26-000008,0.5078133361875201
+LOW,Lowe's,0000060667,negative-equity,LongTermDebt,2026-01-30,USD,0000060667-26-000029,
+LULU,Lululemon Athletica,0001397187,definition-mismatch,none,2026-02-01,USD,0001397187-26-000020,
+LITE,Lumentum,0001633978,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-06-27,USD,0001628280-26-057358,0.35259157173927086
+LYB,LyondellBasell,0001489393,definition-mismatch,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0001489393-26-000012,1.2608609402896251
+MTB,M&T Bank,0000036270,unresolved,LongTermDebt,2025-12-31,USD,0000036270-26-000010,0.3739589402611646
+MPC,Marathon Petroleum,0001510295,definition-mismatch,DebtAndCapitalLeaseObligations,2025-12-31,USD,0001510295-26-000009,1.9235878479842903
+MAR,Marriott International,0001048286,negative-equity,LongTermDebt,2025-12-31,USD,0001048286-26-000007,
+MRSH,Marsh McLennan,0000062709,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0000062709-26-000022,1.2789422135161606
+MLM,Martin Marietta Materials,0000916076,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001193125-26-059193,0.5306020733652312
+MRVL,Marvell Technology,0001835632,definition-mismatch,LongTermDebtNoncurrent+ShortTermBorrowings,2026-01-31,USD,0001835632-26-000011,0.31244583601241227
+MAS,Masco,0000062996,negative-equity,LongTermDebt,2025-12-31,USD,0000062996-26-000005,
+MA,Mastercard,0001141391,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001141391-26-000013,2.455732195941579
+MKC,McCormick & Company,0000063754,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-11-30,USD,0000063754-26-000037,0.6301577617013858
+MCD,McDonald's,0000063908,negative-equity,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000063908-26-000035,
+MCK,McKesson,0000927653,negative-equity,LongTermDebt,2026-03-31,USD,0000927653-26-000069,
+MDT,Medtronic,0001613103,definition-mismatch,none,2026-04-24,USD,0001628280-26-044354,
+MRK,Merck & Co.,0000310158,unresolved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0000310158-26-000063,0.9378968178534768
+META,Meta Platforms,0001326801,definition-mismatch,LongTermDebt,2025-12-31,USD,0001628280-26-003942,0.27040687156778354
+MET,MetLife,0001099219,definition-mismatch,DebtAndCapitalLeaseObligations,2025-12-31,USD,0001099219-26-000013,0.5219381646594831
+MTD,Mettler Toledo,0001037646,negative-equity,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001037646-26-000011,
+MGM,MGM Resorts,0000789570,definition-mismatch,LongTermDebt,2025-12-31,USD,0000789570-26-000018,2.5639316075405043
+MCHP,Microchip Technology,0000827054,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-03-31,USD,0000827054-26-000016,0.8544866612772838
+MU,Micron Technology,0000723125,definition-mismatch,LongTermDebt,2026-09-03,USD,0000723125-26-000023,0.02017661767043894
+MSFT,Microsoft,0000789019,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-06-30,USD,0001193125-26-323660,0.09108314665666034
+MAA,Mid-America Apartment Communities,0000912595,definition-mismatch,none,2025-12-31,USD,0001193125-26-041208,
+MRNA,Moderna,0001682852,definition-mismatch,none,2025-12-31,USD,0001682852-26-000033,
+MDLZ,Mondelez International,0001103982,definition-mismatch,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0001628280-26-005345,0.7166576360399411
+MPWR,Monolithic Power Systems,0001280452,definition-mismatch,none,2025-12-31,USD,0001437749-26-006113,
+MNST,Monster Beverage,0000865752,unavailable,none,2025-12-31,USD,0001104659-26-020831,
+MCO,Moody's Corporation,0001059556,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001628280-26-009136,1.7252096694622594
+MS,Morgan Stanley,0000895421,definition-mismatch,LongTermDebt,2025-12-31,USD,0000895421-26-000086,3.0607800630643545
+MOS,Mosaic Company (The),0001285785,definition-mismatch,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0001285785-26-000017,0.35531944823705613
+MSI,Motorola Solutions,0000068505,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000068505-26-000010,3.490871369294606
+MSCI,MSCI,0001408198,negative-equity,LongTermDebt,2025-12-31,USD,0001408198-26-000011,
+NDAQ,"""Nasdaq",0001120193,unresolved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001628280-26-007703,0.7364030424470435
+NTAP,NetApp,0001002047,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-04-24,USD,0001193125-26-259683,1.840858623242043
+NFLX,Netflix,0001065280,approved,LongTermDebtNoncurrent+ShortTermBorrowings,2025-12-31,USD,0001065280-26-000034,0.5433992418249104
+NEM,Newmont,0001164727,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001164727-26-000010,0.15103197803171228
+NWSA,News Corp (Class A),0001564708,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-06-30,USD,0001564708-26-000175,0.23328641801548206
+NWS,News Corp (Class B),0001564708,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-06-30,USD,0001564708-26-000175,0.23328641801548206
+NEE,NextEra Energy,0000753308,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000753308-26-000015,1.70407266334603
+NKE,"""Nike",0000320187,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-05-31,USD,0000320187-26-000088,0.5342751429532459
+NI,NiSource,0001111711,definition-mismatch,none,2025-12-31,USD,0001111711-26-000027,
+NDSN,Nordson Corporation,0000072331,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-10-31,USD,0000072331-25-000144,0.6558920426039018
+NSC,Norfolk Southern,0000702165,approved,DebtAndCapitalLeaseObligations,2025-12-31,USD,0001628280-26-006268,1.09905447996398
+NTRS,Northern Trust,0000073124,definition-mismatch,none,2025-12-31,USD,0000073124-26-000016,
+NOC,Northrop Grumman,0001133421,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001133421-26-000003,0.9413458078445484
+NCLH,Norwegian Cruise Line Holdings,0001513761,approved,DebtAndCapitalLeaseObligations,2025-12-31,USD,0001104659-26-022067,6.609464371045048
+NRG,NRG Energy,0001013871,approved,DebtAndCapitalLeaseObligations,2025-12-31,USD,0001013871-26-000004,9.875074360499703
+NUE,Nucor,0000073309,definition-mismatch,none,2025-12-31,USD,0001193125-26-071575,
+NVDA,Nvidia,0001045810,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2026-01-25,USD,0001045810-26-000021,0.05383583503398117
+NVR,"""NVR",0000906163,definition-mismatch,none,2025-12-31,USD,0000906163-26-000018,
+NXPI,NXP Semiconductors,0001413447,approved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001413447-26-000008,1.2153937947494033
+ORLY,O'Reilly Automotive,0000898173,negative-equity,none,2025-12-31,USD,0000898173-26-000009,
+OXY,Occidental Petroleum,0000797468,definition-mismatch,LongTermDebt,2025-12-31,USD,0001628280-26-009059,0.593800299716934
+OKTA,"""Okta",0001660134,definition-mismatch,none,2026-01-31,USD,0001660134-26-000020,
+ODFL,Old Dominion,0000878927,approved,DebtAndCapitalLeaseObligations,2025-12-31,USD,0001193125-26-067161,0.009277307166200772
+OMC,Omnicom Group,0000029989,definition-mismatch,LongTermDebt,2025-12-31,USD,0000029989-26-000006,0.7698035829915821
+ON,ON Semiconductor,0001097864,definition-mismatch,LongTermDebt,2025-12-31,USD,0001097864-26-000006,0.38842479767505506
+OKE,Oneok,0001039684,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001039684-26-000006,1.4229931065154549
+ORCL,Oracle Corporation,0001341439,definition-mismatch,none,2026-05-31,USD,0001193125-26-277521,
+OTIS,Otis Worldwide,0001781335,negative-equity,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001781335-26-000011,
+PCAR,Paccar,0000075362,definition-mismatch,none,2025-12-31,USD,0001193125-26-057025,
+PKG,Packaging Corporation of America,0000075677,definition-mismatch,LongTermDebt,2025-12-31,USD,0001193125-26-074129,0.8683123096998695
+PLTR,Palantir Technologies,0001321655,definition-mismatch,none,2025-12-31,USD,0001321655-26-000011,
+PANW,Palo Alto Networks,0001327567,definition-mismatch,none,2026-07-31,USD,0001327567-26-000023,
+PH,Parker Hannifin,0000076334,unresolved,LongTermDebt,2026-06-30,USD,0000076334-26-000105,0.485068813295248
+PAYX,Paychex,0000723531,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-05-31,USD,0001193125-26-307785,1.2198066986158336
+PYPL,PayPal,0001633917,rejected,none,2025-12-31,USD,0001633917-26-000024,
+PNR,Pentair,0000077360,unresolved,LongTermDebt,2025-12-31,USD,0000077360-26-000007,0.4234983976015714
+PEP,PepsiCo,0000077476,approved,LongTermDebtNoncurrent+DebtCurrent,2025-12-27,USD,0000077476-26-000007,2.410173478388709
+PFE,Pfizer,0000078003,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0000078003-26-000026,0.7492830380683658
+PCG,PG&E Corporation,0001004980,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001004980-26-000009,1.7888137676705593
+PM,Philip Morris International,0001413329,negative-equity,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0001628280-26-005939,
+PSX,Phillips 66,0001534701,definition-mismatch,DebtAndCapitalLeaseObligations,2025-12-31,USD,0001534701-26-000006,0.6776887911181384
+PNW,Pinnacle West Capital,0000764622,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000764622-26-000011,1.3915751715258928
+PNC,PNC Financial Services,0000713676,approved,LongTermDebt,2025-12-31,USD,0000713676-26-000020,0.9424940166707931
+PPG,PPG Industries,0000079879,unresolved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0000079879-26-000046,0.9202871174914998
+PPL,PPL Corporation,0000922224,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000922224-26-000008,1.2696727370472414
+PFG,Principal Financial Group,0001126328,approved,LongTermDebt,2025-12-31,USD,0001104659-26-017031,0.33038817223302114
+PG,Procter & Gamble,0000080424,unresolved,LongTermDebtNoncurrent+DebtCurrent,2026-06-30,USD,0000080424-26-000103,0.6285651157224135
+PGR,Progressive Corporation,0000080661,rejected,none,2025-12-31,USD,0000080661-26-000086,
+PLD,Prologis,0001045609,approved,LongTermDebt,2025-12-31,USD,0001193125-26-051453,0.6586760618062715
+PRU,Prudential Financial,0001137774,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001137774-26-000048,0.6257784080399531
+PTC,PTC Inc.,0000857005,definition-mismatch,LongTermDebt,2026-09-30,USD,0001193125-26-470217,0.4644426938539621
+PEG,Public Service Enterprise Group,0000788784,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001193125-26-077446,1.3275821458014367
+PSA,Public Storage,0001393311,approved,LongTermDebt,2025-12-31,USD,0001628280-26-007696,1.1087520631202337
+PHM,PulteGroup,0000822416,definition-mismatch,LongTermDebt,2025-12-31,USD,0000822416-26-000007,0.003380708950838947
+Q,Qnity Electronics,0002058873,definition-mismatch,LongTermDebt,2025-12-31,USD,0002058873-26-000010,0.5778717406624383
+QCOM,Qualcomm,0000804328,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2026-09-27,USD,0000804328-26-000128,0.49708891154896223
+PWR,Quanta Services,0001050915,definition-mismatch,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0001050915-26-000006,0.6707025056026074
+DGX,Quest Diagnostics,0001022079,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001022079-26-000015,0.7909344490934449
+RL,Ralph Lauren Corporation,0001037038,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-03-28,USD,0001628280-26-037074,0.43601745618357146
+RJF,Raymond James Financial,0000720005,unresolved,none,2026-09-30,USD,0000720005-26-000086,
+RDDT,Reddit,0001713445,definition-mismatch,none,2025-12-31,USD,0001713445-26-000022,
+O,Realty Income,0000726728,definition-mismatch,none,2025-12-31,USD,0000726728-26-000011,
+REG,Regency Centers,0000910606,definition-mismatch,LongTermDebt,2025-12-31,USD,0001193125-26-051668,0.6861700417988414
+REGN,Regeneron Pharmaceuticals,0000872589,unresolved,none,2025-12-31,USD,0000872589-26-000008,
+RF,Regions Financial Corporation,0001281761,definition-mismatch,LongTermDebt,2025-12-31,USD,0001281761-26-000019,0.21708764375361025
+RSG,Republic Services,0001060391,approved,LongTermDebt,2025-12-31,USD,0001060391-26-000094,1.1455548128342246
+RMD,ResMed,0000943819,definition-mismatch,LongTermDebt,2026-06-30,USD,0000943819-26-000047,0.06065165738779751
+RVTY,Revvity,0000031791,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-28,USD,0000031791-26-000012,0.44412470553186323
+HOOD,Robinhood Markets,0001783879,definition-mismatch,none,2025-12-31,USD,0001783879-26-000029,
+ROK,Rockwell Automation,0001024478,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-09-30,USD,0001024478-26-000048,0.7238175675675675
+ROL,"""Rollins",0000084839,definition-mismatch,LongTermDebt,2025-12-31,USD,0000084839-26-000008,0.3537361358809186
+ROP,Roper Technologies,0000882835,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000882835-26-000009,0.4678218444282373
+ROST,Ross Stores,0000745732,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-01-31,USD,0000745732-26-000006,0.24527191604027707
+RCL,Royal Caribbean Group,0000884887,definition-mismatch,none,2025-12-31,USD,0000884887-26-000007,
+RTX,RTX Corporation,0000101829,unresolved,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0000101829-26-000006,0.5778220553299104
+SPGI,S&P Global,0000064040,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0000064040-26-000013,0.4204709737526906
+CRM,Salesforce,0001108524,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-01-31,USD,0001108524-26-000060,0.24414121943796288
+SNDK,Sandisk,0002023554,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-07-03,USD,0001628280-26-057406,0
+SBAC,SBA Communications,0001034054,negative-equity,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001034054-26-000002,
+SLB,Schlumberger,0000087347,definition-mismatch,none,2025-12-31,USD,0001193125-26-021017,
+STX,Seagate Technology,0001137789,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-07-03,USD,0001137789-26-000159,1.6451315182279649
+SRE,Sempra,0001032208,definition-mismatch,none,2025-12-31,USD,0001032208-26-000010,
+NOW,ServiceNow,0001373715,definition-mismatch,none,2025-12-31,USD,0001373715-26-000007,
+SHW,Sherwin-Williams,0000089800,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000089800-26-000008,2.103125067959898
+SPG,Simon Property Group,0001063761,definition-mismatch,LongTermDebt,2025-12-31,USD,0001104659-26-019419,5.45866207345705
+SKYD,Skydance,0002041610,definition-mismatch,DebtAndCapitalLeaseObligations,2025-12-31,USD,0002041610-26-000011,1.1680492602411698
+SWKS,Skyworks Solutions,0000004127,definition-mismatch,LongTermDebt,2026-10-02,USD,0000004127-26-000055,0.4326329233514705
+SJM,J.M. Smucker Company (The),0000091419,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-04-30,USD,0000091419-26-000050,1.1802013059634187
+SW,Smurfit Westrock,0002005951,unresolved,LongTermDebt,2025-12-31,USD,0001628280-26-012555,0.7215037922191302
+SNA,Snap-on,0000091440,unresolved,LongTermDebt,2026-01-03,USD,0000091440-26-000045,0.20273778616945953
+SOLV,Solventum,0001964738,approved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001964738-26-000007,0.9972271736977619
+SO,Southern Company,0000092122,definition-mismatch,none,2025-12-31,USD,0000092122-26-000006,
+LUV,Southwest Airlines,0000092380,unresolved,LongTermDebt,2025-12-31,USD,0000092380-26-000004,0.6175917804786367
+SWK,Stanley Black & Decker,0000093556,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-01-03,USD,0000093556-26-000009,0.5807103571665231
+SBUX,Starbucks,0000829224,negative-equity,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-09-27,USD,0000829224-26-000162,
+STT,State Street Corporation,0000093751,definition-mismatch,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0000093751-26-000124,0.9030925613304119
+STLD,Steel Dynamics,0001022671,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001104659-26-021395,0.4701437349380642
+STE,Steris,0001757898,unresolved,LongTermDebtNoncurrent+ShortTermBorrowings,2026-03-31,USD,0001628280-26-039136,0.26890417061083577
+SYK,Stryker Corporation,0000310764,unresolved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0000310764-26-000010,0.7073595004460304
+SMCI,Supermicro,0001375365,definition-mismatch,none,2026-06-30,USD,0001375365-26-000022,
+SYF,Synchrony Financial,0001601712,approved,LongTermDebt,2025-12-31,USD,0001601712-26-000006,0.9055230824287248
+SNPS,Synopsys,0000883241,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-10-31,USD,0000883241-25-000028,0.4760203493398418
+SYY,Sysco,0000096021,definition-mismatch,DebtAndCapitalLeaseObligations,2026-06-27,USD,0000096021-26-000033,5.069767441860465
+TMUS,T-Mobile US,0001283699,definition-mismatch,LongTermDebtNoncurrent+ShortTermBorrowings,2025-12-31,USD,0001283699-26-000010,1.4573923618735538
+TROW,T. Rowe Price,0001113169,definition-mismatch,none,2025-12-31,USD,0001628280-26-008002,
+TTWO,Take-Two Interactive,0000946581,unresolved,LongTermDebtNoncurrent+ShortTermBorrowings,2026-03-31,USD,0001628280-26-037434,0.7171950212196303
+TPR,"""Tapestry",0001116132,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-06-27,USD,0001116132-26-000018,3.462794393873718
+TRGP,Targa Resources,0001389170,approved,LongTermDebt,2025-12-31,USD,0001193125-26-059296,5.682225626650151
+TGT,Target Corporation,0000027419,unresolved,LongTermDebt,2026-01-31,USD,0000027419-26-000016,0.8906897618311166
+TEL,TE Connectivity,0001385157,approved,LongTermDebtNoncurrent+DebtCurrent,2026-09-25,USD,0001104659-26-124497,0.4154571575922788
+TDY,Teledyne Technologies,0001094285,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-28,USD,0001094285-26-000017,0.23544070230837272
+TER,Teradyne,0000097210,definition-mismatch,none,2025-12-31,USD,0001193125-26-059002,
+TSLA,"""Tesla",0001318605,definition-mismatch,LongTermDebt,2025-12-31,USD,0001628280-26-003952,0.08015875914630434
+TXN,Texas Instruments,0000097476,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000097476-26-000059,0.8632704479813188
+TPL,Texas Pacific Land Corporation,0001811074,definition-mismatch,none,2025-12-31,USD,0001811074-26-000018,
+TXT,Textron,0000217346,definition-mismatch,none,2026-01-03,USD,0000217346-26-000006,
+TMO,Thermo Fisher Scientific,0000097745,approved,LongTermDebt,2025-12-31,USD,0000097745-26-000018,0.7334619057426929
+TJX,TJX Companies,0000109198,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-01-31,USD,0000109198-26-000008,0.2815505397448479
+TKO,TKO Group Holdings,0001973266,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001193125-26-071651,1.0066204114592545
+TSCO,Tractor Supply,0000916365,definition-mismatch,LongTermDebt,2025-12-27,USD,0000916365-26-000014,0.058110412107420586
+TT,Trane Technologies,0001466258,approved,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001628280-26-005731,0.5379406005221932
+TDG,TransDigm Group,0001260221,negative-equity,LongTermDebt,2026-09-30,USD,0001260221-26-000077,
+TRV,Travelers Companies (The),0000086312,rejected,none,2025-12-31,USD,0000086312-26-000065,
+TRMB,Trimble Inc.,0000864749,approved,LongTermDebt,2026-01-02,USD,0000864749-26-000015,0.2385456290051746
+TFC,Truist Financial,0000092230,definition-mismatch,LongTermDebt,2025-12-31,USD,0000092230-26-000030,0.6437128963475433
+TWLO,Twilio,0001447669,definition-mismatch,LongTermDebt,2025-12-31,USD,0001447669-26-000021,0.12686583956675573
+TYL,Tyler Technologies,0000860731,unresolved,LongTermDebt,2025-12-31,USD,0000860731-26-000016,0.1619490065461467
+TSN,Tyson Foods,0000100493,approved,DebtAndCapitalLeaseObligations,2026-10-03,USD,0000100493-26-000079,0.4399909163165664
+USB,U.S. Bancorp,0000036104,definition-mismatch,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0000036104-26-000011,0.9320632583252804
+UBER,Uber,0001543151,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001543151-26-000015,0.3890758477866943
+UDR,"""UDR",0000074208,definition-mismatch,LongTermDebt,2025-12-31,USD,0000074208-26-000013,1.7702406170422527
+ULTA,Ulta Beauty,0001403568,definition-mismatch,none,2026-01-31,USD,0001104659-26-035243,
+UNP,Union Pacific Corporation,0000100885,approved,LongTermDebt,2025-12-31,USD,0000100885-26-000037,1.7227486868468078
+UAL,United Airlines Holdings,0000100517,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000100517-26-000023,1.3915717837979322
+UPS,United Parcel Service,0001090727,definition-mismatch,LongTermDebt,2025-12-31,USD,0001628280-26-008432,1.4534417945399642
+URI,United Rentals,0001067701,definition-mismatch,LongTermDebt,2025-12-31,USD,0001067701-26-000007,1.5947814451382694
+UNH,UnitedHealth Group,0000731766,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0000731766-26-000062,0.783185133379958
+UHS,Universal Health Services,0000352915,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001193125-26-071676,0.6532005038076955
+VLO,Valero Energy,0001035002,unresolved,LongTermDebt,2025-12-31,USD,0001628280-26-011499,0.3481981032665964
+VEEV,Veeva Systems,0001393052,definition-mismatch,none,2026-01-31,USD,0001393052-26-000014,
+VTR,Ventas,0000740260,unresolved,LongTermDebt,2025-12-31,USD,0000740260-26-000006,1.0386168460076604
+VLTO,Veralto,0001967680,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001967680-26-000011,0.8608695652173913
+VRSN,Verisign,0001014473,negative-equity,none,2025-12-31,USD,0001014473-26-000006,
+VRSK,Verisk Analytics,0001442145,definition-mismatch,LongTermDebt,2025-12-31,USD,0001437749-26-004452,15.44822006472492
+VZ,Verizon,0000732712,definition-mismatch,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0000732712-26-000007,1.4914649946567557
+VRTX,Vertex Pharmaceuticals,0000875320,definition-mismatch,none,2025-12-31,USD,0000875320-26-000056,
+VRT,Vertiv,0001674101,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001674101-26-000008,0.739096237282115
+VTRS,Viatris,0001792044,definition-mismatch,LongTermDebtNoncurrent+DebtCurrent,2025-12-31,USD,0001792044-26-000013,0.9795531326259406
+VICI,Vici Properties,0001705696,unresolved,LongTermDebt,2025-12-31,USD,0001705696-26-000034,0.6034052171335408
+V,Visa Inc.,0001403161,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-09-30,USD,0001403161-26-000134,0.6111988036886268
+VST,Vistra Corp.,0001692819,definition-mismatch,LongTermDebt,2025-12-31,USD,0001692819-26-000006,3.3437316068275456
+VMRK,Vivmark Residential,0000906107,definition-mismatch,LongTermDebt,2025-12-31,USD,0001193125-26-051433,0.7463879677931411
+VMC,Vulcan Materials Company,0001396009,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001628280-26-009546,0.5116772823779193
+VYLR,Vylor,0002128626,unavailable,none,,,,
+WRB,W. R. Berkley Corporation,0000011544,definition-mismatch,none,2025-12-31,USD,0000011544-26-000005,
+GWW,W. W. Grainger,0000277135,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000277135-26-000011,0.6659528907922913
+WAB,Wabtec,0000943452,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001628280-26-008067,0.4973074851911686
+WMT,Walmart,0000104169,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-01-31,USD,0000104169-26-000055,0.38312737785719303
+DIS,Walt Disney Company (The),0001744489,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-10-03,USD,0001744489-26-000066,0.3985035842293907
+WM,Waste Management,0000823768,approved,DebtAndCapitalLeaseObligations,2025-12-31,USD,0001104659-26-012049,2.292992992992993
+WAT,Waters Corporation,0001000697,definition-mismatch,LongTermDebt,2025-12-31,USD,0001193125-26-062604,0.5505141646123248
+WEC,WEC Energy Group,0000783325,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000783325-26-000018,1.4244492200842536
+WFC,Wells Fargo,0000072971,definition-mismatch,LongTermDebt,2025-12-31,USD,0000072971-26-000133,0.9646361191936704
+WELL,Welltower,0000766704,definition-mismatch,LongTermDebt,2025-12-31,USD,0000766704-26-000010,0.455673647001443
+WST,West Pharmaceutical Services,0000105770,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0000105770-26-000010,0.06385390428211588
+WDC,Western Digital,0000106040,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2026-07-03,USD,0001628280-26-057139,0.11868231046931407
+WY,Weyerhaeuser,0000106535,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001193125-26-051422,0.5911309144918311
+WSM,"""Williams-Sonoma",0000719955,definition-mismatch,none,2026-02-01,USD,0000719955-26-000059,
+WMB,Williams Companies,0000107263,definition-mismatch,none,2025-12-31,USD,0000107263-26-000006,
+WTW,Willis Towers Watson,0001140536,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001193125-26-069307,0.7906218655967904
+WDAY,"""Workday",0001327811,definition-mismatch,none,2026-01-31,USD,0001327811-26-000014,
+WYNN,Wynn Resorts,0001174922,negative-equity,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001174922-26-000013,
+XEL,Xcel Energy,0000072903,definition-mismatch,LongTermDebt,2025-12-31,USD,0000072903-26-000009,1.348299377356093
+XYL,Xylem Inc.,0001524472,definition-mismatch,LongTermDebtNoncurrent+ShortTermBorrowings,2025-12-31,USD,0001524472-26-000012,0.1691637630662021
+YUM,Yum! Brands,0001041061,negative-equity,LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities,2025-12-31,USD,0001041061-26-000084,
+ZBRA,Zebra Technologies,0000877212,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001628280-26-007668,0.697324414715719
+ZBH,Zimmer Biomet,0001136869,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001193125-26-059853,0.5921623601124613
+ZTS,Zoetis,0001555280,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001555280-26-000011,2.7145001501050734
+ALNY,Alnylam Pharmaceuticals,0001178670,definition-mismatch,none,2025-12-31,USD,0001628280-26-007497,
+ARM,Arm Holdings,0001973239,definition-mismatch,none,2026-03-31,USD,0001973239-26-000097,
+ASML,ASML Holding,0000937966,approved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,EUR,0001628280-26-011378,0.22388615249691518
+ALAB,Astera Labs,0001736297,definition-mismatch,none,2025-12-31,USD,0001736297-26-000010,
+CCEP,Coca-Cola Europacific Partners,0001650107,unavailable,none,2025-12-31,EUR,0001650107-26-000029,
+CRWV,CoreWeave,0001769628,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001769628-26-000104,6.408695652173913
+FER,Ferrovial,0001468522,definition-mismatch,Borrowings,2025-12-31,EUR,0001628280-26-011789,1.3603392041748206
+MELI,Mercado Libre,0001099590,definition-mismatch,LongTermDebt,2025-12-31,USD,0001099590-26-000006,1.3623295791345584
+MSTR,MicroStrategy,0001050446,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001050446-26-000020,0.18561906458011518
+NBIS,Nebius Group,0001513845,definition-mismatch,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001104659-26-052948,0.8984980409229429
+PDD,PDD Holdings,0001737806,definition-mismatch,none,2025-12-31,CNY,0001104659-26-050727,
+RKLB,Rocket Lab,0001819994,unresolved,LongTermDebtNoncurrent+LongTermDebtCurrent,2025-12-31,USD,0001819994-26-000013,0.0009966001763215696
+SHOP,Shopify,0001594805,unavailable,none,2025-12-31,USD,0001594805-26-000007,
+SPCX,SpaceX,0001181412,unavailable,none,,,,
+TRI,Thomson Reuters,0001075124,approved,Borrowings,2025-12-31,USD,0001193125-26-094222,0.17819372167198255
