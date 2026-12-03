@@ -1,0 +1,366 @@
+[
+  {
+    "symbol": "AMZN",
+    "bars": 2511,
+    "common": 2511,
+    "earliest": "2016-12-01",
+    "latest": "2026-12-02",
+    "fmpEarliest": "2016-12-01",
+    "fmpLatest": "2026-12-02",
+    "duplicates": 0,
+    "gapsOver5Days": 0,
+    "adjustments": [
+      {
+        "symbol": "AMZN",
+        "publishedDate": "2022-06-06",
+        "factor": 20,
+        "effectiveDate": "2022-06-06",
+        "observedJump": 19.60894302428079,
+        "action": "apply"
+      }
+    ],
+    "rawClose": {
+      "rate": 0.44802867383512546,
+      "count": 2511,
+      "max": 19.002513194269916
+    },
+    "splitClose": {
+      "rate": 1,
+      "count": 2511,
+      "max": 0.0001256597134959175
+    },
+    "splitOhlc": {
+      "rate": 0.9997013142174432,
+      "count": 10044,
+      "max": 0.007286688082739221
+    },
+    "dividendClose": {
+      "rate": 1,
+      "count": 2511,
+      "max": 0.0001256597134959175
+    },
+    "volume": {
+      "rate": 0.967741935483871,
+      "count": 2511,
+      "max": 0.346773808888177
+    },
+    "msRange": {
+      "score": 73,
+      "low": 196,
+      "high": 287.16,
+      "price": 262.47
+    },
+    "fmpRange": {
+      "score": 73,
+      "low": 196,
+      "high": 287.2,
+      "price": 262.47
+    }
+  },
+  {
+    "symbol": "NVDA",
+    "bars": 2511,
+    "common": 2511,
+    "earliest": "2016-12-01",
+    "latest": "2026-12-02",
+    "fmpEarliest": "2016-12-01",
+    "fmpLatest": "2026-12-02",
+    "duplicates": 0,
+    "gapsOver5Days": 0,
+    "adjustments": [
+      {
+        "symbol": "NVDA",
+        "publishedDate": "2021-07-20",
+        "factor": 4,
+        "effectiveDate": "2021-07-20",
+        "observedJump": 4.036052009456265,
+        "action": "apply"
+      },
+      {
+        "symbol": "NVDA",
+        "publishedDate": "2024-06-10",
+        "factor": 10,
+        "effectiveDate": "2024-06-10",
+        "observedJump": 9.925938090155185,
+        "action": "apply"
+      }
+    ],
+    "rawClose": {
+      "rate": 0.24691358024691357,
+      "count": 2511,
+      "max": 39.081545064377686
+    },
+    "splitClose": {
+      "rate": 1,
+      "count": 2511,
+      "max": 0.0020386266094420736
+    },
+    "splitOhlc": {
+      "rate": 0.9999004380724811,
+      "count": 10044,
+      "max": 0.008563829787234115
+    },
+    "dividendClose": {
+      "rate": 0.7200318598168061,
+      "count": 2511,
+      "max": 0.016434782608695582
+    },
+    "volume": {
+      "rate": 0.2333731581043409,
+      "count": 2511,
+      "max": 39.000019558448074
+    },
+    "msRange": {
+      "score": 23,
+      "low": 124.5,
+      "high": 243.37,
+      "price": 151.72
+    },
+    "fmpRange": {
+      "score": 23,
+      "low": 124.5,
+      "high": 243.37,
+      "price": 151.72
+    }
+  },
+  {
+    "symbol": "AAPL",
+    "bars": 2512,
+    "common": 2512,
+    "earliest": "2016-12-01",
+    "latest": "2026-12-02",
+    "fmpEarliest": "2016-12-01",
+    "fmpLatest": "2026-12-02",
+    "duplicates": 0,
+    "gapsOver5Days": 0,
+    "adjustments": [
+      {
+        "symbol": "AAPL",
+        "publishedDate": "2020-08-31",
+        "factor": 4,
+        "effectiveDate": "",
+        "observedJump": null,
+        "action": "already-reflected"
+      }
+    ],
+    "rawClose": {
+      "rate": 1,
+      "count": 2512,
+      "max": 0.0007577341137122794
+    },
+    "splitClose": {
+      "rate": 1,
+      "count": 2512,
+      "max": 0.0007577341137122794
+    },
+    "splitOhlc": {
+      "rate": 0.9993033439490446,
+      "count": 10048,
+      "max": 0.01085488228483211
+    },
+    "dividendClose": {
+      "rate": 0.5871815286624203,
+      "count": 2512,
+      "max": 0.06574599708879182
+    },
+    "volume": {
+      "rate": 0.9562101910828026,
+      "count": 2512,
+      "max": 0.38246864500811695
+    },
+    "msRange": {
+      "score": 92,
+      "low": 243.42,
+      "high": 360.83,
+      "price": 350.95
+    },
+    "fmpRange": {
+      "score": 92,
+      "low": 243.42,
+      "high": 360.83,
+      "price": 350.95
+    }
+  },
+  {
+    "symbol": "CRWD",
+    "bars": 1880,
+    "common": 1880,
+    "earliest": "2019-06-12",
+    "latest": "2026-12-02",
+    "fmpEarliest": "2019-06-12",
+    "fmpLatest": "2026-12-02",
+    "duplicates": 0,
+    "gapsOver5Days": 0,
+    "adjustments": [
+      {
+        "symbol": "CRWD",
+        "publishedDate": "2026-07-02",
+        "factor": 4,
+        "effectiveDate": "2026-06-29",
+        "observedJump": 3.774831406226865,
+        "action": "apply"
+      }
+    ],
+    "rawClose": {
+      "rate": 0.05851063829787234,
+      "count": 1880,
+      "max": 3.0012360939431395
+    },
+    "splitClose": {
+      "rate": 1,
+      "count": 1880,
+      "max": 0.0005285412262157274
+    },
+    "splitOhlc": {
+      "rate": 0.9998670212765958,
+      "count": 7520,
+      "max": 0.051742659345906036
+    },
+    "dividendClose": {
+      "rate": 0.05851063829787234,
+      "count": 1880,
+      "max": 3.0012360939431395
+    },
+    "volume": {
+      "rate": 0.9888297872340426,
+      "count": 1880,
+      "max": 0.9984810295294139
+    },
+    "msRange": {
+      "score": 76,
+      "low": 85.68,
+      "high": 286.99,
+      "price": 239.25
+    },
+    "fmpRange": {
+      "score": 76,
+      "low": 85.68,
+      "high": 286.99,
+      "price": 239.25
+    }
+  },
+  {
+    "symbol": "AVGO",
+    "bars": 2511,
+    "common": 2511,
+    "earliest": "2016-12-01",
+    "latest": "2026-12-02",
+    "fmpEarliest": "2016-12-01",
+    "fmpLatest": "2026-12-02",
+    "duplicates": 0,
+    "gapsOver5Days": 0,
+    "adjustments": [
+      {
+        "symbol": "AVGO",
+        "publishedDate": "2024-07-15",
+        "factor": 10,
+        "effectiveDate": "2024-07-15",
+        "observedJump": 9.922237778555594,
+        "action": "apply"
+      }
+    ],
+    "rawClose": {
+      "rate": 0.23775388291517324,
+      "count": 2511,
+      "max": 9.002529084471421
+    },
+    "splitClose": {
+      "rate": 0.9992035045798486,
+      "count": 2511,
+      "max": 0.008395457310890331
+    },
+    "splitOhlc": {
+      "rate": 0.9996017522899243,
+      "count": 10044,
+      "max": 0.008395457310890331
+    },
+    "dividendClose": {
+      "rate": 0.2381521306252489,
+      "count": 2511,
+      "max": 9.001266143327424
+    },
+    "volume": {
+      "rate": 0.9470330545599362,
+      "count": 2511,
+      "max": 7.771034052474304
+    },
+    "msRange": {
+      "score": 29,
+      "low": 278,
+      "high": 495,
+      "price": 340.36
+    },
+    "fmpRange": {
+      "score": 29,
+      "low": 278,
+      "high": 495,
+      "price": 340.36
+    }
+  },
+  {
+    "symbol": "TSLA",
+    "bars": 2511,
+    "common": 2511,
+    "earliest": "2016-12-01",
+    "latest": "2026-12-02",
+    "fmpEarliest": "2016-12-01",
+    "fmpLatest": "2026-12-02",
+    "duplicates": 0,
+    "gapsOver5Days": 0,
+    "adjustments": [
+      {
+        "symbol": "TSLA",
+        "publishedDate": "2020-08-31",
+        "factor": 5,
+        "effectiveDate": "2020-08-31",
+        "observedJump": 4.441724193289453,
+        "action": "apply"
+      },
+      {
+        "symbol": "TSLA",
+        "publishedDate": "2022-08-25",
+        "factor": 3,
+        "effectiveDate": "2022-08-25",
+        "observedJump": 3.0104029452494343,
+        "action": "apply"
+      }
+    ],
+    "rawClose": {
+      "rate": 0.4257268020708881,
+      "count": 2511,
+      "max": 14.004862236628849
+    },
+    "splitClose": {
+      "rate": 1,
+      "count": 2511,
+      "max": 0.00038472107721904705
+    },
+    "splitOhlc": {
+      "rate": 0.9991039426523297,
+      "count": 10044,
+      "max": 2.000033606667563
+    },
+    "dividendClose": {
+      "rate": 0.42612504978096377,
+      "count": 2511,
+      "max": 14.004862236628849
+    },
+    "volume": {
+      "rate": 0.9884508164078056,
+      "count": 2511,
+      "max": 1.1319081560890307
+    },
+    "msRange": {
+      "score": 63,
+      "low": 297.38,
+      "high": 498.82,
+      "price": 424.59
+    },
+    "fmpRange": {
+      "score": 63,
+      "low": 297.38,
+      "high": 498.83,
+      "price": 424.59
+    }
+  }
+]

@@ -1,0 +1,845 @@
+{
+  "splits": [
+    {
+      "date": "2020-08-31",
+      "split_factor": 4,
+      "stock_split": null,
+      "symbol": "AAPL"
+    },
+    {
+      "date": "2020-08-31",
+      "split_factor": 5,
+      "stock_split": null,
+      "symbol": "TSLA"
+    },
+    {
+      "date": "2021-07-20",
+      "split_factor": 4,
+      "stock_split": null,
+      "symbol": "NVDA"
+    },
+    {
+      "date": "2022-06-06",
+      "split_factor": 20,
+      "stock_split": null,
+      "symbol": "AMZN"
+    },
+    {
+      "date": "2022-08-25",
+      "split_factor": 3,
+      "stock_split": null,
+      "symbol": "TSLA"
+    },
+    {
+      "date": "2024-06-10",
+      "split_factor": 10,
+      "stock_split": null,
+      "symbol": "NVDA"
+    },
+    {
+      "date": "2024-07-15",
+      "split_factor": 10,
+      "stock_split": null,
+      "symbol": "AVGO"
+    },
+    {
+      "date": "2026-07-02",
+      "split_factor": 4,
+      "stock_split": null,
+      "symbol": "CRWD"
+    }
+  ],
+  "dividends": [
+    {
+      "symbol": "AAPL",
+      "date": "2016-02-04",
+      "dividend": 0.52
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2016-02-10",
+      "dividend": 0.16
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2016-02-29",
+      "dividend": 0.12
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2016-03-16",
+      "dividend": 0.49
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2016-05-05",
+      "dividend": 0.57
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2016-05-24",
+      "dividend": 0.12
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2016-06-15",
+      "dividend": 0.5
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2016-08-04",
+      "dividend": 0.57
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2016-08-23",
+      "dividend": 0.12
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2016-09-15",
+      "dividend": 0.51
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2016-11-03",
+      "dividend": 0.57
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2016-11-23",
+      "dividend": 0.14
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2016-12-14",
+      "dividend": 1.02
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2017-02-09",
+      "dividend": 0.57
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2017-02-10",
+      "dividend": 0.18
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2017-02-22",
+      "dividend": 0.14
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2017-03-16",
+      "dividend": 1.02
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2017-05-11",
+      "dividend": 0.63
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2017-05-19",
+      "dividend": 0.14
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2017-06-15",
+      "dividend": 1.02
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2017-08-10",
+      "dividend": 0.63
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2017-08-22",
+      "dividend": 0.14
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2017-09-18",
+      "dividend": 1.02
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2017-11-10",
+      "dividend": 0.63
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2017-11-22",
+      "dividend": 0.15
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2017-12-18",
+      "dividend": 1.75
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2018-02-09",
+      "dividend": 0.63
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2018-02-22",
+      "dividend": 0.15
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2018-03-21",
+      "dividend": 1.75
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2018-05-11",
+      "dividend": 0.73
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2018-05-23",
+      "dividend": 0.15
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2018-06-19",
+      "dividend": 1.75
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2018-08-10",
+      "dividend": 0.73
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2018-08-29",
+      "dividend": 0.15
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2018-09-18",
+      "dividend": 1.75
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2018-11-08",
+      "dividend": 0.73
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2018-11-29",
+      "dividend": 0.16
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2018-12-18",
+      "dividend": 2.65
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2019-02-08",
+      "dividend": 0.73
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2019-02-28",
+      "dividend": 0.16
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2019-03-20",
+      "dividend": 2.65
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2019-05-10",
+      "dividend": 0.77
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2019-05-30",
+      "dividend": 0.16
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2019-06-21",
+      "dividend": 2.65
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2019-08-09",
+      "dividend": 0.77
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2019-08-28",
+      "dividend": 0.16
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2019-09-20",
+      "dividend": 2.65
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2019-11-07",
+      "dividend": 0.77
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2019-11-27",
+      "dividend": 0.16
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2019-12-20",
+      "dividend": 3.25
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2020-02-07",
+      "dividend": 0.77
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2020-02-27",
+      "dividend": 0.16
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2020-03-20",
+      "dividend": 3.25
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2020-05-08",
+      "dividend": 0.82
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2020-06-04",
+      "dividend": 0.16
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2020-06-19",
+      "dividend": 3.25
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2020-08-07",
+      "dividend": 0.82
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2020-09-01",
+      "dividend": 0.16
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2020-09-21",
+      "dividend": 3.25
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2020-11-06",
+      "dividend": 0.21
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2020-12-03",
+      "dividend": 0.16
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2020-12-18",
+      "dividend": 3.6
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2021-02-05",
+      "dividend": 0.21
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2021-03-09",
+      "dividend": 0.16
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2021-03-19",
+      "dividend": 3.6
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2021-05-07",
+      "dividend": 0.22
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2021-06-09",
+      "dividend": 0.16
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2021-06-21",
+      "dividend": 3.6
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2021-08-06",
+      "dividend": 0.22
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2021-08-31",
+      "dividend": 0.04
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2021-09-21",
+      "dividend": 3.6
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2021-11-05",
+      "dividend": 0.22
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2021-12-01",
+      "dividend": 0.04
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2021-12-21",
+      "dividend": 4.1
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2022-02-04",
+      "dividend": 0.22
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2022-03-02",
+      "dividend": 0.04
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2022-03-21",
+      "dividend": 4.1
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2022-05-06",
+      "dividend": 0.23
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2022-06-08",
+      "dividend": 0.04
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2022-06-21",
+      "dividend": 4.1
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2022-08-05",
+      "dividend": 0.23
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2022-09-07",
+      "dividend": 0.04
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2022-09-21",
+      "dividend": 4.1
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2022-11-04",
+      "dividend": 0.23
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2022-11-30",
+      "dividend": 0.04
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2022-12-19",
+      "dividend": 4.6
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2022-12-23",
+      "dividend": 0.17
+    },
+    {
+      "symbol": "AMZN",
+      "date": "2022-12-27",
+      "dividend": 0.2
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2023-02-10",
+      "dividend": 0.23
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2023-03-07",
+      "dividend": 0.04
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2023-03-21",
+      "dividend": 4.6
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2023-05-12",
+      "dividend": 0.24
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2023-06-07",
+      "dividend": 0.04
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2023-06-21",
+      "dividend": 4.6
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2023-08-11",
+      "dividend": 0.24
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2023-09-06",
+      "dividend": 0.04
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2023-09-20",
+      "dividend": 4.6
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2023-11-10",
+      "dividend": 0.24
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2023-12-05",
+      "dividend": 0.04
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2023-12-19",
+      "dividend": 5.25
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2024-02-09",
+      "dividend": 0.24
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2024-03-05",
+      "dividend": 0.04
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2024-03-20",
+      "dividend": 5.25
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2024-05-10",
+      "dividend": 0.25
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2024-05-29",
+      "dividend": 0.04
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2024-06-11",
+      "dividend": 0.01
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2024-06-24",
+      "dividend": 5.25
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2024-08-12",
+      "dividend": 0.25
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2024-09-12",
+      "dividend": 0.01
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2024-09-19",
+      "dividend": 0.53
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2024-11-08",
+      "dividend": 0.25
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2024-12-05",
+      "dividend": 0.01
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2024-12-23",
+      "dividend": 0.59
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2025-02-10",
+      "dividend": 0.25
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2025-03-12",
+      "dividend": 0.01
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2025-03-20",
+      "dividend": 0.59
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2025-05-12",
+      "dividend": 0.26
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2025-06-11",
+      "dividend": 0.01
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2025-06-20",
+      "dividend": 0.59
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2025-08-11",
+      "dividend": 0.26
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2025-09-11",
+      "dividend": 0.01
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2025-09-22",
+      "dividend": 0.59
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2025-11-10",
+      "dividend": 0.26
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2025-12-04",
+      "dividend": 0.01
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2025-12-22",
+      "dividend": 0.65
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2026-02-09",
+      "dividend": 0.26
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2026-03-11",
+      "dividend": 0.01
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2026-03-23",
+      "dividend": 0.65
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2026-05-11",
+      "dividend": 0.27
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2026-06-04",
+      "dividend": 0.25
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2026-06-19",
+      "dividend": 0.65
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2026-06-22",
+      "dividend": 0.65
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2026-08-10",
+      "dividend": 0.27
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2026-09-10",
+      "dividend": 0.25
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2026-09-21",
+      "dividend": 0.65
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2026-11-12",
+      "dividend": 0.27
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2026-12-02",
+      "dividend": 0.25
+    }
+  ],
+  "events": [
+    {
+      "symbol": "AMZN",
+      "date": "2022-06-06",
+      "ratio": null,
+      "factor": 20,
+      "beforeDate": "2022-06-03",
+      "beforeClose": 2447,
+      "afterDate": "2022-06-06",
+      "afterClose": 124.79,
+      "fmpBefore": 122.35,
+      "fmpAfter": 124.79,
+      "rawJump": 19.60894302428079
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2021-07-20",
+      "ratio": null,
+      "factor": 4,
+      "beforeDate": "2021-07-19",
+      "beforeClose": 751.19,
+      "afterDate": "2021-07-20",
+      "afterClose": 186.12,
+      "fmpBefore": 18.78,
+      "fmpAfter": 18.61,
+      "rawJump": 4.036052009456265
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2024-06-10",
+      "ratio": null,
+      "factor": 10,
+      "beforeDate": "2024-06-07",
+      "beforeClose": 1208.88,
+      "afterDate": "2024-06-10",
+      "afterClose": 121.79,
+      "fmpBefore": 120.89,
+      "fmpAfter": 121.79,
+      "rawJump": 9.925938090155185
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2020-08-31",
+      "ratio": null,
+      "factor": 4,
+      "beforeDate": "2020-08-28",
+      "beforeClose": 124.8075,
+      "afterDate": "2020-08-31",
+      "afterClose": 129.04,
+      "fmpBefore": 124.81,
+      "fmpAfter": 129.04,
+      "rawJump": 0.9672000929944204
+    },
+    {
+      "symbol": "CRWD",
+      "date": "2026-07-02",
+      "ratio": null,
+      "factor": 4,
+      "beforeDate": "2026-07-01",
+      "beforeClose": 193.185,
+      "afterDate": "2026-07-02",
+      "afterClose": 193.98,
+      "fmpBefore": 193.19,
+      "fmpAfter": 193.98,
+      "rawJump": 0.9959016393442623
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2024-07-15",
+      "ratio": null,
+      "factor": 10,
+      "beforeDate": "2024-07-12",
+      "beforeClose": 1700.87,
+      "afterDate": "2024-07-15",
+      "afterClose": 171.42,
+      "fmpBefore": 170.07,
+      "fmpAfter": 171.42,
+      "rawJump": 9.922237778555594
+    },
+    {
+      "symbol": "TSLA",
+      "date": "2020-08-31",
+      "ratio": null,
+      "factor": 5,
+      "beforeDate": "2020-08-28",
+      "beforeClose": 2213.4,
+      "afterDate": "2020-08-31",
+      "afterClose": 498.32,
+      "fmpBefore": 147.56,
+      "fmpAfter": 166.11,
+      "rawJump": 4.441724193289453
+    },
+    {
+      "symbol": "TSLA",
+      "date": "2022-08-25",
+      "ratio": null,
+      "factor": 3,
+      "beforeDate": "2022-08-24",
+      "beforeClose": 891.29,
+      "afterDate": "2022-08-25",
+      "afterClose": 296.07,
+      "fmpBefore": 297.1,
+      "fmpAfter": 296.07,
+      "rawJump": 3.0104029452494343
+    }
+  ]
+}

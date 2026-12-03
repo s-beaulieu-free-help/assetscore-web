@@ -1,0 +1,21 @@
+ticker,trading_date,marketstack_close,fmp_close,abs_diff,pct_diff,marketstack_open,fmp_open,marketstack_high,fmp_high,marketstack_low,fmp_low,marketstack_volume,fmp_volume,marketstack_adj_close,fmp_adj_close,exchange,currency,availability,explanation
+AAPL,2026-12-02,350.95,350.95,0.0000,0.000,352.07,352.07,352.305,352.31,349.46,349.46,30656726,30520371,350.95,,XNAS,USD,common dates 2510; marketstack 2510; fmp 2512,Marketstack exchange XNAS; currency USD
+NVDA,2026-12-02,151.72,151.72,0.0000,0.000,153.07,153.1,153.43,153.43,149.22,149.22,201561150,199780943,151.72,,XNAS,USD,common dates 2509; marketstack 2509; fmp 2512,Marketstack exchange XNAS; currency USD
+MSFT,2026-12-02,476.54,476.54,0.0000,0.000,475.95,475.95,478.22,478.22,468.065,468.07,22399392,21973433,476.54,,XNAS,USD,common dates 2509; marketstack 2509; fmp 2512,Marketstack exchange XNAS; currency USD
+AMZN,2026-12-02,262.47,262.47,0.0000,0.000,264.95,264.95,267,267,260.8907,260.89,56259564,55014712,262.47,,XNAS,USD,common dates 2509; marketstack 2509; fmp 2512,Marketstack exchange XNAS; currency USD
+GOOGL,2026-12-02,291.63,291.63,0.0000,0.000,298.42,298.42,299.935,299.94,290.8,290.8,35590927,34759089,291.63,,XNAS,USD,common dates 2509; marketstack 2509; fmp 2512,Marketstack exchange XNAS; currency USD
+TSLA,2026-12-02,424.59,424.59,0.0000,0.000,419.925,419.92,427.86,427.86,415.43,415.48,25498375,24930866,424.59,,XNAS,USD,common dates 2509; marketstack 2509; fmp 2512,Marketstack exchange XNAS; currency USD
+META,2026-12-02,646.3,646.3,0.0000,0.000,651.24,651.24,655.75,655.75,637.707,637.71,11743983,11552907,646.3,,XNAS,USD,common dates 2507; marketstack 2507; fmp 2512,Marketstack exchange XNAS; currency USD
+JPM,2026-12-02,325.1,325.1,0.0000,0.000,326.23,326.23,329.91,329.91,324.7201,324.72,5488433,5168239,325.1,,XNYS,USD,common dates 2509; marketstack 2509; fmp 2512,Marketstack exchange XNYS; currency USD
+COST,2026-12-02,1090.29,1090.29,0.0000,0.000,1083.27,1083.27,1094.04,1094.04,1078.19,1078.19,2312517,2247475,1090.29,,XNAS,USD,common dates 2509; marketstack 2509; fmp 2512,Marketstack exchange XNAS; currency USD
+WMT,2026-12-02,126.64,126.64,0.0000,0.000,127.15,127.15,128.75,128.75,126.35,126.35,31251806,30827141,126.64,,XNYS,USD,common dates 2509; marketstack 2509; fmp 2512,Marketstack exchange XNYS; currency USD
+BRK-B,2026-12-02,575.96,575.96,0.0000,0.000,569.735,569.74,578.515,578.52,567.13,567.13,4784793,4570137,575.96,,XNYS,USD,common dates 2510; marketstack 2510; fmp 2512,Marketstack exchange XNYS; currency USD
+AMD,2026-12-02,457.75,457.75,0.0000,0.000,453.95,453.95,469.64,469.64,452.08,452.08,22942740,22541210,457.75,,XNAS,USD,common dates 2509; marketstack 2509; fmp 2512,Marketstack exchange XNAS; currency USD
+MU,2026-12-02,719.51,719.51,0.0000,0.000,713.55,713.55,759.72,759.72,712.925,712.93,32433995,31980304,719.51,,XNAS,USD,common dates 2509; marketstack 2509; fmp 2512,Marketstack exchange XNAS; currency USD
+AVGO,2026-12-02,340.36,340.36,0.0000,0.000,340.04,340.04,343.8799,343.88,334.93,334.93,17029527,15758206,340.36,,XNAS,USD,common dates 2509; marketstack 2509; fmp 2512,Marketstack exchange XNAS; currency USD
+PLTR,2026-12-02,183.84,183.84,0.0000,0.000,180.41,180.56,184.3599,184.36,179.9106,179.91,17976940,17303706,183.84,,XNYS,USD,common dates 1448; marketstack 1448; fmp 1551,Marketstack exchange XNYS; currency USD
+CRWD,2026-12-02,239.25,239.25,0.0000,0.000,228.02,228.02,239.6099,239.61,222.36,222.36,10977337,10779222,239.25,,XNAS,USD,common dates 1880; marketstack 1880; fmp 1880,Marketstack exchange XNAS; currency USD
+V,2026-12-02,433.11,433.11,0.0000,0.000,428.33,428.33,433.77,433.77,426.64,426.64,5691970,5690673,433.11,,XNYS,USD,common dates 2509; marketstack 2509; fmp 2512,Marketstack exchange XNYS; currency USD
+JNJ,2026-12-02,267.53,267.53,0.0000,0.000,267.195,267.2,271.07,271.07,266.8,266.8,6948179,6948172,267.53,,XNYS,USD,common dates 2509; marketstack 2509; fmp 2512,Marketstack exchange XNYS; currency USD
+CVX,2026-12-02,215.67,215.67,0.0000,0.000,216.12,216.12,217.83,217.83,214.7997,214.8,7344873,6283351,215.67,,XNYS,USD,common dates 2509; marketstack 2509; fmp 2512,Marketstack exchange XNYS; currency USD
+KO,2026-12-02,94.58,94.58,0.0000,0.000,94.5,94.5,95.63,95.63,94.37,94.37,25382167,24745280,94.58,,XNYS,USD,common dates 2509; marketstack 2509; fmp 2512,Marketstack exchange XNYS; currency USD

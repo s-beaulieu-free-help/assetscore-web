@@ -1,0 +1,153 @@
+{
+  "companies": 518,
+  "statusA": 399,
+  "statusB": 102,
+  "statusC": 8,
+  "statusD": 9,
+  "tickerMissing": 0,
+  "tickerNotOnRegistrant": 0,
+  "scoreGate": 308,
+  "byGroup": {
+    "general": {
+      "companies": 452,
+      "A": 335,
+      "B": 102,
+      "C": 8,
+      "D": 7
+    },
+    "insurance": {
+      "companies": 23,
+      "A": 23,
+      "B": 0,
+      "C": 0,
+      "D": 0
+    },
+    "reit": {
+      "companies": 28,
+      "A": 26,
+      "B": 0,
+      "C": 0,
+      "D": 2
+    },
+    "bank": {
+      "companies": 15,
+      "A": 15,
+      "B": 0,
+      "C": 0,
+      "D": 0
+    }
+  },
+  "bySector": {
+    "Industrials": {
+      "companies": 78,
+      "A": 64,
+      "B": 12,
+      "C": 0,
+      "D": 2
+    },
+    "Healthcare": {
+      "companies": 60,
+      "A": 44,
+      "B": 13,
+      "C": 2,
+      "D": 1
+    },
+    "Technology": {
+      "companies": 97,
+      "A": 71,
+      "B": 25,
+      "C": 1,
+      "D": 0
+    },
+    "Utilities": {
+      "companies": 31,
+      "A": 18,
+      "B": 13,
+      "C": 0,
+      "D": 0
+    },
+    "Financial Services": {
+      "companies": 71,
+      "A": 58,
+      "B": 11,
+      "C": 1,
+      "D": 1
+    },
+    "Basic Materials": {
+      "companies": 23,
+      "A": 15,
+      "B": 5,
+      "C": 1,
+      "D": 2
+    },
+    "Consumer Cyclical": {
+      "companies": 53,
+      "A": 42,
+      "B": 10,
+      "C": 1,
+      "D": 0
+    },
+    "Real Estate": {
+      "companies": 30,
+      "A": 28,
+      "B": 0,
+      "C": 0,
+      "D": 2
+    },
+    "Communication Services": {
+      "companies": 21,
+      "A": 16,
+      "B": 5,
+      "C": 0,
+      "D": 0
+    },
+    "Consumer Defensive": {
+      "companies": 32,
+      "A": 28,
+      "B": 3,
+      "C": 1,
+      "D": 0
+    },
+    "Energy": {
+      "companies": 22,
+      "A": 15,
+      "B": 5,
+      "C": 1,
+      "D": 1
+    }
+  },
+  "pillars": {
+    "growth": {
+      "required": 518,
+      "supportable": 507,
+      "scoreCompared": 507,
+      "scoreWithin2": 465,
+      "metricCompared": 507,
+      "metricMatch": 437,
+      "missingInformation": 5,
+      "mappingNotAccepted": 6
+    },
+    "quality": {
+      "required": 452,
+      "supportable": 411,
+      "scoreCompared": 411,
+      "scoreWithin2": 391,
+      "metricCompared": 411,
+      "metricMatch": 382,
+      "missingInformation": 4,
+      "mappingNotAccepted": 37
+    },
+    "health": {
+      "required": 452,
+      "supportable": 363,
+      "scoreCompared": 363,
+      "scoreWithin2": 300,
+      "metricCompared": 335,
+      "metricMatch": 75,
+      "missingInformation": 15,
+      "mappingNotAccepted": 74
+    }
+  },
+  "secRequestsThisRun": 812,
+  "estimatedMonthlyCostUsd": 0
+}

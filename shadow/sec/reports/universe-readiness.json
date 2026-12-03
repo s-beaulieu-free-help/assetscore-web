@@ -1,0 +1,74 @@
+{
+  "rows": 518,
+  "groups": {
+    "general": 452,
+    "bank": 15,
+    "insurance": 23,
+    "reit": 28
+  },
+  "groupSum": 518,
+  "reitStatusD": [
+    "CPT",
+    "VMRK"
+  ],
+  "priorStatusCellsWithoutReitD": 516,
+  "statementGate": {
+    "denominator": 518,
+    "passes": 308,
+    "failures": 210,
+    "criteria": "For every statement pillar the methodology scores, the published pillar and the SEC pillar are both empty or both within 2 points. A published pillar with no SEC pillar fails. An SEC pillar with no published pillar fails. If debt is missing and the published Health pillar exists, Health is not scored. Value and Momentum stay on the published pillars. A headline difference above 2 points also fails."
+  },
+  "classification": {
+    "A": 125,
+    "B": 274,
+    "C": 115,
+    "D": 4
+  },
+  "byGroup": {
+    "general": {
+      "A": 82,
+      "B": 253,
+      "C": 113,
+      "D": 4,
+      "companies": 452
+    },
+    "insurance": {
+      "A": 21,
+      "B": 2,
+      "C": 0,
+      "D": 0,
+      "companies": 23
+    },
+    "reit": {
+      "A": 22,
+      "B": 4,
+      "C": 2,
+      "D": 0,
+      "companies": 28
+    },
+    "bank": {
+      "A": 0,
+      "B": 15,
+      "C": 0,
+      "D": 0,
+      "companies": 15
+    }
+  },
+  "debt": {
+    "examined": 377,
+    "alternateMatch": 7,
+    "noCarryingAmount": 59,
+    "nearZeroNoDebt": 4,
+    "negativeEquity": 27,
+    "definitionGap": 280
+  },
+  "alternateMatches": [
+    "DUK: DebtAndCapitalLeaseObligations = 1.7328806758998496",
+    "DD: LongTermDebtAndCapitalLeaseObligations = 0.22515985343774697",
+    "IEX: LongTermDebt = 0.4543265052762259",
+    "LHX: LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities = 0.5661319073083779",
+    "LIN: DebtLongtermAndShorttermCombinedAmount = 0.705687017910838",
+    "MU: LongTermDebtAndCapitalLeaseObligations = 0.03387821763575135",
+    "SW: DebtAndCapitalLeaseObligations = 0.7515141594368964"
+  ]
+}

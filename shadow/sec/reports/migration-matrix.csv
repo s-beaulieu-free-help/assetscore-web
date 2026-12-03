@@ -1,0 +1,519 @@
+ticker,company_name,industry_group,sector,classification,growth,quality,health,market_cap
+MMM,3M,general,Industrials,B,SAFE,SAFE,NOT SAFE,98597170015
+AOS,A. O. Smith,general,Industrials,B,SAFE,SAFE,NOT SAFE,8748844839
+ABT,Abbott Laboratories,general,Healthcare,B,SAFE,SAFE,NOT SAFE,181628547800
+ABBV,AbbVie,general,Healthcare,A,SAFE,SAFE,SAFE,503470152438
+ACN,Accenture,general,Technology,C,SAFE,SAFE,UNSUPPORTED,134487293559
+ADBE,Adobe Inc.,general,Technology,B,SAFE,SAFE,NOT SAFE,86846088000
+AMD,Advanced Micro Devices,general,Technology,B,SAFE,SAFE,NOT SAFE,760509733000
+AES,AES Corporation,general,Utilities,C,SAFE,SAFE,UNSUPPORTED,10732012456
+AFL,Aflac,insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,61632985747
+A,Agilent Technologies,general,Healthcare,B,NOT SAFE,NOT SAFE,NOT SAFE,50679343311
+APD,Air Products,general,Basic Materials,B,SAFE,SAFE,NOT SAFE,70093199532
+ABNB,Airbnb,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,110122806880
+AKAM,Akamai Technologies,general,Technology,C,SAFE,SAFE,UNSUPPORTED,13918098500
+ALB,Albemarle Corporation,general,Basic Materials,B,SAFE,SAFE,NOT SAFE,9812518944
+ARE,Alexandria Real Estate Equities,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,7654375950
+ALGN,Align Technology,general,Healthcare,C,SAFE,SAFE,UNSUPPORTED,11277928480
+ALLE,Allegion,general,Industrials,B,SAFE,SAFE,NOT SAFE,16016856008
+LNT,Alliant Energy,general,Utilities,A,SAFE,SAFE,SAFE,18855592100
+ALL,Allstate,insurance,Financial Services,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,64762614000
+GOOGL,Alphabet Inc. (Class A),general,Communication Services,B,SAFE,SAFE,NOT SAFE,3651399207574
+GOOG,Alphabet Inc. (Class C),general,Communication Services,B,SAFE,SAFE,NOT SAFE,3652139714700
+MO,Altria,general,Consumer Defensive,B,NOT SAFE,NOT SAFE,NOT SAFE,125822601600
+AMZN,Amazon,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,2838222488000
+AMCR,Amcor,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,20759335400
+AEE,Ameren,general,Utilities,C,SAFE,UNSUPPORTED,NOT SAFE,31543180225
+AEP,American Electric Power,general,Utilities,C,NOT SAFE,UNSUPPORTED,NOT SAFE,69682992220
+AXP,American Express,general,Financial Services,B,NOT SAFE,NOT SAFE,NOT SAFE,210895315181
+AIG,American International Group,insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,42845964719
+AMT,American Tower,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,84483887880
+AWK,American Water Works,general,Utilities,B,SAFE,SAFE,NOT SAFE,30052857531
+AMP,Ameriprise Financial,general,Financial Services,C,SAFE,SAFE,UNSUPPORTED,43822081875
+AME,Ametek,general,Industrials,B,SAFE,SAFE,NOT SAFE,55699048534
+AMGN,Amgen,general,Healthcare,A,SAFE,SAFE,SAFE,252405528579
+APH,Amphenol,general,Technology,A,SAFE,SAFE,SAFE,206948680600
+ADI,Analog Devices,general,Technology,B,SAFE,SAFE,NOT SAFE,178199304915
+AON,Aon plc,insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,72095191740
+APA,APA Corporation,general,Energy,C,UNSUPPORTED,UNSUPPORTED,NOT SAFE,15981985838
+APO,Apollo Global Management,general,Financial Services,B,SAFE,SAFE,NOT SAFE,72949776790
+AAPL,Apple Inc.,general,Technology,B,SAFE,SAFE,NOT SAFE,5103563318000
+AMAT,Applied Materials,general,Technology,B,NOT SAFE,NOT SAFE,NOT SAFE,274235532403
+APP,AppLovin,general,Technology,A,SAFE,SAFE,SAFE,128884197560
+APTV,Aptiv,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,7755096135
+ACGL,Arch Capital Group,insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,34381985988
+ADM,Archer Daniels Midland,general,Consumer Defensive,B,SAFE,SAFE,NOT SAFE,32295876369
+ARES,Ares Management,general,Financial Services,C,NOT SAFE,NOT SAFE,UNSUPPORTED,45005985570
+ANET,Arista Networks,general,Technology,C,SAFE,SAFE,UNSUPPORTED,247260014000
+AJG,Arthur J. Gallagher & Co.,insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,72209028150
+AIZ,Assurant,insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,15673439867
+T,AT&T,general,Communication Services,B,SAFE,SAFE,NOT SAFE,153389500069
+ATO,Atmos Energy,general,Utilities,B,SAFE,SAFE,NOT SAFE,29208152860
+ADSK,Autodesk,general,Technology,B,SAFE,SAFE,NOT SAFE,51513280991
+ADP,Automatic Data Processing,general,Technology,B,SAFE,SAFE,NOT SAFE,123330741745
+AZO,AutoZone,general,Consumer Cyclical,A,SAFE,SAFE,SAFE,51839711418
+AVY,Avery Dennison,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,14047392625
+AXON,Axon Enterprise,general,Industrials,B,SAFE,SAFE,NOT SAFE,28618708088
+BKR,Baker Hughes,general,Energy,C,SAFE,SAFE,UNSUPPORTED,49177222560
+BALL,Ball Corporation,general,Consumer Cyclical,C,SAFE,UNSUPPORTED,SAFE,17179272000
+BAC,Bank of America,bank,Financial Services,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,336040227000
+BAX,Baxter International,general,Healthcare,B,SAFE,SAFE,NOT SAFE,13357925360
+BDX,Becton Dickinson,general,Healthcare,B,NOT SAFE,SAFE,NOT SAFE,57861513290
+BRK-B,Berkshire Hathaway,insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,1209525272642
+BBY,Best Buy,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,21725723520
+TECH,Bio-Techne,general,Healthcare,C,SAFE,UNSUPPORTED,UNSUPPORTED,11466052164
+BIIB,Biogen,general,Healthcare,B,SAFE,SAFE,NOT SAFE,37781313800
+BLK,BlackRock,general,Financial Services,B,SAFE,SAFE,NOT SAFE,180127199425
+BX,Blackstone Inc.,general,Financial Services,B,NOT SAFE,NOT SAFE,NOT SAFE,139131392631
+XYZ,Block,general,Technology,C,SAFE,SAFE,UNSUPPORTED,43313188840
+BE,Bloom Energy,general,Industrials,C,SAFE,UNSUPPORTED,NOT SAFE,67179112875
+BNY,BNY Mellon,bank,Financial Services,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,101567375060
+BA,Boeing,general,Industrials,A,SAFE,SAFE,SAFE,137545536086
+BKNG,Booking Holdings,general,Consumer Cyclical,C,SAFE,UNSUPPORTED,SAFE,112135275530
+BSX,Boston Scientific,general,Healthcare,C,SAFE,UNSUPPORTED,UNSUPPORTED,64240510400
+BMY,Bristol Myers Squibb,general,Healthcare,B,SAFE,SAFE,NOT SAFE,126058773198
+AVGO,Broadcom,general,Technology,C,SAFE,UNSUPPORTED,UNSUPPORTED,1631913105649
+BR,Broadridge Financial Solutions,general,Technology,B,SAFE,SAFE,NOT SAFE,20433729960
+BRO,Brown & Brown,insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,24462285000
+BF-B,Brown–Forman,general,Consumer Defensive,B,SAFE,SAFE,NOT SAFE,13282255204
+BG,Bunge Global,general,Consumer Defensive,B,SAFE,SAFE,NOT SAFE,17709892756
+BXP,BXP,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,10084278820
+CHRW,C.H. Robinson,general,Industrials,B,SAFE,SAFE,NOT SAFE,16867188187
+CDNS,Cadence Design Systems,general,Technology,C,SAFE,SAFE,UNSUPPORTED,85641917270
+CPT,Camden Property Trust,reit,Real Estate,C,UNSUPPORTED,UNSUPPORTED,UNSUPPORTED,9810862800
+COF,Capital One,general,Financial Services,B,NOT SAFE,NOT SAFE,NOT SAFE,109803861749
+CAH,Cardinal Health,general,Healthcare,A,SAFE,SAFE,SAFE,61313711990
+CCL,Carnival Corporation,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,40176950655
+CARR,Carrier Global,general,Industrials,B,SAFE,SAFE,NOT SAFE,43665210194
+CVNA,Carvana,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,80036098621
+CASY,Casey's,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,25559826310
+CAT,Caterpillar Inc.,general,Industrials,C,SAFE,UNSUPPORTED,NOT SAFE,269985138602
+CBOE,Cboe Global Markets,general,Financial Services,B,SAFE,SAFE,NOT SAFE,37967859121
+CBRE,CBRE Group,general,Real Estate,B,SAFE,SAFE,NOT SAFE,39341670634
+CDW,CDW Corporation,general,Technology,B,SAFE,SAFE,NOT SAFE,21573291481
+COR,Cencora,general,Healthcare,B,SAFE,SAFE,NOT SAFE,65553545400
+CNC,Centene Corporation,general,Healthcare,B,SAFE,SAFE,NOT SAFE,31600190440
+CNP,CenterPoint Energy,general,Utilities,A,SAFE,SAFE,SAFE,27105147089
+CF,CF Industries,general,Basic Materials,C,SAFE,UNSUPPORTED,NOT SAFE,17620028250
+CRL,Charles River Laboratories,general,Healthcare,C,SAFE,SAFE,UNSUPPORTED,16521942622
+SCHW,Charles Schwab Corporation,general,Financial Services,B,NOT SAFE,NOT SAFE,NOT SAFE,161381935000
+CHTR,Charter Communications,general,Communication Services,B,SAFE,SAFE,NOT SAFE,19793421300
+CVX,Chevron Corporation,general,Energy,B,NOT SAFE,SAFE,NOT SAFE,416807299866
+CMG,Chipotle Mexican Grill,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,48511791250
+CB,Chubb Limited,insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,142771542885
+CHD,Church & Dwight,general,Consumer Defensive,A,SAFE,SAFE,SAFE,26183035528
+CIEN,Ciena,general,Technology,B,SAFE,SAFE,NOT SAFE,41990922338
+CI,Cigna,general,Healthcare,C,SAFE,SAFE,UNSUPPORTED,70481782440
+CINF,Cincinnati Financial,insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,28864485300
+CTAS,Cintas,general,Industrials,B,SAFE,SAFE,NOT SAFE,89004382096
+CSCO,Cisco,general,Technology,A,SAFE,SAFE,SAFE,400868131349
+C,Citigroup,bank,Financial Services,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,197184514348
+CFG,Citizens Financial Group,bank,Financial Services,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,25721806979
+CLX,Clorox,general,Consumer Defensive,B,NOT SAFE,NOT SAFE,NOT SAFE,13194119770
+CME,CME Group,general,Financial Services,C,SAFE,SAFE,UNSUPPORTED,114120065337
+CMS,CMS Energy,general,Utilities,A,SAFE,SAFE,SAFE,22120014838
+KO,Coca-Cola Company (The),general,Consumer Defensive,B,SAFE,SAFE,NOT SAFE,404292781443
+CTSH,Cognizant,general,Technology,B,SAFE,SAFE,NOT SAFE,28028807648
+COHR,Coherent Corp.,general,Technology,B,SAFE,SAFE,NOT SAFE,52363431740
+COIN,Coinbase,general,Financial Services,B,SAFE,SAFE,NOT SAFE,29015422431
+CL,Colgate-Palmolive,general,Consumer Defensive,B,SAFE,SAFE,NOT SAFE,77202727520
+CMCSA,Comcast,general,Communication Services,B,SAFE,SAFE,NOT SAFE,89778546000
+FIX,Comfort Systems USA,general,Industrials,B,SAFE,SAFE,NOT SAFE,42754873842
+COP,ConocoPhillips,general,Energy,A,SAFE,SAFE,SAFE,165527600000
+ED,Consolidated Edison,general,Utilities,B,NOT SAFE,SAFE,NOT SAFE,43775226874
+STZ,Constellation Brands,general,Consumer Defensive,B,SAFE,SAFE,NOT SAFE,24300598566
+CEG,Constellation Energy,general,Utilities,B,SAFE,SAFE,NOT SAFE,89108143169
+COO,Cooper Companies (The),general,Healthcare,B,SAFE,SAFE,NOT SAFE,11162115758
+CPRT,Copart,general,Industrials,C,SAFE,SAFE,UNSUPPORTED,28004406940
+GLW,Corning Inc.,general,Technology,B,SAFE,SAFE,NOT SAFE,101817598200
+CPAY,Corpay,general,Technology,A,SAFE,SAFE,SAFE,28725909196
+CSGP,CoStar Group,general,Real Estate,B,SAFE,SAFE,NOT SAFE,12919051602
+COST,Costco,general,Consumer Defensive,B,SAFE,SAFE,NOT SAFE,477276896634
+CRH,CRH plc,general,Basic Materials,B,NOT SAFE,NOT SAFE,NOT SAFE,63722458332
+CRWD,CrowdStrike,general,Technology,C,SAFE,SAFE,UNSUPPORTED,240098071497
+CCI,Crown Castle,reit,Real Estate,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,35748929500
+CSX,CSX Corporation,general,Industrials,B,SAFE,SAFE,NOT SAFE,95930536000
+CMI,Cummins,general,Industrials,C,SAFE,UNSUPPORTED,NOT SAFE,62530871260
+CVS,CVS Health,general,Healthcare,B,SAFE,SAFE,NOT SAFE,103637070000
+DHR,Danaher Corporation,general,Healthcare,A,SAFE,SAFE,SAFE,158210009677
+DRI,Darden Restaurants,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,27523220670
+DDOG,Datadog,general,Technology,C,SAFE,SAFE,UNSUPPORTED,66745939546
+DVA,DaVita,general,Healthcare,A,SAFE,SAFE,SAFE,10084128000
+DECK,Deckers Brands,general,Consumer Cyclical,C,SAFE,SAFE,UNSUPPORTED,10899976800
+DE,Deere & Company,general,Industrials,C,NOT SAFE,NOT SAFE,UNSUPPORTED,176103141594
+DELL,Dell Technologies,general,Technology,A,SAFE,SAFE,SAFE,224429171435
+DAL,Delta Air Lines,general,Industrials,B,SAFE,SAFE,NOT SAFE,54758015760
+DVN,Devon Energy,general,Energy,B,SAFE,SAFE,NOT SAFE,50705697900
+DXCM,Dexcom,general,Healthcare,C,SAFE,SAFE,UNSUPPORTED,31633703820
+FANG,Diamondback Energy,general,Energy,B,SAFE,SAFE,NOT SAFE,52140207360
+DLR,Digital Realty,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,64288917468
+DG,Dollar General,general,Consumer Defensive,C,SAFE,SAFE,UNSUPPORTED,29654205828
+DLTR,Dollar Tree,general,Consumer Defensive,B,SAFE,SAFE,NOT SAFE,26510332800
+D,Dominion Energy,general,Utilities,B,NOT SAFE,SAFE,NOT SAFE,60399797220
+DPZ,Domino's,general,Consumer Cyclical,A,SAFE,SAFE,SAFE,11569229409
+DASH,DoorDash,general,Communication Services,C,SAFE,SAFE,UNSUPPORTED,73749749893
+DOV,Dover Corporation,general,Industrials,B,SAFE,SAFE,NOT SAFE,28116561120
+DOW,Dow Inc.,general,Basic Materials,C,SAFE,UNSUPPORTED,UNSUPPORTED,21434143266
+DHI,D. R. Horton,general,Consumer Cyclical,C,SAFE,SAFE,UNSUPPORTED,39647023360
+DTE,DTE Energy,general,Utilities,B,NOT SAFE,SAFE,NOT SAFE,28676534880
+DUK,Duke Energy,general,Utilities,B,NOT SAFE,SAFE,NOT SAFE,101705111520
+DD,DuPont,general,Basic Materials,C,UNSUPPORTED,UNSUPPORTED,UNSUPPORTED,20875168558
+ETN,Eaton Corporation,general,Industrials,B,SAFE,SAFE,NOT SAFE,136503360000
+EBAY,eBay Inc.,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,47851000000
+ECHO,EchoStar,general,Communication Services,B,SAFE,SAFE,NOT SAFE,14827570050
+ECL,Ecolab,general,Basic Materials,B,SAFE,SAFE,NOT SAFE,86305546800
+EIX,Edison International,general,Utilities,B,SAFE,NOT SAFE,NOT SAFE,24056897057
+EW,Edwards Lifesciences,general,Healthcare,C,SAFE,SAFE,UNSUPPORTED,59863250000
+ELV,Elevance Health,general,Healthcare,B,SAFE,SAFE,NOT SAFE,81377492400
+EME,Emcor,general,Industrials,C,SAFE,SAFE,UNSUPPORTED,29634725047
+EMR,Emerson Electric,general,Industrials,A,SAFE,SAFE,SAFE,93371720000
+ETR,Entergy,general,Utilities,C,SAFE,UNSUPPORTED,NOT SAFE,52097477810
+EOG,EOG Resources,general,Energy,B,NOT SAFE,SAFE,NOT SAFE,79146616794
+EQT,EQT Corporation,general,Energy,B,NOT SAFE,NOT SAFE,SAFE,32841322500
+EFX,Equifax,general,Industrials,A,SAFE,SAFE,SAFE,20593852452
+EQIX,Equinix,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,99970263936
+ERIE,Erie Indemnity,insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,12584220295
+ESS,Essex Property Trust,reit,Real Estate,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,17586510112
+EL,Estée Lauder Companies (The),general,Consumer Defensive,C,SAFE,UNSUPPORTED,UNSUPPORTED,42197005022
+EG,Everest Group,insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,15734014250
+EVRG,Evergy,general,Utilities,B,SAFE,SAFE,NOT SAFE,20487972922
+P,Everpure,general,Technology,C,SAFE,SAFE,UNSUPPORTED,37158142770
+ES,Eversource Energy,general,Utilities,C,SAFE,UNSUPPORTED,NOT SAFE,27022646852
+EXC,Exelon,general,Utilities,C,SAFE,UNSUPPORTED,NOT SAFE,47367221318
+EXE,Expand Energy,general,Energy,B,NOT SAFE,NOT SAFE,SAFE,20273436007
+EXPE,Expedia Group,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,28110696405
+EXPD,Expeditors International,general,Industrials,C,SAFE,SAFE,UNSUPPORTED,26267632950
+EXR,Extra Space Storage,reit,Real Estate,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,32856702400
+XOM,ExxonMobil,general,Energy,D,UNSUPPORTED,UNSUPPORTED,UNSUPPORTED,661282750397
+FFIV,F5,general,Technology,C,SAFE,SAFE,UNSUPPORTED,18976229436
+FDS,FactSet,general,Financial Services,B,SAFE,SAFE,NOT SAFE,11379821935
+FICO,Fair Isaac,general,Technology,A,SAFE,SAFE,SAFE,14866373743
+FAST,Fastenal,general,Industrials,B,SAFE,SAFE,NOT SAFE,61369156593
+FRT,Federal Realty Investment Trust,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,9785827967
+FDX,FedEx,general,Industrials,B,SAFE,SAFE,NOT SAFE,75529291343
+FDXF,FedEx Freight,general,Industrials,A,SAFE,SAFE,SAFE,19583692436
+FERG,Ferguson Enterprises,general,Industrials,B,NOT SAFE,NOT SAFE,NOT SAFE,50100765792
+FIS,Fidelity National Information Services,general,Technology,B,SAFE,SAFE,NOT SAFE,13768210217
+FITB,Fifth Third Bancorp,bank,Financial Services,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,45926988180
+FSLR,First Solar,general,Energy,A,SAFE,SAFE,SAFE,16730492460
+FE,FirstEnergy,general,Utilities,C,SAFE,SAFE,UNSUPPORTED,27143988800
+FISV,Fiserv,general,Technology,A,SAFE,SAFE,SAFE,30608704986
+FLEX,Flex Ltd.,general,Technology,B,SAFE,SAFE,NOT SAFE,29885684436
+F,Ford Motor Company,general,Consumer Cyclical,C,SAFE,UNSUPPORTED,UNSUPPORTED,49176473870
+FTNT,Fortinet,general,Technology,A,SAFE,SAFE,SAFE,106900267316
+FTV,Fortive,general,Technology,B,NOT SAFE,NOT SAFE,SAFE,20129694559
+FOXA,Fox Corporation (Class A),general,Communication Services,C,SAFE,UNSUPPORTED,NOT SAFE,23658061232
+FOX,Fox Corporation (Class B),general,Communication Services,C,SAFE,UNSUPPORTED,NOT SAFE,27197668059
+BEN,Franklin Resources,general,Financial Services,B,SAFE,SAFE,NOT SAFE,17900718140
+FCX,Freeport-McMoRan,general,Basic Materials,C,SAFE,UNSUPPORTED,NOT SAFE,75364075923
+GRMN,Garmin,general,Technology,C,SAFE,SAFE,UNSUPPORTED,56405767631
+IT,Gartner,general,Technology,B,SAFE,SAFE,NOT SAFE,11304817694
+GE,GE Aerospace,general,Industrials,A,SAFE,SAFE,SAFE,348249930896
+GEHC,GE HealthCare,general,Healthcare,B,SAFE,SAFE,NOT SAFE,37871063803
+GEV,GE Vernova,general,Industrials,C,SAFE,SAFE,UNSUPPORTED,212461574420
+GEN,Gen Digital,general,Technology,A,SAFE,SAFE,SAFE,18065256636
+GNRC,Generac,general,Industrials,B,SAFE,SAFE,NOT SAFE,13599324060
+GD,General Dynamics,general,Industrials,B,SAFE,SAFE,NOT SAFE,99509988000
+GIS,General Mills,general,Consumer Defensive,A,SAFE,SAFE,SAFE,17965483200
+GM,General Motors,general,Consumer Cyclical,A,SAFE,SAFE,SAFE,72224701597
+GPC,Genuine Parts Company,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,17092463274
+GILD,Gilead Sciences,general,Healthcare,A,SAFE,SAFE,SAFE,216265440737
+GPN,Global Payments,general,Financial Services,B,NOT SAFE,SAFE,SAFE,24751387309
+GL,Globe Life,insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,11429120004
+GDDY,GoDaddy,general,Technology,B,SAFE,SAFE,NOT SAFE,12309412500
+GS,Goldman Sachs,general,Financial Services,C,UNSUPPORTED,UNSUPPORTED,UNSUPPORTED,244887083700
+HAL,Halliburton,general,Energy,B,SAFE,SAFE,NOT SAFE,27262084232
+HIG,Hartford (The),insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,36156965408
+HAS,Hasbro,general,Consumer Cyclical,B,NOT SAFE,NOT SAFE,NOT SAFE,15482834100
+HCA,HCA Healthcare,general,Healthcare,B,SAFE,SAFE,NOT SAFE,97392183390
+DOC,Healthpeak Properties,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,14004633603
+HSIC,Henry Schein,general,Healthcare,B,SAFE,SAFE,NOT SAFE,9307383800
+HSY,Hershey Company (The),general,Consumer Defensive,B,SAFE,SAFE,NOT SAFE,35308232983
+HPE,Hewlett Packard Enterprise,general,Technology,B,NOT SAFE,NOT SAFE,NOT SAFE,61417720000
+HLT,Hilton Worldwide,general,Consumer Cyclical,A,SAFE,SAFE,SAFE,82938498326
+HD,Home Depot (The),general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,354516858560
+HONA,Honeywell Aerospace,general,Industrials,D,UNSUPPORTED,UNSUPPORTED,UNSUPPORTED,54101481790
+HON,Honeywell Technologies,general,Industrials,B,SAFE,SAFE,NOT SAFE,74217463019
+HRL,Hormel Foods,general,Consumer Defensive,A,SAFE,SAFE,SAFE,12217787760
+HST,Host Hotels & Resorts,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,17457774880
+HWM,Howmet Aerospace,general,Industrials,A,SAFE,SAFE,SAFE,89592908397
+HPQ,HP Inc.,general,Technology,B,NOT SAFE,SAFE,NOT SAFE,27540697140
+HUBB,Hubbell Incorporated,general,Industrials,B,SAFE,SAFE,NOT SAFE,23747747450
+HUM,Humana,general,Healthcare,B,SAFE,SAFE,NOT SAFE,49319095920
+HBAN,Huntington Bancshares,bank,Financial Services,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,29626233000
+HII,Huntington Ingalls Industries,general,Industrials,B,SAFE,SAFE,NOT SAFE,11923879695
+IBM,IBM,general,Technology,B,SAFE,SAFE,NOT SAFE,233010083265
+IEX,IDEX Corporation,general,Industrials,B,SAFE,SAFE,NOT SAFE,17569175471
+IDXX,Idexx Laboratories,general,Healthcare,B,SAFE,SAFE,NOT SAFE,55925642348
+ITW,Illinois Tool Works,general,Industrials,A,SAFE,SAFE,SAFE,81198782000
+ILMN,Illumina,general,Healthcare,C,SAFE,SAFE,UNSUPPORTED,31502520000
+INCY,Incyte,general,Healthcare,C,SAFE,SAFE,UNSUPPORTED,23974719840
+IR,Ingersoll Rand,general,Industrials,A,SAFE,SAFE,SAFE,33536466600
+PODD,Insulet Corporation,general,Healthcare,B,SAFE,SAFE,NOT SAFE,9515620070
+INTC,Intel,general,Technology,A,SAFE,SAFE,SAFE,332400100000
+IBKR,Interactive Brokers,bank,Financial Services,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,133576576812
+ICE,Intercontinental Exchange,general,Financial Services,B,SAFE,SAFE,NOT SAFE,99901529729
+IFF,International Flavors & Fragrances,general,Basic Materials,C,SAFE,UNSUPPORTED,NOT SAFE,20955247311
+IP,International Paper,general,Basic Materials,B,NOT SAFE,NOT SAFE,NOT SAFE,17074385890
+INTU,Intuit,general,Technology,B,SAFE,SAFE,NOT SAFE,72116832672
+ISRG,Intuitive Surgical,general,Healthcare,C,SAFE,SAFE,UNSUPPORTED,144373759560
+IVZ,Invesco,general,Financial Services,C,SAFE,UNSUPPORTED,NOT SAFE,13023242433
+INVH,Invitation Homes,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,15974057879
+IQV,IQVIA,general,Healthcare,B,SAFE,SAFE,NOT SAFE,41593872000
+IRM,Iron Mountain,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,31790778318
+JBHT,J.B. Hunt,general,Industrials,A,SAFE,SAFE,SAFE,22368764531
+JBL,Jabil,general,Technology,B,SAFE,SAFE,NOT SAFE,26623019474
+JKHY,Jack Henry & Associates,general,Technology,B,NOT SAFE,SAFE,SAFE,12250108739
+J,Jacobs Solutions,general,Industrials,C,SAFE,SAFE,UNSUPPORTED,17440222800
+JNJ,Johnson & Johnson,general,Healthcare,A,SAFE,SAFE,SAFE,639887141805
+JCI,Johnson Controls,general,Basic Materials,B,SAFE,SAFE,NOT SAFE,85954642000
+JPM,JPMorgan Chase,bank,Financial Services,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,860709757100
+KDP,Keurig Dr Pepper,general,Consumer Defensive,A,SAFE,SAFE,SAFE,46816624719
+KEY,KeyCorp,bank,Financial Services,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,21511817075
+KEYS,Keysight Technologies,general,Technology,B,NOT SAFE,NOT SAFE,NOT SAFE,51015873000
+KMB,Kimberly-Clark,general,Consumer Defensive,B,NOT SAFE,SAFE,NOT SAFE,35732287760
+KIM,Kimco Realty,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,16731858200
+KMI,Kinder Morgan,general,Energy,A,SAFE,SAFE,SAFE,73113613816
+KKR,KKR & Co.,general,Financial Services,C,SAFE,SAFE,UNSUPPORTED,85930879915
+KLAC,KLA Corporation,general,Technology,B,SAFE,SAFE,NOT SAFE,198910245327
+KHC,Kraft Heinz,general,Consumer Defensive,A,SAFE,SAFE,SAFE,29370822300
+KR,Kroger,general,Consumer Defensive,B,SAFE,SAFE,NOT SAFE,39161956590
+LHX,L3Harris,general,Industrials,B,NOT SAFE,SAFE,NOT SAFE,49886971920
+LH,Labcorp,general,Healthcare,B,SAFE,SAFE,NOT SAFE,30193408000
+LRCX,Lam Research,general,Technology,B,SAFE,SAFE,NOT SAFE,258753280940
+LVS,Las Vegas Sands,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,23737846435
+LDOS,Leidos,general,Technology,B,SAFE,SAFE,NOT SAFE,15827631300
+LEN,Lennar,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,19093873262
+LII,Lennox International,general,Industrials,B,SAFE,SAFE,NOT SAFE,11543977125
+LLY,Lilly (Eli),general,Healthcare,A,SAFE,SAFE,SAFE,1296440684500
+LIN,Linde plc,general,Basic Materials,B,SAFE,SAFE,NOT SAFE,240445245000
+LYV,Live Nation Entertainment,general,Communication Services,C,SAFE,SAFE,UNSUPPORTED,44556007344
+LMT,Lockheed Martin,general,Industrials,A,SAFE,SAFE,SAFE,138429530520
+L,Loews Corporation,insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,22030416556
+LOW,Lowe's,general,Consumer Cyclical,A,SAFE,SAFE,SAFE,132833724480
+LULU,Lululemon Athletica,general,Consumer Cyclical,C,SAFE,SAFE,UNSUPPORTED,12033161582
+LITE,Lumentum,general,Technology,B,SAFE,SAFE,NOT SAFE,52628989840
+LYB,LyondellBasell,general,Basic Materials,C,NOT SAFE,UNSUPPORTED,NOT SAFE,18415096740
+MTB,M&T Bank,bank,Financial Services,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,30093978388
+MPC,Marathon Petroleum,general,Energy,B,SAFE,SAFE,NOT SAFE,103429146881
+MAR,Marriott International,general,Consumer Cyclical,A,SAFE,SAFE,SAFE,110119180333
+MRSH,Marsh McLennan,insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,100720210224
+MLM,Martin Marietta Materials,general,Basic Materials,B,NOT SAFE,SAFE,SAFE,32437333974
+MRVL,Marvell Technology,general,Technology,B,SAFE,SAFE,NOT SAFE,134579026222
+MAS,Masco,general,Basic Materials,A,SAFE,SAFE,SAFE,16601275150
+MA,Mastercard,general,Financial Services,C,SAFE,UNSUPPORTED,SAFE,576213293416
+MKC,McCormick & Company,general,Consumer Defensive,B,SAFE,SAFE,NOT SAFE,13098058594
+MCD,McDonald's,general,Consumer Cyclical,A,SAFE,SAFE,SAFE,191846478700
+MCK,McKesson,general,Healthcare,A,SAFE,SAFE,SAFE,120615618760
+MDT,Medtronic,general,Healthcare,C,SAFE,SAFE,UNSUPPORTED,119103518700
+MRK,Merck & Co.,general,Healthcare,B,SAFE,SAFE,NOT SAFE,347945385000
+META,Meta Platforms,general,Communication Services,B,SAFE,SAFE,NOT SAFE,1656367644706
+MET,MetLife,insurance,Financial Services,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,63422381072
+MTD,Mettler Toledo,general,Healthcare,A,SAFE,SAFE,SAFE,33542980088
+MGM,MGM Resorts,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,8688382184
+MCHP,Microchip Technology,general,Technology,A,SAFE,SAFE,SAFE,35058886051
+MU,Micron Technology,general,Technology,B,SAFE,SAFE,NOT SAFE,830295238852
+MSFT,Microsoft,general,Technology,B,SAFE,SAFE,NOT SAFE,3530856297400
+MAA,Mid-America Apartment Communities,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,13483050847
+MRNA,Moderna,general,Healthcare,C,UNSUPPORTED,UNSUPPORTED,UNSUPPORTED,96514241167
+MDLZ,Mondelez International,general,Consumer Defensive,B,SAFE,SAFE,NOT SAFE,84191018400
+MPWR,Monolithic Power Systems,general,Technology,C,SAFE,SAFE,UNSUPPORTED,69531951360
+MNST,Monster Beverage,general,Consumer Defensive,C,SAFE,SAFE,UNSUPPORTED,83115956208
+MCO,Moody's Corporation,general,Financial Services,B,SAFE,SAFE,NOT SAFE,82706659413
+MS,Morgan Stanley,general,Financial Services,B,NOT SAFE,NOT SAFE,NOT SAFE,275843455221
+MOS,Mosaic Company (The),general,Basic Materials,B,SAFE,SAFE,NOT SAFE,6828570509
+MSI,Motorola Solutions,general,Technology,B,SAFE,SAFE,NOT SAFE,90300470780
+MSCI,MSCI,general,Financial Services,A,SAFE,SAFE,SAFE,46143240000
+NDAQ,Nasdaq,general,Financial Services,B,NOT SAFE,SAFE,NOT SAFE,61761832270
+NTAP,NetApp,general,Technology,B,SAFE,SAFE,NOT SAFE,35304351060
+NFLX,Netflix,general,Communication Services,A,SAFE,SAFE,SAFE,250568256600
+NEM,Newmont,general,Basic Materials,B,NOT SAFE,SAFE,NOT SAFE,110227221133
+NWSA,News Corp (Class A),general,Communication Services,B,SAFE,SAFE,NOT SAFE,14349036734
+NWS,News Corp (Class B),general,Communication Services,B,SAFE,SAFE,NOT SAFE,15299839276
+NEE,NextEra Energy,general,Utilities,B,NOT SAFE,NOT SAFE,NOT SAFE,179802047581
+NKE,Nike,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,52520519769
+NI,NiSource,general,Utilities,C,NOT SAFE,SAFE,UNSUPPORTED,21562780044
+NDSN,Nordson Corporation,general,Industrials,B,SAFE,SAFE,NOT SAFE,18658742006
+NSC,Norfolk Southern,general,Industrials,A,SAFE,SAFE,SAFE,74350369233
+NTRS,Northern Trust,general,Financial Services,C,NOT SAFE,NOT SAFE,UNSUPPORTED,30875185460
+NOC,Northrop Grumman,general,Industrials,B,SAFE,SAFE,NOT SAFE,78838416800
+NCLH,Norwegian Cruise Line Holdings,general,Consumer Cyclical,A,SAFE,SAFE,SAFE,8749188750
+NRG,NRG Energy,general,Utilities,A,SAFE,SAFE,SAFE,21323460558
+NUE,Nucor,general,Basic Materials,C,SAFE,SAFE,UNSUPPORTED,60471743103
+NVDA,Nvidia,general,Technology,B,SAFE,SAFE,NOT SAFE,3775747000000
+NVR,NVR,general,Consumer Cyclical,C,SAFE,SAFE,UNSUPPORTED,15187734169
+NXPI,NXP Semiconductors,general,Technology,A,SAFE,SAFE,SAFE,68122364310
+ORLY,O'Reilly Automotive,general,Consumer Cyclical,A,SAFE,SAFE,SAFE,74309839850
+OXY,Occidental Petroleum,general,Energy,C,SAFE,UNSUPPORTED,NOT SAFE,55854120456
+OKTA,Okta,general,Technology,C,SAFE,SAFE,UNSUPPORTED,34477589074
+ODFL,Old Dominion,general,Industrials,A,SAFE,SAFE,SAFE,37707380400
+OMC,Omnicom Group,general,Communication Services,B,SAFE,SAFE,NOT SAFE,24987371119
+ON,ON Semiconductor,general,Technology,B,SAFE,SAFE,NOT SAFE,28191982693
+OKE,Oneok,general,Energy,B,SAFE,SAFE,NOT SAFE,56690064000
+ORCL,Oracle Corporation,general,Technology,C,SAFE,SAFE,UNSUPPORTED,339542157400
+OTIS,Otis Worldwide,general,Industrials,A,SAFE,SAFE,SAFE,29836282904
+PCAR,Paccar,general,Industrials,C,SAFE,SAFE,UNSUPPORTED,58263043300
+PKG,Packaging Corporation of America,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,22045592568
+PLTR,Palantir Technologies,general,Technology,C,SAFE,SAFE,UNSUPPORTED,416475649318
+PANW,Palo Alto Networks,general,Technology,C,SAFE,SAFE,UNSUPPORTED,326404970000
+PH,Parker Hannifin,general,Industrials,C,SAFE,UNSUPPORTED,NOT SAFE,120899281660
+PAYX,Paychex,general,Industrials,B,SAFE,SAFE,NOT SAFE,40692073800
+PYPL,PayPal,general,Financial Services,C,SAFE,SAFE,UNSUPPORTED,49540460893
+PNR,Pentair,general,Industrials,B,SAFE,SAFE,NOT SAFE,11262041268
+PEP,PepsiCo,general,Consumer Defensive,A,SAFE,SAFE,SAFE,192528061478
+PFE,Pfizer,general,Healthcare,B,SAFE,SAFE,NOT SAFE,161134759500
+PCG,PG&E Corporation,general,Utilities,C,SAFE,UNSUPPORTED,NOT SAFE,38671942829
+PM,Philip Morris International,general,Consumer Defensive,A,SAFE,SAFE,SAFE,280152762756
+PSX,Phillips 66,general,Energy,B,SAFE,SAFE,NOT SAFE,97841850560
+PNW,Pinnacle West Capital,general,Utilities,C,SAFE,UNSUPPORTED,NOT SAFE,12489763050
+PNC,PNC Financial Services,bank,Financial Services,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,86565058224
+PPG,PPG Industries,general,Basic Materials,B,SAFE,SAFE,NOT SAFE,27442407000
+PPL,PPL Corporation,general,Utilities,B,NOT SAFE,SAFE,NOT SAFE,26489584000
+PFG,Principal Financial Group,general,Financial Services,B,SAFE,SAFE,NOT SAFE,23340173723
+PG,Procter & Gamble,general,Consumer Defensive,B,SAFE,SAFE,NOT SAFE,398681878427
+PGR,Progressive Corporation,insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,130889489000
+PLD,Prologis,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,121751210170
+PRU,Prudential Financial,insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,41444690000
+PTC,PTC Inc.,general,Technology,B,SAFE,SAFE,NOT SAFE,21407193446
+PEG,Public Service Enterprise Group,general,Utilities,B,SAFE,SAFE,NOT SAFE,37543164650
+PSA,Public Storage,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,61391152038
+PHM,PulteGroup,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,23406662050
+Q,Qnity Electronics,general,Technology,C,SAFE,UNSUPPORTED,NOT SAFE,25053846097
+QCOM,Qualcomm,general,Technology,B,SAFE,SAFE,NOT SAFE,182616900000
+PWR,Quanta Services,general,Industrials,B,NOT SAFE,SAFE,NOT SAFE,98306195110
+DGX,Quest Diagnostics,general,Healthcare,B,SAFE,SAFE,NOT SAFE,29028532411
+RL,Ralph Lauren Corporation,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,24121136664
+RJF,Raymond James Financial,general,Financial Services,C,SAFE,SAFE,UNSUPPORTED,31129047002
+RDDT,Reddit,general,Communication Services,C,SAFE,SAFE,UNSUPPORTED,19078626091
+O,Realty Income,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,55899603660
+REG,Regency Centers,reit,Real Estate,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,13514625000
+REGN,Regeneron Pharmaceuticals,general,Healthcare,C,SAFE,SAFE,UNSUPPORTED,101137656048
+RF,Regions Financial Corporation,bank,Financial Services,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,22969809020
+RSG,Republic Services,general,Industrials,B,SAFE,NOT SAFE,SAFE,75303961600
+RMD,ResMed,general,Healthcare,B,SAFE,SAFE,NOT SAFE,33071273840
+RVTY,Revvity,general,Healthcare,B,SAFE,SAFE,NOT SAFE,16969091064
+HOOD,Robinhood Markets,general,Financial Services,C,SAFE,SAFE,UNSUPPORTED,58578578898
+ROK,Rockwell Automation,general,Industrials,B,SAFE,SAFE,NOT SAFE,44750939480
+ROL,Rollins,general,Industrials,B,SAFE,SAFE,NOT SAFE,17893234830
+ROP,Roper Technologies,general,Technology,A,SAFE,SAFE,SAFE,47816754648
+ROST,Ross Stores,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,68255797351
+RCL,Royal Caribbean Group,general,Consumer Cyclical,C,SAFE,SAFE,UNSUPPORTED,88586370360
+RTX,RTX Corporation,general,Industrials,B,SAFE,SAFE,NOT SAFE,270171382400
+SPGI,S&P Global,general,Financial Services,B,SAFE,SAFE,NOT SAFE,133487354000
+CRM,Salesforce,general,Technology,B,SAFE,SAFE,NOT SAFE,160065270000
+SNDK,Sandisk,general,Technology,B,SAFE,SAFE,NOT SAFE,106853629050
+SBAC,SBA Communications,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,18410656400
+SLB,Schlumberger,general,Energy,C,SAFE,SAFE,UNSUPPORTED,73181548213
+STX,Seagate Technology,general,Technology,B,SAFE,SAFE,NOT SAFE,136278887650
+SRE,Sempra,general,Utilities,C,NOT SAFE,SAFE,UNSUPPORTED,52102752000
+NOW,ServiceNow,general,Technology,C,SAFE,SAFE,UNSUPPORTED,94014521860
+SHW,Sherwin-Williams,general,Basic Materials,B,SAFE,SAFE,NOT SAFE,85964283660
+SPG,Simon Property Group,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,75209429950
+SKYD,Skydance,general,Communication Services,B,NOT SAFE,NOT SAFE,NOT SAFE,7181141400
+SWKS,Skyworks Solutions,general,Technology,B,SAFE,SAFE,NOT SAFE,19809987197
+SJM,J.M. Smucker Company (The),general,Consumer Defensive,B,SAFE,SAFE,NOT SAFE,13803096060
+SW,Smurfit Westrock,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,21815076932
+SNA,Snap-on,general,Industrials,B,SAFE,SAFE,NOT SAFE,18562022507
+SOLV,Solventum,general,Healthcare,A,SAFE,SAFE,SAFE,14408945728
+SO,Southern Company,general,Utilities,C,SAFE,SAFE,UNSUPPORTED,109533580800
+LUV,Southwest Airlines,general,Industrials,B,SAFE,SAFE,NOT SAFE,22653884540
+SWK,Stanley Black & Decker,general,Industrials,B,SAFE,SAFE,NOT SAFE,16585577048
+SBUX,Starbucks,general,Consumer Cyclical,A,SAFE,SAFE,SAFE,124806747000
+STT,State Street Corporation,general,Financial Services,B,NOT SAFE,NOT SAFE,NOT SAFE,45107818749
+STLD,Steel Dynamics,general,Basic Materials,A,SAFE,SAFE,SAFE,32394299189
+STE,Steris,general,Healthcare,B,SAFE,SAFE,NOT SAFE,24778798293
+SYK,Stryker Corporation,general,Healthcare,B,SAFE,SAFE,NOT SAFE,120226025973
+SMCI,Supermicro,general,Technology,C,SAFE,SAFE,UNSUPPORTED,16892691875
+SYF,Synchrony Financial,general,Financial Services,C,UNSUPPORTED,UNSUPPORTED,NOT SAFE,20882819300
+SNPS,Synopsys,general,Technology,B,SAFE,SAFE,NOT SAFE,83538246724
+SYY,Sysco,general,Consumer Defensive,B,SAFE,SAFE,NOT SAFE,39721327302
+TMUS,T-Mobile US,general,Communication Services,B,SAFE,SAFE,NOT SAFE,180404711567
+TROW,T. Rowe Price,general,Financial Services,C,SAFE,SAFE,UNSUPPORTED,22350157581
+TTWO,Take-Two Interactive,general,Technology,B,SAFE,SAFE,NOT SAFE,45077146140
+TPR,Tapestry,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,26119074470
+TRGP,Targa Resources,general,Energy,B,NOT SAFE,SAFE,SAFE,64486350240
+TGT,Target Corporation,general,Consumer Defensive,B,SAFE,SAFE,NOT SAFE,77545649760
+TEL,TE Connectivity,general,Technology,A,SAFE,SAFE,SAFE,63402620702
+TDY,Teledyne Technologies,general,Technology,B,SAFE,SAFE,NOT SAFE,30596723467
+TER,Teradyne,general,Technology,C,SAFE,SAFE,UNSUPPORTED,38823603750
+TSLA,Tesla,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,1677787637759
+TXN,Texas Instruments,general,Technology,B,SAFE,SAFE,NOT SAFE,269562150000
+TPL,Texas Pacific Land Corporation,general,Energy,C,SAFE,SAFE,UNSUPPORTED,18965968585
+TXT,Textron,general,Industrials,C,SAFE,SAFE,UNSUPPORTED,14114408000
+TMO,Thermo Fisher Scientific,general,Healthcare,A,SAFE,SAFE,SAFE,250824422001
+TJX,TJX Companies,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,149959463736
+TKO,TKO Group Holdings,general,Communication Services,B,NOT SAFE,SAFE,NOT SAFE,14685808031
+TSCO,Tractor Supply,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,20022142140
+TT,Trane Technologies,general,Industrials,A,SAFE,SAFE,SAFE,91200553208
+TDG,TransDigm Group,general,Industrials,A,SAFE,SAFE,SAFE,65185723168
+TRV,Travelers Companies (The),insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,81990696760
+TRMB,Trimble Inc.,general,Technology,A,SAFE,SAFE,SAFE,12729863846
+TFC,Truist Financial,bank,Financial Services,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,56556743100
+TWLO,Twilio,general,Technology,B,SAFE,SAFE,NOT SAFE,29679528540
+TYL,Tyler Technologies,general,Technology,B,SAFE,SAFE,NOT SAFE,16342754745
+TSN,Tyson Foods,general,Consumer Defensive,A,SAFE,SAFE,SAFE,21240285474
+USB,U.S. Bancorp,bank,Financial Services,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,90656589439
+UBER,Uber,general,Technology,B,SAFE,SAFE,NOT SAFE,134683724000
+UDR,UDR,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,11484057360
+ULTA,Ulta Beauty,general,Consumer Cyclical,C,SAFE,SAFE,UNSUPPORTED,27563194800
+UNP,Union Pacific Corporation,general,Industrials,A,SAFE,SAFE,SAFE,179861647500
+UAL,United Airlines Holdings,general,Industrials,B,SAFE,SAFE,NOT SAFE,34822138920
+UPS,United Parcel Service,general,Industrials,B,SAFE,SAFE,NOT SAFE,86673607299
+URI,United Rentals,general,Industrials,B,SAFE,SAFE,NOT SAFE,69438847734
+UNH,UnitedHealth Group,general,Healthcare,B,SAFE,SAFE,NOT SAFE,314145663800
+UHS,Universal Health Services,general,Healthcare,B,SAFE,SAFE,NOT SAFE,8899765771
+VLO,Valero Energy,general,Energy,B,SAFE,SAFE,NOT SAFE,98008344692
+VEEV,Veeva Systems,general,Technology,C,SAFE,SAFE,UNSUPPORTED,43020840390
+VTR,Ventas,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,46044357400
+VLTO,Veralto,general,Industrials,A,SAFE,SAFE,SAFE,28515673822
+VRSN,Verisign,general,Technology,C,SAFE,UNSUPPORTED,SAFE,29409939000
+VRSK,Verisk Analytics,general,Technology,B,SAFE,SAFE,NOT SAFE,25862541667
+VZ,Verizon,general,Communication Services,B,SAFE,SAFE,NOT SAFE,193967280000
+VRTX,Vertex Pharmaceuticals,general,Healthcare,C,SAFE,SAFE,UNSUPPORTED,131771135308
+VRT,Vertiv,general,Industrials,B,SAFE,SAFE,NOT SAFE,78032409000
+VTRS,Viatris,general,Healthcare,C,SAFE,UNSUPPORTED,NOT SAFE,22275615384
+VICI,Vici Properties,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,26954575096
+V,Visa Inc.,general,Financial Services,A,SAFE,SAFE,SAFE,792909079121
+VST,Vistra Corp.,general,Utilities,B,SAFE,SAFE,NOT SAFE,44464097420
+VMRK,Vivmark Residential,reit,Real Estate,C,UNSUPPORTED,UNSUPPORTED,UNSUPPORTED,24075154240
+VMC,Vulcan Materials Company,general,Basic Materials,B,SAFE,SAFE,NOT SAFE,36875919329
+VYLR,Vylor,general,Basic Materials,D,UNSUPPORTED,UNSUPPORTED,UNSUPPORTED,45049073920
+WRB,W. R. Berkley Corporation,insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,28550987386
+GWW,W. W. Grainger,general,Industrials,B,SAFE,SAFE,NOT SAFE,67396456310
+WAB,Wabtec,general,Industrials,A,SAFE,SAFE,SAFE,50203117245
+WMT,Walmart,general,Consumer Defensive,B,SAFE,SAFE,NOT SAFE,1013461380389
+DIS,Walt Disney Company (The),general,Communication Services,B,SAFE,SAFE,NOT SAFE,223717769400
+WM,Waste Management,general,Industrials,A,SAFE,SAFE,SAFE,96291291600
+WAT,Waters Corporation,general,Healthcare,B,SAFE,SAFE,NOT SAFE,46165729176
+WEC,WEC Energy Group,general,Utilities,C,SAFE,UNSUPPORTED,NOT SAFE,38643400320
+WFC,Wells Fargo,bank,Financial Services,B,NOT SAFE,UNSUPPORTED,UNSUPPORTED,244770849000
+WELL,Welltower,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,177511578550
+WST,West Pharmaceutical Services,general,Healthcare,B,SAFE,SAFE,NOT SAFE,25753685009
+WDC,Western Digital,general,Technology,A,SAFE,SAFE,SAFE,126229202060
+WY,Weyerhaeuser,reit,Real Estate,A,SAFE,UNSUPPORTED,UNSUPPORTED,14918324240
+WSM,Williams-Sonoma,general,Consumer Cyclical,C,SAFE,SAFE,UNSUPPORTED,23516352949
+WMB,Williams Companies,general,Energy,C,NOT SAFE,NOT SAFE,UNSUPPORTED,88064088000
+WTW,Willis Towers Watson,insurance,Financial Services,A,SAFE,UNSUPPORTED,UNSUPPORTED,32211129838
+WDAY,Workday,general,Technology,C,SAFE,SAFE,UNSUPPORTED,41221600173
+WYNN,Wynn Resorts,general,Consumer Cyclical,A,SAFE,SAFE,SAFE,8596934160
+XEL,Xcel Energy,general,Utilities,B,NOT SAFE,NOT SAFE,NOT SAFE,52068818880
+XYL,Xylem Inc.,general,Industrials,B,SAFE,SAFE,NOT SAFE,22454189850
+YUM,Yum! Brands,general,Consumer Cyclical,A,SAFE,SAFE,SAFE,43825472830
+ZBRA,Zebra Technologies,general,Technology,B,SAFE,SAFE,NOT SAFE,15583608125
+ZBH,Zimmer Biomet,general,Healthcare,A,SAFE,SAFE,SAFE,19941693980
+ZTS,Zoetis,general,Healthcare,B,SAFE,SAFE,NOT SAFE,32115228259
+ALNY,Alnylam Pharmaceuticals,general,Healthcare,C,SAFE,SAFE,UNSUPPORTED,22036749379
+ARM,Arm Holdings,general,Technology,C,SAFE,SAFE,UNSUPPORTED,190643366499
+ASML,ASML Holding,general,Technology,A,SAFE,SAFE,SAFE,513569473008
+ALAB,Astera Labs,general,Technology,C,SAFE,SAFE,UNSUPPORTED,39558425903
+CCEP,Coca-Cola Europacific Partners,general,Consumer Defensive,C,SAFE,SAFE,UNSUPPORTED,50886645700
+CRWV,CoreWeave,general,Technology,B,SAFE,SAFE,NOT SAFE,28379095747
+FER,Ferrovial,general,Industrials,B,SAFE,NOT SAFE,NOT SAFE,44421717833
+MELI,Mercado Libre,general,Consumer Cyclical,B,SAFE,SAFE,NOT SAFE,78632767774
+MSTR,MicroStrategy,general,Technology,B,SAFE,SAFE,NOT SAFE,34387748460
+NBIS,Nebius Group,general,Technology,B,SAFE,SAFE,NOT SAFE,24873600000
+PDD,PDD Holdings,general,Consumer Cyclical,C,SAFE,SAFE,UNSUPPORTED,126248148399
+RKLB,Rocket Lab,general,Industrials,B,SAFE,SAFE,NOT SAFE,36777297044
+SHOP,Shopify,general,Technology,C,SAFE,SAFE,UNSUPPORTED,181245213020
+SPCX,SpaceX,general,Industrials,D,UNSUPPORTED,UNSUPPORTED,UNSUPPORTED,1811450753475
+TRI,Thomson Reuters,general,Industrials,A,SAFE,SAFE,SAFE,45803598265
