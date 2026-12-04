@@ -1,0 +1,32 @@
+object,item,hosted,v4_target,evidence
+sec_fact_observations,row_count,0,0 before backfill,measured exact count
+sec_fact_observations,column fingerprint,absent,text not null,OpenAPI properties
+sec_fact_observations,column dimensions,absent,text nullable,OpenAPI properties
+sec_fact_observations,primary key,source_id,source_id,OpenAPI description
+sec_fact_observations,lookup index,UNKNOWN,"(cik, taxonomy, concept, period_end, filed)",not exposed by the API
+sec_fact_observations,immutability trigger,UNKNOWN,before update or delete,not exposed by the API
+sec_fact_observations,rls,UNKNOWN,enabled not forced and no policy,not exposed by the API
+sec_fact_observations,anon select,denied 42501,denied,measured HTTP 401 body SQLSTATE 42501
+sec_fact_observations,service select,allowed,allowed,measured exact count
+sec_fact_observations,service update or delete,UNKNOWN,not granted,not tested because that would write
+sec_fact_decisions,row_count,0,0,measured exact count
+sec_fact_decisions,column previous_decision_id,absent,bigint nullable,OpenAPI properties
+sec_fact_decisions,column previous_status,present text nullable,present,OpenAPI properties
+sec_fact_decisions,primary key,id,id,OpenAPI description
+sec_fact_decisions,foreign key,source_id to sec_fact_observations.source_id,same,OpenAPI description
+sec_fact_decisions,status check,UNKNOWN,accepted rejected pending superseded missing-provenance invalid,not exposed by the API
+sec_fact_decisions,append-only trigger,UNKNOWN,before update or delete,not exposed by the API
+sec_fact_decisions,anon select,denied 42501,denied,measured
+sec_fact_selections,row_count,0,0,measured exact count
+sec_fact_selections,columns,match the V4 column list,same columns,OpenAPI properties
+sec_fact_selections,unique index sec_fact_selections_key,UNKNOWN,must not exist,the first proposal had this unique index and the API cannot show indexes
+sec_fact_selections,foreign key,source_id to sec_fact_observations.source_id,same,OpenAPI description
+sec_fact_selections,keep-accepted trigger,UNKNOWN,before insert only,not exposed by the API
+sec_fact_selections,service update grant,UNKNOWN,must not be granted,not tested because that would write
+sec_fact_conflicts,table,absent HTTP 404,required,measured PGRST205
+sec_statement_facts,row_count,218905,unchanged,measured exact count
+sec_statement_facts,primary key,"ticker, concept, period_end, method",unchanged,OpenAPI description
+sec_statement_facts,anon select,denied 42501,unchanged,measured
+database,version,operator-confirmed PostgreSQL 17.12,17.12 behavior,OpenAPI info.version is still 14.18 and is not select version()
+database,indexes triggers policies grants ownership,UNKNOWN except the measured select results,V4 catalog,no SQL channel
+database,pg_cron,not in the exposed schema,must not be assumed absent,cron.job request returned PGRST205

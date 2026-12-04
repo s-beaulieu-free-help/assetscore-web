@@ -1,0 +1,21 @@
+{
+  "procedure": "sec-fact-extract-1",
+  "numericFacts": 12975582,
+  "firstScoringFileFacts": 1117493,
+  "scoringRuleFacts": 1120520,
+  "gapFacts": 3027,
+  "correctSupabaseCount": 1120520,
+  "correctCountReason": "calculateMetrics selects LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities and Borrowings when the long-term debt tags are absent. The first scoring file omitted those names.",
+  "gapByConcept": {
+    "us-gaap:LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities": 2946,
+    "ifrs-full:Borrowings": 81
+  },
+  "classification": "different scoring inclusion rule",
+  "rowsWithDimensions": 0,
+  "missingFromFullExtract": 0,
+  "duplicateIdentitiesInGap": 0,
+  "ruleConceptsAdded": [
+    "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities",
+    "Borrowings"
+  ]
+}

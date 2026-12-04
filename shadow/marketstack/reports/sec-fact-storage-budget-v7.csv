@@ -1,0 +1,22 @@
+item,bytes,basis,notes
+disk_quota,8000000000,operator-reported,8 GB provisioned disk. Not remeasured through the API.
+existing_database,1040000000,operator-reported,1.04 GB. Not remeasured. Already includes sec_statement_facts and the price tables.
+steady_ceiling,5600000000,policy,30 percent of the quota stays free. Unchanged. No measurement justified a different ceiling.
+scoring_fact_count,1120520,measured,"Deterministic extract. The first scoring file has 1,117,493 because it omitted two debt-fallback concepts."
+bytes_per_observation_1x,389.758,measured,Synthetic 13,024,252-row relation, including primary key and lookup index. TOAST was 0. Hosted rows may be larger.
+bytes_per_decision_1x,329.095,measured,218,905 decision rows. One decision per scoring observation is an estimate, not a hosted count.
+index_portion_1x,151458336,estimate,"1,120,520 times the measured index bytes per synthetic observation. Included inside the observation total, not added again."
+observations_1x,436731416,estimate,1,120,520 times 389.758. Local density, not a hosted measurement.
+decisions_1x,368757053,estimate,One decision row per scoring observation.
+year0_1x,1845488469,estimate,Existing database plus observations and decisions. About 1.85 GB.
+annual_growth_1x,53240803,estimate,"857,654 numeric facts filed in 2025, times the 8.6356 percent scoring share, times observation plus decision density."
+year5_1x,2111692485,estimate,About 2.11 GB. 26 percent of 8 GB.
+wal_allowance,1073741824,measured-allowance,max_wal_size default 1 GB. A multi-million-row V4 transaction held about 1 GB of WAL outside the database size.
+second_copy_overhead_1x,805488469,estimate,One extra copy of the new observation and decision relations if vacuum lags. Not the steady size.
+peak_backfill_1x,3724718762,estimate,Year 0 plus WAL plus the second copy. About 3.72 GB. Under the 5.60 GB ceiling.
+year0_2x,2650976938,estimate,Existing database plus twice the observation and decision estimate.
+peak_backfill_2x,5335695701,estimate,Doubled new tables, a second copy of those doubled tables, and the 1 GB WAL allowance. About 5.34 GB. Still under 5.60 GB.
+reserve_after_peak_1x,1875281238,estimate,Ceiling minus the 1x peak.
+reserve_after_peak_2x,264304299,estimate,Ceiling minus the 2x peak. The margin is thin. A density above 2x would miss the ceiling.
+full_archive_outside_database,954266999,measured,"12,975,582 numeric rows. Not part of the database quota."
+pointer_table_excluded,4600500000,estimate,Not used. A row for every archived identity would consume the reserve.
