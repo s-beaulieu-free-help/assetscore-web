@@ -1,0 +1,32 @@
+{
+  "version": "sec-fact-versioning-v3",
+  "created": "2026-12-03T23:17:00.000Z",
+  "migration": "supabase/migrations/20261203180000_sec_fact_versions.sql",
+  "migrationApplied": false,
+  "ingestionSwitched": false,
+  "recommendation": "no-go",
+  "selectionRuleVersion": "sec-fact-selection-2",
+  "identity": ["cik", "taxonomy", "concept", "accession", "filed", "form", "fiscalYear", "fiscalPeriod", "periodStart", "periodEnd", "unit", "frame", "dimensions"],
+  "identityExcludes": ["ticker", "value"],
+  "fingerprint": "sha256 of the identity hash and the reported value",
+  "benchmark": {
+    "engine": "Python 3.11 sqlite3",
+    "journal": "WAL",
+    "synchronous": "NORMAL",
+    "supabaseMeasured": false,
+    "scales": [218905, 1000000, 5000000, 13024252],
+    "largest": {
+      "rows": 13024252,
+      "elapsedSeconds": 844.803,
+      "rowsPerSecond": 15416.9,
+      "databaseBytes": 5050363904,
+      "lookupIndexBytes": 785235968,
+      "currentSelectionMedianMs": 0.0319,
+      "historicalAsOfMedianMs": 0.0312
+    },
+    "decisionHistoryFullyLoadedThrough": 1000000,
+    "logicalPayloadBytesPerRow": "estimated 180, not measured"
+  },
+  "provenanceRepair": { "rows": 40, "recovered": 0, "insertedAsObservations": false },
+  "partitioning": "not recommended from the local lookup timings"
+}

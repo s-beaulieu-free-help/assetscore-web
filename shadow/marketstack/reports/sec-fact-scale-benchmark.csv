@@ -1,0 +1,5 @@
+scale,engine,batch_size,rows_inserted,elapsed_seconds,rows_per_second,duplicate_rows,duplicate_elapsed_seconds,duplicate_rows_per_second,database_bytes,lookup_index_bytes,payload_bytes,write_amplification,decision_rows,notes
+218905,sqlite3,10000,218905,6.824,32080.7,100000,1.648,60687.5,121835520,13012992,39402900,3.092,218905,sqlite WAL synchronous=NORMAL; not Supabase Postgres
+1000000,sqlite3,10000,1000000,43.274,23108.4,100000,2.037,49100.6,556556288,59437056,180000000,3.092,1000000,sqlite WAL synchronous=NORMAL; not Supabase Postgres
+5000000,sqlite3,10000,5000000,233.233,21437.8,100000,2.279,43877.3,1940361216,297148416,900000000,2.156,200000,sqlite WAL synchronous=NORMAL; not Supabase Postgres; decisions sampled at 200000
+13024252,sqlite3,10000,13024252,844.803,15416.9,100000,2.406,41559.1,5050363904,785235968,2344365360,2.154,200000,sqlite WAL synchronous=NORMAL; not Supabase Postgres; decisions sampled at 200000

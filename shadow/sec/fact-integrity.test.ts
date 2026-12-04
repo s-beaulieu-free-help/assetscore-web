@@ -33,6 +33,7 @@ function row(overrides: Partial<FactObservation> = {}) {
     fiscalYear: 2025,
     fiscalPeriod: "FY",
     frame: null,
+    dimensions: null,
     ingestedAt: "2026-03-01T00:00:00.000Z",
     ...overrides,
   });
@@ -133,8 +134,8 @@ test("a rejected observation can be followed by a separate accepted observation"
 test("an empty or null ingestion does not erase a stored fact", () => {
   const store = emptyStore();
   const fact = accept(store, row());
-  assert.deepEqual(ingestResponse(store, null), { stored: 0 });
-  assert.deepEqual(ingestResponse(store, []), { stored: 0 });
+  assert.deepEqual(ingestResponse(store, null), { stored: 0, conflicts: 0 });
+  assert.deepEqual(ingestResponse(store, []), { stored: 0, conflicts: 0 });
   assert.equal(store.observations.get(fact.sourceId)?.value, 100);
 });
 
@@ -183,7 +184,7 @@ test("the frozen debt specification and readiness counts stay in place", () => {
   assert.equal(readiness.universe, 518);
   assert.equal(readiness.debtEligible, 89);
   assert.equal(readiness.metrics.annual_revenue_growth.verified, 437);
-  assert.equal(SELECTION_RULE_VERSION, "sec-fact-selection-1");
+  assert.equal(SELECTION_RULE_VERSION, "sec-fact-selection-2");
 });
 
 test("the versioned migration is a proposal and does not rewrite the current fact table", () => {

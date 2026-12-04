@@ -1,0 +1,13 @@
+scale,query,samples,median_ms,p95_ms,notes
+218905,current_selection,22,0.0430,0.0773,sqlite indexed lookup
+218905,historical_as_of,22,0.0089,0.0110,sqlite indexed lookup with filed cutoff
+218905,decision_history,22,0.0277,0.0496,sqlite indexed lookup
+1000000,current_selection,100,0.0349,0.0691,sqlite indexed lookup
+1000000,historical_as_of,100,0.0107,0.0129,sqlite indexed lookup with filed cutoff
+1000000,decision_history,100,0.0299,0.0494,sqlite indexed lookup
+5000000,current_selection,200,0.0312,0.0550,sqlite indexed lookup
+5000000,historical_as_of,200,0.0280,0.0402,sqlite indexed lookup with filed cutoff
+5000000,decision_history,200,0.0155,0.0313,sqlite indexed lookup
+13024252,current_selection,200,0.0319,0.0591,sqlite indexed lookup
+13024252,historical_as_of,200,0.0312,0.0543,sqlite indexed lookup with filed cutoff
+13024252,decision_history,200,0.0160,0.0426,sqlite indexed lookup
