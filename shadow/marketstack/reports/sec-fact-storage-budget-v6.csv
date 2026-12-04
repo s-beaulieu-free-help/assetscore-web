@@ -1,0 +1,26 @@
+item,bytes,basis,notes
+disk_quota,8000000000,operator-reported,8 GB. Disk bytes were not readable through the API.
+existing_database,1040000000,operator-reported,1.04 GB before the resize. Not remeasured. A resize does not change stored rows.
+steady_ceiling_30_percent_free,5600000000,policy,Steady and backfill-peak usage stay at or below 70 percent of the quota.
+measured_observation_bytes_per_row,389.758,measured,5,076,303,872 bytes for 13,024,252 synthetic observations, including the primary key and the lookup index. TOAST was 0.
+measured_decision_bytes_per_row,329.095,measured,72,040,448 bytes for 218,905 decision rows.
+scoring_fact_count,1120520,measured,Numeric facts whose concept the score or an approved debt mapping uses. The earlier 1,117,493 count omitted two debt fallback concepts.
+scoring_observations,436731416,estimate,1,120,520 times the measured 389.758 bytes. Real filing text may be larger. TOAST was 0 only on short synthetic rows.
+scoring_decisions,368757053,estimate,One decision row per scoring observation, using the measured 329.095 bytes. This is an upper bound for the initial load, not a count of decisions that exist.
+archive_catalog,1048576,estimate,One manifest row per Parquet part. 65 parts. Rounded to 1 MB. A 13-million-row pointer table is not included.
+year0_database,1845488469,estimate,Existing 1.04 GB plus scoring observations and one decision each. About 1.85 GB, 23 percent of 8 GB.
+annual_growth,53240803,estimate,857,654 numeric facts filed in 2025, times the 8.6356 percent scoring share, times observation plus decision density.
+year1_database,1898729272,estimate,Year 0 plus one year of scoring growth.
+year3_database,2005210879,estimate,Year 0 plus three years.
+year5_database,2111692485,estimate,About 2.11 GB, 26 percent of 8 GB.
+wal_allowance,1073741824,measured-allowance,Default max_wal_size is 1024 MB. A multi-million-row transaction in V4 held about 1 GB of WAL outside pg_database_size. The 17,000-row batch test did not isolate a new WAL total; the cluster WAL directory was already 922,746,880 bytes.
+backfill_bloat_allowance,805488469,estimate,One extra copy of the new observation and decision relations if vacuum lags during the load.
+peak_backfill,3724718762,estimate,Year 0 plus the WAL allowance plus the bloat allowance. About 3.72 GB. This is the planning peak, not the steady size.
+selection_upper_bound,368757053,estimate,Not expected. One selection per scoring fact at the decision density. Selections are pointers, not one row per filing.
+peak_with_selection_upper_bound,4093475816,estimate,Still under the 5.60 GB ceiling.
+sensitivity_1_5x_year0,2248232704,estimate,Existing database plus 1.5 times the scoring observation and decision estimate.
+sensitivity_2x_year0,2650976938,estimate,Existing database plus 2 times the scoring observation and decision estimate. Still under the steady ceiling.
+reserve_after_year0,3754511531,estimate,Ceiling minus year 0. About 3.75 GB of the reserve remains.
+reserve_after_peak,1875281238,estimate,Ceiling minus the backfill peak. About 1.88 GB of the reserve remains.
+full_numeric_parquet,954266999,measured,Outside the database quota. 12,975,582 rows. Checksum ce10a68837e698e9e998fd47e691eaaded6616e08ce8a29b267a65d33bc0e1d7.
+identity_pointer_table_not_used,4600500000,estimate,Rejected. 12,975,582 times 354.5 bytes from the earlier 100,000-row identity sample. Adding it to the current database would pass the 5.60 GB ceiling.

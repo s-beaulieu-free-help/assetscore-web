@@ -1,0 +1,66 @@
+{
+  "architecture": "C",
+  "fullDatabaseRejected": true,
+  "migrationAuthorized": false,
+  "decisions": {
+    "design": "GO",
+    "archiveDurabilityAndRecovery": "NO-GO",
+    "historicalReconstruction": "GO",
+    "postgresqlCompatibility": "NO-GO",
+    "hostedSchemaReconciliation": "NO-GO",
+    "migrationReadiness": "NO-GO"
+  },
+  "blockers": [
+    "Hosted PostgreSQL version was not returned by select version(). OpenAPI info.version 14.18 is not that proof.",
+    "Hosted indexes, triggers, grants, policies, and ownership remain unread.",
+    "The verified Parquet copy is local. It has not been uploaded to an external store."
+  ],
+  "storage": {
+    "quotaBytes": 8000000000,
+    "existingBytes": 1040000000,
+    "existingBasis": "operator-reported",
+    "scoringFacts": 1120520,
+    "year0Bytes": 1845488469,
+    "year5Bytes": 2111692485,
+    "peakBackfillBytes": 3724718762,
+    "ceilingBytes": 5600000000,
+    "steadyFitsReserve": true,
+    "peakFitsReserve": true
+  },
+  "archive": {
+    "archiveId": "ce10a68837e698e9e998fd47e691eaaded6616e08ce8a29b267a65d33bc0e1d7",
+    "schemaVersion": "sec-fact-archive-1",
+    "bytes": 954266999,
+    "rows": 12975582,
+    "parts": 65,
+    "distinctIdentities": 12975582,
+    "conflictingFingerprints": 0,
+    "fingerprintRestoreMatched": true,
+    "localRecoveryChecksPassed": true,
+    "externalUpload": false,
+    "scoringParquetRows": 1117493,
+    "scoringParquetComplete": false
+  },
+  "reconstruction": {
+    "engine": "PostgreSQL 17.6 disposable",
+    "originalRetainedAfterAmendment": true,
+    "cutoffExcludesLaterFiling": true,
+    "rejectedSkipped": true,
+    "missingProvenanceSkipped": true,
+    "conflictPreservedOriginal": true
+  },
+  "hosted": {
+    "selectVersion": false,
+    "openapiInfoVersion": "14.18",
+    "observationRows": 0,
+    "conflictsTable": "absent",
+    "fingerprintColumn": false
+  },
+  "baselines": {
+    "headline": 66,
+    "negativeEquityFinancialHealth": 40,
+    "approvedDebtMappings": 89,
+    "debtSpecificationActive": false,
+    "rejectedTickers": ["PYPL", "PGR", "TRV"]
+  }
+}
