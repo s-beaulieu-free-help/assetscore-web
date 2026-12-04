@@ -1,0 +1,32 @@
+item,bytes,basis,notes
+hosted_disk_quota,8000000000,operator-reported,8 GB quota after the resize. API disk bytes were not readable.
+hosted_used_before_resize,1040000000,operator-reported,1.04 GB. Not remeasured. A resize does not shrink or grow stored rows.
+v4_database_13024252,5156727955,measured,pg_database_size after 13024252 synthetic observations. Includes heap, primary key, lookup index, and 218905 decisions.
+v4_observation_heap_13024252,3314958336,measured,pg_relation_size of sec_fact_observations at the 13024252-row snapshot.
+v4_observation_indexes_13024252,1760460800,measured,All observation indexes, including the lookup index. The lookup index was not excluded.
+v4_observation_total_13024252,5076303872,measured,Heap plus indexes. 389.8 bytes per observation.
+v4_lookup_index_after_load,107872256,measured,sec_fact_observations_lookup on the local cluster at 13124466 rows. Recreating it replaces this index.
+v4_primary_key_after_load,1633009664,measured,sec_fact_observations_pkey at 13124466 rows. This is most of the index bytes.
+v4_decision_total_218905,72040448,measured,One decision for each of the first 218905 observations. 329.1 bytes per decision row.
+v4_toast_observations,0,measured,pg_relation_size of the observation TOAST relation on the synthetic load.
+v4_wal_during_large_transaction,1073741824,measured-approximate,WAL directory was about 1 GB while the 8 million-row transaction was open. Not included in pg_database_size.
+numeric_facts_in_cache,12975582,measured,Numeric us-gaap, ifrs-full, and dei facts with an end date in 515 company-facts files. The earlier raw count is 13024252.
+scoring_concept_facts,1117493,measured,Facts whose concept is used by the score, health inputs, or the approved debt concept DebtAndCapitalLeaseObligations.
+raw_companyfacts_json,1955387171,measured,Uncompressed company-facts JSON.
+parquet_zstd_full,954266999,measured,12,975,582 numeric facts. 73.5 bytes per row.
+parquet_zstd_scoring,84287811,measured,1,117,493 scoring-concept facts.
+identity_rows_100000_postgres,35454976,measured,Local table of source_id, fingerprint, cik, taxonomy, concept, accession, filed, period_end, with primary key and lookup index. 354.5 bytes per row. TOAST 0.
+price_rows_100000_postgres,15777792,measured,Local sample shaped like raw_price_bars. 157.8 bytes per row. Hosted price tables were not sized individually.
+full_history_plus_current_database,6196727955,estimate,1.04 GB reported plus the 5.157 GB measured benchmark database. 77% of 8 GB. Excludes a decision backfill.
+decision_backfill_all_numeric_facts,4270000000,estimate,12,975,582 times the measured 329.1 bytes per decision. Not loaded.
+full_history_with_decision_backfill,10466727955,estimate,Exceeds 8 GB.
+scoring_observations_postgres,435600000,estimate,1,117,493 times 389.8 measured bytes per observation.
+scoring_decisions_postgres,367800000,estimate,1,117,493 times 329.1 measured bytes per decision.
+hybrid_postgres_year0,1843400000,estimate,1.04 GB current plus scoring observations and one decision each. About 23% of 8 GB.
+all_identities_postgres,4600500000,estimate,12,975,582 times 354.5 bytes from the 100,000-row identity sample.
+facts_filed_in_2025,857654,measured,Count of numeric facts whose filed year is 2025.
+annual_observation_growth,334200000,estimate,857,654 facts times 389.8 bytes. About 0.33 GB per year.
+annual_scoring_growth,53200000,estimate,Scoring facts are 8.61% of the numeric extract. Applied to the 2025 filing count and observation plus decision density.
+five_year_full_observations,7867727955,estimate,6.197 GB base plus five years at 0.334 GB. 7.87 GB, 98% of 8 GB. No decision backfill.
+five_year_hybrid,2109400000,estimate,Hybrid year-0 estimate plus five years of scoring growth. About 26% of 8 GB.
+operating_ceiling_30_percent_free,5600000000,policy,Steady usage stays at or below 70% of the 8 GB quota.

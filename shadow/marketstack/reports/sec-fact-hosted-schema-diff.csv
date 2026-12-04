@@ -1,0 +1,50 @@
+table,object,hosted_type,hosted_nullable,hosted_default,v4_type,v4_nullable,v4_default,difference
+sec_fact_observations,source_id,text,NO,none,text,NO,none,already correct; primary key verified
+sec_fact_observations,fingerprint,absent,absent,absent,text,NO,none,missing
+sec_fact_observations,cik,text,NO,none,text,NO,none,already correct
+sec_fact_observations,ticker,text,YES,none,text,YES,none,already correct
+sec_fact_observations,taxonomy,text,NO,none,text,NO,none,already correct
+sec_fact_observations,concept,text,NO,none,text,NO,none,already correct
+sec_fact_observations,value,numeric,YES,none,numeric,YES,none,already correct
+sec_fact_observations,unit,text,YES,none,text,YES,none,already correct
+sec_fact_observations,period_start,date,YES,none,date,YES,none,already correct
+sec_fact_observations,period_end,date,NO,none,date,NO,none,already correct
+sec_fact_observations,filed,date,YES,none,date,YES,none,already correct
+sec_fact_observations,accession,text,YES,none,text,YES,none,already correct
+sec_fact_observations,form,text,YES,none,text,YES,none,already correct
+sec_fact_observations,fiscal_year,integer,YES,none,integer,YES,none,already correct
+sec_fact_observations,fiscal_period,text,YES,none,text,YES,none,already correct
+sec_fact_observations,frame,text,YES,none,text,YES,none,already correct
+sec_fact_observations,dimensions,absent,absent,absent,text,YES,none,missing
+sec_fact_observations,ingested_at,timestamptz,NO,now(),timestamptz,NO,now(),already correct
+sec_fact_decisions,id,bigint,NO,identity,bigint,NO,identity,already correct; primary key verified
+sec_fact_decisions,source_id,text,NO,none,text,NO,none,already correct; foreign key to observations verified
+sec_fact_decisions,decided_at,timestamptz,NO,now(),timestamptz,NO,now(),already correct
+sec_fact_decisions,rule_version,text,NO,none,text,NO,none,already correct
+sec_fact_decisions,status,text,NO,none,text,NO,none,column type matches; check constraint UNKNOWN on the host
+sec_fact_decisions,reason,text,NO,none,text,NO,none,already correct
+sec_fact_decisions,previous_decision_id,absent,absent,absent,bigint,YES,none,missing
+sec_fact_decisions,previous_status,text,YES,none,text,YES,none,already correct
+sec_fact_selections,id,bigint,NO,identity,bigint,NO,identity,already correct; primary key verified
+sec_fact_selections,selection_scope,text,NO,none,text,NO,none,column type matches; check constraint UNKNOWN on the host
+sec_fact_selections,cik,text,NO,none,text,NO,none,already correct
+sec_fact_selections,taxonomy,text,NO,none,text,NO,none,already correct
+sec_fact_selections,concept,text,NO,none,text,NO,none,already correct
+sec_fact_selections,unit,text,NO,none,text,NO,none,already correct
+sec_fact_selections,period_start,date,YES,none,date,YES,none,already correct
+sec_fact_selections,period_end,date,NO,none,date,NO,none,already correct
+sec_fact_selections,cutoff,date,YES,none,date,YES,none,already correct
+sec_fact_selections,rule_version,text,NO,none,text,NO,none,already correct
+sec_fact_selections,source_id,text,NO,none,text,NO,none,already correct; foreign key to observations verified
+sec_fact_selections,selected_at,timestamptz,NO,now(),timestamptz,NO,now(),already correct
+sec_fact_conflicts,id,absent,absent,absent,bigint,NO,identity,table missing
+sec_fact_conflicts,source_id,absent,absent,absent,text,NO,none,table missing
+sec_fact_conflicts,stored_fingerprint,absent,absent,absent,text,NO,none,table missing
+sec_fact_conflicts,incoming_fingerprint,absent,absent,absent,text,NO,none,table missing
+sec_fact_conflicts,detected_at,absent,absent,absent,timestamptz,NO,now(),table missing
+sec_fact_observations,index sec_fact_observations_lookup,UNKNOWN,UNKNOWN,UNKNOWN,"btree (cik, taxonomy, concept, period_end, filed)",n/a,n/a,hosted index list UNKNOWN; legacy proposal omitted filed
+sec_fact_selections,index sec_fact_selections_key,UNKNOWN,UNKNOWN,UNKNOWN,absent,n/a,n/a,hosted index list UNKNOWN; legacy proposal has a unique key that blocks append-only history
+sec_fact_selections,index sec_fact_selections_lookup,UNKNOWN,UNKNOWN,UNKNOWN,"btree (selection_scope, cik, taxonomy, concept, period_end, selected_at desc)",n/a,n/a,hosted index list UNKNOWN
+sec_fact_selections,trigger sec_fact_selections_keep_accepted,UNKNOWN,UNKNOWN,UNKNOWN,BEFORE INSERT,n/a,n/a,hosted trigger list UNKNOWN; legacy proposal is BEFORE INSERT OR UPDATE
+sec_fact_selections,trigger sec_fact_selections_append_only,UNKNOWN,UNKNOWN,UNKNOWN,BEFORE UPDATE OR DELETE,n/a,n/a,hosted trigger list UNKNOWN
+sec_fact_selections,grant service_role UPDATE,UNKNOWN,UNKNOWN,UNKNOWN,absent,n/a,n/a,hosted grants UNKNOWN; legacy proposal granted UPDATE

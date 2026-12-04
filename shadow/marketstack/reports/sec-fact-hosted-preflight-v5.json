@@ -1,0 +1,58 @@
+{
+  "recommendation": "NO-GO",
+  "milestones": {
+    "migrationPrepared": true,
+    "migrationTestedOffline": true,
+    "migrationTestedOnDisposableSupabase": false,
+    "migrationAppliedToProduction": false
+  },
+  "migrationFile": "supabase/migrations/20261203175900_sec_fact_hosted_reconcile.sql",
+  "hosted": {
+    "projectRef": "egmjrygfanjnsfldzmsy",
+    "openApiInfoVersion": "14.18",
+    "selectVersion": "UNKNOWN",
+    "extensions": "UNKNOWN",
+    "statementTimeout": "UNKNOWN",
+    "storageLimit": "8 GB reported after resize; 1.04 GB used before resize; disk bytes not remeasured through the API",
+    "rowCounts": {
+      "sec_fact_observations": 0,
+      "sec_fact_decisions": 0,
+      "sec_fact_selections": 0,
+      "sec_fact_conflicts": "absent"
+    },
+    "missingColumns": ["fingerprint", "dimensions", "previous_decision_id"],
+    "indexesTriggersPoliciesGrantsOwnership": "UNKNOWN",
+    "anonSecStatementFacts": {
+      "status": 401,
+      "code": "UNAUTHORIZED_INVALID_API_KEY_TYPE"
+    }
+  },
+  "offline": {
+    "postgresql": "17.6",
+    "stateALegacyToV4": true,
+    "stateBAlreadyV4": true,
+    "v4FileAfterReconcile": true,
+    "rowsPreservedOnSecondRun": true,
+    "abortOnRows": true,
+    "abortOnUnexpectedColumn": true,
+    "abortOnUnexpectedIndex": true,
+    "abortOnView": true,
+    "abortOnFreshDatabase": true,
+    "duplicateRows": 1,
+    "conflict": "23505",
+    "rejectedPendingMissingNullSelections": 0,
+    "decisionDelete": "P0001",
+    "selectionUpdate": "P0001",
+    "concurrentDuplicateRows": 1,
+    "serviceDelete": "42501",
+    "anonRead": "42501"
+  },
+  "recommendedStrategy": "rename the empty legacy tables aside, then create the V4 tables under the original names",
+  "baselines": {
+    "headline": 66,
+    "negativeEquityFinancialHealth": 40,
+    "approvedDebtMappings": 89,
+    "debtSpecificationActive": false,
+    "ingestionTable": "sec_statement_facts"
+  }
+}

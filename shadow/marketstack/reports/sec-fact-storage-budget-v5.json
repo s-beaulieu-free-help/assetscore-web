@@ -1,0 +1,49 @@
+{
+  "architectureRecommendation": "hybrid",
+  "architectureGo": true,
+  "migrationExecution": "NO-GO",
+  "disk": {
+    "quotaBytes": 8000000000,
+    "quotaSource": "operator report of 8 GB after resize",
+    "usedBeforeResizeBytes": 1040000000,
+    "usedSource": "operator report of 1.04 GB; not remeasured through the API",
+    "steadyCeilingBytes": 5600000000,
+    "reserve": "30 percent of the quota stays free"
+  },
+  "fullHistory": {
+    "measuredBenchmarkDatabaseBytes": 5156727955,
+    "includesLookupIndex": true,
+    "lookupIndexBytes": 107872256,
+    "primaryKeyBytes": 1633009664,
+    "toastBytes": 0,
+    "walNotInDatabaseSize": true,
+    "projectedWithCurrentDatabaseBytes": 6196727955,
+    "percentOfQuota": 77.5,
+    "fitsReserve": false,
+    "decisionBackfillEstimateBytes": 4270000000,
+    "fiveYearObservationOnlyBytes": 7867727955
+  },
+  "hybrid": {
+    "postgresScoringObservationsEstimateBytes": 435600000,
+    "postgresScoringDecisionsEstimateBytes": 367800000,
+    "projectedYear0Bytes": 1843400000,
+    "projectedYear5Bytes": 2109400000,
+    "percentOfQuotaYear5": 26,
+    "fitsReserve": true,
+    "parquetBytes": 954266999,
+    "parquetOutsideDatabaseQuota": true,
+    "scoringFactCount": 1117493,
+    "numericFactCount": 12975582
+  },
+  "ingestion": {
+    "commitBatchRows": "2000 to 10000",
+    "batchesOf10000": 1303,
+    "avoidSingleMultiMillionRowTransaction": true
+  },
+  "baselinesUnchanged": {
+    "headline": 66,
+    "negativeEquityFinancialHealth": 40,
+    "approvedDebtMappings": 89,
+    "debtSpecificationActive": false
+  }
+}
