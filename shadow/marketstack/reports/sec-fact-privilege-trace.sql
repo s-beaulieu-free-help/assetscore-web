@@ -7,11 +7,17 @@
 
 -- Section 1. Every stored table ACL entry, including the grantor.
 -- grantee public is an entry for PUBLIC. A null ACL means no entries were stored.
+-- A privilege missing from a table that has other ACL rows is not a stored table grant.
+-- That does not prove the role lacks an inherited privilege. Section 8 makes that distinction.
 select
   wanted.name as table_name,
   (c.oid is not null) as table_present,
+  pg_get_userbyid(c.relowner) as owner_name,
+  c.relowner as owner_oid,
   c.relacl is null as acl_is_null,
+  acl.grantor as grantor_oid,
   case when acl.grantor is null then null when acl.grantor = 0 then 'public' else pg_get_userbyid(acl.grantor) end as grantor_name,
+  acl.grantee as grantee_oid,
   case when acl.grantee is null then null when acl.grantee = 0 then 'public' else pg_get_userbyid(acl.grantee) end as grantee_name,
   acl.privilege_type,
   acl.is_grantable
@@ -34,7 +40,9 @@ select
   wanted.name as table_name,
   (c.oid is not null) as table_present,
   att.attname as column_name,
+  acl.grantor as grantor_oid,
   case when acl.grantor is null then null when acl.grantor = 0 then 'public' else pg_get_userbyid(acl.grantor) end as grantor_name,
+  acl.grantee as grantee_oid,
   case when acl.grantee is null then null when acl.grantee = 0 then 'public' else pg_get_userbyid(acl.grantee) end as grantee_name,
   acl.privilege_type,
   acl.is_grantable
@@ -71,7 +79,9 @@ order by wanted.rolname;
 
 -- Section 4. Direct and indirect memberships starting at service_role.
 -- inherit_along_path is true only when every step allows inheritance.
--- An empty grid means service_role is absent or has no memberships. Copy it anyway.
+-- set_option without inherit_along_path allows SET ROLE. It does not make the privilege effective.
+-- If service_role exists, the depth 0 row is always present. An empty grid means the role is absent or the statement failed.
+-- Copy an empty grid. Do not read it as proof that memberships were checked.
 with recursive walk as (
   select
     role_row.oid as role_oid,
@@ -111,7 +121,10 @@ from walk
 order by depth, membership_path;
 
 -- Section 5. Direct table grants held by service_role or by any role it can reach.
--- A grant on a reached role is inherited only when section 4 shows inherit_along_path true for that role.
+-- Depth 0 is a direct grant to service_role. Depth greater than 0 is a grant to another role.
+-- That other role is inherited only when inherit_along_path is true. set_option alone does not inherit it.
+-- This statement does not list PUBLIC or roles outside the membership walk. Section 1 lists every table ACL entry.
+-- An empty grid means service_role is absent, none of the four tables has a stored ACL for those roles, or the statement failed.
 with recursive walk as (
   select
     role_row.oid as role_oid,
@@ -141,6 +154,7 @@ select
   walk.inherit_along_path,
   acl.privilege_type,
   acl.is_grantable,
+  acl.grantor as grantor_oid,
   case when acl.grantor = 0 then 'public' else pg_get_userbyid(acl.grantor) end as grantor_name
 from walk
 join pg_class c
@@ -156,38 +170,43 @@ join lateral aclexplode(c.relacl) as acl
   on acl.grantee = walk.role_oid
 order by c.relname, walk.depth, walk.role_name, acl.privilege_type;
 
--- Section 6. Schema ACL and default privileges.
--- A default privilege is copied when the named creator makes a new table. It does not change an existing table.
+-- Section 6. Schema ACL on public. This does not grant TRUNCATE on an existing table.
 select
-  'schema acl' as source_kind,
   n.nspname::text as schema_name,
-  null::text as defaults_for_creator,
-  null::text as object_type,
+  n.nspacl is null as acl_is_null,
+  acl.grantor as grantor_oid,
+  case when acl.grantor is null then null when acl.grantor = 0 then 'public' else pg_get_userbyid(acl.grantor) end::text as grantor_name,
+  acl.grantee as grantee_oid,
   case when acl.grantee is null then null when acl.grantee = 0 then 'public' else pg_get_userbyid(acl.grantee) end::text as grantee_name,
-  acl.privilege_type::text,
-  acl.is_grantable,
-  n.nspacl is null as acl_is_null
+  acl.privilege_type::text as privilege_type,
+  acl.is_grantable
 from pg_namespace n
 left join lateral aclexplode(n.nspacl) as acl on true
 where n.nspname = 'public'
-union all
+order by grantee_name, privilege_type;
+
+-- Section 7. Default table privileges. These are copied when the named role creates a new table.
+-- They do not add a privilege to a table that already exists, and they do not identify the grantor of a current ACL entry.
+-- A permission error here is UNKNOWN. It does not erase section 6.
 select
-  'default privilege',
-  coalesce(schema_ns.nspname::text, 'all schemas'),
-  pg_get_userbyid(defaults.defaclrole)::text,
-  defaults.defaclobjtype::text,
-  case when acl.grantee = 0 then 'public' else pg_get_userbyid(acl.grantee) end::text,
-  acl.privilege_type::text,
-  acl.is_grantable,
-  false
+  coalesce(schema_ns.nspname::text, 'all schemas') as schema_name,
+  defaults.defaclrole as creator_oid,
+  pg_get_userbyid(defaults.defaclrole)::text as defaults_for_creator,
+  defaults.defaclobjtype::text as object_type,
+  acl.grantor as grantor_oid,
+  case when acl.grantor = 0 then 'public' else pg_get_userbyid(acl.grantor) end::text as grantor_name,
+  acl.grantee as grantee_oid,
+  case when acl.grantee = 0 then 'public' else pg_get_userbyid(acl.grantee) end::text as grantee_name,
+  acl.privilege_type::text as privilege_type,
+  acl.is_grantable
 from pg_default_acl defaults
 left join pg_namespace schema_ns on schema_ns.oid = defaults.defaclnamespace
 left join lateral aclexplode(defaults.defaclacl) as acl on true
 where defaults.defaclobjtype = 'r'
   and (defaults.defaclnamespace = 0 or defaults.defaclnamespace = 'public'::regnamespace)
-order by source_kind, schema_name, grantee_name, privilege_type;
+order by schema_name, defaults_for_creator, grantee_name, privilege_type;
 
--- Section 7. Source of each effective privilege for service_role.
+-- Section 8. Source of each effective privilege for service_role.
 -- direct grant means the table ACL names service_role.
 -- public grant means the table ACL names PUBLIC.
 -- inherited means a role reached with inheritance holds that table privilege.
