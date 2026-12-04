@@ -3,10 +3,36 @@
 -- Version sec-fact-selection-2. It adds four tables. It does not alter, update, or delete public.sec_statement_facts.
 -- Rollback drops the new tables only: sec_fact_conflicts, sec_fact_selections, sec_fact_decisions, sec_fact_observations.
 -- That rollback removes the proposed copy. It is not a way to erase SEC observations from sec_statement_facts.
+-- Once any of these tables contains observations, stopping the feature means leaving the tables in place. Dropping them destroys stored observations.
 -- The current table holds 218,905 collapsed rows and stays unchanged.
 -- The 515 cached company-facts files contain 13,024,252 raw fact rows.
 -- Identity does not include ticker or value. A different value for the same identity is a conflict, not an update.
 -- Selections are append-only. A current pointer is the latest inserted row, and earlier selection rows remain.
+
+do $$
+begin
+  if to_regclass('public.sec_fact_observations') is not null
+     and not exists (
+       select 1 from information_schema.columns
+       where table_schema = 'public' and table_name = 'sec_fact_observations' and column_name = 'fingerprint'
+     ) then
+    raise exception 'sec_fact_observations already exists without the proposed fingerprint column; this file is not an upgrade';
+  end if;
+  if to_regclass('public.sec_fact_observations') is not null
+     and not exists (
+       select 1 from information_schema.columns
+       where table_schema = 'public' and table_name = 'sec_fact_observations' and column_name = 'dimensions'
+     ) then
+    raise exception 'sec_fact_observations already exists without the proposed dimensions column; this file is not an upgrade';
+  end if;
+  if to_regclass('public.sec_fact_decisions') is not null
+     and not exists (
+       select 1 from information_schema.columns
+       where table_schema = 'public' and table_name = 'sec_fact_decisions' and column_name = 'previous_decision_id'
+     ) then
+    raise exception 'sec_fact_decisions already exists without previous_decision_id; this file is not an upgrade';
+  end if;
+end $$;
 
 create table if not exists public.sec_fact_observations (
   source_id text primary key,

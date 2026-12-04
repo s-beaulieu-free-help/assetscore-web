@@ -1,0 +1,17 @@
+scale,query,samples,median_ms,p95_ms,p99_ms,notes
+218905,current_selection,50,0.1746,0.5434,0.8334,indexed local PostgreSQL
+218905,historical_as_of,50,0.1213,0.2731,1.0268,indexed local PostgreSQL
+218905,company_concept,50,0.1042,0.2454,0.3617,indexed local PostgreSQL
+218905,decision_history,50,0.1157,0.2036,1.6903,indexed local PostgreSQL
+1000000,current_selection,50,0.1872,0.6331,1.0167,indexed local PostgreSQL
+1000000,historical_as_of,50,0.1470,0.2674,1.1530,indexed local PostgreSQL
+1000000,company_concept,50,0.2494,0.7487,1.4115,indexed local PostgreSQL
+1000000,decision_history,50,0.1510,0.2805,0.3427,indexed local PostgreSQL
+5000000,current_selection,50,0.1883,0.4421,0.4848,indexed local PostgreSQL
+5000000,historical_as_of,50,0.1350,0.2609,0.3489,indexed local PostgreSQL
+5000000,company_concept,50,0.3199,0.7805,1.6675,indexed local PostgreSQL
+5000000,decision_history,50,0.1576,0.3312,0.5947,indexed local PostgreSQL
+13024252,current_selection,50,0.2053,0.4321,0.6182,indexed local PostgreSQL
+13024252,historical_as_of,50,0.1068,0.2013,0.2420,indexed local PostgreSQL
+13024252,company_concept,50,0.5138,1.0649,3.7714,indexed local PostgreSQL
+13024252,decision_history,50,0.1768,0.3154,0.5006,indexed local PostgreSQL

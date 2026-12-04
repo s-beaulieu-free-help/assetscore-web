@@ -1,0 +1,129 @@
+{
+  "recommendation": "NO-GO",
+  "migrationApplied": false,
+  "ingestionRedirected": false,
+  "postgresql": {
+    "version": "PostgreSQL 17.6 on x86_64-windows, compiled by msvc-19.44.35213, 64-bit",
+    "serverEncoding": "UTF8",
+    "environment": "disposable local cluster, port 54329, trust authentication, synchronous_commit on",
+    "sharedBuffers": "128MB",
+    "maintenanceWorkMem": "64MB",
+    "workMem": "4MB",
+    "maxConnections": 100,
+    "statementTimeout": "0",
+    "hostedMajorVersion": "unverified"
+  },
+  "hostedSupabaseReadOnly": {
+    "anonSecStatementFacts": 401,
+    "serviceSecStatementFacts": 200,
+    "secFactObservations": { "status": 200, "empty": true },
+    "secFactDecisions": { "status": 200, "empty": true, "previousDecisionId": 400 },
+    "secFactSelections": { "status": 200, "empty": true },
+    "secFactConflicts": 404,
+    "missingColumns": ["fingerprint", "dimensions", "previous_decision_id"]
+  },
+  "schema": {
+    "hashMatchesPgcrypto": true,
+    "numericExact": true,
+    "numericTextPreserved": "12345678901234567890.123456789",
+    "updateObservation": "P0001",
+    "deleteObservation": "P0001",
+    "duplicateRows": 1,
+    "conflictingInsert": "23505",
+    "storedValueUnchanged": true,
+    "calculatedMetric": "23514",
+    "nullValueSelectionRows": 0,
+    "missingProvenanceSelectionRows": 0,
+    "pendingSelectionRows": 0,
+    "acceptedSelectionRows": 1,
+    "serviceInsert": "allowed",
+    "serviceDelete": "42501",
+    "anonRead": "42501",
+    "anonWrite": "42501",
+    "anonReadAfterExtraGrant": 0
+  },
+  "ingestionMeasured": {
+    "rows": 13024252,
+    "batchChunkRatesAt218905": {
+      "400": 7987.9,
+      "2000": 7468.7,
+      "10000": 7954.7,
+      "25000": 7464.7
+    },
+    "trancheRowsPerSecond": {
+      "218905": 7182.6,
+      "1000000": 7129.6,
+      "5000000": 2625.6,
+      "13024252": 847.3
+    },
+    "finalTrancheSeconds": 9470.369,
+    "finalTrancheWasOneTransaction": true,
+    "duplicateIgnoreRowsPerSecondAt13024252": 7106.1,
+    "conflictChecksPerSecondAt13024252": 1470.1,
+    "decisionInsertRowsPerSecondAt218905": 9627.4,
+    "committedBatchUnderAutovacuumRowsPerSecond": 277.5,
+    "selectionTripleRowsPerSecond": 343.7
+  },
+  "storageMeasured": {
+    "observationsTableBytes": 3314958336,
+    "observationsIndexBytes": 1760460800,
+    "observationsTotalBytes": 5076303872,
+    "decisionsRows": 218905,
+    "decisionsTotalBytes": 72040448,
+    "selectionsLoadedAtScale": false,
+    "databaseBytes": 5156727955,
+    "lookupIndexDropAndCreateSeconds": 295.046
+  },
+  "queriesMeasuredAt13024252": {
+    "samples": 50,
+    "clientMedianMs": {
+      "currentObservation": 0.2053,
+      "historicalAsOf": 0.1068,
+      "companyConcept": 0.5138,
+      "decisionProbe": 0.1768
+    },
+    "serverExecutionMs": {
+      "currentObservation": 0.016,
+      "historicalAsOf": 0.018,
+      "companyConcept": 0.321,
+      "decisionProbe": 0.012
+    },
+    "decisionRowsAt13Million": "decisions were loaded only for the first 218905 observations"
+  },
+  "historicalReconstruction": {
+    "observationBeforeCutoff": true,
+    "observationAfterCutoff": true,
+    "historicalSelectionPreserved": true,
+    "rejectedSelectionBlocked": true
+  },
+  "concurrency": {
+    "duplicateObservationRows": 1,
+    "conflictingPayloadRows": 1,
+    "storedOriginalFingerprint": true,
+    "olderSelectionBlocked": true,
+    "latestSelectionIsNewer": true,
+    "rejectedSelectionRows": 0,
+    "duplicateDecisionRowsAllowed": 2,
+    "differentConceptSelections": 2,
+    "sameConceptLatestIsNewer": true,
+    "rollbackRemovedRow": true,
+    "restartInsertedBothRows": true,
+    "deadlocks": 0
+  },
+  "estimates": {
+    "label": "extrapolation, not a measured hosted duration",
+    "batchesOf10000": 1303,
+    "ifFirstMillionRateHeldSeconds": 1827,
+    "ifVacuumContendedSampleHeldSeconds": 46934,
+    "sqliteOneToThreeHours": "not used"
+  },
+  "tests": {
+    "passed": 182,
+    "failed": 0,
+    "headlineSample": 66,
+    "negativeEquityFinancialHealth": 40,
+    "approvedDebtMappings": 89,
+    "rejectedTickers": ["PGR", "PYPL", "TRV"],
+    "debtSpecificationActive": false
+  }
+}

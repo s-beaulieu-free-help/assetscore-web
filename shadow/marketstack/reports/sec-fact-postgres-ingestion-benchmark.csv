@@ -1,0 +1,20 @@
+scale,batch_size,rows_inserted,elapsed_seconds,rows_per_second,operation,notes
+218905,400,218905,27.404,7987.9,initial_insert,local PostgreSQL; includes SHA-256 in Python
+218905,2000,218905,29.310,7468.7,initial_insert,local PostgreSQL; includes SHA-256 in Python
+218905,10000,218905,27.519,7954.7,initial_insert,local PostgreSQL; includes SHA-256 in Python
+218905,25000,218905,29.326,7464.7,initial_insert,local PostgreSQL; includes SHA-256 in Python
+218905,10000,218905,30.477,7182.6,tranche_insert,local PostgreSQL with primary key and lookup index
+218905,10000,100000,4.382,22820.6,duplicate_ignore,same identity and fingerprint
+218905,1,1000,0.492,2033.4,conflict_unique_violation,detected 1000 conflicts; stored row unchanged
+218905,0,218905,22.738,9627.4,decision_insert,one accepted decision per observation
+1000000,10000,781095,109.557,7129.6,tranche_insert,local PostgreSQL with primary key and lookup index
+1000000,10000,100000,5.917,16901.0,duplicate_ignore,same identity and fingerprint
+1000000,1,1000,0.563,1777.7,conflict_unique_violation,detected 1000 conflicts; stored row unchanged
+5000000,10000,4000000,1523.470,2625.6,tranche_insert,local PostgreSQL with primary key and lookup index
+5000000,10000,100000,23.162,4317.4,duplicate_ignore,same identity and fingerprint
+5000000,1,1000,0.567,1764.8,conflict_unique_violation,detected 1000 conflicts; stored row unchanged
+13024252,10000,8024252,9470.369,847.3,tranche_insert,local PostgreSQL with primary key and lookup index
+13024252,10000,100000,14.072,7106.1,duplicate_ignore,same identity and fingerprint
+13024252,1,1000,0.680,1470.1,conflict_unique_violation,detected 1000 conflicts; stored row unchanged
+13024252,10000,100000,360.305,277.5,committed_batch_under_autovacuum,measured after the 13024252-row load while autovacuum was running; 10 commits of 10000
+13024252,1,200,0.582,343.7,observation_decision_selection,200 separate transactions after the load
