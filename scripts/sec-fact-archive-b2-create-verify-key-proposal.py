@@ -56,7 +56,7 @@ class RejectRedirectHandler(urllib.request.HTTPRedirectHandler):
     def _reject(fp, code):
         try:
             if fp is not None:
-                fp.read()
+                fp.close()
         except Exception:
             pass
         raise RedirectRejected(code)
@@ -134,7 +134,9 @@ def validate_api_url(api_url):
     parts = urllib.parse.urlsplit(api_url)
     if parts.scheme != "https":
         raise CreationError("authorization API URL is not HTTPS")
-    if parts.username or parts.password or parts.query or parts.fragment:
+    if parts.username is not None or parts.password is not None:
+        raise CreationError("authorization API URL is not a bare Backblaze API URL")
+    if "?" in api_url or "#" in api_url or parts.query or parts.fragment:
         raise CreationError("authorization API URL is not a bare Backblaze API URL")
     if parts.path not in ("", "/"):
         raise CreationError("authorization API URL is not a bare Backblaze API URL")
@@ -171,7 +173,7 @@ def validate_create_body(body):
         raise CreationError("create body contained a field that is not allowed")
 
 
-def validate_created(payload, malformed):
+def validate_created(payload, malformed, expected_account_id):
     if malformed:
         raise AmbiguousOutcome(
             "The create response was not valid JSON. The outcome is uncertain. "
@@ -194,6 +196,15 @@ def validate_created(payload, malformed):
         problems.append("capabilities did not match")
     if payload.get("bucketIds") != [BUCKET_ID]:
         problems.append("bucket restriction did not match")
+    returned_account_id = payload.get("accountId")
+    if (
+        not isinstance(expected_account_id, str)
+        or expected_account_id == ""
+        or not isinstance(returned_account_id, str)
+        or returned_account_id == ""
+        or returned_account_id != expected_account_id
+    ):
+        problems.append("account id did not match")
     if "namePrefix" in payload and payload.get("namePrefix") is not None:
         problems.append("name prefix was present")
     if "expirationTimestamp" in payload and payload.get("expirationTimestamp") is not None:
@@ -262,10 +273,13 @@ class Transport:
             parts.scheme != "https"
             or not API_HOST.fullmatch(parts.hostname or "")
             or parts.path != CREATE_PATH
+            or "?" in url
+            or "#" in url
             or parts.query
             or parts.fragment
-            or parts.username
-            or parts.password
+            or parts.port not in (None, 443)
+            or parts.username is not None
+            or parts.password is not None
         ):
             raise CreationError("unexpected create endpoint")
 
@@ -356,7 +370,7 @@ def perform(master_key_id, master_secret, read_confirmation, write):
             return 1
         malformed, payload = parse_json(raw)
         raw = None
-        key_id, application_key, problem = validate_created(payload, malformed)
+        key_id, application_key, problem = validate_created(payload, malformed, account_id)
         payload = None
         if problem:
             application_key = None

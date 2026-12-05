@@ -63,6 +63,8 @@ class FakeResponse:
         self.msg = "OK"
         self.url = url
         self._body = body if isinstance(body, bytes) else body.encode()
+        self.was_read = False
+        self.was_closed = False
         self.headers = email.message.Message()
         if location:
             self.headers["Location"] = location
@@ -71,12 +73,14 @@ class FakeResponse:
         return self.headers
 
     def read(self):
+        self.was_read = True
         return self._body
 
     def geturl(self):
         return self.url
 
     def close(self):
+        self.was_closed = True
         return None
 
     def __enter__(self):
@@ -92,6 +96,7 @@ class CapturedHttps:
     def __init__(self, responder):
         self.responder = responder
         self.calls = []
+        self.responses = []
         self._original = None
 
     def __enter__(self):
@@ -103,7 +108,9 @@ class CapturedHttps:
             if isinstance(result, Exception):
                 raise result
             status, body, location = result
-            return FakeResponse(status, body, location, req.full_url)
+            response = FakeResponse(status, body, location, req.full_url)
+            self.responses.append(response)
+            return response
 
         urllib.request.HTTPSHandler.https_open = https_open
         return self
@@ -217,6 +224,156 @@ def test_malicious_api_hostnames():
         assert MASTER_SECRET not in text
         assert "evil.example" not in text
         assert "secret@" not in text
+
+
+def test_url_userinfo_is_rejected():
+    userinfo_urls = (
+        "https://@api001.backblazeb2.com",
+        "https://:password@api001.backblazeb2.com",
+        "https://user@api001.backblazeb2.com",
+    )
+    for api_url in userinfo_urls:
+        code, text, handler = ok_flow(200, json.dumps(created_payload()), api_url=api_url)
+        assert code == 1, api_url
+        assert len(handler.calls) == 1, api_url
+        assert handler.calls[0].full_url == TOOL.AUTHORIZE_URL
+        assert not any("b2_create_key" in call.full_url for call in handler.calls)
+        assert "password" not in text
+        assert "user@" not in text
+        assert TOKEN not in text
+
+    opened = []
+    original = urllib.request.HTTPSHandler.https_open
+
+    def https_open(_handler, req):
+        opened.append(req.full_url)
+        raise AssertionError("create connection was opened")
+
+    urllib.request.HTTPSHandler.https_open = https_open
+    try:
+        for api_url in userinfo_urls:
+            create_url = api_url + "/b2api/v4/b2_create_key"
+            try:
+                TOOL.Transport().request("b2_create_key", create_url, {}, b"{}")
+            except TOOL.CreationError as exc:
+                assert str(exc) == "unexpected create endpoint"
+            else:
+                raise AssertionError("user information was accepted")
+        assert opened == []
+    finally:
+        urllib.request.HTTPSHandler.https_open = original
+
+
+def test_empty_delimiters_are_rejected():
+    for api_url in (
+        "https://api001.backblazeb2.com?",
+        "https://api001.backblazeb2.com#",
+    ):
+        code, _text, handler = ok_flow(200, json.dumps(created_payload()), api_url=api_url)
+        assert code == 1, api_url
+        assert len(handler.calls) == 1, api_url
+        assert handler.calls[0].full_url == TOOL.AUTHORIZE_URL
+        assert not any("b2_create_key" in call.full_url for call in handler.calls)
+
+    opened = []
+    original = urllib.request.HTTPSHandler.https_open
+
+    def https_open(_handler, req):
+        opened.append(req.full_url)
+        raise AssertionError("create connection was opened")
+
+    urllib.request.HTTPSHandler.https_open = https_open
+    try:
+        for url in (
+            "https://api001.backblazeb2.com/b2api/v4/b2_create_key?",
+            "https://api001.backblazeb2.com/b2api/v4/b2_create_key#",
+        ):
+            try:
+                TOOL.Transport().request("b2_create_key", url, {}, b"{}")
+            except TOOL.CreationError as exc:
+                assert str(exc) == "unexpected create endpoint"
+            else:
+                raise AssertionError("delimiter was accepted")
+        assert opened == []
+    finally:
+        urllib.request.HTTPSHandler.https_open = original
+
+
+def test_create_url_port_restriction():
+    opened = []
+    original = urllib.request.HTTPSHandler.https_open
+
+    def https_open(_handler, req):
+        opened.append(req.full_url)
+        return FakeResponse(200, b"{}", None, req.full_url)
+
+    urllib.request.HTTPSHandler.https_open = https_open
+    try:
+        try:
+            TOOL.Transport().request(
+                "b2_create_key",
+                "https://api001.backblazeb2.com:444/b2api/v4/b2_create_key",
+                {},
+                b"{}",
+            )
+        except TOOL.CreationError as exc:
+            assert str(exc) == "unexpected create endpoint"
+        else:
+            raise AssertionError("port 444 was accepted")
+        assert opened == []
+        for url in (
+            "https://api001.backblazeb2.com:443/b2api/v4/b2_create_key",
+            "https://api001.backblazeb2.com/b2api/v4/b2_create_key",
+        ):
+            before = len(opened)
+            status, _body = TOOL.Transport().request("b2_create_key", url, {}, b"{}")
+            assert status == 200
+            assert opened[before:] == [url]
+    finally:
+        urllib.request.HTTPSHandler.https_open = original
+
+
+def test_redirect_body_is_not_read():
+    def responder(_req):
+        return 302, "secret-body " + MASTER_SECRET, "https://evil.example/steal"
+
+    code, text, handler = run(responder)
+    assert code == 1
+    assert text == "HTTP 302 redirect rejected"
+    assert len(handler.calls) == 1
+    assert handler.calls[0].full_url == TOOL.AUTHORIZE_URL
+    assert len(handler.responses) == 1
+    assert handler.responses[0].was_read is False
+    assert handler.responses[0].was_closed is True
+    assert MASTER_SECRET not in text
+    assert "evil.example" not in text
+
+
+def test_returned_account_id_must_match():
+    missing = created_payload()
+    missing.pop("accountId")
+    code, text, handler = ok_flow(200, json.dumps(missing))
+    assert code == 1
+    assert "account id did not match" in text
+    assert "A key may already exist" in text
+    assert "Inspect Backblaze before another creation" in text
+    assert NEW_SECRET not in text
+    assert ACCOUNT not in text
+    assert len([call for call in handler.calls if call.full_url.endswith("/b2_create_key")]) == 1
+
+    code, text, handler = ok_flow(200, json.dumps(created_payload(accountId="other-account-id")))
+    assert code == 1
+    assert "account id did not match" in text
+    assert "other-account-id" not in text
+    assert NEW_SECRET not in text
+    assert ACCOUNT not in text
+    assert len([call for call in handler.calls if call.full_url.endswith("/b2_create_key")]) == 1
+
+    code, text, handler = ok_flow(200, json.dumps(created_payload(accountId="")))
+    assert code == 1
+    assert "account id did not match" in text
+    assert NEW_SECRET not in text
+    assert len([call for call in handler.calls if call.full_url.endswith("/b2_create_key")]) == 1
 
 
 def test_redirect_rejected():
@@ -502,9 +659,13 @@ def test_tls_verification_stays_enabled():
     redirects = [item for item in transport.opener.handlers if isinstance(item, urllib.request.HTTPRedirectHandler)]
     assert len(redirects) == 1
     assert isinstance(redirects[0], TOOL.RejectRedirectHandler)
-    https = next(item for item in transport.opener.handlers if isinstance(item, urllib.request.HTTPSHandler))
-    assert https._check_hostname is not False
-    assert https._context is None or https._context.verify_mode == ssl.CERT_REQUIRED
+    https_handlers = [
+        item for item in transport.opener.handlers if isinstance(item, urllib.request.HTTPSHandler)
+    ]
+    assert len(https_handlers) == 1
+    context = ssl.create_default_context()
+    assert context.verify_mode == ssl.CERT_REQUIRED
+    assert context.check_hostname is True
     assert transport.timeout == 30
 
 
@@ -601,6 +762,11 @@ TESTS = [
     test_non_https_api_url,
     test_foreign_api_host,
     test_malicious_api_hostnames,
+    test_url_userinfo_is_rejected,
+    test_empty_delimiters_are_rejected,
+    test_create_url_port_restriction,
+    test_redirect_body_is_not_read,
+    test_returned_account_id_must_match,
     test_redirect_rejected,
     test_other_redirect_codes_are_not_followed,
     test_authorization_http_failure,
