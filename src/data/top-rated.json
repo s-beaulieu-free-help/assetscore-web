@@ -1,5 +1,5 @@
 {
-  "publishedAt": "2026-12-05T16:16:04.467Z",
+  "publishedAt": "2026-12-06T16:15:00.068Z",
   "sectors": [
     {
       "slug": "information-technology",
@@ -1844,7 +1844,7 @@
         "sp500"
       ],
       "price": 66.97,
-      "marketCap": 8996011322,
+      "marketCap": 8996010987,
       "pe": 18.706703910614525,
       "annualPe": 17.32642487046632,
       "revenueGrowth": 0.0031691155286660906,
@@ -2107,7 +2107,7 @@
         "nasdaq100"
       ],
       "price": 180.46,
-      "marketCap": 107688095246,
+      "marketCap": 107688099758,
       "pe": 33.810469516993294,
       "annualPe": 33.10243902439024,
       "revenueGrowth": 0.10259412718429112,
@@ -2317,7 +2317,7 @@
         "dow"
       ],
       "price": 285.39,
-      "marketCap": 3471338508703.0005,
+      "marketCap": 3466855056347.0005,
       "pe": 14.89509394572025,
       "annualPe": 28.689275893675525,
       "revenueGrowth": 0.15090081081544376,
@@ -2344,7 +2344,7 @@
         "nasdaq100"
       ],
       "price": 281.75,
-      "marketCap": 3471338508628.9995,
+      "marketCap": 3466855056098,
       "pe": 14.705114822546973,
       "annualPe": 28.689275893675525,
       "revenueGrowth": 0.15090081081544376,
@@ -3399,7 +3399,7 @@
         "sp500"
       ],
       "price": 581.95,
-      "marketCap": 1236753327111,
+      "marketCap": 1236752453604,
       "pe": 16.246510329424904,
       "annualPe": 16.193621134020617,
       "revenueGrowth": 0.000029615031513085805,
@@ -3425,7 +3425,7 @@
         "sp500"
       ],
       "price": 105.61,
-      "marketCap": 22149374080,
+      "marketCap": 22037885194,
       "pe": 15.065620542082739,
       "annualPe": 12.865612648221344,
       "revenueGrowth": 0.003925062608360624,
@@ -4734,7 +4734,7 @@
         "sp500"
       ],
       "price": 319.43,
-      "marketCap": 114334818650,
+      "marketCap": 114334818011,
       "pe": 26.204265791632487,
       "annualPe": 24.4257602862254,
       "revenueGrowth": 0.06370206032528017,
@@ -4865,7 +4865,7 @@
         "sp500"
       ],
       "price": 91.32,
-      "marketCap": 24178194784,
+      "marketCap": 24178194693,
       "pe": null,
       "annualPe": 46.62680412371134,
       "revenueGrowth": 0.09404240810672959,
@@ -4996,7 +4996,7 @@
         "sp500"
       ],
       "price": 121.69,
-      "marketCap": 45163266038,
+      "marketCap": 45163267863,
       "pe": 19.470399999999998,
       "annualPe": 17.54770318021201,
       "revenueGrowth": 0.10894074462506555,
@@ -5022,7 +5022,7 @@
         "sp500"
       ],
       "price": 147.31,
-      "marketCap": 24928421321,
+      "marketCap": 24928419701,
       "pe": 13.211659192825113,
       "annualPe": 16.40956340956341,
       "revenueGrowth": -0.10471301638926714,
@@ -5444,7 +5444,7 @@
         "nasdaq100"
       ],
       "price": 186.54,
-      "marketCap": 67348876531,
+      "marketCap": 67348877277,
       "pe": 259.0833333333333,
       "annualPe": 438.6774193548387,
       "revenueGrowth": 0.2767536858183308,
@@ -5811,7 +5811,7 @@
         "nasdaq100"
       ],
       "price": 171.39,
-      "marketCap": 74721982856,
+      "marketCap": 74721984398,
       "pe": 70.82231404958678,
       "annualPe": 103.41552511415524,
       "revenueGrowth": 0.27933221413915316,
@@ -6351,8 +6351,8 @@
     {
       "symbol": "ERIE",
       "name": "Erie Indemnity",
-      "score": 69,
-      "band": "Mixed",
+      "score": 70,
+      "band": "Solid",
       "indexes": [
         "sp500"
       ],
@@ -6368,7 +6368,7 @@
       "growth": 56,
       "quality": null,
       "health": null,
-      "momentum": 76,
+      "momentum": 80,
       "sector": "Financial Services",
       "industry": "Insurance - Property & Casualty",
       "industryGroup": "insurance",
@@ -6409,7 +6409,7 @@
         "sp500"
       ],
       "price": 114.03,
-      "marketCap": 41316541670,
+      "marketCap": 41316540529,
       "pe": 114.03,
       "annualPe": 157.9,
       "revenueGrowth": 0.05046768113918749,
@@ -7009,7 +7009,7 @@
         "sp500"
       ],
       "price": 54.01,
-      "marketCap": 28735898221,
+      "marketCap": 28735897519,
       "pe": null,
       "annualPe": 10.56132075471698,
       "revenueGrowth": 0.03602854908095424,
@@ -7578,7 +7578,7 @@
     {
       "symbol": "GL",
       "name": "Globe Life",
-      "score": 62,
+      "score": 61,
       "band": "Mixed",
       "indexes": [
         "sp500"
@@ -7595,7 +7595,7 @@
       "growth": 53,
       "quality": null,
       "health": null,
-      "momentum": 40,
+      "momentum": 39,
       "sector": "Financial Services",
       "industry": "Insurance - Life",
       "industryGroup": "insurance",
@@ -7621,7 +7621,7 @@
       "growth": 57,
       "quality": 60,
       "health": 23,
-      "momentum": 48,
+      "momentum": 50,
       "sector": "Technology",
       "industry": "Software - Infrastructure",
       "industryGroup": "general",
@@ -7819,7 +7819,7 @@
         "sp500"
       ],
       "price": 178.56,
-      "marketCap": 35887058796,
+      "marketCap": 35887054689,
       "pe": 20.199095022624434,
       "annualPe": 41.93087557603687,
       "revenueGrowth": 0.04376910272504761,
@@ -8697,7 +8697,7 @@
       "growth": 49,
       "quality": 42,
       "health": 67,
-      "momentum": 45,
+      "momentum": 44,
       "sector": "Industrials",
       "industry": "Integrated Freight & Logistics",
       "industryGroup": "general",
@@ -8871,7 +8871,7 @@
         "nasdaq100"
       ],
       "price": 35.16,
-      "marketCap": 47850943002,
+      "marketCap": 47850946764,
       "pe": 32.13893967093235,
       "annualPe": 18.307189542483663,
       "revenueGrowth": 0.08155820467721972,
@@ -9263,7 +9263,7 @@
         "sp500"
       ],
       "price": 79.67,
-      "marketCap": 18953512360,
+      "marketCap": 18953510846,
       "pe": 15.060491493383743,
       "annualPe": 16.319548872180448,
       "revenueGrowth": -0.03539691319644579,
@@ -9274,7 +9274,7 @@
       "growth": 47,
       "quality": 44,
       "health": 92,
-      "momentum": 14,
+      "momentum": 15,
       "sector": "Consumer Cyclical",
       "industry": "Residential Construction",
       "industryGroup": "general",
@@ -9405,7 +9405,7 @@
       "growth": 55,
       "quality": 44,
       "health": 47,
-      "momentum": 74,
+      "momentum": 73,
       "sector": "Industrials",
       "industry": "Aerospace & Defense",
       "industryGroup": "general",
@@ -9735,7 +9735,7 @@
         "sp500"
       ],
       "price": 668.06,
-      "marketCap": 581997904698,
+      "marketCap": 581997926076,
       "pe": 34.94037656903766,
       "annualPe": 34.51511487303507,
       "revenueGrowth": 0.16416373770724607,
@@ -9840,7 +9840,7 @@
         "sp500"
       ],
       "price": 94.06,
-      "marketCap": 120318730200,
+      "marketCap": 115355184000,
       "pe": 18.1233140655106,
       "annualPe": 22.218666666666664,
       "revenueGrowth": 0.08429495780779438,
@@ -10449,7 +10449,7 @@
         "sp500"
       ],
       "price": 26.2,
-      "marketCap": 14585014323,
+      "marketCap": 14651901823,
       "pe": 23.39285714285714,
       "annualPe": 27.24271844660194,
       "revenueGrowth": 0.06814955040227165,
@@ -10475,7 +10475,7 @@
         "sp500"
       ],
       "price": 29.43,
-      "marketCap": 15778519238,
+      "marketCap": 15775760382,
       "pe": 26.27678571428571,
       "annualPe": 27.24271844660194,
       "revenueGrowth": 0.06814955040227165,
@@ -11867,7 +11867,7 @@
         "sp500"
       ],
       "price": 399.97,
-      "marketCap": 23646399587,
+      "marketCap": 23646399187,
       "pe": 22.960390355912743,
       "annualPe": 21.25940337224384,
       "revenueGrowth": 0.14627772284220936,
@@ -11919,7 +11919,7 @@
         "sp500"
       ],
       "price": 97.39,
-      "marketCap": 18805399241,
+      "marketCap": 18805397975,
       "pe": 19.875510204081632,
       "annualPe": 80.94014084507043,
       "revenueGrowth": 0.6939682588514888,
@@ -11998,7 +11998,7 @@
         "nasdaq100"
       ],
       "price": 1018.84,
-      "marketCap": 105396809532,
+      "marketCap": 105396813607,
       "pe": 22.49591521307132,
       "annualPe": 17.921290921755283,
       "revenueGrowth": 0.00992113786790593,
@@ -12769,7 +12769,7 @@
       "growth": 52,
       "quality": 37,
       "health": 58,
-      "momentum": 60,
+      "momentum": 59,
       "sector": "Industrials",
       "industry": "Airlines, Airports & Air Services",
       "industryGroup": "general",
@@ -13676,7 +13676,7 @@
         "sp500"
       ],
       "price": 63.52,
-      "marketCap": 21884557161,
+      "marketCap": 21884557288,
       "pe": 49.625,
       "annualPe": 39.61068702290076,
       "revenueGrowth": 0.03633291085762569,
@@ -14461,7 +14461,7 @@
         "dow"
       ],
       "price": 126.76,
-      "marketCap": 1003745279510,
+      "marketCap": 1003745301312,
       "pe": 48.567049808429125,
       "annualPe": 43.481751824817515,
       "revenueGrowth": 0.04725214211766779,
@@ -14802,7 +14802,7 @@
         "nasdaq100"
       ],
       "price": 173.52,
-      "marketCap": 41297758438,
+      "marketCap": 41297760174,
       "pe": 35.05454545454546,
       "annualPe": 67.29118773946361,
       "revenueGrowth": 0.1309495619228037,
@@ -15037,7 +15037,7 @@
         "nasdaq100"
       ],
       "price": 161.39,
-      "marketCap": 172687298870,
+      "marketCap": 172687300000,
       "pe": 185.5057471264368,
       "annualPe": 177.9764705882353,
       "revenueGrowth": 0.22785126029448466,
@@ -15063,7 +15063,7 @@
         "nasdaq100"
       ],
       "price": 1323.35,
-      "marketCap": 510042898390,
+      "marketCap": 510246252291,
       "pe": null,
       "annualPe": 36.81996951071573,
       "revenueGrowth": 0.15583680372502468,
@@ -15115,7 +15115,7 @@
         "nasdaq100"
       ],
       "price": 121.01,
-      "marketCap": 53111894050,
+      "marketCap": 53056834500,
       "pe": null,
       "annualPe": 18.120838028169015,
       "revenueGrowth": 0.02265388002739994,
@@ -15141,7 +15141,7 @@
         "nasdaq100"
       ],
       "price": 47.94,
-      "marketCap": 26660665866,
+      "marketCap": 26660665722,
       "pe": null,
       "annualPe": -26.04,
       "revenueGrowth": 1.6793733681462142,
@@ -15323,7 +15323,7 @@
         "nasdaq100"
       ],
       "price": 141.67,
-      "marketCap": 182261568340,
+      "marketCap": 182261570890,
       "pe": 85.86060606060606,
       "annualPe": 169.4421052631579,
       "revenueGrowth": 0.3013513513513513,
@@ -15369,7 +15369,7 @@
     {
       "symbol": "TRI",
       "name": "Thomson Reuters",
-      "score": 60,
+      "score": 61,
       "band": "Mixed",
       "indexes": [
         "nasdaq100"
@@ -15386,7 +15386,7 @@
       "growth": 52,
       "quality": 63,
       "health": 66,
-      "momentum": 55,
+      "momentum": 57,
       "sector": "Industrials",
       "industry": "Specialty Business Services",
       "industryGroup": "general",
