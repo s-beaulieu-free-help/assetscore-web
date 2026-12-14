@@ -5,11 +5,13 @@ import { StockView } from "@/components/stock-view";
 import { UpgradeNote } from "@/components/upgrade-note";
 import { recordConsentedEvent, recordDailyCount } from "@/lib/analytics";
 import { loadAccess, recordStockEvaluation } from "@/lib/billing/access";
-import { buildStockPage, FmpNotFoundError, getFmpSnapshot } from "@/lib/fmp";
+import { buildStockPage, FmpNotFoundError } from "@/lib/fmp";
 import { ranksForSymbol } from "@/lib/rankings";
 import { historyForSymbolResolved } from "@/lib/score-history";
 import { shareMetadata } from "@/lib/seo";
+import { getStockSnapshot } from "@/lib/stock-snapshot";
 import { parseTicker } from "@/lib/stocks";
+import { ValidatedSnapshotError } from "@/lib/validated-snapshot";
 import { loadViewer } from "@/lib/viewer";
 
 type StockPageProps = {
@@ -23,7 +25,7 @@ export async function generateMetadata({ params }: StockPageProps): Promise<Meta
   if (!ticker) return { title: "Stock not found · AssetScore" };
 
   try {
-    const snapshot = await getFmpSnapshot(ticker);
+    const snapshot = await getStockSnapshot(ticker);
     const stock = buildStockPage(snapshot);
     const title = `${stock.name} (${stock.ticker}) Stock Analysis & AssetScore | AssetScore`;
     const description =
@@ -49,8 +51,9 @@ export default async function StockPage({ params, searchParams }: StockPageProps
   const [{ user }, access, snapshot, scoreHistory] = await Promise.all([
     loadViewer(),
     loadAccess(),
-    getFmpSnapshot(ticker).catch((error: unknown) => {
+    getStockSnapshot(ticker).catch((error: unknown) => {
       if (error instanceof FmpNotFoundError) return null;
+      if (error instanceof ValidatedSnapshotError && error.status === 404) return null;
       throw error;
     }),
     historyForSymbolResolved(ticker),
