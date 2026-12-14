@@ -42,13 +42,22 @@ function factRow(ticker: string, fact: SecFact, method: string, retrievedAt: str
   };
 }
 
+function limitArg() {
+  const flag = process.argv.find((item) => item.startsWith("--limit="));
+  if (!flag) return null;
+  const value = Number(flag.slice("--limit=".length));
+  return Number.isInteger(value) && value > 0 ? value : null;
+}
+
 async function main() {
   const refresh = process.argv.includes("--refresh");
+  const limit = limitArg();
   const db = requireAdmin();
   const { error: ready } = await db.from("sec_statement_facts").select("ticker").limit(1);
   if (ready) throw new Error(`sec_statement_facts: ${ready.message}. Apply the validated-data migration before ingesting.`);
   const runId = await startRun(db, "sec", "backfill");
   const dataset = JSON.parse(readFileSync(path.join(process.cwd(), "src", "data", "top-rated.json"), "utf8")) as { universe: Published[] };
+  const companies = limit ? dataset.universe.slice(0, limit) : dataset.universe;
   const tickers = await secJson<Record<string, { cik_str: number; ticker: string }>>("https://www.sec.gov/files/company_tickers.json", "company_tickers.json");
   const cikByTicker = new Map<string, string>();
   for (const row of Object.values(tickers.data)) cikByTicker.set(row.ticker.toUpperCase(), String(row.cik_str).padStart(10, "0"));
@@ -57,7 +66,7 @@ async function main() {
   let requests = tickers.fromCache ? 0 : 1;
   const failures: string[] = [];
   try {
-    for (const company of dataset.universe) {
+    for (const company of companies) {
       const symbol = company.symbol.toUpperCase();
       if (done.has(symbol)) continue;
       const cik = cikByTicker.get(symbol);
@@ -122,10 +131,13 @@ async function main() {
         failures.push(`${symbol}: ${error instanceof Error ? error.message : "failed"}`);
       }
     }
-    await finishRun(db, runId, failures.length ? "completed-with-gaps" : "completed", dataset.universe.length, written, requests, failures.slice(0, 40).join(" | "));
-    console.log(`sec backfill: wrote ${written} of ${dataset.universe.length}, requests ${requests}, gaps ${failures.length}`);
+    const expected = companies.length;
+    await finishRun(db, runId, failures.length ? "completed-with-gaps" : "completed", expected, written, requests, failures.slice(0, 40).join(" | "));
+    console.log(`sec backfill: wrote ${written} of ${expected}, requests ${requests}, gaps ${failures.length}`);
+    if (expected > 0 && written / expected < 0.85) process.exitCode = 1;
+    if (failures.length > Math.max(5, Math.floor(expected * 0.15))) process.exitCode = 1;
   } catch (error) {
-    await finishRun(db, runId, "failed", dataset.universe.length, written, requests, error instanceof Error ? error.message : "failed");
+    await finishRun(db, runId, "failed", companies.length, written, requests, error instanceof Error ? error.message : "failed");
     throw error;
   }
 }

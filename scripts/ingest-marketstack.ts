@@ -127,14 +127,22 @@ async function fetchMissing(symbol: string, requests: { count: number }) {
   return { bars, events };
 }
 
+function limitArg() {
+  const flag = process.argv.find((item) => item.startsWith("--limit="));
+  if (!flag) return null;
+  const value = Number(flag.slice("--limit=".length));
+  return Number.isInteger(value) && value > 0 ? value : null;
+}
+
 async function main() {
   const mode = process.argv.includes("--incremental") ? "incremental" : "backfill";
   const refresh = process.argv.includes("--refresh");
+  const limit = limitArg();
   const db = requireAdmin();
   const { error: ready } = await db.from("raw_price_bars").select("ticker").limit(1);
   if (ready) throw new Error(`raw_price_bars: ${ready.message}. Apply the validated-data migration before ingesting.`);
   const runId = await startRun(db, "marketstack", mode);
-  const symbols = universe();
+  const symbols = limit ? universe().slice(0, limit) : universe();
   const done = refresh ? new Set<string>() : checkpoint();
   const requests = { count: 0 };
   let written = 0;
@@ -170,8 +178,12 @@ async function main() {
         }
       }
     }
-    await finishRun(db, runId, failures.length ? "completed-with-gaps" : "completed", symbols.length, written, requests.count, failures.slice(0, 40).join(" | "));
+    const status = failures.length ? "completed-with-gaps" : "completed";
+    await finishRun(db, runId, status, symbols.length, written, requests.count, failures.slice(0, 40).join(" | "));
     console.log(`marketstack ${mode}: wrote ${written} of ${symbols.length}, api requests ${requests.count}, gaps ${failures.length}`);
+    // Partial refreshes must not look like full success when too few symbols were written.
+    if (symbols.length > 0 && written / symbols.length < 0.85) process.exitCode = 1;
+    if (failures.length > Math.max(5, Math.floor(symbols.length * 0.15))) process.exitCode = 1;
   } catch (error) {
     await finishRun(db, runId, "failed", symbols.length, written, requests.count, error instanceof Error ? error.message : "failed");
     throw error;

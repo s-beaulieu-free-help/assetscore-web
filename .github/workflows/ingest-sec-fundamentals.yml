@@ -1,0 +1,56 @@
+name: SEC fundamentals ingest
+
+on:
+  schedule:
+    # Sundays 06:00 UTC — weekly fundamentals refresh off the FMP rankings hour.
+    - cron: "0 6 * * 0"
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: "Re-fetch SEC company facts (SEC_REFRESH=1) and clear ingest checkpoint"
+        required: false
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+
+concurrency:
+  group: ingest-sec-fundamentals
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Refresh SEC statement facts
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+        run: |
+          ARGS=(--sec)
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.refresh }}" = "true" ]; then
+            ARGS+=(--sec-refresh)
+          fi
+          npx tsx scripts/refresh-validated-data.ts "${ARGS[@]}"
+      - name: Show freshness outcome
+        if: always()
+        run: |
+          if [ -f shadow/marketstack/reports/validated-refresh-report.json ]; then
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          payload = json.loads(Path("shadow/marketstack/reports/validated-refresh-report.json").read_text(encoding="utf-8"))
+          print("ok=", payload.get("ok"))
+          print("steps=", payload.get("steps"))
+          print("failures=", payload.get("after", {}).get("failures"))
+          PY
+          fi

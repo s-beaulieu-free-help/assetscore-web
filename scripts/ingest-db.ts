@@ -1,8 +1,12 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 export function loadLocalEnv() {
-  const text = readFileSync(new URL("../.env.local", import.meta.url), "utf8");
+  const file = new URL("../.env.local", import.meta.url);
+  let pathname = file.pathname;
+  if (process.platform === "win32" && pathname.startsWith("/")) pathname = pathname.slice(1);
+  if (!existsSync(pathname)) return;
+  const text = readFileSync(pathname, "utf8");
   for (const line of text.split(/\r?\n/)) {
     const match = line.match(/^([A-Za-z0-9_]+)=(.*)$/);
     if (!match || process.env[match[1]]) continue;
@@ -12,7 +16,8 @@ export function loadLocalEnv() {
 
 export function requireAdmin(): SupabaseClient {
   loadLocalEnv();
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  // GitHub Actions publish jobs expose SUPABASE_URL; local scripts often use NEXT_PUBLIC_SUPABASE_URL.
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) {
     throw new Error("SUPABASE_SERVICE_ROLE_KEY is not set. Ingestion does not use the public key, and no rows were written.");
