@@ -1,0 +1,52 @@
+name: Marketstack latest prices
+
+on:
+  # Schedules intentionally disabled until MARKETSTACK_API_KEY exists in GitHub Actions secrets.
+  # Approved crons (enable after secret confirmation):
+  #   - "45 22 * * 1-5"   # primary ~17:45 EST / 18:45 EDT
+  #   - "15 1 * * 2-6"    # retry  ~20:15 EST / 21:15 EDT prior evening
+  # schedule:
+  #   - cron: "45 22 * * 1-5"
+  #   - cron: "15 1 * * 2-6"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ingest-marketstack-latest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Refresh Marketstack latest prices
+        env:
+          MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+        run: npx tsx scripts/refresh-validated-data.ts --marketstack-latest --skip-if-fresh
+      - name: Publish freshness report on failure or success
+        if: always()
+        run: |
+          if [ -f shadow/marketstack/reports/validated-refresh-report.json ]; then
+            echo "Freshness report present."
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("shadow/marketstack/reports/validated-refresh-report.json")
+          payload = json.loads(path.read_text(encoding="utf-8"))
+          print("ok=", payload.get("ok"))
+          print("steps=", payload.get("steps"))
+          print("failures=", payload.get("after", {}).get("failures"))
+          PY
+          fi
