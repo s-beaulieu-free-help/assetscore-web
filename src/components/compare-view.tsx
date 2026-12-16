@@ -4,6 +4,7 @@ import { PriceChart } from "@/components/price-chart";
 import { ScoreGauge } from "@/components/score-gauge";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { COMPARE_DATA_SOURCE_NOTE } from "@/lib/compare-copy";
 import type { StockPageData } from "@/lib/fmp";
 import { industryGroupLabel, scoreFillClass, scoreTextClass, type IndustryGroup } from "@/lib/score";
 import { formatChange, formatMoney } from "@/lib/stocks";
@@ -99,9 +100,8 @@ export function CompareView({ left, right }: { left: StockPageData; right: Stock
           </Link>
         </div>
         <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">
-          Both sides use the same quote, trailing price-to-earnings ratio, annual ratios, and score as the stock page.
-          Annual figures are the latest annual period returned. Prices are in US dollars. A dash means the figure was
-          not returned. This is not a forecast.
+          {COMPARE_DATA_SOURCE_NOTE} Annual figures are the latest annual period returned. Prices are in US dollars. A
+          dash means the figure was not returned. This is not a forecast.
         </p>
         <HowItsScored className="mt-4 max-w-2xl" />
         {left.industryGroup !== right.industryGroup ? (

@@ -42,13 +42,13 @@ export async function generateMetadata({ params }: ComparePageProps): Promise<Me
   if (!pair) {
     return shareMetadata({
       title: "Compare stocks · AssetScore",
-      description: "Compare two US-listed companies on the same AssetScore and five pillars.",
+      description: "Compare two US-listed companies using FMP market data. Individual stock pages use validated SEC and Marketstack data.",
       path: "/compare",
       robots: { index: false, follow: false },
     });
   }
   const title = `Compare ${pair.left.name} and ${pair.right.name} · AssetScore`;
-  const description = `Stock comparison of ${pair.left.name} and ${pair.right.name}: AssetScore, pillar scores, and the same reported fundamentals.`;
+  const description = `Stock comparison of ${pair.left.name} and ${pair.right.name} using FMP market data. Individual stock pages use validated SEC and Marketstack data.`;
   return shareMetadata({
     title,
     description,

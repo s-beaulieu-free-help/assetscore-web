@@ -5,6 +5,7 @@ import { CompareForm } from "@/components/compare-form";
 import { UpgradeNote } from "@/components/upgrade-note";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { COMPARE_DATA_SOURCE_NOTE } from "@/lib/compare-copy";
 import { FmpNotFoundError, getFmpSnapshot } from "@/lib/fmp";
 import { shareMetadata } from "@/lib/seo";
 import { parseTicker } from "@/lib/stocks";
@@ -17,8 +18,8 @@ export async function generateMetadata({ params }: ComparePickProps): Promise<Me
   const ticker = parseTicker((await params).left);
   const title = ticker ? `Compare ${ticker} stock fundamentals · AssetScore` : "Compare stocks · AssetScore";
   const description = ticker
-    ? `Compare ${ticker} with another company using the same AssetScore, pillar scores, and reported figures.`
-    : "Compare two companies on the same AssetScore fundamentals.";
+    ? `Compare ${ticker} with another company using FMP market data. Individual stock pages use validated SEC and Marketstack data.`
+    : "Compare two companies using FMP market data. Individual stock pages use validated SEC and Marketstack data.";
   return shareMetadata({
     title,
     description,
@@ -53,7 +54,7 @@ export default async function ComparePickPage({ params }: ComparePickProps) {
         <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">Compare</p>
         <h1 className="mt-4 text-4xl font-medium tracking-[-0.045em] sm:text-5xl">{ticker}</h1>
         <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
-          Choose a second symbol. The comparison uses the same price, score, pillars, and fundamentals as each stock page.
+          Choose a second symbol. {COMPARE_DATA_SOURCE_NOTE}
         </p>
         <CompareForm ticker={ticker} />
       </main>
