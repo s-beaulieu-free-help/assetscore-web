@@ -1,13 +1,11 @@
 name: Marketstack latest prices
 
 on:
-  # Schedules temporarily disabled while Supabase URL/path handling is corrected.
-  # Approved crons (re-enable after Stage 9 verification + authorization):
-  #   - "45 22 * * 1-5"   # primary ~17:45 EST / 18:45 EDT
-  #   - "15 1 * * 2-6"    # retry  ~20:15 EST / 21:15 EDT prior evening
-  # schedule:
-  #   - cron: "45 22 * * 1-5"
-  #   - cron: "15 1 * * 2-6"
+  schedule:
+    # Primary ~17:45 EST / 18:45 EDT after US cash close.
+    - cron: "45 22 * * 1-5"
+    # Retry ~20:15 EST / 21:15 EDT; skip-if-fresh avoids duplicate API calls when primary succeeded.
+    - cron: "15 1 * * 2-6"
   workflow_dispatch:
 
 permissions:
