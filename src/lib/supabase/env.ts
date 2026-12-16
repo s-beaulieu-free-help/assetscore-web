@@ -1,6 +1,12 @@
+import { normalizeSupabaseProjectUrl } from "@/lib/supabase/project-url";
+
 export function supabaseEnv() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const rawUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return null;
-  return { url, key };
+  if (!rawUrl || !key) return null;
+  try {
+    return { url: normalizeSupabaseProjectUrl(rawUrl), key };
+  } catch {
+    return null;
+  }
 }

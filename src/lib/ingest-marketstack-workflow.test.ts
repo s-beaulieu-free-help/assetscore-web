@@ -16,10 +16,10 @@ describe("marketstack ingest workflow", () => {
     assert.match(yaml, /15 1 \* \* 2-6/);
   });
 
-  it("enables the approved primary and retry schedules with workflow_dispatch", () => {
-    assert.match(yaml, /^[ \t]*schedule:/m);
-    assert.match(yaml, /cron:\s*"45 22 \* \* 1-5"/);
-    assert.match(yaml, /cron:\s*"15 1 \* \* 2-6"/);
+  it("keeps approved crons documented but temporarily disabled", () => {
+    assert.match(yaml, /45 22 \* \* 1-5/);
+    assert.match(yaml, /15 1 \* \* 2-6/);
+    assert.doesNotMatch(yaml, /^[ \t]*schedule:/m);
     assert.match(yaml, /workflow_dispatch:/);
   });
 
