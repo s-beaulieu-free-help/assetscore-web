@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   acceptSecCurrentRatio,
@@ -14,6 +15,23 @@ import type { FmpSnapshot, PricePoint } from "@/lib/fmp";
 import { loadScreenerDataset } from "@/lib/screener";
 import { createSupabaseAdmin } from "@/lib/supabase/admin";
 import { parseTicker } from "@/lib/stocks";
+import {
+  VALIDATED_SNAPSHOT_REVALIDATE_SECONDS,
+  validatedSnapshotCacheKey,
+  validatedSnapshotTag,
+} from "@/lib/validated-cache";
+
+/** Align with FMP historyWindow (~18 months) plus calendar buffer for weekends/holidays. */
+export const BAR_HISTORY_LOOKBACK_MONTHS = 18;
+export const BAR_HISTORY_BUFFER_DAYS = 14;
+
+/** Inclusive lower bound for normalized_price_bars used by the stock snapshot chart/momentum. */
+export function barHistorySinceDate(asOf: Date = new Date()): string {
+  const from = new Date(Date.UTC(asOf.getUTCFullYear(), asOf.getUTCMonth(), asOf.getUTCDate()));
+  from.setUTCMonth(from.getUTCMonth() - BAR_HISTORY_LOOKBACK_MONTHS);
+  from.setUTCDate(from.getUTCDate() - BAR_HISTORY_BUFFER_DAYS);
+  return from.toISOString().slice(0, 10);
+}
 
 export type ValidatedSnapshotCode =
   | "invalid-ticker"
@@ -61,7 +79,8 @@ export type SecFactRow = {
 
 export type ValidatedStore = {
   getLatestPrice(ticker: string): Promise<LatestPriceRow | null>;
-  getNormalizedBars(ticker: string): Promise<NormalizedBarRow[]>;
+  /** When `sinceDate` is set (YYYY-MM-DD), only bars on/after that date are returned. */
+  getNormalizedBars(ticker: string, sinceDate?: string): Promise<NormalizedBarRow[]>;
   getSecFacts(ticker: string): Promise<SecFactRow[]>;
 };
 
@@ -170,8 +189,9 @@ export function createSupabaseValidatedStore(client?: SupabaseClient | null): Va
         validation_status: String(data.validation_status),
       };
     },
-    async getNormalizedBars(ticker) {
+    async getNormalizedBars(ticker, sinceDate) {
       const rows: NormalizedBarRow[] = [];
+      const since = sinceDate ?? barHistorySinceDate();
       for (let from = 0; ; from += 1000) {
         const { data, error } = await db
           .from("normalized_price_bars")
@@ -179,6 +199,7 @@ export function createSupabaseValidatedStore(client?: SupabaseClient | null): Va
           .eq("ticker", ticker)
           .eq("normalization_version", "1")
           .eq("validation_status", "valid")
+          .gte("trading_date", since)
           .order("trading_date", { ascending: true })
           .range(from, from + 999);
         if (error) {
@@ -260,7 +281,9 @@ export async function buildValidatedSnapshot(symbol: string, store: ValidatedSto
     );
   }
 
-  const allBars = await store.getNormalizedBars(ticker);
+  // Bars and SEC facts are independent after the latest-price gate.
+  const since = barHistorySinceDate();
+  const [allBars, facts] = await Promise.all([store.getNormalizedBars(ticker, since), store.getSecFacts(ticker)]);
   const chartBars = barsForChart(ticker, allBars);
   const momentumBars = barsForMomentum(ticker, allBars);
   const history = toHistory(historyEligibility(ticker) === "BLOCKED" ? [] : momentumBars);
@@ -274,8 +297,6 @@ export async function buildValidatedSnapshot(symbol: string, store: ValidatedSto
     const previous = finitePrice(asNumber(allBars[allBars.length - 2].close));
     if (previous != null) change = price - previous;
   }
-
-  const facts = await store.getSecFacts(ticker);
   const revenueGrowth = eligibleMetric(ticker, "revenue_growth", facts);
   const netMargin = eligibleMetric(ticker, "net_margin", facts);
   const shares = eligibleMetric(ticker, "shares_outstanding", facts);
@@ -332,6 +353,25 @@ export async function buildValidatedSnapshot(symbol: string, store: ValidatedSto
   };
 }
 
+async function loadValidatedSnapshotUncached(ticker: string): Promise<FmpSnapshot> {
+  return buildValidatedSnapshot(ticker, createSupabaseValidatedStore());
+}
+
+/**
+ * Cross-request cache for public validated market data only (no auth/personal fields).
+ * Failures throw and are not stored as successful cache entries.
+ */
 export const getValidatedSnapshot = cache(async (symbol: string): Promise<FmpSnapshot> => {
-  return buildValidatedSnapshot(symbol, createSupabaseValidatedStore());
+  const ticker = parseTicker(symbol);
+  if (!ticker) {
+    throw new ValidatedSnapshotError("invalid-ticker", "Ticker is invalid.", 404);
+  }
+  return unstable_cache(
+    () => loadValidatedSnapshotUncached(ticker),
+    validatedSnapshotCacheKey(ticker),
+    {
+      revalidate: VALIDATED_SNAPSHOT_REVALIDATE_SECONDS,
+      tags: [validatedSnapshotTag(ticker)],
+    },
+  )();
 });

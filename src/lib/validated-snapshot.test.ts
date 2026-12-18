@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { scoreSnapshot } from "./score";
 import {
+  barHistorySinceDate,
+  BAR_HISTORY_LOOKBACK_MONTHS,
   buildValidatedSnapshot,
   type NormalizedBarRow,
   type SecFactRow,
@@ -50,9 +52,11 @@ function store(overrides: Partial<{
         validation_status: "valid",
       };
     },
-    async getNormalizedBars(symbol) {
+    async getNormalizedBars(symbol, sinceDate) {
       assert.equal(symbol, ticker);
-      return overrides.bars ?? bars();
+      if (sinceDate) assert.match(sinceDate, /^\d{4}-\d{2}-\d{2}$/);
+      const rows = overrides.bars ?? bars();
+      return sinceDate ? rows.filter((row) => row.trading_date >= sinceDate) : rows;
     },
     async getSecFacts(symbol) {
       assert.equal(symbol, ticker);
@@ -185,5 +189,50 @@ describe("buildValidatedSnapshot", () => {
       }),
     );
     assert.equal(snapshot.revenueGrowth, null);
+  });
+
+  it("loads bars and SEC facts concurrently after the latest price", async () => {
+    const order: string[] = [];
+    const concurrent: ValidatedStore = {
+      async getLatestPrice() {
+        order.push("price-start");
+        order.push("price-end");
+        return {
+          ticker: "AAPL",
+          trading_date: "2026-12-02",
+          close: 21,
+          currency: "USD",
+          exchange: "XNAS",
+          validation_status: "valid",
+        };
+      },
+      async getNormalizedBars(_ticker, sinceDate) {
+        order.push("bars-start");
+        assert.equal(sinceDate, barHistorySinceDate());
+        await new Promise((resolve) => setTimeout(resolve, 40));
+        order.push("bars-end");
+        return bars();
+      },
+      async getSecFacts() {
+        order.push("sec-start");
+        await new Promise((resolve) => setTimeout(resolve, 40));
+        order.push("sec-end");
+        return [fact("ttm_diluted_eps", 2)];
+      },
+    };
+    await buildValidatedSnapshot("AAPL", concurrent);
+    assert.deepEqual(order.slice(0, 2), ["price-start", "price-end"]);
+    assert.ok(order.indexOf("bars-start") < order.indexOf("sec-end"));
+    assert.ok(order.indexOf("sec-start") < order.indexOf("bars-end"));
+  });
+});
+
+describe("barHistorySinceDate", () => {
+  it("returns an ISO date about 18 months before asOf", () => {
+    const since = barHistorySinceDate(new Date("2026-12-17T00:00:00Z"));
+    assert.match(since, /^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(BAR_HISTORY_LOOKBACK_MONTHS, 18);
+    assert.ok(since < "2025-07-01");
+    assert.ok(since > "2025-04-01");
   });
 });

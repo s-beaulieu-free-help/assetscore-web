@@ -3,7 +3,7 @@ import { after } from "next/server";
 import { notFound } from "next/navigation";
 import { StockView } from "@/components/stock-view";
 import { UpgradeNote } from "@/components/upgrade-note";
-import { recordConsentedEvent, recordDailyCount } from "@/lib/analytics";
+import { readAnalyticsConsent, recordConsentedEvent, recordDailyCount } from "@/lib/analytics";
 import { loadAccess, recordStockEvaluation } from "@/lib/billing/access";
 import { buildStockPage, FmpNotFoundError } from "@/lib/fmp";
 import { ranksForSymbol } from "@/lib/rankings";
@@ -72,10 +72,21 @@ export default async function StockPage({ params, searchParams }: StockPageProps
 
   if (!snapshot) notFound();
 
-  after(() => recordDailyCount("stock_page_view"));
+  // Consent must be read while the request is live — not inside after().
+  const consented = await readAnalyticsConsent();
+  after(() => {
+    void recordDailyCount("stock_page_view", { consented });
+  });
   if (user) {
-    after(() => recordConsentedEvent("first_stock_evaluation"));
-    if (access.isFree) after(() => recordConsentedEvent("free_activity"));
+    const userId = user.id;
+    after(() => {
+      void recordConsentedEvent("first_stock_evaluation", undefined, { consented, userId });
+    });
+    if (access.isFree) {
+      after(() => {
+        void recordConsentedEvent("free_activity", undefined, { consented, userId });
+      });
+    }
   }
 
   return (

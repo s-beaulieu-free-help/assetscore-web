@@ -12,7 +12,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { TopRatedLists } from "@/components/top-rated-lists";
 import { Trust } from "@/components/trust";
-import { recordDailyCount } from "@/lib/analytics";
+import { readAnalyticsConsent, recordDailyCount } from "@/lib/analytics";
 import { loadAccess } from "@/lib/billing/access";
 import { PRO_MONTHLY_PRICE } from "@/lib/billing/plans";
 import { buildStockPage, getFmpSnapshot, type StockPageData } from "@/lib/fmp";
@@ -83,7 +83,10 @@ async function HomePortfolio() {
 }
 
 export default async function Home() {
-  after(() => recordDailyCount("homepage_view"));
+  const consented = await readAnalyticsConsent();
+  after(() => {
+    void recordDailyCount("homepage_view", { consented });
+  });
   const [{ user, profile }, access] = await Promise.all([loadViewer(), loadAccess()]);
   const name = user ? viewerName(profile) : null;
   const faqSchema = {

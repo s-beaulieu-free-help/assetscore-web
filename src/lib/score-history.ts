@@ -1,7 +1,13 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { unstable_cache } from "next/cache";
 import type { IndustryGroup, MethodologyVersion } from "@/lib/score";
 import { supabaseEnv } from "@/lib/supabase/env";
+import {
+  SCORE_HISTORY_REVALIDATE_SECONDS,
+  scoreHistoryCacheKey,
+  scoreHistoryTag,
+} from "@/lib/validated-cache";
 
 export type ScoreObservation = {
   symbol: string;
@@ -93,9 +99,23 @@ async function historyFromDatabase(symbol: string): Promise<ScoreObservation[] |
   }
 }
 
+async function historyFromDatabaseCached(symbol: string): Promise<ScoreObservation[] | null> {
+  const ticker = symbol.trim().toUpperCase();
+  if (!ticker) return null;
+  return unstable_cache(
+    () => historyFromDatabase(ticker),
+    scoreHistoryCacheKey(ticker),
+    {
+      revalidate: SCORE_HISTORY_REVALIDATE_SECONDS,
+      tags: [scoreHistoryTag(ticker)],
+    },
+  )();
+}
+
 export async function historyForSymbolResolved(symbol: string) {
   const local = historyForSymbol(symbol);
-  const remote = await historyFromDatabase(symbol);
+  const remote = await historyFromDatabaseCached(symbol);
+  // Do not treat empty remote as authoritative over local JSON; null means fetch failed / unavailable.
   if (!remote || remote.length === 0) return local;
   const merged = new Map<string, ScoreObservation>();
   for (const row of local) merged.set(`${row.asOf}|${row.methodologyVersion}`, row);
@@ -104,6 +124,9 @@ export async function historyForSymbolResolved(symbol: string) {
     (left, right) => left.asOf.localeCompare(right.asOf) || left.methodologyVersion.localeCompare(right.methodologyVersion),
   );
 }
+
+/** Test seam: uncached DB fetch (no Next cache). */
+export const __testHistoryFromDatabase = historyFromDatabase;
 
 export function evolutionSeries(rows: ScoreObservation[]) {
   if (rows.length === 0) return [];

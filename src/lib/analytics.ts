@@ -26,18 +26,52 @@ export type DailyEvent = (typeof DAILY_EVENTS)[number];
 export type ConsentEvent = (typeof CONSENT_EVENTS)[number];
 export type OperationalEvent = (typeof OPERATIONAL_EVENTS)[number];
 
+/** Optional context captured while the request is live (safe to pass into `after()`). */
+export type AnalyticsConsentOptions = {
+  consented?: boolean;
+  userId?: string | null;
+};
+
+let cookieReadCount = 0;
+
+/** Test seam: number of live cookie jar reads since last reset. */
+export function __analyticsCookieReadCount() {
+  return cookieReadCount;
+}
+
+export function __resetAnalyticsCookieReadCount() {
+  cookieReadCount = 0;
+}
+
 async function consentGranted() {
+  cookieReadCount += 1;
   const jar = await cookies();
   return jar.get("analytics_consent")?.value === "granted";
+}
+
+/** Read consent during the live request. Pass the result into `after()` callbacks. */
+export async function readAnalyticsConsent(): Promise<boolean> {
+  return consentGranted();
 }
 
 function previewWritesDisabled() {
   return process.env.VERCEL_ENV === "preview";
 }
 
-export async function recordDailyCount(event: DailyEvent) {
+async function resolveConsent(options?: AnalyticsConsentOptions): Promise<boolean> {
+  if (typeof options?.consented === "boolean") return options.consented;
+  return consentGranted();
+}
+
+async function resolveUserId(options?: AnalyticsConsentOptions): Promise<string | null> {
+  if (options && "userId" in options) return options.userId ?? null;
+  const { user } = await loadViewer();
+  return user?.id ?? null;
+}
+
+export async function recordDailyCount(event: DailyEvent, options?: AnalyticsConsentOptions) {
   if (previewWritesDisabled()) return;
-  if (!(await consentGranted())) return;
+  if (!(await resolveConsent(options))) return;
   const admin = createSupabaseAdmin();
   if (!admin) return;
   const day = new Date().toISOString().slice(0, 10);
@@ -62,24 +96,28 @@ export async function recordDailyCount(event: DailyEvent) {
     .eq("event_name", event);
 }
 
-export async function recordConsentedEvent(event: ConsentEvent, detail?: string) {
+export async function recordConsentedEvent(
+  event: ConsentEvent,
+  detail?: string,
+  options?: AnalyticsConsentOptions,
+) {
   if (previewWritesDisabled()) return;
-  if (!(await consentGranted())) return;
+  if (!(await resolveConsent(options))) return;
   const admin = createSupabaseAdmin();
   if (!admin) return;
-  const { user } = await loadViewer();
-  if (!user) return;
+  const userId = await resolveUserId(options);
+  if (!userId) return;
   const once = event !== "free_activity";
   const day = new Date().toISOString().slice(0, 10);
   const storedDetail = event === "free_activity" ? day : detail ?? null;
-  if (user && (once || event === "free_activity")) {
-    let query = admin.from("product_events").select("id").eq("user_id", user.id).eq("event_name", event);
+  if (once || event === "free_activity") {
+    let query = admin.from("product_events").select("id").eq("user_id", userId).eq("event_name", event);
     if (event === "free_activity") query = query.eq("detail", day);
     const { data, error } = await query.limit(1);
     if (error || (data && data.length > 0)) return;
   }
   await admin.from("product_events").insert({
-    user_id: user?.id ?? null,
+    user_id: userId,
     event_name: event,
     detail: storedDetail,
   });

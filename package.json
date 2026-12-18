@@ -7,7 +7,7 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test src/lib/portfolio-quality.test.ts src/lib/portfolio-history.test.ts src/lib/portfolio-allocation.test.ts src/lib/screener.test.ts src/lib/score.test.ts src/lib/trailing-pe.test.ts src/lib/financial-news/parse.test.ts src/lib/guest-stock.test.ts src/lib/watchlist.test.ts src/lib/sectors.test.ts src/lib/favorite-list.test.ts src/lib/data-source.test.ts src/lib/stock-snapshot.test.ts src/lib/validated-snapshot.test.ts src/lib/data-eligibility.test.ts src/lib/compare-copy.test.ts src/lib/us-market-calendar.test.ts src/lib/ingest-freshness.test.ts src/lib/ingest-marketstack-workflow.test.ts src/lib/supabase/project-url.test.ts scripts/index-constituents.test.ts"
+    "test": "tsx --test src/lib/portfolio-quality.test.ts src/lib/portfolio-history.test.ts src/lib/portfolio-allocation.test.ts src/lib/screener.test.ts src/lib/score.test.ts src/lib/trailing-pe.test.ts src/lib/financial-news/parse.test.ts src/lib/guest-stock.test.ts src/lib/watchlist.test.ts src/lib/sectors.test.ts src/lib/favorite-list.test.ts src/lib/data-source.test.ts src/lib/stock-snapshot.test.ts src/lib/validated-snapshot.test.ts src/lib/data-eligibility.test.ts src/lib/compare-copy.test.ts src/lib/us-market-calendar.test.ts src/lib/ingest-freshness.test.ts src/lib/ingest-marketstack-workflow.test.ts src/lib/supabase/project-url.test.ts src/lib/analytics.test.ts src/lib/validated-cache.test.ts scripts/index-constituents.test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
