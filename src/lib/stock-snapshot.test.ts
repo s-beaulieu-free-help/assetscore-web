@@ -34,7 +34,7 @@ function snapshot(symbol: string, mark: string): FmpSnapshot {
 }
 
 describe("selectStockSnapshot", () => {
-  it("uses FMP when the flag is unset", async () => {
+  it("uses the Marketstack adapter when the flag is unset", async () => {
     const calls: string[] = [];
     const result = await selectStockSnapshot("AAPL", {
       source: undefined,
@@ -47,8 +47,8 @@ describe("selectStockSnapshot", () => {
         return snapshot(symbol, "validated");
       },
     });
-    assert.equal(result.companyName, "fmp");
-    assert.deepEqual(calls, ["fmp:AAPL"]);
+    assert.equal(result.companyName, "validated");
+    assert.deepEqual(calls, ["validated:AAPL"]);
   });
 
   it("uses the validated adapter when the flag is enabled", async () => {
@@ -68,7 +68,7 @@ describe("selectStockSnapshot", () => {
     assert.deepEqual(calls, ["validated:AAPL"]);
   });
 
-  it("does not fall back to FMP when validated fails", async () => {
+  it("does not fall back to FMP when Marketstack data fails", async () => {
     const calls: string[] = [];
     await assert.rejects(
       () =>

@@ -23,7 +23,6 @@ jobs:
       - run: npm ci
       - name: Store portfolio valuations
         env:
-          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: npx tsx scripts/publish-portfolio-history.ts

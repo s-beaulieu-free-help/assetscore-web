@@ -56,16 +56,20 @@ async function rest(path: string, init?: RequestInit) {
 async function closesFor(ticker: string) {
   const from = new Date(`${snapshotDate}T00:00:00Z`);
   from.setUTCDate(from.getUTCDate() - 14);
-  const url = new URL("https://financialmodelingprep.com/stable/historical-price-eod/light");
-  url.searchParams.set("symbol", ticker);
-  url.searchParams.set("from", from.toISOString().slice(0, 10));
-  url.searchParams.set("to", snapshotDate);
-  url.searchParams.set("apikey", process.env.FMP_API_KEY ?? "");
-  const response = await fetch(url, { signal: AbortSignal.timeout(20_000) });
-  if (!response.ok) return [];
-  const rows = (await response.json()) as Array<{ date?: string; price?: number }>;
+  const query = new URLSearchParams({
+    select: "trading_date,close",
+    ticker: `eq.${ticker}`,
+    validation_status: "eq.valid",
+    normalization_version: "eq.1",
+    trading_date: `gte.${from.toISOString().slice(0, 10)}`,
+    order: "trading_date.asc",
+  });
+  const response = await rest(`normalized_price_bars?${query.toString()}`);
+  const rows = (await response.json()) as Array<{ trading_date?: string; close?: number }>;
   if (!Array.isArray(rows)) return [];
-  return rows.flatMap((row) => (row.date && row.price != null && row.price > 0 ? [{ date: row.date, price: row.price }] : []));
+  return rows.flatMap((row) =>
+    row.trading_date && row.close != null && row.close > 0 ? [{ date: row.trading_date, price: Number(row.close) }] : [],
+  );
 }
 
 async function main() {

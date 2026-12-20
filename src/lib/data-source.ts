@@ -1,22 +1,20 @@
 /**
  * Selects the live stock snapshot source.
  *
- * ASSETSCORE_DATA_SOURCE:
- *   - unset / anything other than "validated" → FMP (production default)
- *   - "validated" (case-insensitive) → Marketstack/SEC Supabase adapter
- *
- * Missing or unrecognized values never enable the validated path.
+ * Production stock pages use Marketstack prices and SEC fundamentals.
+ * FMP is not an automatic fallback.
  */
 
-export type DataSource = "fmp" | "validated";
+export type DataSource = "marketstack" | "validated";
 
-export function resolveDataSource(raw: string | undefined = process.env.ASSETSCORE_DATA_SOURCE): DataSource {
-  if (typeof raw !== "string") return "fmp";
-  const value = raw.trim().toLowerCase();
-  if (value === "validated") return "validated";
-  return "fmp";
+export function resolveDataSource(_raw: string | undefined = process.env.ASSETSCORE_DATA_SOURCE): DataSource {
+  return "validated";
 }
 
-export function validatedDataSourceEnabled(raw?: string | undefined): boolean {
-  return resolveDataSource(raw) === "validated";
+export function validatedDataSourceEnabled(_raw?: string | undefined): boolean {
+  return true;
+}
+
+export function marketstackDataSourceEnabled(): boolean {
+  return true;
 }

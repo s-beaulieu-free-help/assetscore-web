@@ -33,13 +33,29 @@ async function waitTurn() {
   if (start > now) await new Promise((resolve) => setTimeout(resolve, start - now));
 }
 
-export async function marketstackPage<T>(path: string, params: Record<string, string | number>): Promise<Page<T>> {
+export type MarketstackPageOptions = {
+  beforeAttempt?: () => Promise<void> | void;
+  onRecords?: (count: number) => void;
+};
+
+export async function marketstackPage<T>(
+  path: string,
+  params: Record<string, string | number>,
+  options: MarketstackPageOptions = {},
+): Promise<Page<T>> {
   const url = new URL(`${BASE}${path}`);
   url.searchParams.set("access_key", key());
   for (const [name, value] of Object.entries(params)) url.searchParams.set(name, String(value));
   let lastError: Error | null = null;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     await waitTurn();
+    if (options.beforeAttempt) {
+      try {
+        await options.beforeAttempt();
+      } catch (error) {
+        throw error;
+      }
+    }
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 20_000);
     try {
@@ -56,8 +72,12 @@ export async function marketstackPage<T>(path: string, params: Record<string, st
         throw new MarketstackError(redact(body.error?.message || `Market prices returned ${response.status}.`), response.status);
       }
       if (!body.pagination || !Array.isArray(body.data)) throw new MarketstackError("Market prices returned an unexpected response.", 502);
+      options.onRecords?.(body.data.length);
       return body;
     } catch (error) {
+      if (error instanceof Error && (error.name === "MarketstackBudgetError" || /budget is exhausted|quota/i.test(error.message))) {
+        throw error;
+      }
       if (error instanceof MarketstackError && error.status < 500 && error.status !== 429) throw error;
       lastError = error instanceof Error ? error : new MarketstackError("Market prices could not be reached.", 503);
       if (attempt === 3) throw new MarketstackError(redact(lastError.message), 503);

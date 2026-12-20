@@ -9,7 +9,8 @@ import { CountingNumber, ScoreGauge } from "@/components/score-gauge";
 import { CreatePortfolioForm } from "@/components/portfolio-editor";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { buildStockPage, getFmpSnapshot } from "@/lib/fmp";
+import { buildStockPage } from "@/lib/fmp";
+import { getStockSnapshot } from "@/lib/stock-snapshot";
 import { analyzePortfolio, PORTFOLIO_METHODOLOGY_VERSION, scoreBand } from "@/lib/portfolio-quality";
 import { scoreFillClass, scoreTextClass } from "@/lib/score";
 import { createSupabaseServer } from "@/lib/supabase/server";
@@ -121,7 +122,7 @@ async function loadPortfolioCards(supabase: PortfolioDatabase, userId: string): 
   await Promise.all(
     [...new Set(rows.map((row) => row.ticker))].map(async (ticker) => {
       try {
-        quotes.set(ticker, buildStockPage(await getFmpSnapshot(ticker)));
+        quotes.set(ticker, buildStockPage(await getStockSnapshot(ticker)));
       } catch {
         quotes.set(ticker, null);
       }

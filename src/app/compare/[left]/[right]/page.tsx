@@ -6,7 +6,9 @@ import { CompareView } from "@/components/compare-view";
 import { UpgradeNote } from "@/components/upgrade-note";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { buildStockPage, FmpNotFoundError, getFmpSnapshot } from "@/lib/fmp";
+import { buildStockPage } from "@/lib/fmp";
+import { getStockSnapshot } from "@/lib/stock-snapshot";
+import { ValidatedSnapshotError } from "@/lib/validated-snapshot";
 import { shareMetadata } from "@/lib/seo";
 import { parseTicker } from "@/lib/stocks";
 
@@ -19,10 +21,10 @@ async function loadPair(leftRaw: string, rightRaw: string) {
   const right = parseTicker(rightRaw);
   if (!left || !right) return null;
   try {
-    const [leftSnapshot, rightSnapshot] = await Promise.all([getFmpSnapshot(left), getFmpSnapshot(right)]);
+    const [leftSnapshot, rightSnapshot] = await Promise.all([getStockSnapshot(left), getStockSnapshot(right)]);
     return { left: buildStockPage(leftSnapshot), right: buildStockPage(rightSnapshot) };
   } catch (error) {
-    if (error instanceof FmpNotFoundError) return null;
+    if (error instanceof ValidatedSnapshotError && error.status === 404) return null;
     throw error;
   }
 }
@@ -42,13 +44,13 @@ export async function generateMetadata({ params }: ComparePageProps): Promise<Me
   if (!pair) {
     return shareMetadata({
       title: "Compare stocks · AssetScore",
-      description: "Compare two US-listed companies using FMP market data. Individual stock pages use validated SEC and Marketstack data.",
+      description: "Compare two US-listed companies using Marketstack prices and SEC fundamentals.",
       path: "/compare",
       robots: { index: false, follow: false },
     });
   }
   const title = `Compare ${pair.left.name} and ${pair.right.name} · AssetScore`;
-  const description = `Stock comparison of ${pair.left.name} and ${pair.right.name} using FMP market data. Individual stock pages use validated SEC and Marketstack data.`;
+  const description = `Stock comparison of ${pair.left.name} and ${pair.right.name} using Marketstack prices and SEC fundamentals.`;
   return shareMetadata({
     title,
     description,

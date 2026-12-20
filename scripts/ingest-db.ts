@@ -59,6 +59,10 @@ export async function startRun(db: SupabaseClient, job: string, mode: string) {
   return data.id as number;
 }
 
+/** `written` is stored in ingestion_runs.symbols_written.
+ * For SEC and Marketstack this is the company/symbol processed count, not a record insert/update total.
+ * Renaming the column is a production schema change and is not done here.
+ */
 export async function finishRun(db: SupabaseClient, id: number, status: string, seen: number, written: number, requests: number, detail: string) {
   const { error } = await db.from("ingestion_runs").update({
     status,

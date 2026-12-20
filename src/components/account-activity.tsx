@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { buildStockPage, getFmpSnapshot } from "@/lib/fmp";
+import { buildStockPage } from "@/lib/fmp";
+import { getStockSnapshot } from "@/lib/stock-snapshot";
 import { analyzePortfolio, type QualityHolding } from "@/lib/portfolio-quality";
 import { loadScreenerDataset, type ScreenerRow } from "@/lib/screener";
 import { loadViewer } from "@/lib/viewer";
@@ -138,7 +139,7 @@ async function publishedOrLive(ticker: string, published: Map<string, ScreenerRo
   if (liveBudget.remaining <= 0) return null;
   liveBudget.remaining -= 1;
   try {
-    return buildStockPage(await getFmpSnapshot(ticker));
+    return buildStockPage(await getStockSnapshot(ticker));
   } catch {
     return null;
   }

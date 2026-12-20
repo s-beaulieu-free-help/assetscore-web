@@ -1,0 +1,76 @@
+{
+  "cik": 1234567,
+  "entityName": "Fixture On Demand Inc.",
+  "facts": {
+    "us-gaap": {
+      "RevenueFromContractWithCustomerExcludingAssessedTax": {
+        "units": {
+          "USD": [
+            { "start": "2023-01-01", "end": "2023-12-31", "val": 800, "accn": "0001234567-24-000001", "fy": 2023, "fp": "FY", "form": "10-K", "filed": "2024-02-15" },
+            { "start": "2024-01-01", "end": "2024-12-31", "val": 1000, "accn": "0001234567-25-000001", "fy": 2024, "fp": "FY", "form": "10-K", "filed": "2025-02-15" },
+            { "start": "2025-01-01", "end": "2025-12-31", "val": 1100, "accn": "0001234567-26-000001", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2026-02-20" }
+          ]
+        }
+      },
+      "NetIncomeLoss": {
+        "units": {
+          "USD": [
+            { "start": "2025-01-01", "end": "2025-12-31", "val": 120, "accn": "0001234567-26-000001", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2026-02-20" }
+          ]
+        }
+      },
+      "OperatingIncomeLoss": {
+        "units": {
+          "USD": [
+            { "start": "2025-01-01", "end": "2025-12-31", "val": 180, "accn": "0001234567-26-000001", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2026-02-20" }
+          ]
+        }
+      },
+      "AssetsCurrent": {
+        "units": {
+          "USD": [
+            { "end": "2025-12-31", "val": 400, "accn": "0001234567-26-000001", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2026-02-20" }
+          ]
+        }
+      },
+      "LiabilitiesCurrent": {
+        "units": {
+          "USD": [
+            { "end": "2025-12-31", "val": 200, "accn": "0001234567-26-000001", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2026-02-20" }
+          ]
+        }
+      },
+      "StockholdersEquity": {
+        "units": {
+          "USD": [
+            { "end": "2025-12-31", "val": 500, "accn": "0001234567-26-000001", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2026-02-20" }
+          ]
+        }
+      },
+      "LongTermDebt": {
+        "units": {
+          "USD": [
+            { "end": "2025-12-31", "val": 100, "accn": "0001234567-26-000001", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2026-02-20" }
+          ]
+        }
+      },
+      "CommonStockSharesOutstanding": {
+        "units": {
+          "shares": [
+            { "end": "2025-12-31", "val": 50, "accn": "0001234567-26-000001", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2026-02-20" }
+          ]
+        }
+      },
+      "EarningsPerShareDiluted": {
+        "units": {
+          "USD/shares": [
+            { "start": "2025-01-01", "end": "2025-03-31", "val": 0.4, "accn": "0001234567-25-000010", "fy": 2025, "fp": "Q1", "form": "10-Q", "filed": "2025-05-01" },
+            { "start": "2025-04-01", "end": "2025-06-30", "val": 0.5, "accn": "0001234567-25-000020", "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2025-08-01" },
+            { "start": "2025-07-01", "end": "2025-09-30", "val": 0.5, "accn": "0001234567-25-000030", "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2025-11-01" },
+            { "start": "2025-10-01", "end": "2025-12-31", "val": 0.6, "accn": "0001234567-26-000001", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2026-02-20" }
+          ]
+        }
+      }
+    }
+  }
+}

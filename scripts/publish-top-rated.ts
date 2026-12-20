@@ -1,109 +1,78 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { readFileSync, writeFileSync } from "node:fs";
-import { INDEX_LISTS, loadIndexMembers } from "./index-constituents";
+import { INDEX_LISTS, membersFromDataset } from "./index-constituents";
 import { scoreSnapshot } from "../src/lib/score";
 import { preservePublishedSectors, rankSectors } from "../src/lib/sectors";
-import { trailingPriceToEarnings, type QuarterEps } from "../src/lib/trailing-pe";
 import type { ScoreObservation } from "../src/lib/score-history";
 
 const REFRESH_GAP_MS = 20 * 60 * 60 * 1000;
 
-const BASE = "https://financialmodelingprep.com/stable";
 const TOP_COUNT = 8;
-
-type Quote = {
-  symbol?: string;
-  name?: string;
-  price?: number;
-  marketCap?: number;
-  yearLow?: number;
-  yearHigh?: number;
-};
-type Ratios = {
-  priceToEarningsRatio?: number | null;
-  netProfitMargin?: number | null;
-  currentRatio?: number | null;
-  debtToEquityRatio?: number | null;
-};
-type Growth = { growthRevenue?: number | null };
-type Quarter = {
-  date?: string;
-  epsDiluted?: number | null;
-  netIncome?: number | null;
-  weightedAverageShsOutDil?: number | null;
-  reportedCurrency?: string | null;
-};
-type Profile = { sector?: string; industry?: string };
-
-const key = process.env.FMP_API_KEY;
-let fmpCalls = 0;
-
-function sleep(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-async function fmp<T>(endpoint: string, params: Record<string, string> = {}): Promise<T> {
-  const url = new URL(`${BASE}/${endpoint}`);
-  for (const [name, value] of Object.entries(params)) url.searchParams.set(name, value);
-  for (let attempt = 0; attempt < 4; attempt += 1) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20_000);
-    let response: Response;
-    try {
-      fmpCalls += 1;
-      response = await fetch(url, { headers: { apikey: key as string }, signal: controller.signal });
-    } catch {
-      clearTimeout(timer);
-      if (attempt === 3) throw new Error(`${endpoint} could not be reached.`);
-      await sleep(2000);
-      continue;
-    } finally {
-      clearTimeout(timer);
-    }
-    if (response.status === 429) {
-      const retryAfter = Number(response.headers.get("retry-after"));
-      const wait = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.min(retryAfter * 1000, 120_000) : 15_000;
-      await sleep(wait);
-      continue;
-    }
-    if (!response.ok) {
-      throw new Error(`${endpoint} returned ${response.status}`);
-    }
-    return (await response.json()) as T;
-  }
-  throw new Error(`${endpoint} stayed rate limited.`);
-}
-
-function quarterRow(row: Quarter): QuarterEps[] {
-  if (!row.date) return [];
-  const diluted = finite(row.epsDiluted);
-  const income = finite(row.netIncome);
-  const shares = finite(row.weightedAverageShsOutDil);
-  return [
-    {
-      date: row.date,
-      epsDiluted: diluted ?? (income != null && shares != null && shares > 0 ? income / shares : null),
-      currency: row.reportedCurrency ?? null,
-    },
-  ];
-}
 
 function finite(value: number | null | undefined) {
   return value != null && Number.isFinite(value) ? value : null;
 }
 
-function marketSymbol(symbol: string) {
-  return symbol.replace(/\./g, "-");
+async function rest<T>(pathAndQuery: string): Promise<T[]> {
+  const url = process.env.SUPABASE_URL?.replace(/\/$/, "").replace(/\/rest\/v1$/, "");
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !serviceKey) throw new Error("Supabase credentials are missing.");
+  const rows: T[] = [];
+  for (let offset = 0; ; offset += 1000) {
+    const separator = pathAndQuery.includes("?") ? "&" : "?";
+    const response = await fetch(`${url}/rest/v1/${pathAndQuery}${separator}limit=1000&offset=${offset}`, {
+      headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` },
+    });
+    if (!response.ok) throw new Error(`Stored market data returned ${response.status}.`);
+    const chunk = (await response.json()) as T[];
+    rows.push(...chunk);
+    if (chunk.length < 1000) return rows;
+  }
 }
 
-async function optionalRows<T>(endpoint: string, params: Record<string, string>) {
-  try {
-    return await fmp<T[]>(endpoint, params);
-  } catch (error) {
-    if (error instanceof Error && /returned 402|returned 404/.test(error.message)) return [];
-    throw error;
-  }
+async function storedSnapshot(symbol: string) {
+  const latestRows = await rest<{ close: number; trading_date: string; exchange: string | null }>(
+    `latest_prices?select=close,trading_date,exchange&ticker=eq.${symbol}&validation_status=eq.valid`,
+  );
+  const latest = latestRows[0];
+  const price = finite(latest ? Number(latest.close) : null);
+  if (!latest || price == null) return null;
+  const bars = await rest<{ trading_date: string; high: number | null; low: number | null; close: number }>(
+    `normalized_price_bars?select=trading_date,high,low,close&ticker=eq.${symbol}&validation_status=eq.valid&normalization_version=eq.1&order=trading_date.asc`,
+  );
+  const facts = await rest<{ concept: string; value: number | null; period_end: string; validation_status: string }>(
+    `sec_statement_facts?select=concept,value,period_end,validation_status&ticker=eq.${symbol}&concept=like.metric:*`,
+  );
+  const metric = (name: string) => {
+    const rows = facts
+      .filter((row) => row.concept === `metric:${name}` && row.validation_status === "valid" && row.value != null)
+      .sort((left, right) => right.period_end.localeCompare(left.period_end));
+    return rows[0]?.value == null ? null : Number(rows[0].value);
+  };
+  const highs = bars.map((bar) => bar.high).filter((value): value is number => value != null);
+  const lows = bars.map((bar) => bar.low).filter((value): value is number => value != null);
+  const history = bars.flatMap((bar) => (bar.close > 0 ? [{ date: bar.trading_date, price: Number(bar.close) }] : []));
+  const eps = metric("ttm_diluted_eps");
+  const shares = metric("shares_outstanding");
+  return {
+    price,
+    pe: eps != null && eps > 0 ? price / eps : null,
+    annualPe: null as number | null,
+    revenueGrowth: metric("revenue_growth"),
+    netMargin: metric("net_margin"),
+    currentRatio: metric("current_ratio"),
+    debtToEquity: metric("debt_to_equity"),
+    yearLow: lows.length ? Math.min(...lows) : null,
+    yearHigh: highs.length ? Math.max(...highs) : null,
+    history,
+    marketCap: shares != null && shares > 0 ? shares * price : null,
+    name: symbol,
+  };
+}
+
+function marketSymbol(symbol: string) {
+  return symbol.replace(/\./g, "-");
 }
 
 function datasetIsCurrent() {
@@ -121,19 +90,33 @@ async function main() {
     console.log("The daily dataset is already current. Top Rated and the Stock Screener share the nightly publish.");
     return;
   }
-  if (!key) throw new Error("FMP_API_KEY is not set.");
   let cachedRaw: string | null = null;
   try {
     cachedRaw = readFileSync(path.join(process.cwd(), "src", "data", "top-rated.json"), "utf8");
   } catch {
     cachedRaw = null;
   }
+  const previousClassification = new Map<string, { sector: string | null; industry: string | null }>();
+  try {
+    const parsed = JSON.parse(cachedRaw ?? "") as {
+      universe?: Array<{ symbol?: string; sector?: string | null; industry?: string | null }>;
+    };
+    for (const row of parsed.universe ?? []) {
+      const symbol = String(row.symbol ?? "").trim().toUpperCase();
+      if (!symbol) continue;
+      previousClassification.set(marketSymbol(symbol), {
+        sector: typeof row.sector === "string" && row.sector.trim() ? row.sector.trim() : null,
+        industry: typeof row.industry === "string" && row.industry.trim() ? row.industry.trim() : null,
+      });
+    }
+  } catch {
+    previousClassification.clear();
+  }
   const lists = [];
   for (const list of INDEX_LISTS) {
-    const loaded = await loadIndexMembers({ list, apiKey: key, cachedRaw });
-    if (loaded.detail) console.log(`${list.name}: ${loaded.detail} Using the last-known-good cache.`);
-    lists.push({ ...list, members: loaded.members });
-    console.log(`${list.name}: ${loaded.members.length} constituents from ${loaded.source}`);
+    const members = membersFromDataset(cachedRaw, list);
+    lists.push({ ...list, members });
+    console.log(`${list.name}: ${members.length} constituents from last-known-good cache`);
   }
   if (process.argv.includes("--probe")) return;
 
@@ -188,59 +171,50 @@ async function main() {
   let index = 0;
   for (const symbol of symbols) {
     index += 1;
-    const quote = (await optionalRows<Quote>("quote", { symbol }))[0];
-    await sleep(220);
-    const price = finite(quote?.price);
-    if (price == null) {
+    const stored = await storedSnapshot(symbol);
+    const price = stored?.price ?? null;
+    if (!stored || price == null) {
       console.log(`${index}/${symbols.length} ${symbol} skipped, no price`);
       continue;
     }
-    const ratios = (await optionalRows<Ratios>("ratios", { symbol, limit: "1", period: "annual" }))[0];
-    await sleep(220);
-    const quarters = await optionalRows<Quarter>("income-statement", { symbol, limit: "4", period: "quarter" });
-    await sleep(220);
-    const pe = trailingPriceToEarnings(price, quarters.flatMap((row) => quarterRow(row)));
-    const growth = (await optionalRows<Growth>("income-statement-growth", { symbol, limit: "1", period: "annual" }))[0];
-    await sleep(220);
-    const profile = (await optionalRows<Profile>("profile", { symbol }))[0];
-    await sleep(220);
+    const classification = previousClassification.get(symbol) ?? { sector: null, industry: null };
     const result = scoreSnapshot({
       price,
-      pe,
-      revenueGrowth: finite(growth?.growthRevenue),
-      netMargin: finite(ratios?.netProfitMargin),
-      currentRatio: finite(ratios?.currentRatio),
-      debtToEquity: finite(ratios?.debtToEquityRatio),
-      yearLow: finite(quote.yearLow),
-      yearHigh: finite(quote.yearHigh),
-      history: [],
-      sector: profile?.sector ?? null,
-      industry: profile?.industry ?? null,
+      pe: stored.pe,
+      revenueGrowth: stored.revenueGrowth,
+      netMargin: stored.netMargin,
+      currentRatio: stored.currentRatio,
+      debtToEquity: stored.debtToEquity,
+      yearLow: stored.yearLow,
+      yearHigh: stored.yearHigh,
+      history: stored.history,
+      sector: classification.sector,
+      industry: classification.industry,
       statementDate: null,
     });
     if (result.score != null && result.band) {
       const pillar = (label: string) => result.pillars.find((item) => item.label === label)?.score ?? null;
       scored.set(symbol, {
         symbol,
-        name: nameByMarket.get(symbol) || quote.name || symbol,
+        name: nameByMarket.get(symbol) || stored.name || symbol,
         score: result.score,
         band: result.band,
         indexes: indexesByMarket.get(symbol) ?? [],
         price,
-        marketCap: finite(quote.marketCap),
-        pe,
-        annualPe: finite(ratios?.priceToEarningsRatio),
-        revenueGrowth: finite(growth?.growthRevenue),
-        netMargin: finite(ratios?.netProfitMargin),
-        currentRatio: finite(ratios?.currentRatio),
-        debtToEquity: finite(ratios?.debtToEquityRatio),
+        marketCap: stored.marketCap,
+        pe: stored.pe,
+        annualPe: stored.annualPe,
+        revenueGrowth: stored.revenueGrowth,
+        netMargin: stored.netMargin,
+        currentRatio: stored.currentRatio,
+        debtToEquity: stored.debtToEquity,
         value: pillar("Value"),
         growth: pillar("Growth"),
         quality: pillar("Quality"),
         health: pillar("Financial Health"),
         momentum: pillar("Momentum"),
-        sector: profile?.sector ?? null,
-        industry: profile?.industry ?? null,
+        sector: classification.sector,
+        industry: classification.industry,
         industryGroup: result.industryGroup,
         methodologyVersion: "3",
       });
@@ -321,7 +295,7 @@ async function main() {
   for (const list of published.lists) {
     console.log(`${list.name}: published ${list.entries.length}`);
   }
-  console.log(`FMP calls this run: ${fmpCalls}. Published at ${published.publishedAt}.`);
+  console.log(`Published from stored Marketstack and SEC data at ${published.publishedAt}.`);
 }
 
 async function upsertSnapshots(rows: ScoreObservation[], asOf: string) {

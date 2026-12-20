@@ -15,7 +15,8 @@ import { Trust } from "@/components/trust";
 import { readAnalyticsConsent, recordDailyCount } from "@/lib/analytics";
 import { loadAccess } from "@/lib/billing/access";
 import { PRO_MONTHLY_PRICE } from "@/lib/billing/plans";
-import { buildStockPage, getFmpSnapshot, type StockPageData } from "@/lib/fmp";
+import { buildStockPage, type StockPageData } from "@/lib/fmp";
+import { getStockSnapshot } from "@/lib/stock-snapshot";
 import { jsonLd, shareMetadata } from "@/lib/seo";
 import { loadViewer, viewerName } from "@/lib/viewer";
 
@@ -29,7 +30,7 @@ export const metadata: Metadata = shareMetadata({ title, description, path: "/" 
 
 async function loadStock(symbol: string) {
   try {
-    return buildStockPage(await getFmpSnapshot(symbol));
+    return buildStockPage(await getStockSnapshot(symbol));
   } catch {
     return null;
   }

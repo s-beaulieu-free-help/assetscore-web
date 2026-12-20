@@ -8,7 +8,8 @@ import { PortfolioHistoryChart } from "@/components/portfolio-history-chart";
 import { PortfolioQualityView, type PortfolioHistoryPoint } from "@/components/portfolio-quality-view";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { buildStockPage, getFmpSnapshot } from "@/lib/fmp";
+import { buildStockPage } from "@/lib/fmp";
+import { getStockSnapshot } from "@/lib/stock-snapshot";
 import { entryShareUpdates, type AllocationStrategy, type InputMode } from "@/lib/portfolio-allocation";
 import { portfolioHistory, type HoldingSnapshot } from "@/lib/portfolio-history";
 import { analyzePortfolio, PORTFOLIO_METHODOLOGY_VERSION, presentPortfolio } from "@/lib/portfolio-quality";
@@ -94,7 +95,7 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
       const amount = numberOrNull(row.amount);
       const shares = numberOrNull(row.shares);
       try {
-        const stock = buildStockPage(await getFmpSnapshot(row.ticker));
+        const stock = buildStockPage(await getStockSnapshot(row.ticker));
         return {
           id: row.id,
           ticker: row.ticker,

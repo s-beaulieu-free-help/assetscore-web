@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "x5.13-sec-ticker-manifest-1",
+  "ticker": "ORCL",
+  "cik": "0001341439",
+  "concepts": [
+    "EarningsPerShareDiluted",
+    "NetIncomeLoss",
+    "OperatingIncomeLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax"
+  ],
+  "periodRange": {
+    "min": "2025-11-30",
+    "max": "2026-11-30"
+  },
+  "filingCutoff": "2026-12-15",
+  "candidateCount": 8,
+  "candidates": [
+    {
+      "ticker": "ORCL",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2025-11-30",
+      "method": "reported_quarter",
+      "filed": "2026-12-15",
+      "fingerprint": "6d5e9a44f79c90cde4646b31a7509df8962c526ba799c992b638811aadf8708d",
+      "expectedOutcome": "records_updated",
+      "unresolved": false
+    },
+    {
+      "ticker": "ORCL",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2026-11-30",
+      "method": "reported_quarter",
+      "filed": "2026-12-15",
+      "fingerprint": "be7db84c1f2ce139bc8f393049b624456dfb6279a3a9e1cbb213133b8b23b968",
+      "expectedOutcome": "records_inserted",
+      "unresolved": false
+    },
+    {
+      "ticker": "ORCL",
+      "concept": "NetIncomeLoss",
+      "period_end": "2025-11-30",
+      "method": "reported_quarter",
+      "filed": "2026-12-15",
+      "fingerprint": "280c5bdc680db7074c4d759231b454aa7ae6618be94dfa6bff38afc341d32019",
+      "expectedOutcome": "records_updated",
+      "unresolved": false
+    },
+    {
+      "ticker": "ORCL",
+      "concept": "NetIncomeLoss",
+      "period_end": "2026-11-30",
+      "method": "reported_quarter",
+      "filed": "2026-12-15",
+      "fingerprint": "e0f5df72250670bcc63130e9a9a9c9abb33018087aebe88ef7a631517afac60a",
+      "expectedOutcome": "records_inserted",
+      "unresolved": false
+    },
+    {
+      "ticker": "ORCL",
+      "concept": "OperatingIncomeLoss",
+      "period_end": "2025-11-30",
+      "method": "reported_quarter",
+      "filed": "2026-12-15",
+      "fingerprint": "c4e08de24e6af269433a9f078edd61e3083ceeea0637f148d69875300282e77a",
+      "expectedOutcome": "records_updated",
+      "unresolved": false
+    },
+    {
+      "ticker": "ORCL",
+      "concept": "OperatingIncomeLoss",
+      "period_end": "2026-11-30",
+      "method": "reported_quarter",
+      "filed": "2026-12-15",
+      "fingerprint": "3e20300643defe1969a045093390a06994075770fa4f29fcc9334da87afea7fd",
+      "expectedOutcome": "records_inserted",
+      "unresolved": false
+    },
+    {
+      "ticker": "ORCL",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "period_end": "2025-11-30",
+      "method": "reported_quarter",
+      "filed": "2026-12-15",
+      "fingerprint": "09cc7d81a8a10184e7f3f234b9a1f71bb2c57d767e0ad5aed4e58a141b92fa4a",
+      "expectedOutcome": "records_updated",
+      "unresolved": false
+    },
+    {
+      "ticker": "ORCL",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "period_end": "2026-11-30",
+      "method": "reported_quarter",
+      "filed": "2026-12-15",
+      "fingerprint": "6943f6ff7f315d91b3444c94f03d9185dcb4d25b2d5ddf0e37d421f0e62a67a9",
+      "expectedOutcome": "records_inserted",
+      "unresolved": false
+    }
+  ],
+  "manifestHash": "418adfa315431e9b43923d5551fa3710442235b238f0c8728b9864ca72e8bc6a"
+}

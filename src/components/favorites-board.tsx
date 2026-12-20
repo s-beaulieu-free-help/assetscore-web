@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { FavoriteBrowser, type FavoriteCardModel } from "@/components/favorite-browser";
-import { buildStockPage, getFmpSnapshot, getListedQuote, type FmpSnapshot, type ListedQuote } from "@/lib/fmp";
+import { buildStockPage, type FmpSnapshot } from "@/lib/fmp";
+import { getListedMarketQuote, getStockSnapshot } from "@/lib/stock-snapshot";
+type ListedQuote = {
+  price: number;
+  marketCap: number | null;
+  exchange: string | null;
+  history: FmpSnapshot["history"];
+};
 import { favoriteReturns } from "@/lib/favorite-list";
 import { historyForSymbol } from "@/lib/score-history";
 import { loadScreenerDataset } from "@/lib/screener";
@@ -64,12 +71,12 @@ export async function FavoriteList({ userId }: { userId: string }) {
   const rows = await mapPool(data, 4, async (favorite) => {
     const saved = published.get(favorite.ticker) ?? null;
     if (saved) {
-      const quote = await getListedQuote(favorite.ticker).catch(() => null);
+      const quote = await getListedMarketQuote(favorite.ticker).catch(() => null);
       return favoriteFromPublished(favorite, quote, saved);
     }
     let snapshot: FmpSnapshot | null = null;
     try {
-      snapshot = await getFmpSnapshot(favorite.ticker);
+      snapshot = await getStockSnapshot(favorite.ticker);
     } catch {
       snapshot = null;
     }

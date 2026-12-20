@@ -145,6 +145,7 @@ function publishedMeta(ticker: string) {
     return {
       name: row.name,
       sector: row.sector ?? null,
+      industry: row.industry ?? null,
       marketCap: row.marketCap ?? null,
     };
   } catch {
@@ -345,7 +346,7 @@ export async function buildValidatedSnapshot(symbol: string, store: ValidatedSto
     yearLow,
     yearHigh,
     sector: meta?.sector ?? null,
-    industry: null,
+    industry: meta?.industry ?? null,
     isEtf: false,
     statementDate: statementCandidates[0] ?? null,
     fetchedAt: new Date().toISOString(),

@@ -1,5 +1,6 @@
 import { loadAccess } from "@/lib/billing/access";
-import { buildStockPage, getFmpSnapshot } from "@/lib/fmp";
+import { buildStockPage } from "@/lib/fmp";
+import { getStockSnapshot } from "@/lib/stock-snapshot";
 
 export async function GET(request: Request) {
   const access = await loadAccess();
@@ -11,7 +12,7 @@ export async function GET(request: Request) {
     return Response.json({ error: "Enter a ticker symbol." }, { status: 400 });
   }
   try {
-    const stock = buildStockPage(await getFmpSnapshot(ticker));
+    const stock = buildStockPage(await getStockSnapshot(ticker));
     return Response.json({
       ticker: stock.ticker,
       name: stock.name,

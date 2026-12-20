@@ -1,24 +1,25 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { resolveDataSource, validatedDataSourceEnabled } from "./data-source";
+import { marketstackDataSourceEnabled, resolveDataSource, validatedDataSourceEnabled } from "./data-source";
 
-describe("ASSETSCORE_DATA_SOURCE flag", () => {
-  it("defaults to FMP when unset or blank", () => {
-    assert.equal(resolveDataSource(undefined), "fmp");
-    assert.equal(resolveDataSource(""), "fmp");
-    assert.equal(resolveDataSource("   "), "fmp");
-    assert.equal(validatedDataSourceEnabled(undefined), false);
+describe("Marketstack data source", () => {
+  it("uses Marketstack and SEC data when the flag is unset or blank", () => {
+    assert.equal(resolveDataSource(undefined), "validated");
+    assert.equal(resolveDataSource(""), "validated");
+    assert.equal(resolveDataSource("   "), "validated");
+    assert.equal(validatedDataSourceEnabled(undefined), true);
+    assert.equal(marketstackDataSourceEnabled(), true);
   });
 
-  it("treats unrecognized values as FMP", () => {
-    assert.equal(resolveDataSource("fmp"), "fmp");
-    assert.equal(resolveDataSource("true"), "fmp");
-    assert.equal(resolveDataSource("1"), "fmp");
-    assert.equal(resolveDataSource("marketstack"), "fmp");
-    assert.equal(validatedDataSourceEnabled("yes"), false);
+  it("does not select FMP for unrecognized values", () => {
+    assert.equal(resolveDataSource("fmp"), "validated");
+    assert.equal(resolveDataSource("true"), "validated");
+    assert.equal(resolveDataSource("1"), "validated");
+    assert.equal(resolveDataSource("marketstack"), "validated");
+    assert.equal(validatedDataSourceEnabled("yes"), true);
   });
 
-  it("enables only the exact validated token", () => {
+  it("keeps the validated Marketstack path for the validated token", () => {
     assert.equal(resolveDataSource("validated"), "validated");
     assert.equal(resolveDataSource("VALIDATED"), "validated");
     assert.equal(resolveDataSource(" Validated "), "validated");

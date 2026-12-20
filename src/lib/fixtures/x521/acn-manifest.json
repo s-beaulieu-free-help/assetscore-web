@@ -1,0 +1,301 @@
+{
+  "schemaVersion": "x5.13-sec-ticker-manifest-1",
+  "ticker": "ACN",
+  "cik": "0001467373",
+  "concepts": [
+    "EarningsPerShareDiluted",
+    "NetCashProvidedByUsedInOperatingActivities",
+    "NetIncomeLoss",
+    "OperatingIncomeLoss",
+    "Revenues"
+  ],
+  "periodRange": {
+    "min": "2025-11-30",
+    "max": "2026-11-30"
+  },
+  "filingCutoff": "2026-12-17",
+  "candidateCount": 28,
+  "candidates": [
+    {
+      "ticker": "ACN",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2025-11-30",
+      "method": "reported_quarter",
+      "filed": "2026-12-17",
+      "fingerprint": "da726d0553dad86660c7fa757392b804c96a079e58201d88f63b03378b43cddf",
+      "expectedOutcome": "records_updated",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2026-02-28",
+      "method": "reported_quarter",
+      "filed": "2026-10-16",
+      "fingerprint": "360313dbf970c8bfa4404abe58e448514e6ad6040eada12d4b890f803fb8e389",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2026-05-31",
+      "method": "reported_quarter",
+      "filed": "2026-10-16",
+      "fingerprint": "8b91ffc7b477a395e8cf9ed46464244156d6574920c0adf110871ceb517208fa",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2026-08-31",
+      "method": "annual_fact",
+      "filed": "2026-10-16",
+      "fingerprint": "60be12dc6a1ec2e1252f9d5d234cd8b68ba6a242e1e23c8bdf02b756c8ac2370",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2026-08-31",
+      "method": "reported_quarter",
+      "filed": "2026-10-16",
+      "fingerprint": "54af57b11977a332a845bfa87927cfe9ffd140f0f196c2f76a90c6c7cf46bd2f",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2026-11-30",
+      "method": "reported_quarter",
+      "filed": "2026-12-17",
+      "fingerprint": "221b8f3be9727e0e14061d0aca3eef8f2f890c5372f4375a2f04d8191102d8c8",
+      "expectedOutcome": "records_inserted",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "period_end": "2025-11-30",
+      "method": "reported_quarter",
+      "filed": "2026-12-17",
+      "fingerprint": "dc5cffd5ee89656092f2665a335651e33c06422040a497aa61fa94c538f73d7c",
+      "expectedOutcome": "records_updated",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "period_end": "2026-08-31",
+      "method": "annual_fact",
+      "filed": "2026-10-16",
+      "fingerprint": "a4581ad6f8e74a67f9bf007a64d29c84c0748b4210adeb0971566cafa364defa",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "period_end": "2026-08-31",
+      "method": "annual_minus_year_to_date",
+      "filed": "2026-10-16",
+      "fingerprint": "93bec166d3292c33e4ccee132f3ba9c713e9a329fb8fba2d961856d1b460defe",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "period_end": "2026-11-30",
+      "method": "reported_quarter",
+      "filed": "2026-12-17",
+      "fingerprint": "1229526b3370c2dab7c97bbcc9ad5f1f541d8477de5af757946c9830d5c04f76",
+      "expectedOutcome": "records_inserted",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "NetIncomeLoss",
+      "period_end": "2025-11-30",
+      "method": "reported_quarter",
+      "filed": "2026-12-17",
+      "fingerprint": "edf469b219a1b78b164630a5e513f6404987607a8bf5c2cdc997c1f24336d4fa",
+      "expectedOutcome": "records_updated",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "NetIncomeLoss",
+      "period_end": "2026-02-28",
+      "method": "reported_quarter",
+      "filed": "2026-10-16",
+      "fingerprint": "4ecfa90f250cc8cf9f1cb30cdcdb948da45b638021fde7e819d13233a64fc9c0",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "NetIncomeLoss",
+      "period_end": "2026-05-31",
+      "method": "reported_quarter",
+      "filed": "2026-10-16",
+      "fingerprint": "d92d64f6c956998c00bd6ca23776e8277394e6ff3c085dc1e1567a4343405aae",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "NetIncomeLoss",
+      "period_end": "2026-08-31",
+      "method": "annual_fact",
+      "filed": "2026-10-16",
+      "fingerprint": "a18592d5922ec68be155cb8471ae7776c088de2585ea84318d06c5bdc7a7b5e3",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "NetIncomeLoss",
+      "period_end": "2026-08-31",
+      "method": "reported_quarter",
+      "filed": "2026-10-16",
+      "fingerprint": "b0bbe5fc53ae7b7445451cfddbe0929ff7ed031dfdc08e8bee6d10428e1a8cef",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "NetIncomeLoss",
+      "period_end": "2026-11-30",
+      "method": "reported_quarter",
+      "filed": "2026-12-17",
+      "fingerprint": "1113a697b7386dbdcb857f53e232bfc8485e4e68ea65333fe8f43585dc463b17",
+      "expectedOutcome": "records_inserted",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "OperatingIncomeLoss",
+      "period_end": "2025-11-30",
+      "method": "reported_quarter",
+      "filed": "2026-12-17",
+      "fingerprint": "9545504b2c8b70a9857687b8df8fa2f28f0a722892f526b9a5d164bf800882ac",
+      "expectedOutcome": "records_updated",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "OperatingIncomeLoss",
+      "period_end": "2026-02-28",
+      "method": "reported_quarter",
+      "filed": "2026-10-16",
+      "fingerprint": "e6a9487b842fa3089fa665e3a73e384269e1c8fc60414e473f9e5d204116903d",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "OperatingIncomeLoss",
+      "period_end": "2026-05-31",
+      "method": "reported_quarter",
+      "filed": "2026-10-16",
+      "fingerprint": "a2c341a75b7ee8147869840ac4bfd63b48c90c2258273e91557a76b2d6040efd",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "OperatingIncomeLoss",
+      "period_end": "2026-08-31",
+      "method": "annual_fact",
+      "filed": "2026-10-16",
+      "fingerprint": "50924f1b74438b8cc572c5eeb2faf663e27d2e68f4681711448d0d46940f58fa",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "OperatingIncomeLoss",
+      "period_end": "2026-08-31",
+      "method": "reported_quarter",
+      "filed": "2026-10-16",
+      "fingerprint": "31375f0b07422d8744947c8c0b28c99432ea73108ed2f16d261d46299e78b2ff",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "OperatingIncomeLoss",
+      "period_end": "2026-11-30",
+      "method": "reported_quarter",
+      "filed": "2026-12-17",
+      "fingerprint": "0ecc3b2b9a0918244fb34ca46f536506705254373ddb1357dc513cc77f76737d",
+      "expectedOutcome": "records_inserted",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "Revenues",
+      "period_end": "2025-11-30",
+      "method": "reported_quarter",
+      "filed": "2026-12-17",
+      "fingerprint": "e558705ee5a3c3e6fa48879930be69dfee18c1609ca8cf3b24b5b5c992bd4d9b",
+      "expectedOutcome": "records_updated",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "Revenues",
+      "period_end": "2026-02-28",
+      "method": "reported_quarter",
+      "filed": "2026-10-16",
+      "fingerprint": "d82f7a77768bd097b71f5754463cca3c3beb58a4775da9e4e6f73af18f267534",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "Revenues",
+      "period_end": "2026-05-31",
+      "method": "reported_quarter",
+      "filed": "2026-10-16",
+      "fingerprint": "20628f6b6e5be7af072b0aa1e11502617975f1ec346584608ef9b1ff656da1f4",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "Revenues",
+      "period_end": "2026-08-31",
+      "method": "annual_fact",
+      "filed": "2026-10-16",
+      "fingerprint": "c7f783236cc6e4aa4e978c2b622f65a855f31d8ac089e4389d6577da836e68f8",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "Revenues",
+      "period_end": "2026-08-31",
+      "method": "reported_quarter",
+      "filed": "2026-10-16",
+      "fingerprint": "08c65d3650001833e08b31d5be67ca4c90343af998fb10676b19c2871b4c74b6",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "ACN",
+      "concept": "Revenues",
+      "period_end": "2026-11-30",
+      "method": "reported_quarter",
+      "filed": "2026-12-17",
+      "fingerprint": "4f8b86b8e28db8cdd3aab200137dd7f32de89dc6334736f4a06d3dd214c9e6e6",
+      "expectedOutcome": "records_inserted",
+      "unresolved": false
+    }
+  ],
+  "manifestHash": "83330b44c672cc354d65b2c4bee3b91c766f9fa00023649e86879e5475838ea1"
+}

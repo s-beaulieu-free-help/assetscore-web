@@ -6,7 +6,8 @@ import { UpgradeNote } from "@/components/upgrade-note";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { COMPARE_DATA_SOURCE_NOTE } from "@/lib/compare-copy";
-import { FmpNotFoundError, getFmpSnapshot } from "@/lib/fmp";
+import { getStockSnapshot } from "@/lib/stock-snapshot";
+import { ValidatedSnapshotError } from "@/lib/validated-snapshot";
 import { shareMetadata } from "@/lib/seo";
 import { parseTicker } from "@/lib/stocks";
 
@@ -18,8 +19,8 @@ export async function generateMetadata({ params }: ComparePickProps): Promise<Me
   const ticker = parseTicker((await params).left);
   const title = ticker ? `Compare ${ticker} stock fundamentals · AssetScore` : "Compare stocks · AssetScore";
   const description = ticker
-    ? `Compare ${ticker} with another company using FMP market data. Individual stock pages use validated SEC and Marketstack data.`
-    : "Compare two companies using FMP market data. Individual stock pages use validated SEC and Marketstack data.";
+    ? `Compare ${ticker} with another company using Marketstack prices and SEC fundamentals.`
+    : "Compare two companies using Marketstack prices and SEC fundamentals.";
   return shareMetadata({
     title,
     description,
@@ -41,9 +42,9 @@ export default async function ComparePickPage({ params }: ComparePickProps) {
   if (!ticker) notFound();
 
   try {
-    await getFmpSnapshot(ticker);
+    await getStockSnapshot(ticker);
   } catch (error) {
-    if (error instanceof FmpNotFoundError) notFound();
+    if (error instanceof ValidatedSnapshotError && error.status === 404) notFound();
     throw error;
   }
 

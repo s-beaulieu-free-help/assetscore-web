@@ -5,6 +5,20 @@ import { annualSeriesInOneCurrency, conceptFacts, discreteQuarters, extractFacts
 import { calculateMetrics } from "../shadow/sec/metrics.ts";
 import { industryGroupFor } from "../src/lib/score.ts";
 import { finishRun, requireAdmin, startRun } from "./ingest-db.ts";
+import {
+  addSecIngestCounts,
+  classifyInvalidFiledCandidates,
+  classifySecIngestBatch,
+  collapseDuplicateSubmittedKeys,
+  emptySecIngestCounts,
+  formatPostgrestError,
+  formatSecIngestRunSummary,
+  partitionInvalidFiledCandidates,
+  representationComplete,
+  SEC_FACT_ACCOUNTING_COLUMNS,
+  secFactKey,
+  type SecIngestRow,
+} from "../src/lib/sec-ingest-accounting.ts";
 
 const CONCEPTS = [
   "Revenues", "SalesRevenueNet", "RevenueFromContractWithCustomerExcludingAssessedTax", "RevenueFromContractWithCustomerIncludingAssessedTax", "Revenue",
@@ -23,6 +37,22 @@ function checkpoint() {
   if (!existsSync(CHECKPOINT)) return new Set<string>();
   const parsed = JSON.parse(readFileSync(CHECKPOINT, "utf8")) as { done?: string[] };
   return new Set(parsed.done ?? []);
+}
+
+async function fetchTickerFacts(db: ReturnType<typeof requireAdmin>, ticker: string): Promise<SecIngestRow[]> {
+  const rows: SecIngestRow[] = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await db
+      .from("sec_statement_facts")
+      .select(SEC_FACT_ACCOUNTING_COLUMNS)
+      .eq("ticker", ticker)
+      .range(from, from + 999);
+    if (error) throw new Error(error.message);
+    const batch = (data ?? []) as SecIngestRow[];
+    rows.push(...batch);
+    if (batch.length < 1000) break;
+  }
+  return rows;
 }
 
 function factRow(ticker: string, fact: SecFact, method: string, retrievedAt: string) {
@@ -53,9 +83,10 @@ async function main() {
   const cikByTicker = new Map<string, string>();
   for (const row of Object.values(tickers.data)) cikByTicker.set(row.ticker.toUpperCase(), String(row.cik_str).padStart(10, "0"));
   const done = refresh ? new Set<string>() : checkpoint();
-  let written = 0;
+  let symbolsProcessed = 0;
   let requests = tickers.fromCache ? 0 : 1;
   const failures: string[] = [];
+  const accounting = emptySecIngestCounts();
   try {
     for (const company of dataset.universe) {
       const symbol = company.symbol.toUpperCase();
@@ -108,24 +139,69 @@ async function main() {
             limitation: metric.reason || null,
           });
         }
-        const payload = [...rows.values()].filter((row) => row.validation_status === "unsupported" || (row.value != null && Number.isFinite(row.value)));
+        const collapsed = collapseDuplicateSubmittedKeys(
+          [...rows.values()].filter((row) => row.validation_status === "unsupported" || (row.value != null && Number.isFinite(row.value))),
+        );
+        const { sendable: payload, invalidFiled } = partitionInvalidFiledCandidates(collapsed);
+        addSecIngestCounts(accounting, classifyInvalidFiledCandidates(invalidFiled).counts);
+        const existing = await fetchTickerFacts(db, symbol);
+        const existingByKey = new Map(existing.map((row) => [secFactKey(row), row]));
         for (let index = 0; index < payload.length; index += 400) {
           const slice = payload.slice(index, index + 400);
-          const { error } = await db.from("sec_statement_facts").upsert(slice, { onConflict: "ticker,concept,period_end,method" });
-          if (error) throw new Error(error.message);
+          const snapshot = [...existingByKey.values()];
+          const { data, error } = await db
+            .from("sec_statement_facts")
+            .upsert(slice, { onConflict: "ticker,concept,period_end,method" })
+            .select(SEC_FACT_ACCOUNTING_COLUMNS);
+          if (error) {
+            addSecIngestCounts(accounting, classifySecIngestBatch({
+              submitted: slice,
+              existing: snapshot,
+              returned: null,
+              databaseError: true,
+            }).counts);
+            throw new Error(formatPostgrestError(error));
+          }
+          const returned = (data ?? []) as SecIngestRow[];
+          const classified = classifySecIngestBatch({
+            submitted: slice,
+            existing: snapshot,
+            returned,
+          });
+          addSecIngestCounts(accounting, classified.counts);
+          if (!representationComplete(slice, returned)) {
+            throw new Error(`sec_statement_facts upsert representation incomplete for ${symbol}`);
+          }
+          for (const row of returned) existingByKey.set(secFactKey(row), row);
         }
-        written += 1;
+        symbolsProcessed += 1;
         done.add(symbol);
         writeFileSync(CHECKPOINT, JSON.stringify({ done: [...done] }));
-        if (written % 25 === 0) console.log(`stored ${written} company fact sets`);
+        if (symbolsProcessed % 25 === 0) console.log(`processed ${symbolsProcessed} company fact sets`);
       } catch (error) {
         failures.push(`${symbol}: ${error instanceof Error ? error.message : "failed"}`);
       }
     }
-    await finishRun(db, runId, failures.length ? "completed-with-gaps" : "completed", dataset.universe.length, written, requests, failures.slice(0, 40).join(" | "));
-    console.log(`sec backfill: wrote ${written} of ${dataset.universe.length}, requests ${requests}, gaps ${failures.length}`);
+    const accountingDetail = formatSecIngestRunSummary({
+      symbolsProcessed,
+      symbolsSeen: dataset.universe.length,
+      counts: accounting,
+    });
+    const detail = [accountingDetail, failures.slice(0, 40).join(" | ")].filter(Boolean).join(" | ");
+    // symbols_written remains the historical company-processed counter used by freshness.
+    await finishRun(db, runId, failures.length ? "completed-with-gaps" : "completed", dataset.universe.length, symbolsProcessed, requests, detail);
+    console.log(`sec backfill: processed ${symbolsProcessed} of ${dataset.universe.length} companies, requests ${requests}, gaps ${failures.length}`);
+    console.log(`sec accounting: ${accountingDetail}`);
   } catch (error) {
-    await finishRun(db, runId, "failed", dataset.universe.length, written, requests, error instanceof Error ? error.message : "failed");
+    await finishRun(
+      db,
+      runId,
+      "failed",
+      dataset.universe.length,
+      symbolsProcessed,
+      requests,
+      `${formatSecIngestRunSummary({ symbolsProcessed, symbolsSeen: dataset.universe.length, counts: accounting })} | ${error instanceof Error ? error.message : "failed"}`,
+    );
     throw error;
   }
 }

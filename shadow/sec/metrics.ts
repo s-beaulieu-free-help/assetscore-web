@@ -360,7 +360,7 @@ export function calculateMetrics(facts: SecFact[], group: IndustryGroup): Metric
       taxonomy: revenue.taxonomy,
       concept: revenue.concept,
       method: "latest_annual_over_prior_annual_same_concept",
-      reliable: revenue.reliable && prior?.reliable && growthValue != null,
+      reliable: Boolean(revenue.reliable && prior?.reliable && growthValue != null),
       reason: !revenue.reliable ? revenue.reason : !prior ? "prior annual revenue is missing" : "same concept and consecutive annual periods",
     },
     latestQuarter

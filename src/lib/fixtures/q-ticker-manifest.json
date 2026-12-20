@@ -1,0 +1,471 @@
+{
+  "schemaVersion": "x5.13-sec-ticker-manifest-1",
+  "ticker": "Q",
+  "cik": "0002058873",
+  "concepts": [
+    "EarningsPerShareDiluted",
+    "NetCashProvidedByUsedInOperatingActivities",
+    "NetIncomeLoss",
+    "ProfitLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax"
+  ],
+  "periodRange": {
+    "min": "2023-12-31",
+    "max": "2026-09-30"
+  },
+  "filingCutoff": "2026-11-04",
+  "candidateCount": 45,
+  "candidates": [
+    {
+      "ticker": "Q",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2023-12-31",
+      "method": "annual_fact",
+      "filed": "2026-02-26",
+      "fingerprint": "9e342068e30c9685b048bf4a29658ec06578690851d3cdaef3537468556fa56b",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2024-09-30",
+      "method": "reported_quarter",
+      "filed": "2025-11-18",
+      "fingerprint": "6e0434ab9ef8885d9f4cab2e9a317eb0df0a3bf9f7dd178b7d77405842af244f",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2024-12-31",
+      "method": "annual_fact",
+      "filed": "2026-02-26",
+      "fingerprint": "067a69c8e2a8080844878701b372293cce8ed89aa132bde4d2079c5ebea99e2d",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2024-12-31",
+      "method": "annual_minus_year_to_date",
+      "filed": "2026-02-26",
+      "fingerprint": "e94c445002e2e435a2641834ddf5353cb3bfd0b32b232287fbb923fcdb196014",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2025-03-31",
+      "method": "reported_quarter",
+      "filed": "2026-05-12",
+      "fingerprint": "a79784077888a05036a8e4b6c89e2a080173d7a13eca1bc74199a32c86e30fb6",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2025-06-30",
+      "method": "reported_quarter",
+      "filed": "2026-08-04",
+      "fingerprint": "baa17017ff2d20dcd83dc1d06b8c8ffc5733d6721fa643474a4fd51c4dc780f8",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2025-09-30",
+      "method": "reported_quarter",
+      "filed": "2026-11-04",
+      "fingerprint": "224975bcfd7d8e78f17390c1929698ed3a200b96292cf39cf9f782a86d57ff5e",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2025-12-31",
+      "method": "annual_fact",
+      "filed": "2026-02-26",
+      "fingerprint": "c6c9ae9de61e6bf3e29ef642ddf7240549384f3ff5d91eefbba7bf64a9866313",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2025-12-31",
+      "method": "annual_minus_year_to_date",
+      "filed": "2026-02-26",
+      "fingerprint": "c7c5b7873197d3db96ce1e7df7403cad797e6fd394d4b6f0d87b7db79754da3a",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2026-03-31",
+      "method": "reported_quarter",
+      "filed": "2026-05-12",
+      "fingerprint": "29f34917dbd4bd1c4c960dd316bb722eb3ff9c2b3bd1bc96211ad5aef9a39286",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2026-06-30",
+      "method": "reported_quarter",
+      "filed": "2026-08-04",
+      "fingerprint": "9d69e724377d27e1a42561d0695c3643cc28398ca89ebf4d5e871dfafcc90892",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "EarningsPerShareDiluted",
+      "period_end": "2026-09-30",
+      "method": "reported_quarter",
+      "filed": "2026-11-04",
+      "fingerprint": "84daec848ff564e3521b406c38b926202577819530f6224262d468873b791be5",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "period_end": "2023-12-31",
+      "method": "annual_fact",
+      "filed": "2026-02-26",
+      "fingerprint": "e7a5df1cec9291668151ff47d98cefe68d0e42d77d11b14791807f4aad579c51",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "period_end": "2024-12-31",
+      "method": "annual_fact",
+      "filed": "2026-02-26",
+      "fingerprint": "eb94343c6a9959285fac08852f93657b5b33d61ea309d6f6d0f3d8abca421e58",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "period_end": "2024-12-31",
+      "method": "annual_minus_year_to_date",
+      "filed": "2026-02-26",
+      "fingerprint": "1205c28bbc6fe5f9a14f5db67efb3cd843154a99f7daec8ab57e5f18b3289d5c",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "period_end": "2025-03-31",
+      "method": "reported_quarter",
+      "filed": "2026-05-12",
+      "fingerprint": "b37c8a20031eb9f2791aa336019f0c5eae062634f293c8d0244cda97482c2e6a",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "period_end": "2025-12-31",
+      "method": "annual_fact",
+      "filed": "2026-02-26",
+      "fingerprint": "7e9f3f8dee2d270658b15ebd5e90c4b7aeffe3b4199f57038017df4852e1e872",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "period_end": "2025-12-31",
+      "method": "annual_minus_year_to_date",
+      "filed": "2026-02-26",
+      "fingerprint": "bb4f51060fc2173782cc1ad3d87025e38acbb5c4c045fc97b437adc005cd5950",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "period_end": "2026-03-31",
+      "method": "reported_quarter",
+      "filed": "2026-05-12",
+      "fingerprint": "49bbf981fb1a3a95c50f242635cbbf99099a3f77ffb0b154acbcfe1fa593362d",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "NetIncomeLoss",
+      "period_end": "2024-09-30",
+      "method": "reported_quarter",
+      "filed": "2025-11-18",
+      "fingerprint": "3be0deef1a0e56381db6218393f21721889884a790522ba35658c039b77b14b1",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "NetIncomeLoss",
+      "period_end": "2025-09-30",
+      "method": "reported_quarter",
+      "filed": "2025-11-18",
+      "fingerprint": "8496959ea9c85208097ee6c8314df0edd257c83502e272aa1f361717bb4d85ac",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "ProfitLoss",
+      "period_end": "2023-12-31",
+      "method": "annual_fact",
+      "filed": "2026-02-26",
+      "fingerprint": "c5f323898e091cc1f0193d3714b64449ad4971dd9949ae35af85fa872a1c8d08",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "ProfitLoss",
+      "period_end": "2024-09-30",
+      "method": "reported_quarter",
+      "filed": "2025-11-18",
+      "fingerprint": "47125e551b0e6efa48004b2048fee15c71ede31f70fb9a2a8d54e164e0bc4e98",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "ProfitLoss",
+      "period_end": "2024-12-31",
+      "method": "annual_fact",
+      "filed": "2026-02-26",
+      "fingerprint": "d676b9a574c600bfb7bab8ad9e07cbd1efa27a77e8183ab52c2f5c71436ce1fa",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "ProfitLoss",
+      "period_end": "2024-12-31",
+      "method": "annual_minus_year_to_date",
+      "filed": "2026-02-26",
+      "fingerprint": "d9b7fbf4bea8cc7e7f4486203caa754efe4ff2bb9b48e5d89f0c757c17a7bc78",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "ProfitLoss",
+      "period_end": "2025-03-31",
+      "method": "reported_quarter",
+      "filed": "2026-05-12",
+      "fingerprint": "9e3380f6eabf273182b87f9f24457fac848207487febf0f3c9f6ad7a1458620a",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "ProfitLoss",
+      "period_end": "2025-06-30",
+      "method": "reported_quarter",
+      "filed": "2026-08-04",
+      "fingerprint": "b097e2db5aeed62d4d26eef92cf510a724c078d95e67c72e69de4b2fcc538fb5",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "ProfitLoss",
+      "period_end": "2025-09-30",
+      "method": "reported_quarter",
+      "filed": "2026-11-04",
+      "fingerprint": "56433c7b426c6c526d312f87a9f4fe494de1128971e5cd29ec2a27193a852471",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "ProfitLoss",
+      "period_end": "2025-12-31",
+      "method": "annual_fact",
+      "filed": "2026-02-26",
+      "fingerprint": "ae12887107476c00ca34e7e03a52a6a5c4727f50a337b56f159532ae0d64838d",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "ProfitLoss",
+      "period_end": "2025-12-31",
+      "method": "annual_minus_year_to_date",
+      "filed": "2026-02-26",
+      "fingerprint": "5c84d51a5b738bafda827c50b96102f3d2b3666146668d4f9e9662b1ed0055fa",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "ProfitLoss",
+      "period_end": "2026-03-31",
+      "method": "reported_quarter",
+      "filed": "2026-05-12",
+      "fingerprint": "a3f0712761a48d0cfa7fc4d214b42bdd3dfaf8082e35e8bd62b27c19081fa856",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "ProfitLoss",
+      "period_end": "2026-06-30",
+      "method": "reported_quarter",
+      "filed": "2026-08-04",
+      "fingerprint": "6374993a9f9007ad52d564751fce6ee085daf84ae94db59232834acc7ec7f715",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "ProfitLoss",
+      "period_end": "2026-09-30",
+      "method": "reported_quarter",
+      "filed": "2026-11-04",
+      "fingerprint": "769089519f87337a0aa04bb5f9a65d7d0e089dc12a784a2e734703aa474be9e7",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "period_end": "2023-12-31",
+      "method": "annual_fact",
+      "filed": "2026-02-26",
+      "fingerprint": "e2bd663de93eca3acad16f2012b1954d75a6193727d87483e603766817b864ae",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "period_end": "2024-09-30",
+      "method": "reported_quarter",
+      "filed": "2025-11-18",
+      "fingerprint": "3aa90143b6c977758b1b83593193ef8107cf98db67de031926b3e9513d364ab8",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "period_end": "2024-12-31",
+      "method": "annual_fact",
+      "filed": "2026-02-26",
+      "fingerprint": "6d1c4efcb7f57ec2fa55c1e42b8d202e955e0b31e038fa2dcd0e901208554527",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "period_end": "2024-12-31",
+      "method": "annual_minus_year_to_date",
+      "filed": "2026-02-26",
+      "fingerprint": "b60e548c4bf7b6e167e0b3ac7a9ffc0eb1ea3f3ce87fbf98d4d17cc4ed229806",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "period_end": "2025-03-31",
+      "method": "reported_quarter",
+      "filed": "2026-05-12",
+      "fingerprint": "061ffdb3cfc04b5fa74e143170a66cde5d7ac400a43ea7dac660585586a27b61",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "period_end": "2025-06-30",
+      "method": "reported_quarter",
+      "filed": "2026-08-04",
+      "fingerprint": "b1de3dd5fbeb73da1a2334b7319169e191911294ecd5b4e4eb567dbd94b835f2",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "period_end": "2025-09-30",
+      "method": "reported_quarter",
+      "filed": "2026-11-04",
+      "fingerprint": "7303850e92fe80c47d222530642ee4aa814f775cdbb994763bc163cd521b7dc5",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "period_end": "2025-12-31",
+      "method": "annual_fact",
+      "filed": "2026-02-26",
+      "fingerprint": "045e0d437ef0d7c0b95ba564b228706e1825991516778dc22235b83be6df7a6f",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "period_end": "2025-12-31",
+      "method": "annual_minus_year_to_date",
+      "filed": "2026-02-26",
+      "fingerprint": "b4f95dcad4349abbcd9c5d0b00f0ca466b5974e007a2c367799e160958d9ea7d",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "period_end": "2026-03-31",
+      "method": "reported_quarter",
+      "filed": "2026-05-12",
+      "fingerprint": "1d8adea5cc66cb2bc0410fe50adf96ef593759dad69487330b194f7bb5118e6b",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "period_end": "2026-06-30",
+      "method": "reported_quarter",
+      "filed": "2026-08-04",
+      "fingerprint": "6f68803e836abd41c17e0c3f696d01fe5169c84df62d505b629c45ffda89a979",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    },
+    {
+      "ticker": "Q",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "period_end": "2026-09-30",
+      "method": "reported_quarter",
+      "filed": "2026-11-04",
+      "fingerprint": "e2863fa709ac161056829699f2ad3aac703ecebe1c3c9c11813c4fe3ba97dbdd",
+      "expectedOutcome": "records_unchanged",
+      "unresolved": false
+    }
+  ],
+  "manifestHash": "543c2b7f67ac0b02a879cc7f2a31270b50650dd79ac67a5d819d7999d01b8aa3"
+}

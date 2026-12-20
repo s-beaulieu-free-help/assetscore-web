@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { formatFetchedAt } from "@/components/market-data-status";
 import { loadFinancialNews } from "@/lib/financial-news/load";
-import { getIndexSeries, type IndexSeries } from "@/lib/fmp";
+import { getMarketIndexSeries, type IndexSeries } from "@/lib/market-index";
 import { formatChange, formatMoney } from "@/lib/stocks";
 import { shareMetadata } from "@/lib/seo";
 
@@ -26,7 +26,7 @@ const INDEXES = [
 
 async function loadIndex(symbol: string): Promise<IndexSeries | null> {
   try {
-    return await getIndexSeries(symbol);
+    return await getMarketIndexSeries(symbol);
   } catch {
     return null;
   }

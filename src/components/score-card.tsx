@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ScoreGauge } from "@/components/score-gauge";
-import { buildStockPage, getFmpSnapshot, type StockPageData } from "@/lib/fmp";
+import { buildStockPage, type StockPageData } from "@/lib/fmp";
+import { getStockSnapshot } from "@/lib/stock-snapshot";
 import { scoreFillClass, scoreTextClass } from "@/lib/score";
 
 function ScoreCardFrame({ children }: { children: ReactNode }) {
@@ -25,7 +26,7 @@ function ScoreCardFrame({ children }: { children: ReactNode }) {
 export async function ScoreCard() {
   let stock: StockPageData | null = null;
   try {
-    stock = buildStockPage(await getFmpSnapshot("AAPL"));
+    stock = buildStockPage(await getStockSnapshot("AAPL"));
   } catch {
     stock = null;
   }

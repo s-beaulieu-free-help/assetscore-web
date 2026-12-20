@@ -46,6 +46,7 @@ export function StockView({
   showAds = false,
   signedIn = false,
   welcome = false,
+  dataNotice = null,
 }: {
   stock: StockPageData;
   ranks?: Array<{ slug: string; name: string; rank: number }>;
@@ -53,6 +54,7 @@ export function StockView({
   showAds?: boolean;
   signedIn?: boolean;
   welcome?: boolean;
+  dataNotice?: string | null;
 }) {
   const positive = stock.change >= 0;
   const pageUrl = `https://assetscore.net/stocks/${stock.ticker}`;
@@ -138,6 +140,7 @@ export function StockView({
         </div>
 
         <MarketDataSource fetchedAt={stock.fetchedAt} />
+        {dataNotice ? <p className="mt-3 max-w-xl text-sm leading-6 text-muted">{dataNotice}</p> : null}
         <dl className="mt-4 grid gap-3 text-xs leading-5 text-muted sm:grid-cols-3">
           <div>
             <dt className="font-mono tracking-[0.14em] uppercase">Quote retrieved</dt>

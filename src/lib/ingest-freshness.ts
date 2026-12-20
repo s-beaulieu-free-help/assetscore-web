@@ -11,7 +11,8 @@ export type FreshnessRules = {
   minSecMetricCoverageRatio: number;
   /** Minimum symbols_written / symbols_seen for the latest completed marketstack run. */
   minMarketstackWriteRatio: number;
-  /** Minimum symbols_written / symbols_seen for the latest completed sec run. */
+  /** Minimum symbols_written / symbols_seen for the latest completed sec run.
+   *  SEC symbols_written is companies processed, not records inserted or updated. */
   minSecWriteRatio: number;
 };
 
@@ -172,10 +173,10 @@ export function evaluateFreshness(
     const ratio = secRun.symbolsWritten / secRun.symbolsSeen;
     if (ratio < rules.minSecWriteRatio) {
       failures.push(
-        `Latest sec write ratio ${(ratio * 100).toFixed(1)}% is below ${(rules.minSecWriteRatio * 100).toFixed(0)}% (${secRun.symbolsWritten}/${secRun.symbolsSeen}, status=${secRun.status}).`,
+        `Latest sec processed ratio ${(ratio * 100).toFixed(1)}% is below ${(rules.minSecWriteRatio * 100).toFixed(0)}% (${secRun.symbolsWritten}/${secRun.symbolsSeen} companies processed, status=${secRun.status}).`,
       );
     } else if (secRun.status === "completed-with-gaps") {
-      warnings.push(`Latest sec run completed with gaps (${secRun.symbolsWritten}/${secRun.symbolsSeen}).`);
+      warnings.push(`Latest sec run completed with gaps (${secRun.symbolsWritten}/${secRun.symbolsSeen} companies processed).`);
     }
   }
 

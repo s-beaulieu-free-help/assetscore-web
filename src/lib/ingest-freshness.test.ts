@@ -141,6 +141,27 @@ describe("ingest freshness rules", () => {
     assert.ok(result.failures.some((item) => item.includes("marketstack write ratio")));
   });
 
+  it("treats SEC symbols_written as companies processed", () => {
+    const result = evaluateFreshness(
+      snapshot({
+        runs: {
+          marketstack: snapshot().runs.marketstack,
+          sec: {
+            job: "sec",
+            mode: "backfill",
+            status: "completed",
+            symbolsSeen: 100,
+            symbolsWritten: 40,
+            finishedAt: "2026-12-12T00:00:00.000Z",
+          },
+        },
+      }),
+    );
+    assert.equal(result.ok, false);
+    assert.ok(result.failures.some((item) => item.includes("sec processed ratio")));
+    assert.ok(result.failures.some((item) => item.includes("companies processed")));
+  });
+
   it("fails a failed ingestion run even if table coverage looks fine", () => {
     const result = evaluateFreshness(
       snapshot({
