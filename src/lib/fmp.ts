@@ -1,5 +1,6 @@
 import { scoreSnapshot, type Pillar } from "@/lib/score";
 import { formatMoney } from "@/lib/stocks";
+import { isIsoPeriodDate } from "@/lib/annual-statement-date";
 
 /**
  * Shared stock-page presentation types and builders.
@@ -51,6 +52,14 @@ export type FmpSnapshot = {
   operatingIncome: number | null;
   eps: number | null;
   shareholdersEquity: number | null;
+  operatingCashFlow?: number | null;
+  cash?: number | null;
+  currentLiabilities?: number | null;
+  currentAssets?: number | null;
+  inventory?: number | null;
+  totalDebt?: number | null;
+  interestExpense?: number | null;
+  exceptionalGainLoss?: number | null;
   volume: number | null;
   yearLow: number | null;
   yearHigh: number | null;
@@ -60,6 +69,9 @@ export type FmpSnapshot = {
   statementDate: string | null;
   fetchedAt: string;
   history: PricePoint[];
+  priceDate?: string | null;
+  providerUpdatedAt?: string | null;
+  cacheRetrievedAt?: string | null;
 };
 
 export type StockPageData = {
@@ -69,6 +81,9 @@ export type StockPageData = {
   price: number;
   change: number;
   fetchedAt: string;
+  priceDate: string | null;
+  providerUpdatedAt: string | null;
+  cacheRetrievedAt: string | null;
   history: PricePoint[];
   metrics: StockMetric[];
   score: number | null;
@@ -116,6 +131,13 @@ export function buildStockPage(snapshot: FmpSnapshot): StockPageData {
     price: snapshot.price,
     change: snapshot.change,
     fetchedAt: snapshot.fetchedAt,
+    priceDate: isIsoPeriodDate(snapshot.priceDate)
+      ? snapshot.priceDate
+      : isIsoPeriodDate(snapshot.history.at(-1)?.date)
+        ? snapshot.history.at(-1)?.date ?? null
+        : null,
+    providerUpdatedAt: snapshot.providerUpdatedAt ?? null,
+    cacheRetrievedAt: snapshot.cacheRetrievedAt ?? null,
     history: snapshot.history,
     metrics: [
       {
@@ -144,6 +166,37 @@ export function buildStockPage(snapshot: FmpSnapshot): StockPageData {
         hint: "Year over year",
       },
       {
+        label: "Reported net margin",
+        value: snapshot.netMargin == null ? "—" : `${(snapshot.netMargin * 100).toFixed(1)}%`,
+        hint: "Latest fiscal year. Reported net income is not replaced.",
+      },
+      {
+        label: "Operating margin",
+        value:
+          snapshot.revenue != null && snapshot.revenue > 0 && snapshot.operatingIncome != null
+            ? `${((snapshot.operatingIncome / snapshot.revenue) * 100).toFixed(1)}%`
+            : "—",
+        hint: "Operating income divided by revenue",
+      },
+      {
+        label: "Current ratio",
+        value: snapshot.currentRatio == null ? "—" : snapshot.currentRatio.toFixed(2),
+        hint: "Current assets divided by current liabilities",
+      },
+      {
+        label: "Operating cash flow",
+        value: snapshot.operatingCashFlow == null ? "—" : formatCompact(snapshot.operatingCashFlow),
+        hint: "Latest fiscal year",
+      },
+      {
+        label: "Exceptional item",
+        value: snapshot.exceptionalGainLoss == null ? "—" : formatCompact(snapshot.exceptionalGainLoss),
+        hint:
+          snapshot.exceptionalGainLoss == null
+            ? "No documented debt-extinguishment fact. Adjusted earnings are not estimated."
+            : "Documented debt-extinguishment amount. Not an audited adjusted earnings figure.",
+      },
+      {
         label: "Volume",
         value: snapshot.volume == null ? "—" : formatCount(snapshot.volume),
         hint: "Latest session",
@@ -166,6 +219,6 @@ export function buildStockPage(snapshot: FmpSnapshot): StockPageData {
     isEtf: snapshot.isEtf,
     industryGroup: scored.industryGroup,
     methodologyVersion: scored.methodologyVersion,
-    statementDate: scored.statementDate,
+    statementDate: isIsoPeriodDate(scored.statementDate) ? scored.statementDate : null,
   };
 }

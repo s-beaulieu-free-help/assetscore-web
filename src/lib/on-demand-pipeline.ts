@@ -1,5 +1,6 @@
 import { parseTicker } from "./stocks";
 import { isFresh } from "./data-freshness-policy";
+import { quoteCoversLatestSession } from "./on-demand-quote";
 import { assertOnDemandTicker, classifyPopulation, curatedTickerSet } from "./universe-population";
 import { IsolatedMarketStore } from "./isolated-market-store";
 import { RefreshJobRegistry, type RefreshJob } from "./refresh-jobs";
@@ -79,7 +80,7 @@ function pageFromStore(runtime: OnDemandRuntime, ticker: string, extras: Partial
   const scored = snapshot ? scoreOnDemandSnapshot(snapshot) : null;
   const latestCache = runtime.store.getCache(ticker, "latest_price");
   const secCache = runtime.store.getCache(ticker, "sec_fundamentals");
-  const latestFresh = isFresh(latestCache);
+  const latestFresh = isFresh(latestCache) && quoteCoversLatestSession(snapshot);
   const secFresh = isFresh(secCache);
   const stale = Boolean(snapshot) && ((latestCache != null && !latestFresh) || (secCache != null && !secFresh));
   let status: OnDemandStatus = "unavailable";

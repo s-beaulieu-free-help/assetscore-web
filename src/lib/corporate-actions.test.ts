@@ -29,6 +29,21 @@ describe("corporate action normalization", () => {
     assert.equal(normalizeBars(bars, [decision])[0].close, 120);
   });
 
+  it("applies a reverse split once when the session also moves beyond a clean multiple", () => {
+    const bars = [bar("2026-08-10", 0.52), bar("2026-08-11", 12.528), bar("2026-08-14", 13.47)];
+    const decisions = planAdjustments(bars, [{ symbol: "BYND", date: "2026-08-14", factor: 1 / 30 }]);
+    assert.equal(decisions[0].action, "apply");
+    const normalized = normalizeBars(bars, decisions);
+    assert.ok(Math.abs(normalized[0].close - 15.6) < 1e-9);
+    assert.equal(normalized[1].close, 12.528);
+    assert.equal(normalized[0].rawClose, 0.52);
+    const again = planAdjustments(
+      normalized.map((item) => bar(item.date, item.close)),
+      [{ symbol: "BYND", date: "2026-08-14", factor: 1 / 30 }],
+    );
+    assert.equal(again[0].action, "already-reflected");
+  });
+
   it("ignores a factor that is too close to an ordinary session", () => {
     const bars = [bar("2021-06-02", 100), bar("2021-06-03", 95)];
     const [decision] = planAdjustments(bars, [{ symbol: "EX", date: "2021-06-03", factor: 1.05 }]);

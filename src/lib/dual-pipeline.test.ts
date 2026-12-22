@@ -14,6 +14,9 @@ import { scoreSnapshot } from "./score";
 import { isFresh } from "./data-freshness-policy";
 import type { PriceBar } from "./isolated-market-store";
 import type { SecIngestRow } from "./sec-ingest-accounting";
+import { lastExpectedUsSession } from "./us-market-calendar";
+
+const FIXTURE_SESSION = lastExpectedUsSession();
 
 const FACTS = JSON.parse(readFileSync(path.join(process.cwd(), "src/lib/fixtures/x525/companyfacts.json"), "utf8"));
 const CURATED = new Set(["AAPL", "MSFT", "ORCL"]);
@@ -21,7 +24,7 @@ const CURATED = new Set(["AAPL", "MSFT", "ORCL"]);
 function bars(): PriceBar[] {
   return [
     { ticker: "ZZOD", trading_date: "2026-06-01", high: 20, low: 14, close: 18 },
-    { ticker: "ZZOD", trading_date: "2026-12-02", high: 22, low: 17, close: 21 },
+    { ticker: "ZZOD", trading_date: FIXTURE_SESSION, high: 22, low: 17, close: 21 },
   ];
 }
 
@@ -57,7 +60,7 @@ function providers(options: {
       async fetchLatest() {
         counters.prices += 1;
         if (options.failPrice) throw new Error("provider failure");
-        return { trading_date: "2026-12-02", close: 21, exchange: "XNAS" };
+        return { trading_date: FIXTURE_SESSION, close: 21, exchange: "XNAS" };
       },
       async fetchHistory() {
         counters.prices += 1;
@@ -439,7 +442,7 @@ describe("stock page on-demand states", () => {
     const { runtime: isolated } = runtime({ executionEnabled: false });
     isolated.store.upsertLatest({
       ticker: "ZZOD",
-      trading_date: "2026-12-02",
+      trading_date: FIXTURE_SESSION,
       close: 21,
       currency: "USD",
       exchange: "XNAS",
@@ -450,7 +453,7 @@ describe("stock page on-demand states", () => {
       provider: "marketstack",
       category: "latest_price",
       retrievedAt: new Date(),
-      asOf: "2026-12-02",
+      asOf: FIXTURE_SESSION,
       status: "success",
     });
     const page = await loadOnDemandPage("ZZOD", isolated);

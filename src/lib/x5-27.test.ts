@@ -11,7 +11,9 @@ import { loadSharedOnDemandPage, type SharedInstanceStats, type SharedRefreshPro
 import { MARKETSTACK_QUOTA_POLICY } from "./marketstack-quota";
 import { loadCuratedUniverse } from "./universe-population";
 import { SEC_BATCH_PRODUCTION_ENABLED, productionBatchExecutionAllowed } from "./sec-batch-authorization";
+import { lastExpectedUsSession } from "./us-market-calendar";
 
+const FIXTURE_SESSION = lastExpectedUsSession();
 const CURATED = new Set(["AAPL", "MSFT", "ORCL"]);
 const EVIDENCE = "F:\\sec-fact-archive-bench\\stage-x5-27-distributed-coordination";
 const MIGRATION = path.join(process.cwd(), "supabase", "migrations", "20261219200000_x527_distributed_coordination.sql");
@@ -115,7 +117,7 @@ function providers(options: {
       await pause();
       if (options.timeout) throw new Error("Marketstack latest timed out");
       if (options.fail) throw new Error("provider failure");
-      return { trading_date: "2026-12-02", close: options.price ?? 21, exchange: "XNAS", ticker } as {
+      return { trading_date: FIXTURE_SESSION, close: options.price ?? 21, exchange: "XNAS", ticker } as {
         trading_date: string;
         close: number;
         exchange: string | null;
@@ -127,7 +129,7 @@ function providers(options: {
       if (options.fail) throw new Error("provider failure");
       return [
         { trading_date: "2026-06-01", high: 20, low: 14, close: 18 },
-        { trading_date: "2026-12-02", high: 22, low: 17, close: 21 },
+        { trading_date: FIXTURE_SESSION, high: 22, low: 17, close: 21 },
       ];
     },
     async fetchFundamentals() {

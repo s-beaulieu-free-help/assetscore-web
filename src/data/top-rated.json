@@ -1033,7 +1033,7 @@
     {
       "slug": "communication-services",
       "name": "Communication Services",
-      "eligible": 20,
+      "eligible": 21,
       "entries": [
         {
           "rank": 1,
@@ -6033,6 +6033,32 @@
       "momentum": 74,
       "sector": "Consumer Cyclical",
       "industry": "Specialty Retail",
+      "industryGroup": "general",
+      "methodologyVersion": "3"
+    },
+    {
+      "symbol": "ECHO",
+      "name": "EchoStar",
+      "score": 39,
+      "band": "Weak",
+      "indexes": [
+        "sp500"
+      ],
+      "price": 102.04,
+      "marketCap": 16169768600,
+      "pe": 3.7240875912408757,
+      "annualPe": -2.156318190835152,
+      "revenueGrowth": -0.051848356792915946,
+      "netMargin": -0.966157322741123,
+      "currentRatio": 0.4151902479403149,
+      "debtToEquity": 5.377675264976975,
+      "value": 100,
+      "growth": 46,
+      "quality": 0,
+      "health": 19,
+      "momentum": 33,
+      "sector": "Communication Services",
+      "industry": "Telecommunications Services",
       "industryGroup": "general",
       "methodologyVersion": "3"
     },

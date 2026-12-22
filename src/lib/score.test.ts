@@ -95,7 +95,7 @@ describe("distorted annual results", () => {
     const pillar = (label: string) => scored.pillars.find((item) => item.label === label);
     assert.equal(pillar("Value")?.score, null);
     assert.equal(pillar("Quality")?.score, 0);
-    assert.equal(pillar("Financial Health")?.score, 50);
+    assert.equal(pillar("Financial Health")?.score, 40);
   });
 
   it("keeps an ordinary positive margin and a positive multiple", () => {

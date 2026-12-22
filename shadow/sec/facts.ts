@@ -115,6 +115,8 @@ export type DiscreteQuarter = {
   fact: SecFact;
   method: "reported_quarter" | "annual_minus_year_to_date";
   restated: boolean;
+  /** Earliest filing date among the facts used to form this quarter. */
+  sourceFiled: string;
 };
 
 export function discreteQuarters(facts: SecFact[]): DiscreteQuarter[] {
@@ -123,7 +125,12 @@ export function discreteQuarters(facts: SecFact[]): DiscreteQuarter[] {
   for (const period of periods) {
     const span = durationDays(period.latest.start, period.latest.end);
     if (span != null && span >= 70 && span <= 120) {
-      direct.set(period.latest.end, { fact: period.latest, method: "reported_quarter", restated: period.restated });
+      direct.set(period.latest.end, {
+        fact: period.latest,
+        method: "reported_quarter",
+        restated: period.restated,
+        sourceFiled: period.latest.filed,
+      });
     }
   }
   for (const period of periods) {
@@ -141,6 +148,7 @@ export function discreteQuarters(facts: SecFact[]): DiscreteQuarter[] {
       fact: { ...period.latest, value: period.latest.value - yearToDate.latest.value, start: yearToDate.latest.end },
       method: "annual_minus_year_to_date",
       restated: period.restated || yearToDate.restated,
+      sourceFiled: period.latest.filed < yearToDate.latest.filed ? period.latest.filed : yearToDate.latest.filed,
     });
   }
   return [...direct.values()].sort((left, right) => right.fact.end.localeCompare(left.fact.end));
@@ -181,4 +189,13 @@ export function annualSeriesInOneCurrency(facts: SecFact[]) {
 
 export function instantSeries(facts: SecFact[]) {
   return latestPeriods(facts.filter(isInstant)).sort((left, right) => right.latest.end.localeCompare(left.latest.end));
+}
+
+const SHARE_FORMS = new Set(["10-K", "10-K/A", "10-Q", "10-Q/A", "20-F", "20-F/A", "40-F", "40-F/A"]);
+
+/** Latest filed share-count instants, including quarterly filings and later restatements. */
+export function shareInstantSeries(facts: SecFact[]) {
+  return latestPeriods(
+    facts.filter((fact) => durationDays(fact.start, fact.end) == null && SHARE_FORMS.has(fact.form ?? "")),
+  ).sort((left, right) => right.latest.end.localeCompare(left.latest.end) || right.latest.filed.localeCompare(left.latest.filed));
 }
