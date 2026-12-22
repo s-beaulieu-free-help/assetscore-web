@@ -41,7 +41,7 @@ export function historyEligibility(ticker: string): Gate {
   if (blocked.has(symbol)) return "BLOCKED";
   const status = coverage.get(symbol)?.history_status;
   if (status === "SAFE") return "SAFE";
-  if (status === "LIMITED") return "LIMITED";
+  if (status === "LIMITED" || status === "UNSUPPORTED") return "LIMITED";
   return "BLOCKED";
 }
 

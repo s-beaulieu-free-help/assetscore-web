@@ -4,7 +4,9 @@ import { secJson } from "../shadow/sec/client.ts";
 import { annualSeriesInOneCurrency, conceptFacts, discreteQuarters, extractFacts, type SecFact } from "../shadow/sec/facts.ts";
 import { calculateMetrics } from "../shadow/sec/metrics.ts";
 import { industryGroupFor } from "../src/lib/score.ts";
-import { finishRun, requireAdmin, startRun } from "./ingest-db.ts";
+import { finishRun, loadLocalEnv, requireAdmin, startRun } from "./ingest-db.ts";
+import { resolveSupabaseProjectUrl } from "../src/lib/supabase/project-url.ts";
+import { PRODUCTION_PROJECT_REF } from "../src/lib/sec-ticker-production.ts";
 import {
   addSecIngestCounts,
   classifyInvalidFiledCandidates,
@@ -76,6 +78,11 @@ function factRow(ticker: string, fact: SecFact, method: string, retrievedAt: str
 
 async function main() {
   const refresh = process.argv.includes("--refresh");
+  loadLocalEnv();
+  const projectUrl = resolveSupabaseProjectUrl(process.env).url;
+  if (projectUrl.includes(PRODUCTION_PROJECT_REF)) {
+    throw new Error("service-role curated ingestion is rejected for production");
+  }
   const db = requireAdmin();
   const { error: ready } = await db.from("sec_statement_facts").select("ticker").limit(1);
   if (ready) throw new Error(`sec_statement_facts: ${ready.message}. Apply the validated-data migration before ingesting.`);

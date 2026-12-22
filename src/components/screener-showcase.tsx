@@ -63,7 +63,7 @@ export function ScreenerShowcase() {
   const preset = SCREENER_PRESETS.find((item) => item.id === EXAMPLE_PRESET);
   const filters = exampleFilters(preset && presetAvailable(preset, dataset.available) ? preset.filters : { scoreMin: 75 });
   const rows = applyScreener(dataset.rows, filters, dataset.available)
-    .sort((left, right) => right.score - left.score || left.symbol.localeCompare(right.symbol))
+    .sort((left, right) => (right.score ?? -1) - (left.score ?? -1) || left.symbol.localeCompare(right.symbol))
     .slice(0, 4);
   const updated = dataset.publishedAt
     ? new Intl.DateTimeFormat("en-US", {

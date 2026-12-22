@@ -16,6 +16,8 @@ import { loadViewer } from "@/lib/viewer";
 import { classifyPopulation } from "@/lib/universe-population";
 import { loadProductionOnDemandPage } from "@/lib/on-demand-page";
 import { OnDemandStockState } from "@/components/on-demand-stock-state";
+import { CuratedUnavailableState } from "@/components/curated-unavailable-state";
+import { curatedUnavailableMember } from "@/lib/curated-availability";
 
 type StockPageProps = {
   params: Promise<{ ticker: string }>;
@@ -129,7 +131,19 @@ export default async function StockPage({ params, searchParams }: StockPageProps
     }
   }
 
-  if (!snapshot) notFound();
+  if (!snapshot) {
+    const unavailable = curatedUnavailableMember(ticker);
+    if (!unavailable) notFound();
+    return (
+      <CuratedUnavailableState
+        ticker={unavailable.ticker}
+        name={unavailable.name}
+        indexes={unavailable.indexes}
+        publishedScore={unavailable.publishedScore}
+        methodologyVersion={unavailable.methodologyVersion}
+      />
+    );
+  }
 
   // Consent must be read while the request is live — not inside after().
   const consented = await readAnalyticsConsent();

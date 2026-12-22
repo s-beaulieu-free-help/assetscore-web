@@ -83,7 +83,7 @@ export function topicRows(topic: TopicPage, limit = 15): { publishedAt: string |
   const { publishedAt, rows } = rankedIndex(topic.indexId);
   const ranked = rows
     .filter((row) => row[topic.pillar] != null)
-    .sort((left, right) => (right[topic.pillar] ?? 0) - (left[topic.pillar] ?? 0) || right.score - left.score || left.symbol.localeCompare(right.symbol))
+    .sort((left, right) => (right[topic.pillar] ?? 0) - (left[topic.pillar] ?? 0) || (right.score ?? -1) - (left.score ?? -1) || left.symbol.localeCompare(right.symbol))
     .slice(0, limit);
   return { publishedAt, rows: ranked };
 }

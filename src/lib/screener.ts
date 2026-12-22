@@ -14,9 +14,11 @@ export type ScreenerIndexId = (typeof SCREENER_INDEXES)[number]["id"];
 export type ScreenerRow = {
   symbol: string;
   name: string;
-  score: number;
+  score: number | null;
   band: string;
   indexes: ScreenerIndexId[];
+  methodologyVersion?: string | null;
+  scoreStatus?: "current" | "carried-forward" | "unavailable";
   price: number | null;
   marketCap: number | null;
   pe: number | null;
@@ -259,7 +261,8 @@ function numberOrNull(value: unknown) {
 
 function normalizeRow(raw: Partial<ScreenerRow> & { symbol?: string; indexes?: string[] }, fallbackIndex?: ScreenerIndexId): ScreenerRow | null {
   const symbol = raw.symbol?.trim().toUpperCase();
-  if (!symbol || typeof raw.score !== "number" || !Number.isFinite(raw.score)) return null;
+  if (!symbol) return null;
+  const publishedScore = typeof raw.score === "number" && Number.isFinite(raw.score) ? raw.score : null;
   const indexes = (raw.indexes ?? (fallbackIndex ? [fallbackIndex] : []))
     .map((item) => asIndex(item))
     .filter((item): item is ScreenerIndexId => item != null);
@@ -270,13 +273,19 @@ function normalizeRow(raw: Partial<ScreenerRow> & { symbol?: string; indexes?: s
     numberOrNull(raw.health),
     numberOrNull(raw.momentum),
   ]);
-  const score = recomputed ?? raw.score;
+  const score = publishedScore == null ? null : recomputed ?? publishedScore;
   return {
     symbol,
     name: raw.name?.trim() || symbol,
     score,
-    band: recomputed == null ? raw.band || "" : bandFor(score),
+    band: score == null ? raw.band || "Unavailable" : recomputed == null ? raw.band || "" : bandFor(score),
     indexes,
+    methodologyVersion: typeof raw.methodologyVersion === "string" ? raw.methodologyVersion : null,
+    scoreStatus: raw.scoreStatus === "current" || raw.scoreStatus === "carried-forward" || raw.scoreStatus === "unavailable"
+      ? raw.scoreStatus
+      : score == null
+        ? "unavailable"
+        : "current",
     price: numberOrNull(raw.price),
     marketCap: numberOrNull(raw.marketCap),
     pe: numberOrNull(raw.pe),

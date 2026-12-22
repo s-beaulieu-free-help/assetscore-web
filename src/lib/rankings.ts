@@ -105,7 +105,7 @@ export function rankedIndex(indexId: ScreenerIndexId) {
   const dataset = loadScreenerDataset();
   const rows = dataset.rows
     .filter((row) => row.indexes.includes(indexId))
-    .sort((left, right) => right.score - left.score || left.symbol.localeCompare(right.symbol));
+    .sort((left, right) => (right.score ?? -1) - (left.score ?? -1) || left.symbol.localeCompare(right.symbol));
   return { publishedAt: dataset.publishedAt, rows };
 }
 
@@ -191,7 +191,7 @@ export function ranksForSymbol(symbol: string) {
   const indexRanks = RANKING_PAGES.flatMap((page) => {
     const rows = dataset.rows
       .filter((row) => row.indexes.includes(page.indexId))
-      .sort((left, right) => right.score - left.score || left.symbol.localeCompare(right.symbol));
+      .sort((left, right) => (right.score ?? -1) - (left.score ?? -1) || left.symbol.localeCompare(right.symbol));
     const index = rows.findIndex((row) => row.symbol === symbol);
     if (index < 0) return [];
     return [{ slug: page.slug, name: page.name, rank: index + 1 }];
@@ -201,7 +201,7 @@ export function ranksForSymbol(symbol: string) {
   if (!sector) return indexRanks;
   const peers = dataset.rows
     .filter((row) => gicsSector(row.sector)?.slug === sector.slug)
-    .sort((left, right) => right.score - left.score || left.symbol.localeCompare(right.symbol));
+    .sort((left, right) => (right.score ?? -1) - (left.score ?? -1) || left.symbol.localeCompare(right.symbol));
   const position = peers.findIndex((row) => row.symbol === symbol);
   if (position < 0) return indexRanks;
   return [...indexRanks, { slug: sector.slug, name: sector.name, rank: position + 1 }];

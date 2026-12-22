@@ -89,7 +89,7 @@ export async function FavoriteList({ userId }: { userId: string }) {
 function favoriteFromPublished(
   favorite: { id: string; ticker: string; created_at: string },
   quote: ListedQuote | null,
-  saved: { name: string; score: number; band: string; price: number | null; marketCap: number | null; health: number | null; sector?: string | null; value: number | null; growth: number | null; quality: number | null; momentum: number | null },
+  saved: { name: string; score: number | null; band: string; price: number | null; marketCap: number | null; health: number | null; sector?: string | null; value: number | null; growth: number | null; quality: number | null; momentum: number | null },
 ): FavoriteCardModel {
   const pillars = [
     ["Value", saved.value],

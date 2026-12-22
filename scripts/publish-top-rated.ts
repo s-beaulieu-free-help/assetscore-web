@@ -5,6 +5,12 @@ import { INDEX_LISTS, membersFromDataset } from "./index-constituents";
 import { scoreSnapshot } from "../src/lib/score";
 import { preservePublishedSectors, rankSectors } from "../src/lib/sectors";
 import type { ScoreObservation } from "../src/lib/score-history";
+import {
+  assembleCanonicalPublication,
+  canonicalMembers,
+  methodology4HistoryAppend,
+  type PublishedScoreRow,
+} from "../src/lib/ranking-publication";
 
 const REFRESH_GAP_MS = 20 * 60 * 60 * 1000;
 
@@ -179,6 +185,7 @@ async function main() {
       industry: string | null;
       industryGroup: string;
       methodologyVersion: "4";
+      scoreStatus: "current";
     }
   >();
   let index = 0;
@@ -187,7 +194,7 @@ async function main() {
     const stored = await storedSnapshot(symbol);
     const price = stored?.price ?? null;
     if (!stored || price == null) {
-      console.log(`${index}/${symbols.length} ${symbol} skipped, no price`);
+      console.log(`${index}/${symbols.length} ${symbol} has no new score, membership retained`);
       continue;
     }
     const classification = previousClassification.get(symbol) ?? { sector: null, industry: null };
@@ -241,7 +248,10 @@ async function main() {
         industry: classification.industry,
         industryGroup: result.industryGroup,
         methodologyVersion: "4",
+        scoreStatus: "current",
       });
+    } else {
+      console.log(`${index}/${symbols.length} ${symbol} has no new score, membership retained`);
     }
     if (index % 25 === 0) console.log(`${index}/${symbols.length} scored ${scored.size}`);
   }
@@ -250,6 +260,22 @@ async function main() {
     console.log("No scored companies. The last published rankings were left unchanged.");
     return;
   }
+  const previousRows = new Map<string, PublishedScoreRow>();
+  try {
+    const parsed = JSON.parse(cachedRaw ?? "") as { universe?: PublishedScoreRow[] };
+    for (const row of parsed.universe ?? []) {
+      const symbol = marketSymbol(String(row.symbol ?? ""));
+      if (!symbol) continue;
+      previousRows.set(symbol, { ...row, symbol, scoreStatus: row.scoreStatus ?? "current" });
+    }
+  } catch {
+    previousRows.clear();
+  }
+  const publishedUniverse = assembleCanonicalPublication({
+    members: canonicalMembers(lists, marketSymbol),
+    previous: previousRows,
+    current: scored as Map<string, PublishedScoreRow>,
+  });
   let previousSectors: ReturnType<typeof rankSectors> | null = null;
   try {
     const parsed = JSON.parse(cachedRaw ?? "") as { sectors?: ReturnType<typeof rankSectors> };
@@ -257,17 +283,14 @@ async function main() {
   } catch {
     previousSectors = null;
   }
-  const sectors = preservePublishedSectors(previousSectors, rankSectors([...scored.values()]));
+  const sectors = preservePublishedSectors(previousSectors, rankSectors(publishedUniverse));
   const published = {
     publishedAt: new Date().toISOString(),
     sectors,
     lists: lists.map((list) => {
-      const entries = list.members
-        .flatMap((member) => {
-          const row = scored.get(marketSymbol(member.symbol));
-          return row ? [row] : [];
-        })
-        .sort((left, right) => right.score - left.score || left.symbol.localeCompare(right.symbol))
+      const entries = publishedUniverse
+        .filter((row) => row.indexes.includes(list.id) && row.score != null && row.band)
+        .sort((left, right) => (right.score ?? -1) - (left.score ?? -1) || left.symbol.localeCompare(right.symbol))
         .slice(0, TOP_COUNT)
         .map((row, position) => ({
           rank: position + 1,
@@ -278,7 +301,7 @@ async function main() {
         }));
       return { id: list.id, name: list.name, entries };
     }),
-    universe: [...scored.values()],
+    universe: publishedUniverse,
   };
 
   const destination = path.join(process.cwd(), "src", "data", "top-rated.json");
@@ -292,25 +315,7 @@ async function main() {
   } catch {
     existing = [];
   }
-  const seen = new Set(existing.map((row) => `${row.symbol}|${row.asOf}|${row.methodologyVersion}`));
-  const observations = [...existing];
-  for (const row of published.universe) {
-    const key = `${row.symbol}|${asOf}|4`;
-    if (seen.has(key)) continue;
-    observations.push({
-      symbol: row.symbol,
-      name: row.name,
-      asOf,
-      methodologyVersion: "4",
-      industryGroup: row.industryGroup === "bank" || row.industryGroup === "insurance" || row.industryGroup === "reit" ? row.industryGroup : "general",
-      score: row.score,
-      value: row.value,
-      growth: row.growth,
-      quality: row.quality,
-      health: row.health,
-      momentum: row.momentum,
-    });
-  }
+  const observations = methodology4HistoryAppend(existing, published.universe, asOf) as ScoreObservation[];
   writeFileSync(historyDestination, `${JSON.stringify({ observations }, null, 2)}\n`);
   const today = observations.filter((row) => row.asOf === asOf && row.methodologyVersion === "4");
   await upsertSnapshots(today, asOf).catch((error: unknown) => {

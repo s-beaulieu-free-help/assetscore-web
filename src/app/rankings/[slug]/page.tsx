@@ -153,8 +153,8 @@ export default async function RankingPage({ params }: RankingPageProps) {
                       </Link>
                       <span className="mt-1 block font-mono text-xs text-muted">{row.symbol}</span>
                     </td>
-                    <td className={`px-4 py-3 font-mono tabular-nums ${scoreTextClass(row.score)}`}>{row.score}</td>
-                    <td className="px-4 py-3 text-muted">{row.band}</td>
+                    <td className={`px-4 py-3 font-mono tabular-nums ${scoreTextClass(row.score)}`}>{row.score ?? "—"}</td>
+                    <td className="px-4 py-3 text-muted">{row.scoreStatus === "carried-forward" ? `${row.band} · previously published` : row.scoreStatus === "unavailable" ? "Unavailable" : row.band}</td>
                   </tr>
                 ))}
               </tbody>
@@ -266,7 +266,7 @@ function SectorRanking({ slug }: { slug: string }) {
                     <span className="mt-1 block truncate text-sm text-muted">{row.name}</span>
                   </span>
                   <span className="shrink-0 text-right">
-                    <span className={`block font-mono text-sm tabular-nums ${scoreTextClass(row.score)}`}>{row.score}</span>
+                    <span className={`block font-mono text-sm tabular-nums ${scoreTextClass(row.score)}`}>{row.score ?? "—"}</span>
                     <span className="block text-xs text-muted">{row.band}</span>
                   </span>
                 </Link>
@@ -293,7 +293,7 @@ function SectorRanking({ slug }: { slug: string }) {
                       </Link>
                       <span className="mt-1 block font-mono text-xs text-muted">{row.symbol}</span>
                     </td>
-                    <td className={`px-4 py-3 font-mono tabular-nums ${scoreTextClass(row.score)}`}>{row.score}</td>
+                    <td className={`px-4 py-3 font-mono tabular-nums ${scoreTextClass(row.score)}`}>{row.score ?? "—"}</td>
                     <td className="px-4 py-3 text-muted">{row.band}</td>
                   </tr>
                 ))}

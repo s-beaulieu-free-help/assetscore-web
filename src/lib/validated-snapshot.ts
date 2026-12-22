@@ -15,6 +15,7 @@ import type { FmpSnapshot, PricePoint } from "@/lib/fmp";
 import { loadScreenerDataset } from "@/lib/screener";
 import { createSupabaseAdmin } from "@/lib/supabase/admin";
 import { parseTicker } from "@/lib/stocks";
+import { classifyPopulation } from "@/lib/universe-population";
 import { annualStatementDate, isIsoPeriodDate } from "@/lib/annual-statement-date";
 import { latestPeriodMetric, metricAlignedToStatement } from "@/lib/current-metric";
 import {
@@ -262,15 +263,15 @@ export async function buildValidatedSnapshot(symbol: string, store: ValidatedSto
   }
 
   const priceGate = latestPriceEligibility(ticker);
-  if (priceGate === "UNAVAILABLE") {
+  const latest = await store.getLatestPrice(ticker);
+  const recoveredPrice = finitePrice(latest ? asNumber(latest.close) : null);
+  if (priceGate === "UNAVAILABLE" && !(classifyPopulation(ticker) === "curated" && recoveredPrice != null)) {
     throw new ValidatedSnapshotError(
       "latest-price-unavailable",
       `No eligible validated latest price for ${ticker}.`,
       404,
     );
   }
-
-  const latest = await store.getLatestPrice(ticker);
   const price = finitePrice(latest ? asNumber(latest.close) : null);
   if (!latest || price == null) {
     throw new ValidatedSnapshotError(

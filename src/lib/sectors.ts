@@ -30,7 +30,7 @@ export function gicsSector(label: string | null | undefined) {
 export type SectorCandidate = {
   symbol: string;
   name: string;
-  score: number;
+  score: number | null;
   band: string;
   sector?: string | null;
 };
@@ -45,7 +45,7 @@ export type SectorRanking = {
 export function rankSectors(rows: SectorCandidate[]): SectorRanking[] {
   return GICS_SECTORS.map((sector) => {
     const eligible = rows
-      .filter((row) => Number.isFinite(row.score) && gicsSector(row.sector)?.slug === sector.slug)
+      .filter((row): row is SectorCandidate & { score: number } => row.score != null && Number.isFinite(row.score) && gicsSector(row.sector)?.slug === sector.slug)
       .sort((left, right) => right.score - left.score || left.symbol.localeCompare(right.symbol));
     return {
       slug: sector.slug,

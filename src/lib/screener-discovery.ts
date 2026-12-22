@@ -76,7 +76,7 @@ export function scoreChanges(observations: Observation[]) {
 export function discoverStocks(rows: ScreenerRow[], observations: Observation[] = []): DiscoveryCategory[] {
   const changes = scoreChanges(observations);
   const comparable = changes.size > 0;
-  const byScore = [...rows].sort((left, right) => right.score - left.score || left.symbol.localeCompare(right.symbol));
+  const byScore = [...rows].sort((left, right) => (right.score ?? -1) - (left.score ?? -1) || left.symbol.localeCompare(right.symbol));
   const improving = (field: "growth" | "health") =>
     rows.flatMap((row) => {
       const change = changes.get(row.symbol)?.[field];
@@ -130,7 +130,7 @@ export function discoverStocks(rows: ScreenerRow[], observations: Observation[] 
       unavailableReason: null,
       rows: top(
         rows
-          .filter((row) => row.score >= 75 && row.momentum != null && row.momentum < 50)
+          .filter((row) => row.score != null && row.score >= 75 && row.momentum != null && row.momentum < 50)
           .sort((left, right) => left.momentum! - right.momentum!)
           .map((row) => ({ ...row, reason: `AssetScore ${row.score}. Momentum ${row.momentum}.` })),
       ),
