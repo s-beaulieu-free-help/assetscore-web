@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-export const BLOCKED_HISTORY = ["BNY", "FDX", "HON", "MNST", "ODFL", "RTX", "SPGI", "SNDK", "SKYD", "TRI", "SPCX"] as const;
+export const BLOCKED_HISTORY = ["BNY", "FDX", "HON", "MNST", "ODFL", "RTX", "SPGI", "SKYD", "TRI", "SPCX"] as const;
 
 export type Gate = "SAFE" | "LIMITED" | "BLOCKED" | "UNAVAILABLE";
 

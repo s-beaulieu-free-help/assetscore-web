@@ -129,7 +129,11 @@ async function main() {
             rows.set(`${row.concept}|${row.period_end}|${row.method}`, row);
           }
         }
-        const metrics = calculateMetrics(extracted, industryGroupFor(company.sector, company.industry));
+        const { data: actionRows } = await db.from("corporate_actions").select("action_date,factor").eq("ticker", symbol);
+        const splits = (actionRows ?? [])
+          .filter((row) => row.factor != null && Number(row.factor) > 0)
+          .map((row) => ({ date: String(row.action_date).slice(0, 10), factor: Number(row.factor) }));
+        const metrics = calculateMetrics(extracted, industryGroupFor(company.sector, company.industry), splits);
         for (const metric of metrics) {
           if (!metric.end) continue;
           const key = `metric:${metric.metric}|${metric.end}|${metric.method}`;

@@ -5,6 +5,7 @@ import { getValidatedSnapshot, ValidatedSnapshotError } from "@/lib/validated-sn
 import { classifyPopulation } from "@/lib/universe-population";
 import { loadProductionOnDemandPage } from "@/lib/on-demand-page";
 import { parseTicker } from "@/lib/stocks";
+import { refreshProductionCuratedQuote } from "@/lib/curated-quote-refresh-production";
 
 async function loadMarketstackSnapshot(symbol: string): Promise<FmpSnapshot> {
   const ticker = parseTicker(symbol);
@@ -16,6 +17,7 @@ async function loadMarketstackSnapshot(symbol: string): Promise<FmpSnapshot> {
     }
     return page.snapshot;
   }
+  await refreshProductionCuratedQuote(ticker);
   return getValidatedSnapshot(ticker);
 }
 

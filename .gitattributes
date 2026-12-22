@@ -1,0 +1,2 @@
+# Keep migration bytes identical to the Git blobs hashed by the X5.29 integrity check.
+supabase/migrations/*.sql text eol=lf

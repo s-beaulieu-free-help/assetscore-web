@@ -1,4 +1,5 @@
 import { annualSeries, annualSeriesInOneCurrency, conceptFacts, discreteQuarters, instantSeries, shareInstantSeries, type SecFact } from "./facts";
+import { adjustPerShareValue, adjustShareCount, type ConfirmedSplit } from "../../src/lib/share-basis";
 
 export type IndustryGroup = "general" | "bank" | "insurance" | "reit";
 
@@ -317,7 +318,7 @@ function currentInstantOnDate(facts: SecFact[], names: string[], end: string) {
   return null;
 }
 
-export function calculateMetrics(facts: SecFact[], group: IndustryGroup): MetricResult[] {
+export function calculateMetrics(facts: SecFact[], group: IndustryGroup, splits: ConfirmedSplit[] = []): MetricResult[] {
   const revenueChoice = chooseRevenue(facts, group);
   const revenue = revenueChoice.result;
   const prior = revenueChoice.prior;
@@ -351,22 +352,37 @@ export function calculateMetrics(facts: SecFact[], group: IndustryGroup): Metric
   const shareRows = shareInstantSeries(shareFacts);
   const splitFiled = latestSplitFiling(shareRows, shareFacts);
   const split = splitFiled != null;
-  const epsBasisProven =
+  const confirmedSplits = splits.filter((item) => item.factor > 0 && item.factor !== 1);
+  const adjustedQuarters = epsQuarters.map((quarter) => adjustPerShareValue(quarter.fact.value, quarter.fact.filed, confirmedSplits));
+  const eventBasisProven = confirmedSplits.length > 0 && epsQuarters.length === 4 && adjustedQuarters.every((value) => value != null);
+  const eventAdjusted = eventBasisProven && epsQuarters.some((quarter, index) => adjustedQuarters[index] !== quarter.fact.value);
+  const filingBasisProven =
     !split ||
     (epsQuarters.length === 4 && epsQuarters.every((quarter) => quarter.sourceFiled >= splitFiled && quarter.fact.filed >= splitFiled));
-  const ttm = epsQuarters.length === 4 ? epsQuarters.reduce((sum, quarter) => sum + quarter.fact.value, 0) : null;
+  const epsBasisProven = confirmedSplits.length > 0 ? eventBasisProven : filingBasisProven;
+  const ttm = epsQuarters.length === 4
+    ? (confirmedSplits.length > 0 && eventBasisProven
+      ? adjustedQuarters.reduce((sum, value) => sum + (value as number), 0)
+      : epsQuarters.reduce((sum, quarter) => sum + quarter.fact.value, 0))
+    : null;
   const ttmReliable = ttm != null && epsBasisProven;
   const ttmReason = epsFound && epsFacts.length === 0
     ? "diluted EPS is not reported in USD"
     : epsQuarters.length < 4
       ? `only ${epsQuarters.length} discrete quarters are available`
-      : split && !epsBasisProven
-        ? "share count jumps by a split factor and the trailing EPS quarters are not all on the post-split filing basis, so trailing earnings are unavailable and are not rescaled"
-        : split
-          ? "share count jumps by a split factor, and the latest filed EPS quarters are already on the post-split basis"
-          : epsQuarters.some((quarter) => quarter.method === "annual_minus_year_to_date")
-            ? "fourth quarter derived as annual minus year-to-date"
-            : "four reported quarters";
+      : confirmedSplits.length > 0 && !eventBasisProven
+        ? "confirmed split share basis cannot be established for every trailing EPS quarter"
+        : eventAdjusted
+          ? "four discrete quarters placed on the current share basis after a confirmed split"
+          : confirmedSplits.length > 0
+            ? "four discrete quarters are already on the post-split basis"
+            : split && !filingBasisProven
+              ? "share count jumps by a split factor and the trailing EPS quarters are not all on the post-split filing basis, so trailing earnings are unavailable and are not rescaled"
+              : split
+                ? "share count jumps by a split factor, and the latest filed EPS quarters are already on the post-split basis"
+                : epsQuarters.some((quarter) => quarter.method === "annual_minus_year_to_date")
+                  ? "fourth quarter derived as annual minus year-to-date"
+                  : "four reported quarters";
 
   const assetChoice = currentInstant(facts, ["AssetsCurrent", "CurrentAssets"]);
   const asset = assetChoice?.rows[0] ?? null;
@@ -529,10 +545,34 @@ export function calculateMetrics(facts: SecFact[], group: IndustryGroup): Metric
       reason: equityNegative ? "negative equity; debt-to-equity is not used as a sign of low debt" : debtReason,
     },
     shares
-      ? metric("shares_outstanding", shares.latest, shares.latest.value, "common_shares_outstanding_not_diluted_eps_shares", true, split ? "a split-sized jump exists in the share series" : "latest filed share instant")
+      ? (() => {
+          const adjusted = confirmedSplits.length
+            ? adjustShareCount(shares.latest.value, shares.latest.filed, confirmedSplits)
+            : shares.latest.value;
+          const changed = adjusted != null && adjusted !== shares.latest.value;
+          return metric(
+            "shares_outstanding",
+            shares.latest,
+            adjusted,
+            "common_shares_outstanding_not_diluted_eps_shares",
+            adjusted != null,
+            changed
+              ? "shares outstanding placed on the current share basis after a confirmed split"
+              : confirmedSplits.length
+                ? "latest filed share instant is already on the current share basis"
+                : split
+                  ? "a split-sized jump exists in the share series"
+                  : "latest filed share instant",
+          );
+        })()
       : empty("shares_outstanding", "no common shares outstanding fact"),
     diluted
-      ? { ...metric("diluted_weighted_average_shares", diluted.latest, null, "not_used_for_market_cap", false, "weighted-average diluted shares are retained for provenance and are not the market-cap share count"), reported: diluted.latest.value }
+      ? {
+          ...metric("diluted_weighted_average_shares", diluted.latest, null, "not_used_for_market_cap", false, "weighted-average diluted shares are retained for provenance and are not the market-cap share count"),
+          reported: confirmedSplits.length
+            ? adjustShareCount(diluted.latest.value, diluted.latest.filed, confirmedSplits) ?? diluted.latest.value
+            : diluted.latest.value,
+        }
       : empty("diluted_weighted_average_shares", "no diluted weighted-average share fact"),
     operatingMetric.accepted != null && revenue.accepted
       ? {

@@ -136,11 +136,13 @@ export function StockView({
             <p className={`mt-1 font-mono text-sm tabular-nums ${positive ? "text-accent-2" : "text-[#f0a3a8]"}`}>
               {formatChange(stock.change, stock.price)}
             </p>
-            <p className="mt-1 text-xs text-muted">Price in US dollars</p>
+            <p className="mt-1 text-xs text-muted">
+              {stock.quoteKind === "eod-close" ? "Latest available end-of-day close in US dollars" : "Price in US dollars"}
+            </p>
           </div>
         </div>
 
-        <MarketDataSource fetchedAt={stock.providerUpdatedAt} />
+        <MarketDataSource fetchedAt={stock.cacheRetrievedAt} />
         {dataNotice ? <p className="mt-3 max-w-xl text-sm leading-6 text-muted">{dataNotice}</p> : null}
         <dl className="mt-4 grid gap-3 text-xs leading-5 text-muted sm:grid-cols-2 lg:grid-cols-3">
           <div>

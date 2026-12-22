@@ -170,6 +170,13 @@ export default async function StockPage({ params, searchParams }: StockPageProps
       showAds={access.shouldDisplayAds}
       signedIn={Boolean(user)}
       welcome={welcome && Boolean(user)}
+      dataNotice={
+        snapshot.quoteFreshness === "stale"
+          ? `This quote is stale. Showing the latest stored end-of-day close${snapshot.cacheRetrievedAt ? ` retrieved ${snapshot.cacheRetrievedAt}` : ""}.`
+          : snapshot.cacheRetrievedAt
+            ? null
+            : "A quote retrieval timestamp was not returned."
+      }
     />
   );
 }

@@ -72,6 +72,8 @@ export type FmpSnapshot = {
   priceDate?: string | null;
   providerUpdatedAt?: string | null;
   cacheRetrievedAt?: string | null;
+  quoteFreshness?: "current" | "stale" | "unavailable" | null;
+  quoteKind?: "eod-close" | null;
 };
 
 export type StockPageData = {
@@ -84,6 +86,8 @@ export type StockPageData = {
   priceDate: string | null;
   providerUpdatedAt: string | null;
   cacheRetrievedAt: string | null;
+  quoteFreshness: "current" | "stale" | "unavailable" | null;
+  quoteKind: "eod-close" | null;
   history: PricePoint[];
   metrics: StockMetric[];
   score: number | null;
@@ -138,6 +142,8 @@ export function buildStockPage(snapshot: FmpSnapshot): StockPageData {
         : null,
     providerUpdatedAt: snapshot.providerUpdatedAt ?? null,
     cacheRetrievedAt: snapshot.cacheRetrievedAt ?? null,
+    quoteFreshness: snapshot.quoteFreshness ?? null,
+    quoteKind: snapshot.quoteKind ?? null,
     history: snapshot.history,
     metrics: [
       {

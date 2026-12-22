@@ -70,10 +70,11 @@ export function metricRowsFromFacts(
   factsTree: unknown,
   identity: CompanyIdentity,
   retrievedAt: string,
+  splits: Array<{ date: string; factor: number }> = [],
 ): SecIngestRow[] {
   const extracted = extractFacts(factsTree as Parameters<typeof extractFacts>[0], ticker);
   const group = industryGroupFor(identity.sector, identity.industry);
-  return calculateMetrics(extracted, group)
+  return calculateMetrics(extracted, group, splits)
     .filter((metric) => metric.end)
     .map((metric) => ({
       ticker,

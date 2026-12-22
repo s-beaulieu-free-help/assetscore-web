@@ -62,8 +62,9 @@ describe("field gates", () => {
 });
 
 describe("blocked history", () => {
-  it("keeps the eleven unsafe series out of momentum, charts, and portfolio history", () => {
-    assert.equal(BLOCKED_HISTORY.length, 11);
+  it("keeps the unresolved unsafe series out of momentum, charts, and portfolio history", () => {
+    assert.equal(BLOCKED_HISTORY.length, 10);
+    assert.equal(historyEligibility("SNDK") === "BLOCKED", false);
     for (const ticker of BLOCKED_HISTORY) {
       assert.equal(historyEligibility(ticker), "BLOCKED");
       assert.deepEqual(barsForMomentum(ticker, bars), []);
