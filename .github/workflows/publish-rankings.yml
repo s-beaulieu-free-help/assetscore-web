@@ -31,7 +31,7 @@ jobs:
         run: npx tsx scripts/publish-top-rated.ts
       - name: Save the dataset when it changes
         run: |
-          git add src/data/top-rated.json src/data/score-history.json
+          git add src/data/top-rated.json src/data/score-history.json src/data/index-membership.json
           if git diff --cached --quiet; then
             echo "Dataset unchanged."
             exit 0

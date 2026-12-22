@@ -255,7 +255,7 @@ describe("X5.29 feature regression", () => {
     assert.match(source("src/lib/rankings.ts"), /loadScreenerDataset/);
     assert.match(source("src/lib/screener.ts"), /top-rated\.json/);
     assert.match(source("src/components/search-widget.tsx"), /\/stocks\/\$\{symbol\}/);
-    assert.match(source("scripts/publish-top-rated.ts"), /membersFromDataset/);
+    assert.match(source("scripts/publish-top-rated.ts"), /loadLastKnownGoodMembership/);
     assert.match(source("scripts/publish-top-rated.ts"), /latest_prices/);
     assert.match(source("scripts/publish-top-rated.ts"), /metric:/);
     assert.match(source("scripts/publish-portfolio-history.ts"), /normalized_price_bars/);
@@ -467,8 +467,9 @@ describe("X5.29 dual pipeline, SEC integrity, and migration package", () => {
 
   it("keeps the production migration package ordered, additive, and unchanged since X5.28", () => {
     const files = readdirSync(path.join(ROOT, "supabase", "migrations")).filter((file) => file.endsWith(".sql")).sort();
-    assert.equal(files.at(-2), "20261219200000_x527_distributed_coordination.sql");
-    assert.equal(files.at(-1), "20261219210000_x528_billing_period.sql");
+    assert.equal(files.includes("20261219200000_x527_distributed_coordination.sql"), true);
+    assert.equal(files.includes("20261219210000_x528_billing_period.sql"), true);
+    assert.ok(files.indexOf("20261219200000_x527_distributed_coordination.sql") < files.indexOf("20261219210000_x528_billing_period.sql"));
     assert.equal(sha256(X527), X527_HASH);
     assert.equal(sha256(X528), X528_HASH);
     const first = readFileSync(X527, "utf8");

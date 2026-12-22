@@ -7,7 +7,7 @@ import { accountedMarketstackPage } from "../src/lib/marketstack-accounted.ts";
 async function marketstackPage<T>(path: string, params: Record<string, string | number>) {
   return accountedMarketstackPage<T>("curated", path, params);
 }
-import { assertScheduledTicker } from "../src/lib/universe-population.ts";
+import { assertScheduledTicker, scheduledUniverse } from "../src/lib/universe-population.ts";
 import { finishRun, insertChunks, requireAdmin, startRun, writeChunks } from "./ingest-db.ts";
 
 type Held = RawBar & { retrievedAt: string; currency: string | null; exchange: string | null };
@@ -32,8 +32,7 @@ function saveCheckpoint(done: Set<string>) {
 }
 
 function universe() {
-  const dataset = JSON.parse(readFileSync(path.join(process.cwd(), "src", "data", "top-rated.json"), "utf8")) as { universe: { symbol: string }[] };
-  return dataset.universe.map((row) => assertScheduledTicker(row.symbol.toUpperCase()));
+  return scheduledUniverse().map((symbol) => assertScheduledTicker(symbol));
 }
 
 function takeNumber(value: unknown) {

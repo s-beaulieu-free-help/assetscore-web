@@ -2,6 +2,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { readFileSync, writeFileSync } from "node:fs";
 import { INDEX_LISTS, membersFromDataset } from "./index-constituents";
+import { loadLastKnownGoodMembership, uniqueMembershipSymbols } from "../src/lib/index-membership";
+import { assembleRankingPublication, type PublishedScoreRow } from "../src/lib/ranking-publication";
 import { scoreSnapshot } from "../src/lib/score";
 import { preservePublishedSectors, rankSectors } from "../src/lib/sectors";
 import type { ScoreObservation } from "../src/lib/score-history";
@@ -96,85 +98,73 @@ async function main() {
   } catch {
     cachedRaw = null;
   }
+  const membership = loadLastKnownGoodMembership(process.cwd(), cachedRaw);
   const previousClassification = new Map<string, { sector: string | null; industry: string | null }>();
+  for (const member of membership) {
+    previousClassification.set(marketSymbol(member.symbol), {
+      sector: member.sector,
+      industry: member.industry,
+    });
+  }
   try {
     const parsed = JSON.parse(cachedRaw ?? "") as {
       universe?: Array<{ symbol?: string; sector?: string | null; industry?: string | null }>;
+      membership?: Array<{ symbol?: string; sector?: string | null; industry?: string | null }>;
     };
-    for (const row of parsed.universe ?? []) {
+    for (const row of [...(parsed.membership ?? []), ...(parsed.universe ?? [])]) {
       const symbol = String(row.symbol ?? "").trim().toUpperCase();
       if (!symbol) continue;
+      const existing = previousClassification.get(marketSymbol(symbol)) ?? { sector: null, industry: null };
       previousClassification.set(marketSymbol(symbol), {
-        sector: typeof row.sector === "string" && row.sector.trim() ? row.sector.trim() : null,
-        industry: typeof row.industry === "string" && row.industry.trim() ? row.industry.trim() : null,
+        sector: existing.sector ?? (typeof row.sector === "string" && row.sector.trim() ? row.sector.trim() : null),
+        industry: existing.industry ?? (typeof row.industry === "string" && row.industry.trim() ? row.industry.trim() : null),
       });
     }
   } catch {
-    previousClassification.clear();
+    // Keep last-known-good membership classification when the published dataset cannot be read.
   }
   const lists = [];
   for (const list of INDEX_LISTS) {
-    const members = membersFromDataset(cachedRaw, list);
-    lists.push({ ...list, members });
-    console.log(`${list.name}: ${members.length} constituents from last-known-good cache`);
+    const members = membership
+      .filter((member) => member.indexes.includes(list.id))
+      .map((member) => ({ symbol: member.symbol, name: member.name }));
+    if (members.length === 0) {
+      lists.push({ ...list, members: membersFromDataset(cachedRaw, list) });
+    } else {
+      lists.push({ ...list, members });
+    }
+    console.log(`${list.name}: ${lists[lists.length - 1]?.members.length ?? 0} constituents from last-known-good membership`);
   }
   if (process.argv.includes("--probe")) return;
 
-  const bySymbol = new Map<string, { symbol: string; name: string }>();
-  for (const list of lists) {
-    for (const member of list.members) {
-      if (!bySymbol.has(member.symbol)) bySymbol.set(member.symbol, member);
-    }
-  }
-  const symbols = [...bySymbol.keys()].map(marketSymbol);
+  const symbols = uniqueMembershipSymbols(membership).map(marketSymbol);
   console.log(`Unique symbols: ${symbols.length}`);
 
   const nameByMarket = new Map<string, string>();
   const indexesByMarket = new Map<string, string[]>();
-  for (const list of lists) {
-    for (const member of list.members) {
-      const key = marketSymbol(member.symbol);
-      if (!nameByMarket.has(key)) nameByMarket.set(key, member.name);
-      const membership = indexesByMarket.get(key) ?? [];
-      if (!membership.includes(list.id)) membership.push(list.id);
-      indexesByMarket.set(key, membership);
-    }
+  for (const member of membership) {
+    const key = marketSymbol(member.symbol);
+    if (!nameByMarket.has(key)) nameByMarket.set(key, member.name);
+    indexesByMarket.set(key, [...member.indexes]);
   }
 
-  const scored = new Map<
-    string,
-    {
-      symbol: string;
-      name: string;
-      score: number;
-      band: string;
-      indexes: string[];
-      price: number | null;
-      marketCap: number | null;
-      pe: number | null;
-      annualPe: number | null;
-      revenueGrowth: number | null;
-      netMargin: number | null;
-      currentRatio: number | null;
-      debtToEquity: number | null;
-      value: number | null;
-      growth: number | null;
-      quality: number | null;
-      health: number | null;
-      momentum: number | null;
-      sector: string | null;
-      industry: string | null;
-      industryGroup: string;
-      methodologyVersion: "3";
-    }
-  >();
+  const scored = new Map<string, PublishedScoreRow>();
+  const unavailableReasons = new Map<string, string>();
   let index = 0;
   for (const symbol of symbols) {
     index += 1;
-    const stored = await storedSnapshot(symbol);
+    let stored: Awaited<ReturnType<typeof storedSnapshot>> = null;
+    try {
+      stored = await storedSnapshot(symbol);
+    } catch {
+      unavailableReasons.set(symbol, "provider-failure");
+      console.log(`${index}/${symbols.length} ${symbol} unavailable, provider failure`);
+      continue;
+    }
     const price = stored?.price ?? null;
     if (!stored || price == null) {
-      console.log(`${index}/${symbols.length} ${symbol} skipped, no price`);
+      unavailableReasons.set(symbol, "missing-price");
+      console.log(`${index}/${symbols.length} ${symbol} unavailable, no price`);
       continue;
     }
     const classification = previousClassification.get(symbol) ?? { sector: null, industry: null };
@@ -218,6 +208,15 @@ async function main() {
         industryGroup: result.industryGroup,
         methodologyVersion: "3",
       });
+    } else {
+      const missingFundamentals =
+        stored.pe == null &&
+        stored.revenueGrowth == null &&
+        stored.netMargin == null &&
+        stored.currentRatio == null &&
+        stored.debtToEquity == null;
+      unavailableReasons.set(symbol, missingFundamentals ? "missing-fundamentals" : "missing-score");
+      console.log(`${index}/${symbols.length} ${symbol} unavailable, no valid score`);
     }
     if (index % 25 === 0) console.log(`${index}/${symbols.length} scored ${scored.size}`);
   }
@@ -234,8 +233,14 @@ async function main() {
     previousSectors = null;
   }
   const sectors = preservePublishedSectors(previousSectors, rankSectors([...scored.values()]));
-  const published = {
+  const assembled = assembleRankingPublication({
     publishedAt: new Date().toISOString(),
+    members: membership.map((member) => ({ ...member, symbol: marketSymbol(member.symbol) })),
+    scored: [...scored.values()],
+    reasons: unavailableReasons,
+  });
+  const published = {
+    publishedAt: assembled.publishedAt,
     sectors,
     lists: lists.map((list) => {
       const entries = list.members
@@ -254,7 +259,9 @@ async function main() {
         }));
       return { id: list.id, name: list.name, entries };
     }),
-    universe: [...scored.values()],
+    membership: assembled.membership,
+    unavailable: assembled.unavailable,
+    universe: assembled.universe,
   };
 
   const destination = path.join(process.cwd(), "src", "data", "top-rated.json");
@@ -288,51 +295,14 @@ async function main() {
     });
   }
   writeFileSync(historyDestination, `${JSON.stringify({ observations }, null, 2)}\n`);
-  const today = observations.filter((row) => row.asOf === asOf && row.methodologyVersion === "3");
-  await upsertSnapshots(today, asOf).catch((error: unknown) => {
-    console.error(error instanceof Error ? error.message : "Snapshot upsert failed. The JSON files were still written.");
-  });
+  console.log(`Score history stored in JSON. Membership retained ${assembled.membership.length} constituents.`);
+  for (const row of assembled.unavailable) {
+    console.log(`${row.symbol} remains in membership as unavailable (${row.reason}).`);
+  }
   for (const list of published.lists) {
     console.log(`${list.name}: published ${list.entries.length}`);
   }
   console.log(`Published from stored Marketstack and SEC data at ${published.publishedAt}.`);
-}
-
-async function upsertSnapshots(rows: ScoreObservation[], asOf: string) {
-  const url = process.env.SUPABASE_URL?.replace(/\/$/, "");
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !serviceKey) {
-    console.log("Supabase snapshot upsert skipped. Score history is in the JSON file.");
-    return;
-  }
-  const payload = rows.map((row) => ({
-    symbol: row.symbol,
-    as_of: asOf,
-    methodology_version: "3",
-    company_name: row.name,
-    industry_group: row.industryGroup,
-    score: row.score,
-    value_score: row.value,
-    growth_score: row.growth,
-    quality_score: row.quality,
-    health_score: row.health,
-    momentum_score: row.momentum,
-  }));
-  for (let index = 0; index < payload.length; index += 200) {
-    const chunk = payload.slice(index, index + 200);
-    const response = await fetch(`${url}/rest/v1/score_snapshots?on_conflict=symbol,as_of,methodology_version`, {
-      method: "POST",
-      headers: {
-        apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`,
-        "Content-Type": "application/json",
-        Prefer: "resolution=merge-duplicates",
-      },
-      body: JSON.stringify(chunk),
-    });
-    if (!response.ok) throw new Error(`Snapshot upsert returned ${response.status}.`);
-  }
-  console.log(`Upserted ${payload.length} score snapshots.`);
 }
 
 main().catch((error: unknown) => {

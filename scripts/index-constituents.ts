@@ -40,10 +40,11 @@ export function membersFromDataset(raw: string | null, list: IndexList): Member[
   } catch {
     throw new Error("The stored dataset could not be read.");
   }
-  const universe = (parsed as { universe?: unknown }).universe;
-  if (!Array.isArray(universe)) throw new Error("The stored dataset has no constituent universe.");
+  const published = parsed as { membership?: unknown; universe?: unknown };
+  const source = Array.isArray(published.membership) && published.membership.length > 0 ? published.membership : published.universe;
+  if (!Array.isArray(source)) throw new Error("The stored dataset has no constituent universe.");
   const rows = [];
-  for (const row of universe) {
+  for (const row of source) {
     if (!row || typeof row !== "object") continue;
     const record = row as { symbol?: unknown; name?: unknown; indexes?: unknown };
     if (!Array.isArray(record.indexes) || !record.indexes.includes(list.id)) continue;

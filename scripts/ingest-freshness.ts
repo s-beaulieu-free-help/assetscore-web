@@ -5,7 +5,7 @@
  *   npx tsx scripts/ingest-freshness.ts
  *   npx tsx scripts/ingest-freshness.ts --json
  */
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -18,13 +18,11 @@ import {
   type FreshnessSnapshot,
   type IngestionRunSummary,
 } from "../src/lib/ingest-freshness.ts";
+import { scheduledUniverse } from "../src/lib/universe-population.ts";
 import { requireAdmin } from "./ingest-db.ts";
 
 function universe(): string[] {
-  const dataset = JSON.parse(readFileSync(path.join(process.cwd(), "src", "data", "top-rated.json"), "utf8")) as {
-    universe: { symbol: string }[];
-  };
-  return [...new Set(dataset.universe.map((row) => row.symbol.toUpperCase()))];
+  return scheduledUniverse();
 }
 
 async function latestRun(db: SupabaseClient, job: string): Promise<IngestionRunSummary | null> {

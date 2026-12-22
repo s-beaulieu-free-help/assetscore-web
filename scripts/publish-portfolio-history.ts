@@ -1,6 +1,5 @@
-import { buildHoldingSnapshots, closeOnOrBefore } from "../src/lib/portfolio-history";
+import { planPortfolioHistorySnapshot } from "../src/lib/portfolio-history-job";
 
-type HoldingRow = { portfolio_id: string; ticker: string; shares: number | string | null };
 type PricePoint = { date: string; price: number };
 
 const snapshotDate = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
@@ -21,16 +20,12 @@ async function restAll<T>(path: string) {
   }
 }
 
-async function insertIgnore(table: string, payload: unknown[]) {
-  for (let index = 0; index < payload.length; index += 200) {
-    const chunk = payload.slice(index, index + 200);
-    if (chunk.length === 0) continue;
-    await rest(table, {
-      method: "POST",
-      headers: { Prefer: "resolution=ignore-duplicates" },
-      body: JSON.stringify(chunk),
-    });
-  }
+async function rpc<T>(name: string, body: Record<string, unknown> = {}) {
+  const response = await rest(`rpc/${name}`, {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+  return (await response.json()) as T;
 }
 
 async function rest(path: string, init?: RequestInit) {
@@ -73,63 +68,54 @@ async function closesFor(ticker: string) {
 }
 
 async function main() {
-  const portfolioIds = (await restAll<{ id: string }>("portfolios?select=id")).map((row) => row.id);
-  const known = new Set((await restAll<{ portfolio_id: string }>("portfolio_history_days?select=portfolio_id")).map((row) => row.portfolio_id));
-  const holdings = await restAll<HoldingRow>("portfolio_stocks?select=portfolio_id,ticker,shares");
-  const portfolios = new Map<string, { ticker: string; shares: number }[]>();
-  for (const row of holdings) {
-    const shares = Number(row.shares);
-    if (!(shares > 0)) continue;
-    const list = portfolios.get(row.portfolio_id) ?? [];
-    list.push({ ticker: row.ticker.toUpperCase(), shares });
-    portfolios.set(row.portfolio_id, list);
+  const portfolioIds = (await rpc<Array<{ id: string }>>("portfolio_history_job_portfolios")).map((row) => row.id);
+  if (portfolioIds.length === 0) {
+    console.log("No portfolios are available for history publication.");
+    return;
   }
-  const tickers = [...new Set([...portfolios.values()].flatMap((rows) => rows.map((row) => row.ticker)))];
+  const known = new Set((await restAll<{ portfolio_id: string }>("portfolio_history_days?select=portfolio_id")).map((row) => row.portfolio_id));
+  const holdings = (await rpc<Array<{ portfolio_id: string; ticker: string; shares: number | string | null }>>("portfolio_history_job_holdings")).flatMap(
+    (row) => {
+      const shares = Number(row.shares);
+      return shares > 0 ? [{ portfolioId: row.portfolio_id, ticker: row.ticker.toUpperCase(), shares }] : [];
+    },
+  );
+  const tickers = [...new Set(holdings.map((row) => row.ticker))];
   const prices = new Map<string, PricePoint[]>();
   for (const ticker of tickers) {
     prices.set(ticker, await closesFor(ticker));
-    await new Promise((resolve) => setTimeout(resolve, 220));
   }
-  const days: { portfolio_id: string; snapshot_date: string; currency: string }[] = [];
-  const rows: ReturnType<typeof buildHoldingSnapshots> = [];
-  for (const portfolioId of portfolioIds) {
-    const positions = portfolios.get(portfolioId) ?? [];
-    if (positions.length === 0) {
-      if (known.has(portfolioId)) days.push({ portfolio_id: portfolioId, snapshot_date: snapshotDate, currency: "USD" });
-      continue;
-    }
-    const ready = positions.every((position) => closeOnOrBefore(prices.get(position.ticker) ?? [], snapshotDate));
-    if (!ready) {
-      console.log(`${portfolioId}: skipped because a close was unavailable.`);
-      continue;
-    }
-    days.push({ portfolio_id: portfolioId, snapshot_date: snapshotDate, currency: "USD" });
-    rows.push(
-      ...buildHoldingSnapshots({
-        portfolioId,
-        snapshotDate,
-        holdings: positions,
-        prices: positions.flatMap((position) => (prices.get(position.ticker) ?? []).map((price) => ({ ticker: position.ticker, ...price }))),
-      }).map((row) => row),
-    );
+  const planned = planPortfolioHistorySnapshot({
+    snapshotDate,
+    portfolioIds,
+    holdings,
+    knownPortfolioIds: known,
+    prices,
+  });
+  for (const skip of planned.skipped) {
+    console.log(`${skip.portfolioId}: skipped because a close was unavailable.`);
   }
-  if (days.length === 0 && rows.length === 0) {
+  if (planned.days.length === 0 && planned.rows.length === 0) {
     console.log("No complete portfolio snapshot was available.");
     return;
   }
-  await insertIgnore("portfolio_history_days", days);
-  await insertIgnore("portfolio_holding_history", rows.map((row) => ({
-    portfolio_id: row.portfolioId,
-    snapshot_date: row.snapshotDate,
-    ticker: row.ticker,
-    shares: row.shares,
-    close_price: row.closePrice,
-    price_date: row.priceDate,
-    market_value: row.marketValue,
-    allocation_percent: row.allocationPercent,
-    currency: row.currency,
-  })));
-  console.log(`Stored ${rows.length} holding rows across ${days.length} portfolios for ${snapshotDate}. Existing rows were left unchanged.`);
+  const result = await rpc<{ days_inserted?: number; holdings_inserted?: number }>("publish_portfolio_history_snapshot", {
+    p_days: planned.days,
+    p_holdings: planned.rows.map((row) => ({
+      portfolio_id: row.portfolioId,
+      snapshot_date: row.snapshotDate,
+      ticker: row.ticker,
+      shares: row.shares,
+      close_price: row.closePrice,
+      price_date: row.priceDate,
+      market_value: row.marketValue,
+      allocation_percent: row.allocationPercent,
+      currency: row.currency,
+    })),
+  });
+  console.log(
+    `Stored ${result.holdings_inserted ?? 0} holding rows across ${result.days_inserted ?? 0} portfolios for ${snapshotDate}. Existing rows were left unchanged.`,
+  );
 }
 
 main().catch((error: unknown) => {

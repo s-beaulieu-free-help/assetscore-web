@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { INDEX_LISTS, loadIndexMembers, requestConstituents, validateConstituents, type IndexList } from "./index-constituents";
+import { INDEX_LISTS, loadIndexMembers, membersFromDataset, requestConstituents, validateConstituents, type IndexList } from "./index-constituents";
 
 const dow = INDEX_LISTS.find((list) => list.id === "dow") as IndexList;
 
@@ -43,6 +43,16 @@ describe("index constituents", () => {
       () => validateConstituents([...members(29), { symbol: "not a ticker", name: "Bad" }], dow),
       /invalid ticker/,
     );
+  });
+
+  it("keeps membership when the scored universe is missing a constituent", () => {
+    const raw = JSON.stringify({
+      universe: members(29).map((member) => ({ ...member, indexes: ["dow"] })),
+      membership: members(30).map((member) => ({ ...member, indexes: ["dow"] })),
+    });
+    const loaded = membersFromDataset(raw, dow);
+    assert.equal(loaded.length, 30);
+    assert.equal(loaded.some((member) => member.symbol === "D29"), true);
   });
 
   it("loads membership from the last-known-good dataset", async () => {

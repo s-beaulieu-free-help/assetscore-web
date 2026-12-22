@@ -100,7 +100,7 @@ describe("X5.30 release-critical scoring categories", () => {
     assert.match(snapshotSource, /metric:%/);
     assert.match(snapshotSource, /industry: meta\?\.industry/);
     assert.match(publisher, /previousClassification/);
-    assert.match(publisher, /membersFromDataset/);
+    assert.match(publisher, /loadLastKnownGoodMembership/);
     assert.doesNotMatch(publisher, /financialmodelingprep|FMP_API_KEY|getFmpSnapshot/);
     assert.equal(loadCuratedUniverse().length, 518);
     assert.equal(MARKETSTACK_QUOTA_POLICY.curatedMonthly, 65_000);
