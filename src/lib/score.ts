@@ -12,7 +12,7 @@ export type Pillar = {
 
 export type IndustryGroup = "general" | "bank" | "insurance" | "reit";
 
-export type MethodologyVersion = "1" | "2" | "3";
+export type MethodologyVersion = "1" | "2" | "3" | "4";
 
 export const HEADLINE_SCORE_SUMMARY =
   "AssetScore looks at up to five pillars: Value, Growth, Quality, Financial Health, and Momentum. Only pillars with a score are included, and each included pillar has the same weight. Each of those scores is moved 15% of the way toward the middle score of the group. The AssetScore is the rounded average of those adjusted scores. A missing pillar is left out. It is not treated as zero.";
@@ -34,6 +34,14 @@ export type ScoreInput = {
   operatingIncome?: number | null;
   eps?: number | null;
   shareholdersEquity?: number | null;
+  operatingCashFlow?: number | null;
+  cash?: number | null;
+  currentLiabilities?: number | null;
+  totalDebt?: number | null;
+  interestExpense?: number | null;
+  exceptionalGainLoss?: number | null;
+  inventory?: number | null;
+  currentAssets?: number | null;
 };
 
 export type ScoreResult = {
@@ -256,26 +264,44 @@ function qualityWhy(score: number, margin: number) {
   return `Profit takes ${kept} of revenue. Quality treats that as a ${score}, solid without being exceptional.`;
 }
 
+function operatingMarginOf(input: ScoreInput) {
+  if (
+    typeof input.revenue === "number" &&
+    input.revenue > 0 &&
+    typeof input.operatingIncome === "number" &&
+    Number.isFinite(input.operatingIncome)
+  ) {
+    return input.operatingIncome / input.revenue;
+  }
+  return null;
+}
+
+function materialExceptionalGain(input: ScoreInput) {
+  return (
+    typeof input.exceptionalGainLoss === "number" &&
+    Number.isFinite(input.exceptionalGainLoss) &&
+    input.exceptionalGainLoss > 0 &&
+    typeof input.revenue === "number" &&
+    input.revenue > 0 &&
+    input.exceptionalGainLoss / input.revenue >= 0.1
+  );
+}
+
 function qualityScore(input: ScoreInput): Pillar {
   const margin = input.netMargin;
+  const operatingMargin = operatingMarginOf(input);
+  const reported =
+    margin != null && Number.isFinite(margin) ? ` Reported net margin is ${percent(margin, 1).replace("+", "")}.` : "";
+  if (margin != null && Number.isFinite(margin) && margin > 0 && operatingLoss(input) && operatingMargin != null) {
+    const score = roundScore(35 + operatingMargin * 140);
+    return {
+      label: "Quality",
+      score,
+      note: `Annual operating margin is ${percent(operatingMargin, 1).replace("+", "")}.${reported} The reported net margin is not used, because operating earnings are negative.`,
+      why: qualityWhy(score, operatingMargin),
+    };
+  }
   if (margin != null && Number.isFinite(margin) && margin > 0 && operatingLoss(input)) {
-    const revenue = input.revenue;
-    const operatingIncome = input.operatingIncome;
-    if (
-      typeof revenue === "number" &&
-      revenue > 0 &&
-      typeof operatingIncome === "number" &&
-      Number.isFinite(operatingIncome)
-    ) {
-      const operatingMargin = operatingIncome / revenue;
-      const score = roundScore(35 + operatingMargin * 140);
-      return {
-        label: "Quality",
-        score,
-        note: `Annual operating margin is ${percent(operatingMargin, 1).replace("+", "")}. The reported net margin is not used, because operating earnings are negative.`,
-        why: qualityWhy(score, operatingMargin),
-      };
-    }
     return {
       label: "Quality",
       score: null,
@@ -283,16 +309,38 @@ function qualityScore(input: ScoreInput): Pillar {
       why: null,
     };
   }
+  if (materialExceptionalGain(input) && operatingMargin != null) {
+    const score = Math.min(79, roundScore(35 + operatingMargin * 140));
+    return {
+      label: "Quality",
+      score,
+      note: `Annual operating margin is ${percent(operatingMargin, 1).replace("+", "")}.${reported} A material debt-extinguishment or similar exceptional gain is identified, so Quality uses operating profitability rather than reported net income.`,
+      why: qualityWhy(score, operatingMargin),
+    };
+  }
   if (margin == null || !Number.isFinite(margin)) {
     return { label: "Quality", score: null, note: "Annual net profit margin was not returned.", why: null };
   }
-  const score = roundScore(35 + margin * 140);
+  const unsupportedCash =
+    margin > 0 && typeof input.operatingCashFlow === "number" && Number.isFinite(input.operatingCashFlow) && input.operatingCashFlow < 0;
+  const unverifiedHighMargin = margin >= 0.4 && (input.operatingIncome == null || !Number.isFinite(input.operatingIncome));
+  let score = roundScore(35 + margin * 140);
+  if ((unsupportedCash || unverifiedHighMargin) && score > 79) score = 79;
+  const limitation = unsupportedCash
+    ? " Operating cash flow is negative, so the reported profit is not treated as cash-supported."
+    : unverifiedHighMargin
+      ? " Operating income was not available, so a high reported net margin cannot produce an excellent Quality score."
+      : "";
   return {
     label: "Quality",
     score,
-    note: `Annual net profit margin is ${percent(margin, 1).replace("+", "")}.`,
+    note: `Annual net profit margin is ${percent(margin, 1).replace("+", "")}.${limitation}`,
     why: qualityWhy(score, margin),
   };
+}
+
+function currentRatioPart(currentRatio: number) {
+  return roundScore(Math.min(80, 20 + currentRatio * 40));
 }
 
 function healthScore(input: ScoreInput): Pillar {
@@ -301,25 +349,80 @@ function healthScore(input: ScoreInput): Pillar {
   const parts: number[] = [];
   const bits: string[] = [];
   if (currentRatio != null && Number.isFinite(currentRatio)) {
-    parts.push(roundScore(20 + currentRatio * 40));
+    parts.push(currentRatioPart(currentRatio));
     bits.push(`current ratio ${number(currentRatio, 2)}`);
   }
+  if (
+    typeof input.cash === "number" &&
+    Number.isFinite(input.cash) &&
+    typeof input.currentLiabilities === "number" &&
+    input.currentLiabilities > 0
+  ) {
+    const cashCoverage = input.cash / input.currentLiabilities;
+    parts.push(roundScore(Math.min(85, 20 + cashCoverage * 30)));
+    bits.push(`unrestricted cash covers current liabilities ${number(cashCoverage, 2)} times`);
+  } else if (
+    typeof input.currentAssets === "number" &&
+    typeof input.inventory === "number" &&
+    typeof input.currentLiabilities === "number" &&
+    input.currentLiabilities > 0
+  ) {
+    const quick = (input.currentAssets - input.inventory) / input.currentLiabilities;
+    parts.push(roundScore(Math.min(80, 20 + quick * 25)));
+    bits.push(`quick ratio ${number(quick, 2)}`);
+  }
+  const leverageKnown =
+    negativeEquity(input) ||
+    (debtToEquity != null && Number.isFinite(debtToEquity) && debtToEquity >= 0) ||
+    (typeof input.totalDebt === "number" && Number.isFinite(input.totalDebt));
   if (negativeEquity(input)) {
     parts.push(0);
     bits.push("negative shareholders' equity");
   } else if (debtToEquity != null && Number.isFinite(debtToEquity) && debtToEquity >= 0) {
     parts.push(roundScore(88 - debtToEquity * 18));
     bits.push(`debt to equity ${number(debtToEquity, 2)}`);
+  } else if (typeof input.totalDebt === "number" && Number.isFinite(input.totalDebt) && input.totalDebt > 0) {
+    parts.push(25);
+    bits.push(`total debt ${Math.round(input.totalDebt).toLocaleString("en-US")}`);
+  } else if (typeof input.totalDebt === "number" && input.totalDebt === 0) {
+    parts.push(88);
+    bits.push("no reported debt");
+  }
+  if (typeof input.operatingCashFlow === "number" && Number.isFinite(input.operatingCashFlow)) {
+    if (input.operatingCashFlow < 0) {
+      const burn =
+        typeof input.cash === "number" && input.cash > 0
+          ? roundScore(clamp(30 + (input.operatingCashFlow / input.cash) * 25, 0, 40))
+          : 12;
+      parts.push(burn);
+      bits.push("negative operating cash flow");
+    } else {
+      parts.push(roundScore(Math.min(90, 65 + Math.min(25, input.operatingCashFlow > 0 ? 15 : 0))));
+      bits.push("positive operating cash flow");
+    }
+  }
+  if (
+    typeof input.interestExpense === "number" &&
+    input.interestExpense > 0 &&
+    typeof input.operatingIncome === "number" &&
+    Number.isFinite(input.operatingIncome)
+  ) {
+    const coverage = input.operatingIncome / input.interestExpense;
+    parts.push(coverage < 1 ? 10 : roundScore(Math.min(90, 40 + coverage * 10)));
+    bits.push(`interest coverage ${number(coverage, 2)}`);
   }
   if (parts.length === 0) {
     return {
       label: "Financial Health",
       score: null,
-      note: "Current ratio and debt to equity were not returned.",
+      note: "Current ratio, debt, cash, and operating cash flow were not returned.",
       why: null,
     };
   }
-  const score = Math.round(parts.reduce((sum, value) => sum + value, 0) / parts.length);
+  let score = Math.round(parts.reduce((sum, value) => sum + value, 0) / parts.length);
+  if (!leverageKnown) score = Math.min(score, 70);
+  if (!(typeof input.operatingCashFlow === "number" && Number.isFinite(input.operatingCashFlow))) score = Math.min(score, 90);
+  if (score >= 100 && (!leverageKnown || input.operatingCashFlow == null)) score = 90;
   const coverage =
     currentRatio != null && Number.isFinite(currentRatio)
       ? `short-term assets cover liabilities ${number(currentRatio, 2)} times`
@@ -328,8 +431,16 @@ function healthScore(input: ScoreInput): Pillar {
     ? "shareholders' equity is negative, so debt-to-equity is not used as a sign of low debt"
     : debtToEquity != null && Number.isFinite(debtToEquity) && debtToEquity >= 0
       ? `debt is ${number(debtToEquity, 2)} times equity`
-      : null;
-  const picture = [coverage, leverage].filter(Boolean).join(", and ");
+      : typeof input.totalDebt === "number"
+        ? "long-term debt is included even when debt-to-equity is unavailable"
+        : "debt was not returned, so a high current ratio cannot produce a perfect reading";
+  const cashFlow =
+    typeof input.operatingCashFlow === "number"
+      ? input.operatingCashFlow < 0
+        ? "operating cash flow is negative"
+        : "operating cash flow is positive"
+      : "operating cash flow was not returned";
+  const picture = [coverage, leverage, cashFlow].filter(Boolean).join(", and ");
   return {
     label: "Financial Health",
     score,
@@ -400,7 +511,7 @@ export function scoreSnapshot(input: ScoreInput): ScoreResult {
       band: null,
       pillars,
       reasons: ["The inputs used for a score were not returned."],
-      methodologyVersion: "3",
+      methodologyVersion: "4",
       industryGroup,
       statementDate: input.statementDate ?? null,
     };
@@ -413,7 +524,7 @@ export function scoreSnapshot(input: ScoreInput): ScoreResult {
       band: null,
       pillars,
       reasons: ["The inputs used for a score were not returned."],
-      methodologyVersion: "3",
+      methodologyVersion: "4",
       industryGroup,
       statementDate: input.statementDate ?? null,
     };
@@ -430,7 +541,7 @@ export function scoreSnapshot(input: ScoreInput): ScoreResult {
     band,
     pillars,
     reasons: [...scored.flatMap((pillar) => (pillar.why ? [pillar.why] : [])), closing],
-    methodologyVersion: "3",
+    methodologyVersion: "4",
     industryGroup,
     statementDate: input.statementDate ?? null,
   };

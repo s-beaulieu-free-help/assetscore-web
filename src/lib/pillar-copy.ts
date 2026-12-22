@@ -25,7 +25,7 @@ export const PILLAR_COPY: Record<
     measures: "Quality measures profitability.",
     matters: "A company that keeps more of each sales dollar as profit scores higher.",
     indicators:
-      "The indicator is the annual net profit margin. When that margin is positive only because operating earnings are negative, Quality uses the operating margin instead.",
+      "The reported annual net profit margin stays visible. Quality uses operating margin when reported profit is positive only because operating earnings are negative, or when a material documented exceptional gain makes net income diverge from operations. A high reported margin cannot produce an excellent score when operating income is missing.",
     high: "A high Quality score means a wide profit margin.",
     low: "A low Quality score means a thin margin, or a loss.",
     watch: "Watch the annual net profit margin.",
@@ -34,7 +34,7 @@ export const PILLAR_COPY: Record<
     measures: "Financial Health measures the balance sheet.",
     matters: "Cash that covers near-term bills, and less debt relative to equity, support the score.",
     indicators:
-      "The indicators are the annual current ratio and debt compared with equity. If only one is returned, that one is used. Negative shareholders' equity is scored as a warning. It is not read as low debt.",
+      "The indicators are the annual current ratio, unrestricted cash, debt including long-term debt, and operating cash flow. The current ratio remains visible. A high current ratio alone cannot produce a perfect score. Negative shareholders' equity is a warning, not low debt. Negative operating cash flow lowers the score. Missing debt or cash-flow data cannot create a perfect score.",
     high: "A high Financial Health score means stronger coverage of short-term bills, less debt relative to equity, or both.",
     low: "A low Financial Health score means tighter liquidity, heavier debt, negative equity, or a combination of those.",
     watch: "Watch the annual current ratio and debt compared with equity.",

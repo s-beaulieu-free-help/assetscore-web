@@ -23,10 +23,12 @@ import {
 const CONCEPTS = [
   "Revenues", "SalesRevenueNet", "RevenueFromContractWithCustomerExcludingAssessedTax", "RevenueFromContractWithCustomerIncludingAssessedTax", "Revenue",
   "RealEstateRevenueNet", "InterestIncomeExpenseNet", "NoninterestIncome", "NetIncomeLoss", "ProfitLoss", "OperatingIncomeLoss", "OperatingProfitLoss",
+  "RevenuesNetOfInterestExpense", "RegulatedAndUnregulatedOperatingRevenue", "OperatingLeasesIncomeStatementLeaseRevenue", "OperatingLeaseLeaseIncome",
   "Assets", "AssetsCurrent", "CurrentAssets", "Liabilities", "LiabilitiesCurrent", "CurrentLiabilities",
   "StockholdersEquity", "Equity", "LongTermDebt", "LongTermDebtNoncurrent", "DebtCurrent", "LongTermDebtCurrent", "ShortTermBorrowings",
-  "CashAndCashEquivalentsAtCarryingValue", "NetCashProvidedByUsedInOperatingActivities", "CommonStockSharesOutstanding", "EntityCommonStockSharesOutstanding",
-  "EarningsPerShareDiluted",
+  "CashAndCashEquivalentsAtCarryingValue", "Cash", "NetCashProvidedByUsedInOperatingActivities", "CommonStockSharesOutstanding", "EntityCommonStockSharesOutstanding",
+  "EarningsPerShareDiluted", "WeightedAverageNumberOfDilutedSharesOutstanding", "InventoryNet", "InterestExpense",
+  "GainLossOnExtinguishmentOfDebt", "GainsLossesOnExtinguishmentOfDebt", "GainsLossesOnRestructuringOfDebt", "GainLossOnRestructuringOfDebt", "RestrictedCashAndCashEquivalentsAtCarryingValue",
 ];
 
 const CHECKPOINT = path.join(process.cwd(), "shadow", "sec", "cache", "ingest-sec.json");

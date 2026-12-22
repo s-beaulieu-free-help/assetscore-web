@@ -3,6 +3,8 @@ import { classifyPopulation } from "./universe-population";
 import { FRESHNESS_POLICIES } from "./data-freshness-policy";
 import { scoreSnapshot } from "./score";
 import type { FmpSnapshot } from "./fmp";
+import { isIsoPeriodDate } from "./annual-statement-date";
+import { priceCacheIsFresh, quoteMarketDate } from "./on-demand-quote";
 import {
   newOwnerToken,
   SharedCoordinationError,
@@ -25,6 +27,18 @@ export type SharedRefreshProviders = {
     eps: number | null;
     shares: number | null;
     accession: string | null;
+    revenue?: number | null;
+    operatingIncome?: number | null;
+    shareholdersEquity?: number | null;
+    operatingCashFlow?: number | null;
+    cash?: number | null;
+    currentLiabilities?: number | null;
+    currentAssets?: number | null;
+    inventory?: number | null;
+    totalDebt?: number | null;
+    interestExpense?: number | null;
+    exceptionalGainLoss?: number | null;
+    statementDate?: string | null;
   }>;
 };
 
@@ -54,6 +68,21 @@ function isFresh(expiresAt: string | null | undefined, now: Date) {
   return Date.parse(expiresAt) > now.getTime();
 }
 
+function validatedStatementDate(value: string | null | undefined): string | null {
+  return isIsoPeriodDate(value) ? value : null;
+}
+
+function quoteUpdatedAt(cache: SharedCacheRow): string | null {
+  return cache.snapshot?.providerUpdatedAt ?? cache.price_retrieved_at ?? quoteMarketDate(cache.snapshot) ?? null;
+}
+
+function cachedLatest(snapshot: FmpSnapshot | null): { trading_date: string; close: number; exchange: string | null } | null {
+  if (!snapshot) return null;
+  const tradingDate = quoteMarketDate(snapshot);
+  if (!tradingDate || !Number.isFinite(snapshot.price) || snapshot.price <= 0) return null;
+  return { trading_date: tradingDate, close: snapshot.price, exchange: snapshot.exchange };
+}
+
 function pageFromCache(
   ticker: string,
   cache: SharedCacheRow,
@@ -69,7 +98,7 @@ function pageFromCache(
     score: scored?.score ?? null,
     stale: extras.stale ?? false,
     message: extras.message ?? "Shared cache loaded.",
-    lastUpdated: cache.last_successful_refresh ?? snapshot?.fetchedAt ?? null,
+    lastUpdated: quoteUpdatedAt(cache),
     cacheGeneration: cache.cache_generation ?? null,
     operations,
     marketstackCalls: extras.marketstackCalls ?? 0,
@@ -85,15 +114,20 @@ function buildSnapshot(
   fundamentals: Awaited<ReturnType<SharedRefreshProviders["fetchFundamentals"]>> | null,
   previous: FmpSnapshot | null,
   now: Date,
+  priceRefreshed: boolean,
 ): FmpSnapshot | null {
   if (!Number.isFinite(latest.close) || latest.close <= 0) return null;
+  const priceDate = isIsoPeriodDate(latest.trading_date) ? latest.trading_date : quoteMarketDate(previous);
+  if (priceRefreshed && !priceDate) return null;
   const history = bars
     .filter((bar) => Number.isFinite(bar.close) && bar.close > 0)
     .map((bar) => ({ date: bar.trading_date, price: bar.close }));
   const highs = bars.map((bar) => bar.high).filter((value): value is number => value != null);
   const lows = bars.map((bar) => bar.low).filter((value): value is number => value != null);
-  const eps = fundamentals?.eps ?? previous?.eps ?? null;
-  const shares = fundamentals?.shares ?? null;
+  const refreshed = <T,>(value: T | null | undefined, prior: T | null | undefined) =>
+    fundamentals ? (value ?? null) : (prior ?? null);
+  const eps = refreshed(fundamentals?.eps, previous?.eps);
+  const shares = fundamentals ? (fundamentals.shares ?? null) : null;
   return {
     symbol: ticker,
     companyName: fundamentals?.name ?? previous?.companyName ?? ticker,
@@ -103,22 +137,35 @@ function buildSnapshot(
     marketCap: shares != null && shares > 0 ? shares * latest.close : previous?.marketCap ?? null,
     pe: eps != null && eps > 0 ? latest.close / eps : null,
     annualPe: null,
-    revenue: previous?.revenue ?? null,
-    revenueGrowth: fundamentals?.revenueGrowth ?? previous?.revenueGrowth ?? null,
-    netMargin: fundamentals?.netMargin ?? previous?.netMargin ?? null,
-    currentRatio: fundamentals?.currentRatio ?? previous?.currentRatio ?? null,
-    debtToEquity: fundamentals?.debtToEquity ?? previous?.debtToEquity ?? null,
-    operatingIncome: previous?.operatingIncome ?? null,
+    revenue: refreshed(fundamentals?.revenue, previous?.revenue),
+    revenueGrowth: refreshed(fundamentals?.revenueGrowth, previous?.revenueGrowth),
+    netMargin: refreshed(fundamentals?.netMargin, previous?.netMargin),
+    currentRatio: refreshed(fundamentals?.currentRatio, previous?.currentRatio),
+    debtToEquity: refreshed(fundamentals?.debtToEquity, previous?.debtToEquity),
+    operatingIncome: refreshed(fundamentals?.operatingIncome, previous?.operatingIncome),
     eps,
-    shareholdersEquity: previous?.shareholdersEquity ?? null,
+    shareholdersEquity: refreshed(fundamentals?.shareholdersEquity, previous?.shareholdersEquity),
+    operatingCashFlow: refreshed(fundamentals?.operatingCashFlow, previous?.operatingCashFlow),
+    cash: refreshed(fundamentals?.cash, previous?.cash),
+    currentLiabilities: refreshed(fundamentals?.currentLiabilities, previous?.currentLiabilities),
+    currentAssets: refreshed(fundamentals?.currentAssets, previous?.currentAssets),
+    inventory: refreshed(fundamentals?.inventory, previous?.inventory),
+    totalDebt: refreshed(fundamentals?.totalDebt, previous?.totalDebt),
+    interestExpense: refreshed(fundamentals?.interestExpense, previous?.interestExpense),
+    exceptionalGainLoss: refreshed(fundamentals?.exceptionalGainLoss, previous?.exceptionalGainLoss),
     volume: null,
     yearLow: lows.length ? Math.min(...lows) : previous?.yearLow ?? null,
     yearHigh: highs.length ? Math.max(...highs) : previous?.yearHigh ?? null,
     sector: fundamentals?.sector ?? previous?.sector ?? null,
     industry: fundamentals?.industry ?? previous?.industry ?? null,
     isEtf: false,
-    statementDate: previous?.statementDate ?? null,
+    statementDate: fundamentals
+      ? validatedStatementDate(fundamentals.statementDate)
+      : validatedStatementDate(previous?.statementDate),
     fetchedAt: now.toISOString(),
+    priceDate,
+    providerUpdatedAt: priceRefreshed ? now.toISOString() : previous?.providerUpdatedAt ?? null,
+    cacheRetrievedAt: priceRefreshed ? now.toISOString() : previous?.cacheRetrievedAt ?? null,
     history: history.length ? history : previous?.history ?? [],
   };
 }
@@ -218,7 +265,7 @@ export async function loadSharedOnDemandPage(options: {
   }
 
   const cache = await store.readCache(parsed);
-  const priceFresh = Boolean(cache && isFresh(cache.price_expires_at, now) && isFresh(cache.history_expires_at, now));
+  const priceFresh = priceCacheIsFresh(cache, now);
   const fundamentalsFresh = Boolean(cache && isFresh(cache.fundamentals_expires_at, now));
   if (cache?.snapshot && priceFresh && fundamentalsFresh) {
     return pageFromCache(parsed, cache, { status: scoreSnapshot({ ...cache.snapshot }).score == null ? "partial" : "ready", message: "Shared cache hit." }, ops());
@@ -241,7 +288,7 @@ export async function loadSharedOnDemandPage(options: {
       await sleep(25);
       const latest = await store.readCache(parsed);
       if (latest?.snapshot && Number(latest.cache_generation) > Number(cache?.cache_generation ?? 0) && latest.refresh_status !== "refreshing") {
-        const freshNow = isFresh(latest.price_expires_at, new Date()) && isFresh(latest.fundamentals_expires_at, new Date());
+        const freshNow = priceCacheIsFresh(latest, new Date()) && isFresh(latest.fundamentals_expires_at, new Date());
         return pageFromCache(
           parsed,
           latest,
@@ -286,7 +333,7 @@ export async function loadSharedOnDemandPage(options: {
 
   try {
     const rechecked = await store.readCache(parsed);
-    const priceStillFresh = Boolean(rechecked && isFresh(rechecked.price_expires_at, now) && isFresh(rechecked.history_expires_at, now));
+    const priceStillFresh = priceCacheIsFresh(rechecked, now);
     const fundamentalsStillFresh = Boolean(rechecked && isFresh(rechecked.fundamentals_expires_at, now));
     if (rechecked?.snapshot && priceStillFresh && fundamentalsStillFresh) {
       return pageFromCache(parsed, rechecked, { message: "Shared cache became fresh after lease acquisition." }, ops());
@@ -313,9 +360,7 @@ export async function loadSharedOnDemandPage(options: {
       options.stats.secCalls += 1;
     }
 
-    let latestPrice: { trading_date: string; close: number; exchange: string | null } | null = rechecked?.snapshot
-      ? { trading_date: rechecked.snapshot.fetchedAt.slice(0, 10), close: rechecked.snapshot.price, exchange: rechecked.snapshot.exchange }
-      : null;
+    let latestPrice: { trading_date: string; close: number; exchange: string | null } | null = cachedLatest(rechecked?.snapshot ?? null);
     let bars =
       rechecked?.snapshot?.history.map((point) => ({
         trading_date: point.date,
@@ -366,7 +411,7 @@ export async function loadSharedOnDemandPage(options: {
             score: null,
             stale: false,
             message: "Marketstack on-demand budget is exhausted.",
-            lastUpdated: rechecked?.last_successful_refresh ?? null,
+            lastUpdated: rechecked ? quoteUpdatedAt(rechecked) : null,
             cacheGeneration: rechecked?.cache_generation ?? null,
             operations: ops(),
             marketstackCalls: 0,
@@ -445,7 +490,7 @@ export async function loadSharedOnDemandPage(options: {
             score: null,
             stale: false,
             message: "Marketstack on-demand budget is exhausted.",
-            lastUpdated: rechecked?.last_successful_refresh ?? null,
+            lastUpdated: rechecked ? quoteUpdatedAt(rechecked) : null,
             cacheGeneration: rechecked?.cache_generation ?? null,
             operations: ops(),
             marketstackCalls,
@@ -461,7 +506,7 @@ export async function loadSharedOnDemandPage(options: {
       throw new Error("Marketstack latest price is unavailable.");
     }
 
-    const snapshot = buildSnapshot(parsed, latestPrice, bars, fundamentals, rechecked?.snapshot ?? null, now);
+    const snapshot = buildSnapshot(parsed, latestPrice, bars, fundamentals, rechecked?.snapshot ?? null, now, needsPrices);
     if (!snapshot) throw new Error("Marketstack latest price is unavailable.");
 
     await store.renewLease({

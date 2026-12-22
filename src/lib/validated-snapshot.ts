@@ -15,6 +15,8 @@ import type { FmpSnapshot, PricePoint } from "@/lib/fmp";
 import { loadScreenerDataset } from "@/lib/screener";
 import { createSupabaseAdmin } from "@/lib/supabase/admin";
 import { parseTicker } from "@/lib/stocks";
+import { annualStatementDate, isIsoPeriodDate } from "@/lib/annual-statement-date";
+import { latestPeriodMetric, metricAlignedToStatement } from "@/lib/current-metric";
 import {
   VALIDATED_SNAPSHOT_REVALIDATE_SECONDS,
   validatedSnapshotCacheKey,
@@ -94,17 +96,13 @@ function asNumber(value: unknown): number | null {
 }
 
 function latestValidMetric(facts: SecFactRow[], name: string): SecFactRow | null {
-  const concept = `metric:${name}`;
-  const matches = facts
-    .filter(
-      (row) =>
-        row.concept === concept &&
-        row.validation_status === "valid" &&
-        row.value != null &&
-        Number.isFinite(Number(row.value)),
-    )
-    .sort((left, right) => right.period_end.localeCompare(left.period_end));
-  return matches[0] ?? null;
+  return latestPeriodMetric(facts, name);
+}
+
+function alignedMetric(facts: SecFactRow[], name: string, statementEnd: string | null, mode: "not-stale" | "same-period") {
+  const row = latestValidMetric(facts, name);
+  if (!row || !metricAlignedToStatement(row.period_end, statementEnd, mode)) return null;
+  return row;
 }
 
 function eligibleMetric(ticker: string, field: "revenue_growth" | "net_margin" | "shares_outstanding", facts: SecFactRow[]): number | null {
@@ -301,25 +299,21 @@ export async function buildValidatedSnapshot(symbol: string, store: ValidatedSto
   const revenueGrowth = eligibleMetric(ticker, "revenue_growth", facts);
   const netMargin = eligibleMetric(ticker, "net_margin", facts);
   const shares = eligibleMetric(ticker, "shares_outstanding", facts);
-  const debtRaw = latestValidMetric(facts, "debt_to_equity");
-  const currentRaw = latestValidMetric(facts, "current_ratio");
+  const revenueRow = latestValidMetric(facts, "annual_revenue");
+  const statementEnd = revenueRow?.period_end ?? null;
+  const debtRaw = alignedMetric(facts, "debt_to_equity", statementEnd, "not-stale");
+  const currentRaw = alignedMetric(facts, "current_ratio", statementEnd, "not-stale");
   const debtToEquity = acceptSecDebt(ticker, debtRaw ? asNumber(debtRaw.value) : null);
   const currentRatio = acceptSecCurrentRatio(ticker, currentRaw ? asNumber(currentRaw.value) : null);
 
-  const revenueRow = latestValidMetric(facts, "annual_revenue");
-  const operatingRow = latestValidMetric(facts, "operating_income");
-  const equityRow = latestValidMetric(facts, "shareholders_equity");
+  const operatingRow = alignedMetric(facts, "operating_income", statementEnd, "same-period");
+  const equityRow = alignedMetric(facts, "shareholders_equity", statementEnd, "not-stale");
   const epsRow = latestValidMetric(facts, "ttm_diluted_eps");
   const revenue = revenueRow ? asNumber(revenueRow.value) : null;
   const operatingIncome = operatingRow ? asNumber(operatingRow.value) : null;
   const shareholdersEquity = equityRow ? asNumber(equityRow.value) : null;
   const eps = epsRow ? asNumber(epsRow.value) : null;
   const pe = eps != null && eps > 0 ? price / eps : null;
-
-  const statementCandidates = [revenueGrowth != null ? latestValidMetric(facts, "revenue_growth") : null, netMargin != null ? latestValidMetric(facts, "net_margin") : null, revenueRow, epsRow]
-    .filter((row): row is SecFactRow => row != null)
-    .map((row) => row.period_end)
-    .sort((left, right) => right.localeCompare(left));
 
   const meta = publishedMeta(ticker);
   const marketCap =
@@ -342,14 +336,25 @@ export async function buildValidatedSnapshot(symbol: string, store: ValidatedSto
     operatingIncome,
     eps,
     shareholdersEquity,
+    operatingCashFlow: alignedMetric(facts, "operating_cash_flow", statementEnd, "same-period") ? asNumber(alignedMetric(facts, "operating_cash_flow", statementEnd, "same-period")!.value) : null,
+    cash: alignedMetric(facts, "cash", statementEnd, "not-stale") ? asNumber(alignedMetric(facts, "cash", statementEnd, "not-stale")!.value) : null,
+    currentLiabilities: alignedMetric(facts, "current_liabilities", statementEnd, "not-stale") ? asNumber(alignedMetric(facts, "current_liabilities", statementEnd, "not-stale")!.value) : null,
+    currentAssets: alignedMetric(facts, "current_assets", statementEnd, "not-stale") ? asNumber(alignedMetric(facts, "current_assets", statementEnd, "not-stale")!.value) : null,
+    inventory: alignedMetric(facts, "inventory", statementEnd, "not-stale") ? asNumber(alignedMetric(facts, "inventory", statementEnd, "not-stale")!.value) : null,
+    totalDebt: alignedMetric(facts, "total_debt", statementEnd, "not-stale") ? asNumber(alignedMetric(facts, "total_debt", statementEnd, "not-stale")!.value) : null,
+    interestExpense: alignedMetric(facts, "interest_expense", statementEnd, "same-period") ? asNumber(alignedMetric(facts, "interest_expense", statementEnd, "same-period")!.value) : null,
+    exceptionalGainLoss: alignedMetric(facts, "exceptional_gain_loss", statementEnd, "same-period") ? asNumber(alignedMetric(facts, "exceptional_gain_loss", statementEnd, "same-period")!.value) : null,
     volume: null,
     yearLow,
     yearHigh,
     sector: meta?.sector ?? null,
     industry: meta?.industry ?? null,
     isEtf: false,
-    statementDate: statementCandidates[0] ?? null,
+    statementDate: annualStatementDate(facts),
     fetchedAt: new Date().toISOString(),
+    priceDate: isIsoPeriodDate(latest.trading_date) ? latest.trading_date : null,
+    providerUpdatedAt: null,
+    cacheRetrievedAt: null,
     history,
   };
 }

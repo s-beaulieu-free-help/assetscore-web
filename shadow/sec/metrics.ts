@@ -1,4 +1,4 @@
-import { annualSeries, annualSeriesInOneCurrency, conceptFacts, discreteQuarters, instantSeries, type SecFact } from "./facts";
+import { annualSeries, annualSeriesInOneCurrency, conceptFacts, discreteQuarters, instantSeries, shareInstantSeries, type SecFact } from "./facts";
 
 export type IndustryGroup = "general" | "bank" | "insurance" | "reit";
 
@@ -26,6 +26,8 @@ const TOTAL_REVENUE = [
   "RevenueFromContractWithCustomerExcludingAssessedTax",
   "RevenueFromContractWithCustomerIncludingAssessedTax",
   "Revenue",
+  "RevenuesNetOfInterestExpense",
+  "RegulatedAndUnregulatedOperatingRevenue",
 ];
 const REIT_REVENUE = [
   "Revenues",
@@ -33,6 +35,7 @@ const REIT_REVENUE = [
   "RevenueFromContractWithCustomerExcludingAssessedTax",
   "RevenueFromContractWithCustomerIncludingAssessedTax",
   "OperatingLeasesIncomeStatementLeaseRevenue",
+  "OperatingLeaseLeaseIncome",
 ];
 const EQUITY_CONCEPTS = [
   "StockholdersEquity",
@@ -167,6 +170,63 @@ function metric(name: string, fact: SecFact, accepted: number | null, method: st
   };
 }
 
+function currentShareFacts(facts: SecFact[]) {
+  const positive = (rows: SecFact[]) => rows.filter((fact) => fact.value > 0);
+  const common = positive(conceptFacts(facts, ["CommonStockSharesOutstanding"], ["us-gaap", "ifrs-full"])?.facts ?? []);
+  const entity = positive(conceptFacts(facts, ["EntityCommonStockSharesOutstanding"], ["dei", "us-gaap"])?.facts ?? []);
+  const commonLatest = shareInstantSeries(common)[0]?.latest ?? null;
+  const entityLatest = shareInstantSeries(entity)[0]?.latest ?? null;
+  if (entityLatest && (!commonLatest || entityLatest.end > commonLatest.end)) return entity;
+  if (commonLatest) return common;
+  return entity;
+}
+
+function splitSized(ratio: number) {
+  return ratio >= 1.8 || ratio <= 0.55;
+}
+
+function earliestFiledOnBasis(facts: SecFact[], end: string, value: number) {
+  const dates = facts
+    .filter((fact) => fact.end === end && fact.value > 0 && Math.abs(fact.value / value - 1) <= 0.02)
+    .map((fact) => fact.filed)
+    .filter(Boolean)
+    .sort();
+  return dates[0] ?? null;
+}
+
+function latestSplitFiling(shareRows: ReturnType<typeof shareInstantSeries>, facts: SecFact[]) {
+  let filed: string | null = null;
+  for (let index = 0; index < shareRows.length; index += 1) {
+    const row = shareRows[index];
+    const earlier = row.earlier.find((fact) => fact.value > 0);
+    if (earlier) {
+      const restatedRatio = row.latest.value / earlier.value;
+      const latestShares = shareRows[0]?.latest.value ?? row.latest.value;
+      const latestMatchesPriorBasis = Math.abs(latestShares / earlier.value - 1) < 0.8;
+      if (splitSized(restatedRatio) && !latestMatchesPriorBasis && (!filed || row.latest.filed > filed)) filed = row.latest.filed;
+    }
+    const previous = shareRows[index + 1];
+    const beforePrevious = shareRows[index + 2];
+    if (!previous || previous.latest.value === 0) continue;
+    if (daysBetween(row.latest.end, previous.latest.end) > 400) continue;
+    const ratio = row.latest.value / previous.latest.value;
+    if (!splitSized(ratio)) continue;
+    if (beforePrevious && beforePrevious.latest.value !== 0 && daysBetween(previous.latest.end, beforePrevious.latest.end) <= 400 && splitSized(previous.latest.value / beforePrevious.latest.value)) continue;
+    const appeared = earliestFiledOnBasis(facts, row.latest.end, row.latest.value) ?? row.latest.filed;
+    if (!filed || appeared > filed) filed = appeared;
+  }
+  return filed;
+}
+
+function onCurrentBalanceSheet(end: string | null, anchor: string | null) {
+  if (!end || !anchor) return true;
+  return end >= anchor || daysBetween(end, anchor) <= 120;
+}
+
+function unavailableOn(metricName: string, end: string | null, reason: string): MetricResult {
+  return { ...empty(metricName, reason), end, method: "not_current" };
+}
+
 function empty(metricName: string, reason: string): MetricResult {
   return {
     metric: metricName,
@@ -206,16 +266,21 @@ export function qualityPillar(margin: number | null, revenue: number | null, ope
     return roundScore(35 + (operatingIncome / revenue) * 140);
   }
   if (margin == null || !Number.isFinite(margin)) return null;
-  return roundScore(35 + margin * 140);
+  const score = roundScore(35 + margin * 140);
+  if (margin >= 0.4 && (operatingIncome == null || !Number.isFinite(operatingIncome)) && score > 79) return 79;
+  return score;
 }
 
 export function healthPillar(currentRatio: number | null, debtToEquity: number | null, equity: number | null) {
   const parts: number[] = [];
-  if (currentRatio != null && Number.isFinite(currentRatio)) parts.push(roundScore(20 + currentRatio * 40));
+  if (currentRatio != null && Number.isFinite(currentRatio)) parts.push(roundScore(Math.min(80, 20 + currentRatio * 40)));
   if (equity != null && equity < 0) parts.push(0);
   else if (debtToEquity != null && Number.isFinite(debtToEquity) && debtToEquity >= 0) parts.push(roundScore(88 - debtToEquity * 18));
   if (!parts.length) return null;
-  return Math.round(parts.reduce((sum, value) => sum + value, 0) / parts.length);
+  let score = Math.round(parts.reduce((sum, value) => sum + value, 0) / parts.length);
+  const leverageKnown = (equity != null && equity < 0) || (debtToEquity != null && Number.isFinite(debtToEquity) && debtToEquity >= 0);
+  if (!leverageKnown) score = Math.min(score, 70);
+  return Math.min(score, 90);
 }
 
 export function valuePillar(pe: number | null, operatingIncome: number | null) {
@@ -282,32 +347,35 @@ export function calculateMetrics(facts: SecFact[], group: IndustryGroup): Metric
   const epsFound = conceptFacts(facts, ["EarningsPerShareDiluted"]);
   const epsFacts = (epsFound?.facts ?? []).filter((fact) => fact.unit === "USD/shares" || fact.currency === "USD");
   const epsQuarters = discreteQuarters(epsFacts).slice(0, 4);
-  const shareRows = instantSeries(conceptFacts(facts, ["CommonStockSharesOutstanding", "EntityCommonStockSharesOutstanding"], ["us-gaap", "dei", "ifrs-full"])?.facts ?? []);
-  const split = shareRows.some((row, index) => {
-    const previous = shareRows[index + 1];
-    if (!previous || previous.latest.value === 0) return false;
-    const ratio = row.latest.value / previous.latest.value;
-    return (ratio >= 1.8 && ratio <= 2.2) || (ratio >= 0.45 && ratio <= 0.55);
-  });
+  const shareFacts = currentShareFacts(facts);
+  const shareRows = shareInstantSeries(shareFacts);
+  const splitFiled = latestSplitFiling(shareRows, shareFacts);
+  const split = splitFiled != null;
+  const epsBasisProven =
+    !split ||
+    (epsQuarters.length === 4 && epsQuarters.every((quarter) => quarter.sourceFiled >= splitFiled && quarter.fact.filed >= splitFiled));
   const ttm = epsQuarters.length === 4 ? epsQuarters.reduce((sum, quarter) => sum + quarter.fact.value, 0) : null;
-  const ttmReliable = ttm != null && !split;
+  const ttmReliable = ttm != null && epsBasisProven;
   const ttmReason = epsFound && epsFacts.length === 0
     ? "diluted EPS is not reported in USD"
     : epsQuarters.length < 4
       ? `only ${epsQuarters.length} discrete quarters are available`
-      : split
-        ? "share count jumps by a split factor inside the stored facts, so trailing earnings are not accepted"
-        : epsQuarters.some((quarter) => quarter.method === "annual_minus_year_to_date")
-          ? "fourth quarter derived as annual minus year-to-date"
-          : "four reported quarters";
+      : split && !epsBasisProven
+        ? "share count jumps by a split factor and the trailing EPS quarters are not all on the post-split filing basis, so trailing earnings are unavailable and are not rescaled"
+        : split
+          ? "share count jumps by a split factor, and the latest filed EPS quarters are already on the post-split basis"
+          : epsQuarters.some((quarter) => quarter.method === "annual_minus_year_to_date")
+            ? "fourth quarter derived as annual minus year-to-date"
+            : "four reported quarters";
 
   const assetChoice = currentInstant(facts, ["AssetsCurrent", "CurrentAssets"]);
   const asset = assetChoice?.rows[0] ?? null;
   const liability = asset ? currentInstantOnDate(facts, ["LiabilitiesCurrent", "CurrentLiabilities"], asset.latest.end) : null;
   const current = asset && liability && liability.latest.value !== 0 ? asset.latest.value / liability.latest.value : null;
-
   const equityChoice = currentInstant(facts, EQUITY_CONCEPTS);
   const equity = equityChoice?.rows[0] ?? null;
+  const balanceAnchor = [equity?.latest.end ?? null, asset?.latest.end ?? null, revenue.end].filter((value): value is string => Boolean(value)).sort().at(-1) ?? null;
+  const currentRatioCurrent = Boolean(asset && current != null && onCurrentBalanceSheet(asset.latest.end, balanceAnchor));
   const debtEnd = equity?.latest.end ?? null;
   const longNoncurrent = debtEnd ? currentInstantOnDate(facts, ["LongTermDebtNoncurrent"], debtEnd) : null;
   const longTotal = debtEnd ? currentInstantOnDate(facts, ["LongTermDebt"], debtEnd) : null;
@@ -419,7 +487,7 @@ export function calculateMetrics(facts: SecFact[], group: IndustryGroup): Metric
       reliable: ttmReliable,
       reason: ttmReason,
     },
-    asset && liability && current != null
+    asset && liability && current != null && currentRatioCurrent
       ? {
           metric: "current_ratio",
           accepted: current,
@@ -437,7 +505,9 @@ export function calculateMetrics(facts: SecFact[], group: IndustryGroup): Metric
           reliable: true,
           reason: asset.restated || liability.restated ? "restated" : "assets and liabilities share an instant",
         }
-      : empty("current_ratio", asset && !liability ? "current liabilities are not on the same date as current assets" : "current assets or current liabilities were not reported"),
+      : asset && liability && current != null
+        ? unavailableOn("current_ratio", balanceAnchor ?? asset.latest.end, "current assets and liabilities are not on the current balance-sheet date")
+        : empty("current_ratio", asset && !liability ? "current liabilities are not on the same date as current assets" : "current assets or current liabilities were not reported"),
     equity
       ? metric("shareholders_equity", equity.latest, equity.latest.value, "latest_annual_instant", true, equityNegative ? "negative equity" : equity.restated ? "restated" : "latest current equity carrying amount")
       : empty("shareholders_equity", "no current equity fact"),
@@ -459,11 +529,110 @@ export function calculateMetrics(facts: SecFact[], group: IndustryGroup): Metric
       reason: equityNegative ? "negative equity; debt-to-equity is not used as a sign of low debt" : debtReason,
     },
     shares
-      ? metric("shares_outstanding", shares.latest, shares.latest.value, "common_shares_outstanding_not_diluted_eps_shares", true, split ? "a split-sized jump exists in the share series" : "latest annual instant")
+      ? metric("shares_outstanding", shares.latest, shares.latest.value, "common_shares_outstanding_not_diluted_eps_shares", true, split ? "a split-sized jump exists in the share series" : "latest filed share instant")
       : empty("shares_outstanding", "no common shares outstanding fact"),
     diluted
       ? { ...metric("diluted_weighted_average_shares", diluted.latest, null, "not_used_for_market_cap", false, "weighted-average diluted shares are retained for provenance and are not the market-cap share count"), reported: diluted.latest.value }
       : empty("diluted_weighted_average_shares", "no diluted weighted-average share fact"),
+    operatingMetric.accepted != null && revenue.accepted
+      ? {
+          metric: "operating_margin",
+          accepted: operatingMetric.accepted / revenue.accepted,
+          reported: operatingMetric.accepted / revenue.accepted,
+          unit: "ratio",
+          currency: revenue.currency,
+          start: revenue.start,
+          end: revenue.end,
+          filed: operatingMetric.filed,
+          form: operatingMetric.form,
+          accession: operatingMetric.accession,
+          taxonomy: operatingMetric.taxonomy,
+          concept: operatingMetric.concept,
+          method: "operating_income_over_revenue",
+          reliable: revenue.reliable && operatingMetric.reliable,
+          reason: "same period as revenue; statement totals are not split-adjusted",
+        }
+      : empty("operating_margin", "operating income or revenue is missing"),
+    ...balanceAndCashMetrics(facts, revenue.end, asset, liability, debtValue, debtFact, balanceAnchor, currentRatioCurrent),
   ];
   return results;
+}
+
+function annualFact(facts: SecFact[], names: string[], end: string | null) {
+  const found = conceptFacts(facts, names);
+  if (!found) return null;
+  const rows = annualSeriesInOneCurrency(found.facts);
+  if (!end) return rows[0] ?? null;
+  return rows.find((row) => row.latest.end === end) ?? null;
+}
+
+function balanceAndCashMetrics(
+  facts: SecFact[],
+  revenueEnd: string | null,
+  asset: { latest: SecFact } | null,
+  liability: { latest: SecFact } | null,
+  debtValue: number | null,
+  debtFact: SecFact | null,
+  balanceAnchor: string | null,
+  currentRatioCurrent: boolean,
+): MetricResult[] {
+  const cashChoice = currentInstant(facts, ["CashAndCashEquivalentsAtCarryingValue", "Cash"]);
+  const cash = cashChoice?.rows[0] ?? null;
+  const cashCurrent = Boolean(cash && onCurrentBalanceSheet(cash.latest.end, balanceAnchor));
+  const restricted = currentInstant(facts, ["RestrictedCashAndCashEquivalentsAtCarryingValue", "RestrictedCash"]);
+  const inventoryChoice = currentInstant(facts, ["InventoryNet", "InventoryFinishedGoodsNetOfReserves"]);
+  const inventory = inventoryChoice?.rows[0] ?? null;
+  const inventoryCurrent = Boolean(inventory && onCurrentBalanceSheet(inventory.latest.end, balanceAnchor));
+  const cashFlow = annualFact(facts, ["NetCashProvidedByUsedInOperatingActivities"], revenueEnd);
+  const interest = annualFact(facts, ["InterestExpense", "InterestExpenseDebt", "InterestExpenseNonoperating"], revenueEnd);
+  const restructuring = annualFact(facts, ["GainsLossesOnRestructuringOfDebt", "GainLossOnRestructuringOfDebt"], revenueEnd);
+  const extinguishment = restructuring ?? annualFact(
+    facts,
+    ["GainLossOnExtinguishmentOfDebt", "GainsLossesOnExtinguishmentOfDebt"],
+    revenueEnd,
+  );
+  const rows: MetricResult[] = [];
+  if (asset && currentRatioCurrent) rows.push(metric("current_assets", asset.latest, asset.latest.value, "latest_annual_instant", true, "reported current assets"));
+  else if (asset) rows.push(unavailableOn("current_assets", balanceAnchor ?? asset.latest.end, "current assets are not on the current balance-sheet date"));
+  else rows.push(empty("current_assets", "no current assets fact"));
+  if (liability && currentRatioCurrent) rows.push(metric("current_liabilities", liability.latest, liability.latest.value, "same_instant_as_current_assets", true, "reported current liabilities"));
+  else if (liability) rows.push(unavailableOn("current_liabilities", balanceAnchor ?? liability.latest.end, "current liabilities are not on the current balance-sheet date"));
+  else rows.push(empty("current_liabilities", "no current liabilities fact"));
+  if (cash && cashCurrent) {
+    rows.push(
+      metric(
+        "cash",
+        cash.latest,
+        cash.latest.value,
+        "unrestricted_cash_tag",
+        true,
+        restricted ? "restricted cash is reported separately and is not added to cash" : "cash and cash equivalents tag; inventory is not treated as cash",
+      ),
+    );
+  } else if (cash) rows.push(unavailableOn("cash", balanceAnchor ?? cash.latest.end, "unrestricted cash is not on the current balance-sheet date"));
+  else rows.push(empty("cash", "no unrestricted cash fact"));
+  if (inventory && inventoryCurrent) rows.push(metric("inventory", inventory.latest, inventory.latest.value, "latest_annual_instant", true, "inventory is not treated as cash"));
+  else if (inventory) rows.push(unavailableOn("inventory", balanceAnchor ?? inventory.latest.end, "inventory is not on the current balance-sheet date"));
+  else rows.push(empty("inventory", "no inventory fact"));
+  if (debtValue != null && debtFact) rows.push(metric("total_debt", debtFact, debtValue, "same_debt_mapping_as_debt_to_equity", true, "reported debt carrying amount; not split-adjusted"));
+  else rows.push(empty("total_debt", "no debt carrying amount"));
+  if (cashFlow) rows.push(metric("operating_cash_flow", cashFlow.latest, cashFlow.latest.value, "same_period_as_revenue", true, "reported operating cash flow"));
+  else rows.push(empty("operating_cash_flow", "no operating cash flow fact for the revenue period"));
+  if (interest) rows.push(metric("interest_expense", interest.latest, Math.abs(interest.latest.value), "same_period_as_revenue", true, "reported interest expense"));
+  else rows.push(empty("interest_expense", "no interest expense fact for the revenue period"));
+  if (extinguishment) {
+    rows.push(
+      metric(
+        "exceptional_gain_loss",
+        extinguishment.latest,
+        extinguishment.latest.value,
+        restructuring ? "documented_debt_restructuring_tag" : "documented_debt_extinguishment_tag",
+        true,
+        "classified from the debt-restructuring or debt-extinguishment fact; reported net income is left unchanged",
+      ),
+    );
+  } else {
+    rows.push(empty("exceptional_gain_loss", "no documented debt-restructuring or debt-extinguishment fact; adjusted earnings are not estimated"));
+  }
+  return rows;
 }

@@ -4,22 +4,16 @@ import { metricRowsFromFacts } from "./on-demand-sec";
 import { createProductionSecProvider } from "./on-demand-providers";
 import { barHistorySinceDate } from "./validated-snapshot";
 import type { SharedRefreshProviders } from "./shared-on-demand";
+import { annualStatementDate } from "./annual-statement-date";
+import { latestPeriodMetric } from "./current-metric";
 
 function takeNumber(value: unknown) {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
 }
 
 function latestMetric(rows: ReturnType<typeof metricRowsFromFacts>, name: string): number | null {
-  const matched = rows
-    .filter(
-      (row) =>
-        row.concept === `metric:${name}` &&
-        row.validation_status === "valid" &&
-        row.value != null &&
-        Number.isFinite(Number(row.value)),
-    )
-    .sort((left, right) => String(right.period_end).localeCompare(String(left.period_end)));
-  return matched[0]?.value == null ? null : Number(matched[0].value);
+  const matched = latestPeriodMetric(rows, name);
+  return matched?.value == null ? null : Number(matched.value);
 }
 
 /**
@@ -113,6 +107,18 @@ export function createSharedProductionProviders(): SharedRefreshProviders {
         eps: latestMetric(metrics, "ttm_diluted_eps"),
         shares: latestMetric(metrics, "shares_outstanding"),
         accession: metrics.find((row) => row.accession)?.accession ?? null,
+        revenue: latestMetric(metrics, "annual_revenue"),
+        operatingIncome: latestMetric(metrics, "operating_income"),
+        shareholdersEquity: latestMetric(metrics, "shareholders_equity"),
+        operatingCashFlow: latestMetric(metrics, "operating_cash_flow"),
+        cash: latestMetric(metrics, "cash"),
+        currentLiabilities: latestMetric(metrics, "current_liabilities"),
+        currentAssets: latestMetric(metrics, "current_assets"),
+        inventory: latestMetric(metrics, "inventory"),
+        totalDebt: latestMetric(metrics, "total_debt"),
+        interestExpense: latestMetric(metrics, "interest_expense"),
+        exceptionalGainLoss: latestMetric(metrics, "exceptional_gain_loss"),
+        statementDate: annualStatementDate(metrics),
       };
     },
   };

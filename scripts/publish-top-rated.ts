@@ -46,9 +46,11 @@ async function storedSnapshot(symbol: string) {
   );
   const metric = (name: string) => {
     const rows = facts
-      .filter((row) => row.concept === `metric:${name}` && row.validation_status === "valid" && row.value != null)
+      .filter((row) => row.concept === `metric:${name}`)
       .sort((left, right) => right.period_end.localeCompare(left.period_end));
-    return rows[0]?.value == null ? null : Number(rows[0].value);
+    const latestPeriod = rows[0]?.period_end;
+    const current = rows.find((row) => row.period_end === latestPeriod && row.validation_status === "valid" && row.value != null);
+    return current?.value == null ? null : Number(current.value);
   };
   const highs = bars.map((bar) => bar.high).filter((value): value is number => value != null);
   const lows = bars.map((bar) => bar.low).filter((value): value is number => value != null);
@@ -63,6 +65,17 @@ async function storedSnapshot(symbol: string) {
     netMargin: metric("net_margin"),
     currentRatio: metric("current_ratio"),
     debtToEquity: metric("debt_to_equity"),
+    revenue: metric("annual_revenue"),
+    operatingIncome: metric("operating_income"),
+    shareholdersEquity: metric("shareholders_equity"),
+    operatingCashFlow: metric("operating_cash_flow"),
+    cash: metric("cash"),
+    currentLiabilities: metric("current_liabilities"),
+    currentAssets: metric("current_assets"),
+    inventory: metric("inventory"),
+    totalDebt: metric("total_debt"),
+    interestExpense: metric("interest_expense"),
+    exceptionalGainLoss: metric("exceptional_gain_loss"),
     yearLow: lows.length ? Math.min(...lows) : null,
     yearHigh: highs.length ? Math.max(...highs) : null,
     history,
@@ -165,7 +178,7 @@ async function main() {
       sector: string | null;
       industry: string | null;
       industryGroup: string;
-      methodologyVersion: "3";
+      methodologyVersion: "4";
     }
   >();
   let index = 0;
@@ -185,6 +198,17 @@ async function main() {
       netMargin: stored.netMargin,
       currentRatio: stored.currentRatio,
       debtToEquity: stored.debtToEquity,
+      revenue: stored.revenue,
+      operatingIncome: stored.operatingIncome,
+      shareholdersEquity: stored.shareholdersEquity,
+      operatingCashFlow: stored.operatingCashFlow,
+      cash: stored.cash,
+      currentLiabilities: stored.currentLiabilities,
+      currentAssets: stored.currentAssets,
+      inventory: stored.inventory,
+      totalDebt: stored.totalDebt,
+      interestExpense: stored.interestExpense,
+      exceptionalGainLoss: stored.exceptionalGainLoss,
       yearLow: stored.yearLow,
       yearHigh: stored.yearHigh,
       history: stored.history,
@@ -216,7 +240,7 @@ async function main() {
         sector: classification.sector,
         industry: classification.industry,
         industryGroup: result.industryGroup,
-        methodologyVersion: "3",
+        methodologyVersion: "4",
       });
     }
     if (index % 25 === 0) console.log(`${index}/${symbols.length} scored ${scored.size}`);
@@ -271,13 +295,13 @@ async function main() {
   const seen = new Set(existing.map((row) => `${row.symbol}|${row.asOf}|${row.methodologyVersion}`));
   const observations = [...existing];
   for (const row of published.universe) {
-    const key = `${row.symbol}|${asOf}|3`;
+    const key = `${row.symbol}|${asOf}|4`;
     if (seen.has(key)) continue;
     observations.push({
       symbol: row.symbol,
       name: row.name,
       asOf,
-      methodologyVersion: "3",
+      methodologyVersion: "4",
       industryGroup: row.industryGroup === "bank" || row.industryGroup === "insurance" || row.industryGroup === "reit" ? row.industryGroup : "general",
       score: row.score,
       value: row.value,
@@ -288,7 +312,7 @@ async function main() {
     });
   }
   writeFileSync(historyDestination, `${JSON.stringify({ observations }, null, 2)}\n`);
-  const today = observations.filter((row) => row.asOf === asOf && row.methodologyVersion === "3");
+  const today = observations.filter((row) => row.asOf === asOf && row.methodologyVersion === "4");
   await upsertSnapshots(today, asOf).catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : "Snapshot upsert failed. The JSON files were still written.");
   });
@@ -308,7 +332,7 @@ async function upsertSnapshots(rows: ScoreObservation[], asOf: string) {
   const payload = rows.map((row) => ({
     symbol: row.symbol,
     as_of: asOf,
-    methodology_version: "3",
+    methodology_version: "4",
     company_name: row.name,
     industry_group: row.industryGroup,
     score: row.score,

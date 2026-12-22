@@ -18,6 +18,7 @@ import { scoreFillClass, scoreTextClass } from "@/lib/score";
 import { jsonLd } from "@/lib/seo";
 import { scoreStory } from "@/lib/score-story";
 import { formatChange, formatMoney } from "@/lib/stocks";
+import { isIsoPeriodDate } from "@/lib/annual-statement-date";
 
 function formatDay(isoDate: string) {
   const [year, month, day] = isoDate.split("-").map(Number);
@@ -139,16 +140,24 @@ export function StockView({
           </div>
         </div>
 
-        <MarketDataSource fetchedAt={stock.fetchedAt} />
+        <MarketDataSource fetchedAt={stock.providerUpdatedAt} />
         {dataNotice ? <p className="mt-3 max-w-xl text-sm leading-6 text-muted">{dataNotice}</p> : null}
-        <dl className="mt-4 grid gap-3 text-xs leading-5 text-muted sm:grid-cols-3">
+        <dl className="mt-4 grid gap-3 text-xs leading-5 text-muted sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <dt className="font-mono tracking-[0.14em] uppercase">Quote retrieved</dt>
-            <dd className="mt-1 text-foreground/85">{formatFetchedAt(stock.fetchedAt)}</dd>
+            <dt className="font-mono tracking-[0.14em] uppercase">Market session</dt>
+            <dd className="mt-1 text-foreground/85">{isIsoPeriodDate(stock.priceDate) ? formatDay(stock.priceDate) : "Market session date was not returned"}</dd>
+          </div>
+          <div>
+            <dt className="font-mono tracking-[0.14em] uppercase">Provider update</dt>
+            <dd className="mt-1 text-foreground/85">{stock.providerUpdatedAt ? formatFetchedAt(stock.providerUpdatedAt) : "Provider update time was not returned"}</dd>
+          </div>
+          <div>
+            <dt className="font-mono tracking-[0.14em] uppercase">Cache retrieval</dt>
+            <dd className="mt-1 text-foreground/85">{stock.cacheRetrievedAt ? formatFetchedAt(stock.cacheRetrievedAt) : "Cache retrieval time was not returned"}</dd>
           </div>
           <div>
             <dt className="font-mono tracking-[0.14em] uppercase">Financial statement</dt>
-            <dd className="mt-1 text-foreground/85">{stock.statementDate ? formatDay(stock.statementDate) : "Annual period date was not returned"}</dd>
+            <dd className="mt-1 text-foreground/85">{isIsoPeriodDate(stock.statementDate) ? formatDay(stock.statementDate) : "Annual period date was not returned"}</dd>
           </div>
           <div>
             <dt className="font-mono tracking-[0.14em] uppercase">Score calculated</dt>

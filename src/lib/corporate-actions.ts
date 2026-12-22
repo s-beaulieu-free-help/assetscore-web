@@ -53,7 +53,8 @@ export function planAdjustments(bars: RawBar[], events: SplitEvent[]): Adjustmen
       }
       const nearIndex = ordered.findIndex((bar) => bar.date >= event.date);
       const window = jumps.filter((item) => nearIndex !== -1 && item.index <= nearIndex && item.index >= nearIndex - 8);
-      const tolerance: [number, number] = factor >= 2 || factor <= 0.5 ? [0.85, 1.15] : [0.97, 1.03];
+      // Large splits can move the close by the published factor and still finish the session well away from a clean multiple.
+      const tolerance: [number, number] = factor >= 2 || factor <= 0.5 ? [0.55, 1.55] : [0.97, 1.03];
       const fit = (pool: typeof jumps) => pool.filter((item) => {
         const ratio = item.jump / factor;
         return ratio >= tolerance[0] && ratio <= tolerance[1];

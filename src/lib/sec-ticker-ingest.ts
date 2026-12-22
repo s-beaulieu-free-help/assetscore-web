@@ -25,10 +25,12 @@ import {
 export const SEC_TICKER_CONCEPTS = [
   "Revenues", "SalesRevenueNet", "RevenueFromContractWithCustomerExcludingAssessedTax", "RevenueFromContractWithCustomerIncludingAssessedTax", "Revenue",
   "RealEstateRevenueNet", "InterestIncomeExpenseNet", "NoninterestIncome", "NetIncomeLoss", "ProfitLoss", "OperatingIncomeLoss", "OperatingProfitLoss",
+  "RevenuesNetOfInterestExpense", "RegulatedAndUnregulatedOperatingRevenue", "OperatingLeasesIncomeStatementLeaseRevenue", "OperatingLeaseLeaseIncome",
   "Assets", "AssetsCurrent", "CurrentAssets", "Liabilities", "LiabilitiesCurrent", "CurrentLiabilities",
   "StockholdersEquity", "Equity", "LongTermDebt", "LongTermDebtNoncurrent", "DebtCurrent", "LongTermDebtCurrent", "ShortTermBorrowings",
-  "CashAndCashEquivalentsAtCarryingValue", "NetCashProvidedByUsedInOperatingActivities", "CommonStockSharesOutstanding", "EntityCommonStockSharesOutstanding",
-  "EarningsPerShareDiluted",
+  "CashAndCashEquivalentsAtCarryingValue", "Cash", "NetCashProvidedByUsedInOperatingActivities", "CommonStockSharesOutstanding", "EntityCommonStockSharesOutstanding",
+  "EarningsPerShareDiluted", "WeightedAverageNumberOfDilutedSharesOutstanding", "InventoryNet", "InterestExpense",
+  "GainLossOnExtinguishmentOfDebt", "GainsLossesOnExtinguishmentOfDebt", "GainsLossesOnRestructuringOfDebt", "GainLossOnRestructuringOfDebt", "RestrictedCashAndCashEquivalentsAtCarryingValue",
 ];
 
 const FORBIDDEN_TICKERS = new Set(["ALL", "UNIVERSE", "*", "ANY"]);

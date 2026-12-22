@@ -17,6 +17,7 @@ import {
   quotaPolicyAudit,
 } from "./marketstack-quota";
 import { createIsolatedOnDemandRuntime, loadOnDemandPage, resetUnsupportedTickers } from "./on-demand-pipeline";
+import { lastExpectedUsSession } from "./us-market-calendar";
 import { IsolatedMarketStore } from "./isolated-market-store";
 import { classifyPopulation, loadCuratedUniverse, scheduledUniverse } from "./universe-population";
 import { normalizeBars, planAdjustments } from "./corporate-actions";
@@ -34,6 +35,7 @@ import type { SecIngestRow } from "./sec-ingest-accounting";
 import type { PriceBar } from "./isolated-market-store";
 
 const FACTS = JSON.parse(readFileSync(path.join(process.cwd(), "src/lib/fixtures/x525/companyfacts.json"), "utf8"));
+const FIXTURE_SESSION = lastExpectedUsSession();
 const CURATED = new Set(["AAPL", "MSFT", "ORCL"]);
 const ROOT = process.cwd();
 
@@ -70,7 +72,7 @@ function snapshot(symbol: string, mark: string): FmpSnapshot {
 function bars(): PriceBar[] {
   return [
     { ticker: "ZZOD", trading_date: "2026-06-01", high: 20, low: 14, close: 18 },
-    { ticker: "ZZOD", trading_date: "2026-12-02", high: 22, low: 17, close: 21 },
+    { ticker: "ZZOD", trading_date: FIXTURE_SESSION, high: 22, low: 17, close: 21 },
   ];
 }
 
@@ -100,7 +102,7 @@ function providers(options: { failPrice?: boolean; delayMs?: number; counters?: 
       async fetchLatest() {
         counters.prices += 1;
         if (options.failPrice) throw new Error("provider failure");
-        return { trading_date: "2026-12-02", close: 21, exchange: "XNAS" };
+        return { trading_date: FIXTURE_SESSION, close: 21, exchange: "XNAS" };
       },
       async fetchHistory() {
         counters.prices += 1;

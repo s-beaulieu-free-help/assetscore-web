@@ -18,6 +18,9 @@ import { visitorAccess, freeAccess } from "./billing/entitlement";
 import { classifyPopulation, loadCuratedUniverse, scheduledUniverse } from "./universe-population";
 import { MARKETSTACK_QUOTA_POLICY } from "./marketstack-quota";
 import { DEFAULT_QUOTA_PERIOD_CONFIG } from "./marketstack-billing-period";
+import { lastExpectedUsSession } from "./us-market-calendar";
+
+const FIXTURE_SESSION = lastExpectedUsSession();
 import { SEC_BATCH_PRODUCTION_ENABLED, productionBatchExecutionAllowed, DEFAULT_SEC_BATCH_MAX_SIZE } from "./sec-batch-authorization";
 import { createIsolatedOnDemandRuntime, loadOnDemandPage, resetUnsupportedTickers } from "./on-demand-pipeline";
 import { fixtureBudgetConfig, MarketstackBudgetLedger } from "./marketstack-budget";
@@ -111,7 +114,7 @@ function snapshot(symbol: string, mark: string, overrides: Partial<FmpSnapshot> 
 function bars(): PriceBar[] {
   return [
     { ticker: "ZZOD", trading_date: "2026-06-01", high: 20, low: 14, close: 18 },
-    { ticker: "ZZOD", trading_date: "2026-12-02", high: 22, low: 17, close: 21 },
+    { ticker: "ZZOD", trading_date: FIXTURE_SESSION, high: 22, low: 17, close: 21 },
   ];
 }
 
@@ -142,7 +145,7 @@ function isolatedRuntime(options: { failPrice?: boolean; onDemandMonthly?: numbe
         async fetchLatest() {
           counters.prices += 1;
           if (options.failPrice) throw new Error("provider failure");
-          return { trading_date: "2026-12-02", close: 21, exchange: "XNAS" };
+          return { trading_date: FIXTURE_SESSION, close: 21, exchange: "XNAS" };
         },
         async fetchHistory() {
           counters.prices += 1;

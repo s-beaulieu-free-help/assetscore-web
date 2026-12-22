@@ -1,5 +1,6 @@
 import { MarketstackBudgetError, type MarketstackBudgetLedger } from "./marketstack-budget";
 import type { IsolatedMarketStore, PriceBar } from "./isolated-market-store";
+import { quoteCoversLatestSession } from "./on-demand-quote";
 
 export type PriceProvider = {
   accountsRequests?: boolean;
@@ -33,7 +34,13 @@ export async function ingestOnDemandPrices(options: {
   const now = options.now ?? new Date();
   const latestCache = options.store.getCache(options.ticker, "latest_price");
   const historyCache = options.store.getCache(options.ticker, "historical_prices");
-  const latestFresh = latestCache && Date.parse(latestCache.expiresAt) > now.getTime() && options.store.getLatest(options.ticker);
+  const latestRow = options.store.getLatest(options.ticker);
+  const latestFresh = Boolean(
+    latestCache &&
+      Date.parse(latestCache.expiresAt) > now.getTime() &&
+      latestRow &&
+      quoteCoversLatestSession({ priceDate: latestRow.trading_date }, now),
+  );
   const historyFresh = historyCache && Date.parse(historyCache.expiresAt) > now.getTime() && options.store.getBars(options.ticker).length > 0;
   if (latestFresh && historyFresh) {
     return { marketstackCalls: 0, usedCache: true, stale: false };

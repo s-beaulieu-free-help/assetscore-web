@@ -11,6 +11,9 @@ import { FRESHNESS_POLICIES } from "./data-freshness-policy";
 import { getProductionRpcStore } from "./shared-coordination-rpc";
 import { loadSharedOnDemandPage } from "./shared-on-demand";
 import { createSharedProductionProviders } from "./shared-production-providers";
+import { annualStatementDate, isIsoPeriodDate } from "./annual-statement-date";
+import { latestPeriodMetric, metricAlignedToStatement } from "./current-metric";
+import { priceCacheIsFresh, quoteMarketDate } from "./on-demand-quote";
 
 export type ProductionOnDemandPage = {
   ticker: string;
@@ -22,17 +25,16 @@ export type ProductionOnDemandPage = {
   message: string;
 };
 
-function metric(facts: Awaited<ReturnType<ValidatedStore["getSecFacts"]>>, name: string): number | null {
-  const rows = facts
-    .filter(
-      (row) =>
-        row.concept === `metric:${name}` &&
-        row.validation_status === "valid" &&
-        row.value != null &&
-        Number.isFinite(Number(row.value)),
-    )
-    .sort((left, right) => right.period_end.localeCompare(left.period_end));
-  return rows[0]?.value ?? null;
+function metric(
+  facts: Awaited<ReturnType<ValidatedStore["getSecFacts"]>>,
+  name: string,
+  statementEnd?: string | null,
+  mode: "not-stale" | "same-period" | "any" = "any",
+): number | null {
+  const row = latestPeriodMetric(facts, name);
+  if (!row || row.value == null) return null;
+  if (mode !== "any" && !metricAlignedToStatement(row.period_end, statementEnd ?? null, mode)) return null;
+  return Number(row.value);
 }
 
 export async function buildStoredOnDemandSnapshot(ticker: string, store: ValidatedStore): Promise<FmpSnapshot | null> {
@@ -48,6 +50,11 @@ export async function buildStoredOnDemandSnapshot(ticker: string, store: Validat
     .filter((point): point is PricePoint => point != null);
   const eps = metric(facts, "ttm_diluted_eps");
   const shares = metric(facts, "shares_outstanding");
+  const statementEnd = facts
+    .filter((row) => row.concept === "metric:annual_revenue" && row.validation_status === "valid")
+    .map((row) => row.period_end)
+    .sort()
+    .at(-1) ?? null;
   const highs = bars.map((bar) => bar.high).filter((value): value is number => value != null);
   const lows = bars.map((bar) => bar.low).filter((value): value is number => value != null);
   const yearHigh = highs.length ? Math.max(...highs) : null;
@@ -64,28 +71,47 @@ export async function buildStoredOnDemandSnapshot(ticker: string, store: Validat
     revenue: metric(facts, "annual_revenue"),
     revenueGrowth: metric(facts, "revenue_growth"),
     netMargin: metric(facts, "net_margin"),
-    currentRatio: metric(facts, "current_ratio"),
-    debtToEquity: metric(facts, "debt_to_equity"),
-    operatingIncome: metric(facts, "operating_income"),
+    currentRatio: metric(facts, "current_ratio", statementEnd, "not-stale"),
+    debtToEquity: metric(facts, "debt_to_equity", statementEnd, "not-stale"),
+    operatingIncome: metric(facts, "operating_income", statementEnd, "same-period"),
     eps,
-    shareholdersEquity: metric(facts, "shareholders_equity"),
+    shareholdersEquity: metric(facts, "shareholders_equity", statementEnd, "not-stale"),
+    operatingCashFlow: metric(facts, "operating_cash_flow", statementEnd, "same-period"),
+    cash: metric(facts, "cash", statementEnd, "not-stale"),
+    currentLiabilities: metric(facts, "current_liabilities", statementEnd, "not-stale"),
+    currentAssets: metric(facts, "current_assets", statementEnd, "not-stale"),
+    inventory: metric(facts, "inventory", statementEnd, "not-stale"),
+    totalDebt: metric(facts, "total_debt", statementEnd, "not-stale"),
+    interestExpense: metric(facts, "interest_expense", statementEnd, "same-period"),
+    exceptionalGainLoss: metric(facts, "exceptional_gain_loss", statementEnd, "same-period"),
     volume: null,
     yearLow: yearLow != null && yearHigh != null && yearHigh > yearLow ? yearLow : null,
     yearHigh: yearLow != null && yearHigh != null && yearHigh > yearLow ? yearHigh : null,
     sector: null,
     industry: null,
     isEtf: false,
-    statementDate: facts.map((row) => row.period_end).sort().at(-1) ?? null,
+    statementDate: annualStatementDate(facts),
     fetchedAt: latest.trading_date ? `${latest.trading_date}T00:00:00.000Z` : new Date().toISOString(),
+    priceDate: isIsoPeriodDate(latest.trading_date) ? latest.trading_date : quoteMarketDate({ history }),
+    providerUpdatedAt: null,
+    cacheRetrievedAt: null,
     history,
   };
 }
 
 function storedIsFresh(snapshot: FmpSnapshot | null, now = new Date()): boolean {
   if (!snapshot) return false;
-  const asOf = Date.parse(snapshot.fetchedAt);
+  const asOf = Date.parse(snapshot.providerUpdatedAt ?? snapshot.fetchedAt);
   if (!Number.isFinite(asOf)) return false;
-  return now.getTime() - asOf <= FRESHNESS_POLICIES.latest_price.maxAgeMs;
+  if (now.getTime() - asOf > FRESHNESS_POLICIES.latest_price.maxAgeMs) return false;
+  return priceCacheIsFresh(
+    {
+      snapshot,
+      price_expires_at: new Date(asOf + FRESHNESS_POLICIES.latest_price.maxAgeMs).toISOString(),
+      history_expires_at: new Date(asOf + FRESHNESS_POLICIES.latest_price.maxAgeMs).toISOString(),
+    },
+    now,
+  );
 }
 
 function sharedCacheFresh(
@@ -98,10 +124,8 @@ function sharedCacheFresh(
   now = new Date(),
 ) {
   if (!cache?.snapshot) return false;
-  const priceFresh = cache.price_expires_at != null && Date.parse(cache.price_expires_at) > now.getTime();
-  const historyFresh = cache.history_expires_at != null && Date.parse(cache.history_expires_at) > now.getTime();
   const fundamentalsFresh = cache.fundamentals_expires_at != null && Date.parse(cache.fundamentals_expires_at) > now.getTime();
-  return priceFresh && historyFresh && fundamentalsFresh;
+  return priceCacheIsFresh(cache, now) && fundamentalsFresh;
 }
 
 function fromStored(ticker: string, snapshot: FmpSnapshot, stale: boolean, message: string): ProductionOnDemandPage {
@@ -111,7 +135,7 @@ function fromStored(ticker: string, snapshot: FmpSnapshot, stale: boolean, messa
     status: stale ? "stale" : scored.score == null ? "partial" : "ready",
     snapshot,
     score: scored.score,
-    lastUpdated: snapshot.fetchedAt,
+    lastUpdated: snapshot.providerUpdatedAt ?? snapshot.priceDate ?? null,
     stale,
     message,
   };
@@ -163,7 +187,7 @@ export async function loadProductionOnDemandPage(
         status: scored.score == null ? "partial" : "ready",
         snapshot: cached.snapshot,
         score: scored.score,
-        lastUpdated: cached.last_successful_refresh ?? cached.snapshot.fetchedAt,
+        lastUpdated: cached.snapshot.providerUpdatedAt ?? cached.price_retrieved_at ?? cached.snapshot.priceDate ?? null,
         stale: false,
         message: scored.score == null
           ? "Partial data is available. A score is omitted until the required inputs exist."

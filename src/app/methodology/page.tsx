@@ -86,11 +86,10 @@ export default function MethodologyPage() {
           <ul className="mt-4 space-y-3 text-sm leading-7 text-muted">
             <li>Value uses the current price divided by trailing twelve-month diluted earnings. A lower positive multiple scores higher. Zero or negative trailing earnings leave Value out.</li>
             <li>Growth uses year-over-year revenue growth. Faster growth scores higher. A decline scores lower.</li>
-            <li>Quality uses the annual net profit margin. A wider margin scores higher. A loss scores lower.</li>
+            <li>Quality keeps the reported net margin visible and scores sustainable operating profitability. A one-time accounting gain cannot by itself produce an excellent Quality score.</li>
             <li>
-              Financial Health uses the annual current ratio and debt compared with equity. A higher current ratio raises
-              that part of the score. More debt relative to equity lowers the other part. When both figures exist, the
-              pillar is their average. When only one exists, that one is the pillar.
+              Financial Health uses the current ratio together with cash, debt including long-term debt, and operating cash flow.
+              The current ratio remains a reported metric. A high current ratio alone cannot produce a perfect score.
             </li>
             <li>
               Momentum uses the latest price compared with the 52-week low and high. A price near the high scores higher.
@@ -102,19 +101,18 @@ export default function MethodologyPage() {
           <p className="mt-4 text-sm leading-7 text-muted">
             Value starts at 100 when the trailing price-to-earnings ratio is 8 and falls by 1.6 points for each multiple
             above 8, with a floor of 0. Zero or negative trailing earnings leave Value out. Growth is 50 plus 80 times the revenue growth
-            rate as a decimal, so 15% growth is 0.15. Quality is 35 plus 140 times the net profit margin as a decimal.
-            Financial Health scores the current ratio as 20 plus 40 times that ratio, and debt-to-equity as 88 minus 18
-            times that ratio. Each of those two parts is rounded and kept between 0 and 100, then the pillar is the
-            rounded average of the parts that were returned. Momentum is the price position from the 52-week low to the
+            rate as a decimal, so 15% growth is 0.15. Quality is 35 plus 140 times the margin used for scoring, as a decimal.
+            When operating earnings are negative, that margin is operating income divided by revenue. Financial Health scores the current ratio as 20 plus 40 times that ratio, capped at 80, and debt-to-equity as 88 minus 18
+            times that ratio. Cash, long-term debt, and operating cash flow enter the same average when those facts exist. Missing debt or cash-flow data cannot produce a perfect Financial Health score. Momentum is the price position from the 52-week low to the
             high, scaled from 0 to 100. When that range is missing, at least 40 closes exist, and an earlier close is
             available, Momentum is 50 plus 120 times the price change versus that earlier close. Every pillar is
             rounded and kept between 0 and 100 before the overall score is calculated.
           </p>
           <p className="mt-4 text-sm leading-7 text-muted">
             A positive trailing price-to-earnings ratio is left out when operating earnings are negative. That multiple is not treated as a cheap stock. The latest fiscal-year price-to-earnings ratio is shown separately and is not used in Value. When the reported net margin is positive
-            only because operating earnings are negative, Quality uses operating income divided by revenue. Negative
+            only because operating earnings are negative, Quality uses operating income divided by revenue. Reported net income is not replaced with an estimated adjusted figure. Negative
             shareholders&apos; equity scores as zero on that part of Financial Health. It is not read as low debt. The
-            current ratio is still scored on its own, and the pillar remains the average of the parts that exist.
+            current ratio is still reported, and a high current ratio alone cannot produce a perfect Financial Health score.
           </p>
           <p className="mt-4 text-sm leading-7 text-muted">
             Banks and insurers keep Value, Growth, and Momentum. Quality and Financial Health are omitted. Real estate

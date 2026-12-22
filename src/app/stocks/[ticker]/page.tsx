@@ -99,7 +99,7 @@ export default async function StockPage({ params, searchParams }: StockPageProps
         welcome={welcome && Boolean(user)}
         dataNotice={
           onDemand.stale
-            ? `${onDemand.message} Cached data as of ${onDemand.lastUpdated ?? onDemand.snapshot.fetchedAt}.`
+            ? `${onDemand.message} Cached data as of ${onDemand.lastUpdated ?? onDemand.snapshot.priceDate ?? "an unreturned market session"}.`
             : onDemand.status === "partial"
               ? onDemand.message
               : null

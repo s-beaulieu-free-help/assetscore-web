@@ -2,19 +2,13 @@ import type { FmpSnapshot, PricePoint } from "./fmp";
 import { finitePrice } from "./data-eligibility";
 import type { IsolatedMarketStore } from "./isolated-market-store";
 import { scoreSnapshot } from "./score";
+import { annualStatementDate, isIsoPeriodDate } from "./annual-statement-date";
+import { latestPeriodMetric } from "./current-metric";
+import { quoteMarketDate } from "./on-demand-quote";
 
 function metric(store: IsolatedMarketStore, ticker: string, name: string): number | null {
-  const rows = store
-    .getFacts(ticker)
-    .filter(
-      (row) =>
-        row.concept === `metric:${name}` &&
-        row.validation_status === "valid" &&
-        row.value != null &&
-        Number.isFinite(Number(row.value)),
-    )
-    .sort((left, right) => String(right.period_end).localeCompare(String(left.period_end)));
-  return rows[0] ? Number(rows[0].value) : null;
+  const row = latestPeriodMetric(store.getFacts(ticker), name);
+  return row?.value == null ? null : Number(row.value);
 }
 
 function yearRange(bars: { trading_date: string; high: number | null; low: number | null }[]) {
@@ -51,13 +45,7 @@ export function buildOnDemandSnapshot(
   const shares = metric(store, ticker, "shares_outstanding");
   const revenueGrowth = metric(store, ticker, "revenue_growth");
   const netMargin = metric(store, ticker, "net_margin");
-  const statementDate =
-    store
-      .getFacts(ticker)
-      .filter((row) => String(row.concept).startsWith("metric:") && row.validation_status === "valid")
-      .map((row) => String(row.period_end))
-      .sort()
-      .at(-1) ?? null;
+  const statementDate = annualStatementDate(store.getFacts(ticker));
   return {
     symbol: ticker,
     companyName: identity?.name ?? ticker,
@@ -75,6 +63,14 @@ export function buildOnDemandSnapshot(
     operatingIncome: metric(store, ticker, "operating_income"),
     eps,
     shareholdersEquity: metric(store, ticker, "shareholders_equity"),
+    operatingCashFlow: metric(store, ticker, "operating_cash_flow"),
+    cash: metric(store, ticker, "cash"),
+    currentLiabilities: metric(store, ticker, "current_liabilities"),
+    currentAssets: metric(store, ticker, "current_assets"),
+    inventory: metric(store, ticker, "inventory"),
+    totalDebt: metric(store, ticker, "total_debt"),
+    interestExpense: metric(store, ticker, "interest_expense"),
+    exceptionalGainLoss: metric(store, ticker, "exceptional_gain_loss"),
     volume: null,
     yearLow,
     yearHigh,
@@ -83,6 +79,9 @@ export function buildOnDemandSnapshot(
     isEtf: false,
     statementDate,
     fetchedAt: store.getCache(ticker, "latest_price")?.retrievedAt ?? new Date().toISOString(),
+    priceDate: isIsoPeriodDate(latest.trading_date) ? latest.trading_date : quoteMarketDate({ history }),
+    providerUpdatedAt: store.getCache(ticker, "latest_price")?.retrievedAt ?? null,
+    cacheRetrievedAt: store.getCache(ticker, "latest_price")?.retrievedAt ?? null,
     history,
   };
 }
