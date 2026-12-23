@@ -13,6 +13,8 @@ const INGEST_ROLE = "sec_ticker_ingest";
 
 export type RestrictedIngestClient = SecTickerFactsClient & {
   kind: "restricted-ingest";
+  /** Approved metric inserts through upsert_sec_ticker_metrics. The function is insert-only. */
+  upsertMetrics(rows: SecIngestRow[]): Promise<{ data: SecIngestRow[] | null; error: { message: string } | null }>;
   close(): Promise<void>;
 };
 
@@ -215,6 +217,19 @@ export async function createRestrictedIngestClient(options: {
         return { data: result.rows.map((row) => mapRow(row as Record<string, unknown>)), error: null };
       } catch (error) {
         const message = error instanceof Error ? error.message : "restricted upsert failed";
+        return { data: null, error: { message: redact(message) } };
+      }
+    },
+    async upsertMetrics(rows: SecIngestRow[]) {
+      try {
+        const result = await client.query(
+          `select ticker, concept, period_end, method, value, unit, form, accession, filed, retrieved_at, validation_status, limitation
+           from public.upsert_sec_ticker_metrics($1, $2::jsonb)`,
+          [options.manifestHash, JSON.stringify(rows)],
+        );
+        return { data: result.rows.map((row) => mapRow(row as Record<string, unknown>)), error: null };
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "restricted metric insert failed";
         return { data: null, error: { message: redact(message) } };
       }
     },
