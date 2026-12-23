@@ -1,22 +1,67 @@
 name: Nightly rankings
 
+# Scheduled publication is temporarily suspended. Scheduled runs only execute the
+# gate job, which exits before checkout, secrets, publication, commit or push.
+# A manual run publishes only when confirm_publication is exactly PUBLISH RANKINGS.
+# Resuming scheduled publication requires a reviewed commit that changes both the
+# gate job below and scripts/ranking-publication-gate.ts.
+
 on:
   schedule:
     # 07:00 UTC is 2:00 AM Eastern Standard Time and 3:00 AM Eastern Daylight Time.
     - cron: "0 7 * * *"
   workflow_dispatch:
+    inputs:
+      confirm_publication:
+        description: "Type PUBLISH RANKINGS exactly to publish. Any other value exits before any write."
+        required: true
+        default: ""
+        type: string
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: nightly-rankings
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      publish: ${{ steps.decide.outputs.publish }}
+    steps:
+      - name: Check ranking publication authorization
+        id: decide
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          CONFIRMATION: ${{ inputs.confirm_publication }}
+        run: |
+          echo "publish=false" >> "$GITHUB_OUTPUT"
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            echo "::notice::Automatic ranking publication is temporarily suspended pending explicit authorization. Nothing was published, written, committed or pushed."
+            exit 0
+          fi
+          if [ "$EVENT_NAME" != "workflow_dispatch" ]; then
+            echo "::error::Ranking publication refused for the $EVENT_NAME event. Nothing was published."
+            exit 1
+          fi
+          if [ "$CONFIRMATION" != "PUBLISH RANKINGS" ]; then
+            echo "::error::Manual ranking publication requires confirm_publication to equal PUBLISH RANKINGS exactly. Nothing was published."
+            exit 1
+          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+          echo "Manual ranking publication confirmed by the operator."
+
   publish:
+    needs: gate
+    if: github.event_name == 'workflow_dispatch' && needs.gate.outputs.publish == 'true' && inputs.confirm_publication == 'PUBLISH RANKINGS'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -28,6 +73,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          ASSETSCORE_RANKING_PUBLISH_CONFIRM: ${{ inputs.confirm_publication }}
         run: npx tsx scripts/publish-top-rated.ts
       - name: Save the dataset when it changes
         run: |

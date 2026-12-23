@@ -11,6 +11,7 @@ import {
   methodology4HistoryAppend,
   type PublishedScoreRow,
 } from "../src/lib/ranking-publication";
+import { rankingPublicationGate } from "./ranking-publication-gate";
 
 const REFRESH_GAP_MS = 20 * 60 * 60 * 1000;
 
@@ -105,6 +106,12 @@ function datasetIsCurrent() {
 }
 
 async function main() {
+  const gate = rankingPublicationGate(process.env);
+  if (!gate.allowed) {
+    console.error(gate.reason);
+    process.exitCode = 1;
+    return;
+  }
   if (!process.argv.includes("--probe") && datasetIsCurrent() && !process.argv.includes("--force")) {
     console.log("The daily dataset is already current. Top Rated and the Stock Screener share the nightly publish.");
     return;
