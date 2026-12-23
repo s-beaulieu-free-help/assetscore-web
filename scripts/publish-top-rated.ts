@@ -21,8 +21,12 @@ function finite(value: number | null | undefined) {
   return value != null && Number.isFinite(value) ? value : null;
 }
 
+function supabaseBaseUrl() {
+  return process.env.SUPABASE_URL?.replace(/\/$/, "").replace(/\/rest\/v1$/, "");
+}
+
 async function rest<T>(pathAndQuery: string): Promise<T[]> {
-  const url = process.env.SUPABASE_URL?.replace(/\/$/, "").replace(/\/rest\/v1$/, "");
+  const url = supabaseBaseUrl();
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) throw new Error("Supabase credentials are missing.");
   const rows: T[] = [];
@@ -319,7 +323,7 @@ async function main() {
 }
 
 async function upsertSnapshots(rows: ScoreObservation[], asOf: string) {
-  const url = process.env.SUPABASE_URL?.replace(/\/$/, "");
+  const url = supabaseBaseUrl();
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) throw new Error("Snapshot upsert requires SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY. Nothing was published.");
   if (rows.length === 0) throw new Error("No score snapshots to persist. Nothing was published.");

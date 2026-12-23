@@ -29,12 +29,20 @@ describe("X5.35 ranking publication fails closed on snapshot persistence", () =>
   let server: Server;
   let mode: SnapshotMode = "store";
   let snapshotPosts: number[] = [];
+  let postUrls: string[] = [];
   let supabaseUrl = "";
   let workdir = "";
 
   before(async () => {
     server = createServer(async (request, response) => {
+      if (!/^\/rest\/v1\/[a-z_]+(\?|$)/.test(request.url ?? "")) {
+        if (request.method === "POST") postUrls.push(request.url ?? "");
+        response.writeHead(404, { "Content-Type": "application/json" });
+        response.end(JSON.stringify({ message: "Not found" }));
+        return;
+      }
       if (request.method === "POST" && request.url?.startsWith("/rest/v1/score_snapshots")) {
+        postUrls.push(request.url);
         const rows = JSON.parse(await body(request)) as { symbol: string }[];
         snapshotPosts.push(rows.length);
         if (mode === "fail") {
@@ -69,9 +77,10 @@ describe("X5.35 ranking publication fails closed on snapshot persistence", () =>
     if (workdir) rmSync(workdir, { recursive: true, force: true });
   });
 
-  async function publish(snapshotMode: SnapshotMode) {
+  async function publish(snapshotMode: SnapshotMode, urlSuffix = "") {
     mode = snapshotMode;
     snapshotPosts = [];
+    postUrls = [];
     if (workdir) rmSync(workdir, { recursive: true, force: true });
     workdir = mkdtempSync(path.join(tmpdir(), "x535-snapshot-"));
     const dataDir = path.join(workdir, "src", "data");
@@ -84,7 +93,7 @@ describe("X5.35 ranking publication fails closed on snapshot persistence", () =>
       if (key.startsWith("GITHUB_") || key.startsWith("SUPABASE_") || key === RANKING_PUBLICATION_CONFIRMATION_ENV) delete env[key];
     }
     Object.assign(env, {
-      SUPABASE_URL: supabaseUrl,
+      SUPABASE_URL: `${supabaseUrl}${urlSuffix}`,
       SUPABASE_SERVICE_ROLE_KEY: "test-only-key",
       GITHUB_ACTIONS: "true",
       GITHUB_EVENT_NAME: "workflow_dispatch",
@@ -112,6 +121,7 @@ describe("X5.35 ranking publication fails closed on snapshot persistence", () =>
       stdout,
       stderr,
       posts: [...snapshotPosts],
+      postUrls: [...postUrls],
       unchanged: beforeDigests.every((value, index) => value === afterDigests[index]),
     };
   }
@@ -139,5 +149,42 @@ describe("X5.35 ranking publication fails closed on snapshot persistence", () =>
     assert.equal(result.posts.length, 1);
     assert.match(result.stdout, new RegExp(`Upserted ${result.posts[0]} score snapshots\\.`));
     assert.equal(result.unchanged, false);
+  });
+
+  for (const suffix of ["/rest/v1", "/rest/v1/"]) {
+    it(`posts snapshots to a single /rest/v1/score_snapshots when SUPABASE_URL ends in ${suffix}`, { timeout: 120_000 }, async () => {
+      const result = await publish("store", suffix);
+      assert.equal(result.code, 0, result.stderr);
+      assert.equal(result.postUrls.length, 1);
+      const url = result.postUrls[0] ?? "";
+      assert.match(url, /^\/rest\/v1\/score_snapshots\?on_conflict=symbol,as_of,methodology_version&select=symbol$/);
+      assert.equal(url.split("/rest/v1").length - 1, 1);
+      assert.equal(result.unchanged, false);
+    });
+  }
+
+  it("posts snapshots to a single /rest/v1/score_snapshots when SUPABASE_URL has no /rest/v1", { timeout: 120_000 }, async () => {
+    const result = await publish("store");
+    assert.equal(result.code, 0, result.stderr);
+    assert.deepEqual(result.postUrls, ["/rest/v1/score_snapshots?on_conflict=symbol,as_of,methodology_version&select=symbol"]);
+  });
+
+  it("still writes nothing when a /rest/v1 SUPABASE_URL meets a refused snapshot upsert", { timeout: 120_000 }, async () => {
+    const result = await publish("fail", "/rest/v1");
+    assert.equal(result.code, 1, result.stdout);
+    assert.match(result.stderr, /Snapshot upsert returned 403\. Nothing was published\./);
+    assert.equal(result.postUrls.length, 1);
+    assert.equal(result.unchanged, true);
+  });
+
+  it("commits the dataset only from a step that runs after a successful publish", () => {
+    const workflow = readFileSync(path.join(ROOT, ".github", "workflows", "publish-rankings.yml"), "utf8");
+    const publishStep = workflow.indexOf("run: npx tsx scripts/publish-top-rated.ts");
+    const saveStep = workflow.indexOf("- name: Save the dataset when it changes");
+    assert.ok(publishStep > 0 && saveStep > publishStep);
+    const save = workflow.slice(saveStep);
+    assert.doesNotMatch(save, /\bif:|continue-on-error/);
+    assert.match(save, /git add src\/data\/top-rated\.json src\/data\/score-history\.json\r?\n/);
+    assert.match(save, /if git diff --cached --quiet; then/);
   });
 });
