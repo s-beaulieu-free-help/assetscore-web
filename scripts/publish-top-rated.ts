@@ -296,8 +296,6 @@ async function main() {
   };
 
   const destination = path.join(process.cwd(), "src", "data", "top-rated.json");
-  await mkdir(path.dirname(destination), { recursive: true });
-  await writeFile(destination, `${JSON.stringify(published, null, 2)}\n`);
   const asOf = published.publishedAt.slice(0, 10);
   const historyDestination = path.join(process.cwd(), "src", "data", "score-history.json");
   let existing: ScoreObservation[] = [];
@@ -307,11 +305,13 @@ async function main() {
     existing = [];
   }
   const observations = methodology4HistoryAppend(existing, published.universe, asOf) as ScoreObservation[];
-  writeFileSync(historyDestination, `${JSON.stringify({ observations }, null, 2)}\n`);
   const today = observations.filter((row) => row.asOf === asOf && row.methodologyVersion === "4");
-  await upsertSnapshots(today, asOf).catch((error: unknown) => {
-    console.error(error instanceof Error ? error.message : "Snapshot upsert failed. The JSON files were still written.");
-  });
+  // Snapshots persist before either JSON file is written, so a failed upsert
+  // leaves the published dataset unchanged and the workflow commits nothing.
+  await upsertSnapshots(today, asOf);
+  await mkdir(path.dirname(destination), { recursive: true });
+  await writeFile(destination, `${JSON.stringify(published, null, 2)}\n`);
+  writeFileSync(historyDestination, `${JSON.stringify({ observations }, null, 2)}\n`);
   for (const list of published.lists) {
     console.log(`${list.name}: published ${list.entries.length}`);
   }
@@ -321,10 +321,8 @@ async function main() {
 async function upsertSnapshots(rows: ScoreObservation[], asOf: string) {
   const url = process.env.SUPABASE_URL?.replace(/\/$/, "");
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !serviceKey) {
-    console.log("Supabase snapshot upsert skipped. Score history is in the JSON file.");
-    return;
-  }
+  if (!url || !serviceKey) throw new Error("Snapshot upsert requires SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY. Nothing was published.");
+  if (rows.length === 0) throw new Error("No score snapshots to persist. Nothing was published.");
   const payload = rows.map((row) => ({
     symbol: row.symbol,
     as_of: asOf,
@@ -338,19 +336,21 @@ async function upsertSnapshots(rows: ScoreObservation[], asOf: string) {
     health_score: row.health,
     momentum_score: row.momentum,
   }));
-  for (let index = 0; index < payload.length; index += 200) {
-    const chunk = payload.slice(index, index + 200);
-    const response = await fetch(`${url}/rest/v1/score_snapshots?on_conflict=symbol,as_of,methodology_version`, {
-      method: "POST",
-      headers: {
-        apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`,
-        "Content-Type": "application/json",
-        Prefer: "resolution=merge-duplicates",
-      },
-      body: JSON.stringify(chunk),
-    });
-    if (!response.ok) throw new Error(`Snapshot upsert returned ${response.status}.`);
+  // One request is one statement, so PostgREST persists every row or none.
+  const response = await fetch(`${url}/rest/v1/score_snapshots?on_conflict=symbol,as_of,methodology_version&select=symbol`, {
+    method: "POST",
+    headers: {
+      apikey: serviceKey,
+      Authorization: `Bearer ${serviceKey}`,
+      "Content-Type": "application/json",
+      Prefer: "resolution=merge-duplicates,return=representation",
+    },
+    body: JSON.stringify(payload),
+  });
+  if (!response.ok) throw new Error(`Snapshot upsert returned ${response.status}. Nothing was published.`);
+  const stored = (await response.json().catch(() => null)) as unknown;
+  if (!Array.isArray(stored) || stored.length !== payload.length) {
+    throw new Error(`Snapshot upsert stored ${Array.isArray(stored) ? stored.length : "no"} of ${payload.length} rows. Nothing was published.`);
   }
   console.log(`Upserted ${payload.length} score snapshots.`);
 }
