@@ -2,18 +2,11 @@ import { accountedMarketstackPage } from "./marketstack-accounted";
 import { normalizeBars, planAdjustments, type RawBar, type SplitEvent } from "./corporate-actions";
 import { metricRowsFromFacts } from "./on-demand-sec";
 import { createProductionSecProvider } from "./on-demand-providers";
-import { barHistorySinceDate } from "./validated-snapshot";
 import type { SharedRefreshProviders } from "./shared-on-demand";
-import { annualStatementDate } from "./annual-statement-date";
-import { latestPeriodMetric } from "./current-metric";
+import { barHistorySinceDate, financialScoringInputs } from "./scoring-inputs";
 
 function takeNumber(value: unknown) {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
-}
-
-function latestMetric(rows: ReturnType<typeof metricRowsFromFacts>, name: string): number | null {
-  const matched = latestPeriodMetric(rows, name);
-  return matched?.value == null ? null : Number(matched.value);
 }
 
 /**
@@ -96,29 +89,30 @@ export function createSharedProductionProviders(): SharedRefreshProviders {
       if (!identity.eligibleUs) throw new Error(`unsupported ticker ${ticker}`);
       const facts = await sec.fetchCompanyFacts(identity.cik);
       const metrics = metricRowsFromFacts(ticker, facts, identity, new Date().toISOString());
+      const inputs = financialScoringInputs(ticker, metrics, { coverageGates: false });
       return {
         name: identity.name,
         sector: identity.sector,
         industry: identity.industry,
-        revenueGrowth: latestMetric(metrics, "revenue_growth"),
-        netMargin: latestMetric(metrics, "net_margin"),
-        currentRatio: latestMetric(metrics, "current_ratio"),
-        debtToEquity: latestMetric(metrics, "debt_to_equity"),
-        eps: latestMetric(metrics, "ttm_diluted_eps"),
-        shares: latestMetric(metrics, "shares_outstanding"),
+        revenueGrowth: inputs.revenueGrowth,
+        netMargin: inputs.netMargin,
+        currentRatio: inputs.currentRatio,
+        debtToEquity: inputs.debtToEquity,
+        eps: inputs.eps,
+        shares: inputs.shares,
         accession: metrics.find((row) => row.accession)?.accession ?? null,
-        revenue: latestMetric(metrics, "annual_revenue"),
-        operatingIncome: latestMetric(metrics, "operating_income"),
-        shareholdersEquity: latestMetric(metrics, "shareholders_equity"),
-        operatingCashFlow: latestMetric(metrics, "operating_cash_flow"),
-        cash: latestMetric(metrics, "cash"),
-        currentLiabilities: latestMetric(metrics, "current_liabilities"),
-        currentAssets: latestMetric(metrics, "current_assets"),
-        inventory: latestMetric(metrics, "inventory"),
-        totalDebt: latestMetric(metrics, "total_debt"),
-        interestExpense: latestMetric(metrics, "interest_expense"),
-        exceptionalGainLoss: latestMetric(metrics, "exceptional_gain_loss"),
-        statementDate: annualStatementDate(metrics),
+        revenue: inputs.revenue,
+        operatingIncome: inputs.operatingIncome,
+        shareholdersEquity: inputs.shareholdersEquity,
+        operatingCashFlow: inputs.operatingCashFlow,
+        cash: inputs.cash,
+        currentLiabilities: inputs.currentLiabilities,
+        currentAssets: inputs.currentAssets,
+        inventory: inputs.inventory,
+        totalDebt: inputs.totalDebt,
+        interestExpense: inputs.interestExpense,
+        exceptionalGainLoss: inputs.exceptionalGainLoss,
+        statementDate: inputs.statementDate,
       };
     },
   };

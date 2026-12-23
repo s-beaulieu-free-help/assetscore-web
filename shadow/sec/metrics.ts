@@ -83,15 +83,32 @@ function selectRevenue(facts: SecFact[], names: string[], partialConcepts: strin
   if (!newest || !pool.length) return null;
   const totalNames = ["Revenues", "SalesRevenueNet", "RealEstateRevenueNet", "Revenue"];
   const contractNames = ["RevenueFromContractWithCustomerExcludingAssessedTax", "RevenueFromContractWithCustomerIncludingAssessedTax"];
-  const byPriority = names.map((name) => pool.find((item) => item.concept === name)).find((item) => item != null);
   const total = totalNames.map((name) => pool.find((item) => item.concept === name)).find((item) => item != null) ?? null;
   const contract = contractNames.map((name) => pool.find((item) => item.concept === name)).find((item) => item != null) ?? null;
-  const lastTotal = totalNames.map((name) => series.find((item) => item.concept === name)).find((item) => item != null) ?? null;
-  const contractIsPartial = contract != null && lastTotal != null && contract.rows[0].latest.value < lastTotal.rows[0].latest.value * 0.5;
-  if (contract && !total && contractIsPartial) return null;
-  const chosen = total && contract && !contractIsPartial && contract.rows[0].latest.value > total.rows[0].latest.value
-    ? contract
-    : total ?? (contractIsPartial ? null : contract) ?? byPriority;
+  const historicalTotal = totalNames.map((name) => series.find((item) => item.concept === name)).find((item) => item != null) ?? null;
+  // Partial-revenue checks use other revenue concepts from the current period only.
+  // A stale total from an earlier year must not make a later contract-revenue total
+  // look partial, including when current revenue has fallen well below that earlier total.
+  const contractIsPartial = contract != null && pool.some((item) =>
+    !contractNames.includes(item.concept) && contract.rows[0].latest.value < item.rows[0].latest.value * 0.5,
+  );
+  // A REIT contract line can be only a small slice of property revenue. If that line
+  // is far below a stale property total, skip the contract tag and keep looking at the
+  // other current revenue concepts instead of discarding the whole period.
+  const reitContractLooksPartial =
+    partialConcepts.length > 0 &&
+    contract != null &&
+    total == null &&
+    historicalTotal != null &&
+    daysBetween(historicalTotal.rows[0].latest.end, newest) > 120 &&
+    contract.rows[0].latest.value < historicalTotal.rows[0].latest.value * 0.5;
+  const skipContract = contractIsPartial || reitContractLooksPartial;
+  const usableContract = skipContract ? null : contract;
+  const usablePool = skipContract ? pool.filter((item) => !contractNames.includes(item.concept)) : pool;
+  const usablePriority = names.map((name) => usablePool.find((item) => item.concept === name)).find((item) => item != null);
+  const chosen = total && usableContract && usableContract.rows[0].latest.value > total.rows[0].latest.value
+    ? usableContract
+    : total ?? usableContract ?? usablePriority;
   if (!chosen) return null;
   const latest = chosen.rows[0];
   const prior = chosen.rows.find((row) => row.latest.end < latest.latest.end) ?? null;

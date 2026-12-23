@@ -97,12 +97,59 @@ test("a smaller contract-revenue line does not replace a larger current property
   assert.equal(revenue?.accepted, 900896000);
 });
 
+test("a large decline from a stale revenues tag does not reject current contract revenue", () => {
+  const stale = fact({ concept: "Revenues", start: "2022-01-01", end: "2022-12-31", value: 19263000000, filed: "2023-02-24", accession: "0001682852-23-000011" });
+  const current = fact({ concept: "RevenueFromContractWithCustomerExcludingAssessedTax", start: "2025-01-01", end: "2025-12-31", value: 1944000000, filed: "2026-02-20", accession: "0001682852-26-000033" });
+  const prior = fact({ concept: "RevenueFromContractWithCustomerExcludingAssessedTax", start: "2024-01-01", end: "2024-12-31", value: 3236000000, filed: "2026-02-20", accession: "0001682852-26-000033" });
+  const metrics = calculateMetrics([stale, current, prior], "general");
+  assert.equal(metrics.find((metric) => metric.metric === "annual_revenue")?.accepted, 1944000000);
+  assert.equal(metrics.find((metric) => metric.metric === "annual_revenue")?.end, "2025-12-31");
+  assert.equal(metrics.find((metric) => metric.metric === "revenue_growth")?.accepted, (1944000000 - 3236000000) / 3236000000);
+});
+
+test("a REIT with current lease income is not blocked by a small contract line and a stale property total", () => {
+  const stale = fact({ concept: "RealEstateRevenueNet", start: "2017-01-01", end: "2017-12-31", value: 900896000, filed: "2018-02-16" });
+  const contract = fact({ concept: "RevenueFromContractWithCustomerExcludingAssessedTax", start: "2025-01-01", end: "2025-12-31", value: 12967000, filed: "2026-02-12" });
+  const lease = fact({ concept: "OperatingLeaseLeaseIncome", start: "2025-01-01", end: "2025-12-31", value: 1573544000, filed: "2026-02-12" });
+  const leasePrior = fact({ concept: "OperatingLeaseLeaseIncome", start: "2024-01-01", end: "2024-12-31", value: 1543842000, filed: "2026-02-12" });
+  const revenue = calculateMetrics([stale, contract, lease, leasePrior], "reit").find((metric) => metric.metric === "annual_revenue");
+  assert.equal(revenue?.concept, "OperatingLeaseLeaseIncome");
+  assert.equal(revenue?.accepted, 1573544000);
+  assert.equal(revenue?.reliable, true);
+});
+
 test("a small current contract line is not used when the only property total is stale", () => {
   const property = fact({ concept: "RealEstateRevenueNet", start: "2017-01-01", end: "2017-12-31", value: 900896000, filed: "2018-02-16" });
   const contract = fact({ concept: "RevenueFromContractWithCustomerExcludingAssessedTax", start: "2025-01-01", end: "2025-12-31", value: 12967000, filed: "2026-02-12" });
   const prior = fact({ concept: "RevenueFromContractWithCustomerExcludingAssessedTax", start: "2024-01-01", end: "2024-12-31", value: 7137000, filed: "2026-02-12" });
   const revenue = calculateMetrics([property, contract, prior], "reit").find((metric) => metric.metric === "annual_revenue");
   assert.equal(revenue?.accepted, null);
+});
+
+test("a small current contract line does not replace a larger current revenue total", () => {
+  const stale = fact({ concept: "Revenues", start: "2018-01-01", end: "2018-12-31", value: 984629000, filed: "2019-02-01" });
+  const contract = fact({ concept: "RevenueFromContractWithCustomerExcludingAssessedTax", start: "2025-01-01", end: "2025-12-31", value: 20108000, filed: "2026-02-20" });
+  const contractPrior = fact({ concept: "RevenueFromContractWithCustomerExcludingAssessedTax", start: "2024-01-01", end: "2024-12-31", value: 26868000, filed: "2026-02-20" });
+  const currentTotal = fact({ concept: "RevenuesNetOfInterestExpense", start: "2025-01-01", end: "2025-12-31", value: 2046536000, filed: "2026-02-20" });
+  const currentPrior = fact({ concept: "RevenuesNetOfInterestExpense", start: "2024-01-01", end: "2024-12-31", value: 1593731000, filed: "2026-02-20" });
+  const metrics = calculateMetrics([stale, contract, contractPrior, currentTotal, currentPrior], "general");
+  assert.equal(metrics.find((metric) => metric.metric === "annual_revenue")?.concept, "RevenuesNetOfInterestExpense");
+  assert.equal(metrics.find((metric) => metric.metric === "annual_revenue")?.accepted, 2046536000);
+  assert.equal(metrics.find((metric) => metric.metric === "revenue_growth")?.accepted, (2046536000 - 1593731000) / 1593731000);
+});
+
+test("a bank revenue total is unchanged when a smaller contract line and a stale revenues tag are also present", () => {
+  const facts = [
+    fact({ concept: "InterestIncomeExpenseNet", start: "2025-01-01", end: "2025-12-31", value: 7000000000 }),
+    fact({ concept: "NoninterestIncome", start: "2025-01-01", end: "2025-12-31", value: 2690000000 }),
+    fact({ concept: "InterestIncomeExpenseNet", start: "2024-01-01", end: "2024-12-31", value: 6800000000 }),
+    fact({ concept: "NoninterestIncome", start: "2024-01-01", end: "2024-12-31", value: 2479000000 }),
+    fact({ concept: "Revenues", start: "2023-01-01", end: "2023-12-31", value: 9643000000, filed: "2024-02-01" }),
+    fact({ concept: "RevenueFromContractWithCustomerExcludingAssessedTax", start: "2025-01-01", end: "2025-12-31", value: 1657000000 }),
+  ];
+  const revenue = calculateMetrics(facts, "bank").find((metric) => metric.metric === "annual_revenue");
+  assert.equal(revenue?.concept, "InterestIncomeExpenseNet+NoninterestIncome");
+  assert.equal(revenue?.accepted, 9690000000);
 });
 
 test("a current contract-revenue total replaces a stale revenues tag", () => {

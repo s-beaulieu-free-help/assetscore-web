@@ -3,7 +3,7 @@ import { loadMarketstackBudgetConfig } from "./marketstack-budget";
 import { createSupabaseValidatedStore, type ValidatedStore, ValidatedSnapshotError } from "./validated-snapshot";
 import { finitePrice } from "./data-eligibility";
 import { parseTicker } from "./stocks";
-import type { FmpSnapshot, PricePoint } from "./fmp";
+import type { FmpSnapshot } from "./fmp";
 import { scoreSnapshot } from "./score";
 import type { OnDemandStatus } from "./on-demand-pipeline";
 import type { OnDemandRuntime } from "./on-demand-pipeline";
@@ -11,9 +11,9 @@ import { FRESHNESS_POLICIES } from "./data-freshness-policy";
 import { getProductionRpcStore } from "./shared-coordination-rpc";
 import { loadSharedOnDemandPage } from "./shared-on-demand";
 import { createSharedProductionProviders } from "./shared-production-providers";
-import { annualStatementDate, isIsoPeriodDate } from "./annual-statement-date";
-import { latestPeriodMetric, metricAlignedToStatement } from "./current-metric";
+import { isIsoPeriodDate } from "./annual-statement-date";
 import { priceCacheIsFresh, quoteMarketDate } from "./on-demand-quote";
+import { scoreInputsFromStoredData } from "./scoring-inputs";
 
 export type ProductionOnDemandPage = {
   ticker: string;
@@ -25,77 +25,62 @@ export type ProductionOnDemandPage = {
   message: string;
 };
 
-function metric(
-  facts: Awaited<ReturnType<ValidatedStore["getSecFacts"]>>,
-  name: string,
-  statementEnd?: string | null,
-  mode: "not-stale" | "same-period" | "any" = "any",
-): number | null {
-  const row = latestPeriodMetric(facts, name);
-  if (!row || row.value == null) return null;
-  if (mode !== "any" && !metricAlignedToStatement(row.period_end, statementEnd ?? null, mode)) return null;
-  return Number(row.value);
-}
-
 export async function buildStoredOnDemandSnapshot(ticker: string, store: ValidatedStore): Promise<FmpSnapshot | null> {
   const latest = await store.getLatestPrice(ticker);
   const price = finitePrice(latest ? Number(latest.close) : null);
   if (!latest || price == null) return null;
-  const [bars, facts] = await Promise.all([store.getNormalizedBars(ticker), store.getSecFacts(ticker)]);
-  const history: PricePoint[] = bars
-    .map((bar) => {
-      const value = finitePrice(bar.close);
-      return value == null ? null : { date: bar.trading_date, price: value };
-    })
-    .filter((point): point is PricePoint => point != null);
-  const eps = metric(facts, "ttm_diluted_eps");
-  const shares = metric(facts, "shares_outstanding");
-  const statementEnd = facts
-    .filter((row) => row.concept === "metric:annual_revenue" && row.validation_status === "valid")
-    .map((row) => row.period_end)
-    .sort()
-    .at(-1) ?? null;
-  const highs = bars.map((bar) => bar.high).filter((value): value is number => value != null);
-  const lows = bars.map((bar) => bar.low).filter((value): value is number => value != null);
-  const yearHigh = highs.length ? Math.max(...highs) : null;
-  const yearLow = lows.length ? Math.min(...lows) : null;
+  const [bars, facts, actions, decisions] = await Promise.all([
+    store.getNormalizedBars(ticker),
+    store.getSecFacts(ticker),
+    store.getCorporateActions ? store.getCorporateActions(ticker) : Promise.resolve([]),
+    store.getNormalizationDecisions ? store.getNormalizationDecisions(ticker) : Promise.resolve([]),
+  ]);
+  const inputs = scoreInputsFromStoredData({
+    ticker,
+    price,
+    facts,
+    bars,
+    coverageGates: false,
+    actions,
+    decisions,
+  });
   return {
     symbol: ticker,
     companyName: ticker,
     exchange: latest.exchange && latest.exchange.trim() !== "" ? latest.exchange : "—",
     price,
-    change: history.length >= 2 ? history[history.length - 1].price - history[history.length - 2].price : 0,
-    marketCap: shares != null && shares > 0 ? shares * price : null,
-    pe: eps != null && eps > 0 ? price / eps : null,
+    change: inputs.history.length >= 2 ? inputs.history[inputs.history.length - 1].price - inputs.history[inputs.history.length - 2].price : 0,
+    marketCap: inputs.marketCap,
+    pe: inputs.pe,
     annualPe: null,
-    revenue: metric(facts, "annual_revenue"),
-    revenueGrowth: metric(facts, "revenue_growth"),
-    netMargin: metric(facts, "net_margin"),
-    currentRatio: metric(facts, "current_ratio", statementEnd, "not-stale"),
-    debtToEquity: metric(facts, "debt_to_equity", statementEnd, "not-stale"),
-    operatingIncome: metric(facts, "operating_income", statementEnd, "same-period"),
-    eps,
-    shareholdersEquity: metric(facts, "shareholders_equity", statementEnd, "not-stale"),
-    operatingCashFlow: metric(facts, "operating_cash_flow", statementEnd, "same-period"),
-    cash: metric(facts, "cash", statementEnd, "not-stale"),
-    currentLiabilities: metric(facts, "current_liabilities", statementEnd, "not-stale"),
-    currentAssets: metric(facts, "current_assets", statementEnd, "not-stale"),
-    inventory: metric(facts, "inventory", statementEnd, "not-stale"),
-    totalDebt: metric(facts, "total_debt", statementEnd, "not-stale"),
-    interestExpense: metric(facts, "interest_expense", statementEnd, "same-period"),
-    exceptionalGainLoss: metric(facts, "exceptional_gain_loss", statementEnd, "same-period"),
+    revenue: inputs.revenue,
+    revenueGrowth: inputs.revenueGrowth,
+    netMargin: inputs.netMargin,
+    currentRatio: inputs.currentRatio,
+    debtToEquity: inputs.debtToEquity,
+    operatingIncome: inputs.operatingIncome,
+    eps: inputs.eps,
+    shareholdersEquity: inputs.shareholdersEquity,
+    operatingCashFlow: inputs.operatingCashFlow,
+    cash: inputs.cash,
+    currentLiabilities: inputs.currentLiabilities,
+    currentAssets: inputs.currentAssets,
+    inventory: inputs.inventory,
+    totalDebt: inputs.totalDebt,
+    interestExpense: inputs.interestExpense,
+    exceptionalGainLoss: inputs.exceptionalGainLoss,
     volume: null,
-    yearLow: yearLow != null && yearHigh != null && yearHigh > yearLow ? yearLow : null,
-    yearHigh: yearLow != null && yearHigh != null && yearHigh > yearLow ? yearHigh : null,
+    yearLow: inputs.yearLow,
+    yearHigh: inputs.yearHigh,
     sector: null,
     industry: null,
     isEtf: false,
-    statementDate: annualStatementDate(facts),
+    statementDate: inputs.statementDate,
     fetchedAt: latest.trading_date ? `${latest.trading_date}T00:00:00.000Z` : new Date().toISOString(),
-    priceDate: isIsoPeriodDate(latest.trading_date) ? latest.trading_date : quoteMarketDate({ history }),
+    priceDate: isIsoPeriodDate(latest.trading_date) ? latest.trading_date : quoteMarketDate({ history: inputs.history }),
     providerUpdatedAt: null,
     cacheRetrievedAt: null,
-    history,
+    history: inputs.history,
   };
 }
 

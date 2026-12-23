@@ -5,6 +5,7 @@ import { scoreSnapshot } from "./score";
 import type { FmpSnapshot } from "./fmp";
 import { isIsoPeriodDate } from "./annual-statement-date";
 import { priceCacheIsFresh, quoteMarketDate } from "./on-demand-quote";
+import { yearRange } from "./scoring-inputs";
 import {
   newOwnerToken,
   SharedCoordinationError,
@@ -122,8 +123,7 @@ function buildSnapshot(
   const history = bars
     .filter((bar) => Number.isFinite(bar.close) && bar.close > 0)
     .map((bar) => ({ date: bar.trading_date, price: bar.close }));
-  const highs = bars.map((bar) => bar.high).filter((value): value is number => value != null);
-  const lows = bars.map((bar) => bar.low).filter((value): value is number => value != null);
+  const { yearLow, yearHigh } = yearRange(bars);
   const refreshed = <T,>(value: T | null | undefined, prior: T | null | undefined) =>
     fundamentals ? (value ?? null) : (prior ?? null);
   const eps = refreshed(fundamentals?.eps, previous?.eps);
@@ -154,8 +154,8 @@ function buildSnapshot(
     interestExpense: refreshed(fundamentals?.interestExpense, previous?.interestExpense),
     exceptionalGainLoss: refreshed(fundamentals?.exceptionalGainLoss, previous?.exceptionalGainLoss),
     volume: null,
-    yearLow: lows.length ? Math.min(...lows) : previous?.yearLow ?? null,
-    yearHigh: highs.length ? Math.max(...highs) : previous?.yearHigh ?? null,
+    yearLow: yearLow ?? previous?.yearLow ?? null,
+    yearHigh: yearHigh ?? previous?.yearHigh ?? null,
     sector: fundamentals?.sector ?? previous?.sector ?? null,
     industry: fundamentals?.industry ?? previous?.industry ?? null,
     isEtf: false,

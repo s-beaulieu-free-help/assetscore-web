@@ -39,54 +39,38 @@ async function rest<T>(pathAndQuery: string): Promise<T[]> {
 }
 
 async function storedSnapshot(symbol: string) {
+  // Loaded after the publication gate: data-eligibility reads its CSV reports on import.
+  const { barHistorySinceDate, scoreInputsFromStoredData } = await import("../src/lib/scoring-inputs");
   const latestRows = await rest<{ close: number; trading_date: string; exchange: string | null }>(
     `latest_prices?select=close,trading_date,exchange&ticker=eq.${symbol}&validation_status=eq.valid`,
   );
   const latest = latestRows[0];
   const price = finite(latest ? Number(latest.close) : null);
   if (!latest || price == null) return null;
+  const since = barHistorySinceDate();
   const bars = await rest<{ trading_date: string; high: number | null; low: number | null; close: number }>(
-    `normalized_price_bars?select=trading_date,high,low,close&ticker=eq.${symbol}&validation_status=eq.valid&normalization_version=eq.1&order=trading_date.asc`,
+    `normalized_price_bars?select=trading_date,high,low,close&ticker=eq.${symbol}&validation_status=eq.valid&normalization_version=eq.1&trading_date=gte.${since}&order=trading_date.asc`,
   );
-  const facts = await rest<{ concept: string; value: number | null; period_end: string; validation_status: string }>(
-    `sec_statement_facts?select=concept,value,period_end,validation_status&ticker=eq.${symbol}&concept=like.metric:*`,
+  const facts = await rest<{ concept: string; value: number | null; period_end: string; validation_status: string; filed?: string | null; method?: string | null; limitation?: string | null }>(
+    `sec_statement_facts?select=concept,value,period_end,validation_status,filed,method,limitation&ticker=eq.${symbol}&or=(concept.like.metric:*,concept.eq.EarningsPerShareDiluted,concept.eq.EarningsPerShareBasic)`,
   );
-  const metric = (name: string) => {
-    const rows = facts
-      .filter((row) => row.concept === `metric:${name}`)
-      .sort((left, right) => right.period_end.localeCompare(left.period_end));
-    const latestPeriod = rows[0]?.period_end;
-    const current = rows.find((row) => row.period_end === latestPeriod && row.validation_status === "valid" && row.value != null);
-    return current?.value == null ? null : Number(current.value);
-  };
-  const highs = bars.map((bar) => bar.high).filter((value): value is number => value != null);
-  const lows = bars.map((bar) => bar.low).filter((value): value is number => value != null);
-  const history = bars.flatMap((bar) => (bar.close > 0 ? [{ date: bar.trading_date, price: Number(bar.close) }] : []));
-  const eps = metric("ttm_diluted_eps");
-  const shares = metric("shares_outstanding");
-  return {
+  const actions = await rest<{ action_date: string; factor: number | null }>(
+    `corporate_actions?select=action_date,factor&ticker=eq.${symbol}`,
+  );
+  const decisions = await rest<{ published_date: string; action: string }>(
+    `normalization_decisions?select=published_date,action&ticker=eq.${symbol}&normalization_version=eq.1`,
+  );
+  const inputs = scoreInputsFromStoredData({
+    ticker: symbol,
     price,
-    pe: eps != null && eps > 0 ? price / eps : null,
-    annualPe: null as number | null,
-    revenueGrowth: metric("revenue_growth"),
-    netMargin: metric("net_margin"),
-    currentRatio: metric("current_ratio"),
-    debtToEquity: metric("debt_to_equity"),
-    revenue: metric("annual_revenue"),
-    operatingIncome: metric("operating_income"),
-    shareholdersEquity: metric("shareholders_equity"),
-    operatingCashFlow: metric("operating_cash_flow"),
-    cash: metric("cash"),
-    currentLiabilities: metric("current_liabilities"),
-    currentAssets: metric("current_assets"),
-    inventory: metric("inventory"),
-    totalDebt: metric("total_debt"),
-    interestExpense: metric("interest_expense"),
-    exceptionalGainLoss: metric("exceptional_gain_loss"),
-    yearLow: lows.length ? Math.min(...lows) : null,
-    yearHigh: highs.length ? Math.max(...highs) : null,
-    history,
-    marketCap: shares != null && shares > 0 ? shares * price : null,
+    facts,
+    bars,
+    coverageGates: true,
+    actions,
+    decisions,
+  });
+  return {
+    ...inputs,
     name: symbol,
   };
 }
@@ -228,7 +212,7 @@ async function main() {
       history: stored.history,
       sector: classification.sector,
       industry: classification.industry,
-      statementDate: null,
+      statementDate: stored.statementDate,
     });
     if (result.score != null && result.band) {
       const pillar = (label: string) => result.pillars.find((item) => item.label === label)?.score ?? null;

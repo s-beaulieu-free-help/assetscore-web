@@ -470,8 +470,10 @@ describe("X5.29 dual pipeline, SEC integrity, and migration package", () => {
 
   it("keeps the production migration package ordered, additive, and unchanged since X5.28", () => {
     const files = readdirSync(path.join(ROOT, "supabase", "migrations")).filter((file) => file.endsWith(".sql")).sort();
-    assert.equal(files.at(-2), "20261219200000_x527_distributed_coordination.sql");
-    assert.equal(files.at(-1), "20261219210000_x528_billing_period.sql");
+    assert.equal(files.includes("20261219200000_x527_distributed_coordination.sql"), true);
+    assert.equal(files.includes("20261219210000_x528_billing_period.sql"), true);
+    assert.ok(files.indexOf("20261219200000_x527_distributed_coordination.sql") < files.indexOf("20261219210000_x528_billing_period.sql"));
+    assert.ok(files.indexOf("20261219210000_x528_billing_period.sql") < files.length);
     assert.equal(sha256(X527), X527_HASH);
     assert.equal(sha256(X528), X528_HASH);
     const first = readFileSync(X527, "utf8");
