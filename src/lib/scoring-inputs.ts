@@ -96,10 +96,20 @@ function alignedValue(facts: ScoringFactRow[], name: string, statementEnd: strin
  * Coverage gates apply to curated stock pages and ranking publication.
  * On-demand scoring uses the same period alignment without curated coverage gates.
  */
+function usableShareCount(facts: ScoringFactRow[], statementEnd: string | null, asOf: string | null) {
+  const row = latestPeriodMetric(facts, "shares_outstanding");
+  const value = row ? asNumber(row.value) : null;
+  if (value == null || value <= 1) return null;
+  const period = row ? periodOf(row) : null;
+  const anchor = statementEnd ?? asOf;
+  if (!metricAlignedToStatement(period, anchor, "not-stale")) return null;
+  return value;
+}
+
 export function financialScoringInputs(
   ticker: string,
   facts: ScoringFactRow[],
-  options: { coverageGates?: boolean; splits?: ConfirmedSplit[] } = {},
+  options: { coverageGates?: boolean; splits?: ConfirmedSplit[]; asOf?: string | null } = {},
 ): FinancialScoringInputs {
   const coverageGates = options.coverageGates !== false;
   const statementEnd = statementPeriodEnd(facts);
@@ -122,7 +132,7 @@ export function financialScoringInputs(
         splits,
       )
     : null;
-  const storedShares = latestValue(facts, "shares_outstanding");
+  const storedShares = usableShareCount(facts, statementEnd, options.asOf ?? null);
   const sharesEligible = !coverageGates || fieldEligibility(ticker, "shares_outstanding") === "SAFE";
   return {
     revenue: latestValue(facts, "annual_revenue"),
@@ -141,7 +151,13 @@ export function financialScoringInputs(
     interestExpense: alignedValue(facts, "interest_expense", statementEnd, "same-period"),
     exceptionalGainLoss: alignedValue(facts, "exceptional_gain_loss", statementEnd, "same-period"),
     eps: normalized ? normalized.eps : latestValue(facts, "ttm_diluted_eps"),
-    shares: normalized ? (sharesEligible ? normalized.shares : null) : sharesEligible ? storedShares : null,
+    shares: normalized
+      ? sharesEligible && usableShareCount(facts, statementEnd, options.asOf ?? null) != null
+        ? normalized.shares
+        : null
+      : sharesEligible
+        ? storedShares
+        : null,
     statementDate: annualStatementDate(facts),
     statementEnd,
   };
@@ -226,12 +242,14 @@ export function scoreInputsFromStoredData(options: {
   sector?: string | null;
   industry?: string | null;
   coverageGates?: boolean;
+  asOf?: string | null;
   actions?: Array<{ action_date?: string; date?: string; factor: number | null }>;
   decisions?: Array<{ published_date?: string; publishedDate?: string; action: string }>;
 }) {
   const coverageGates = options.coverageGates !== false;
   const splits = confirmedScoringSplits(options.actions ?? [], options.decisions ?? []);
-  const financials = financialScoringInputs(options.ticker, options.facts, { coverageGates, splits });
+  const asOf = options.asOf ?? options.bars.at(-1)?.trading_date ?? null;
+  const financials = financialScoringInputs(options.ticker, options.facts, { coverageGates, splits, asOf });
   const historyBlocked = historyIsBlocked(options.ticker, options.bars, options.actions ?? [], options.decisions ?? [], { coverageGates });
   const prices = priceScoringInputs(options.ticker, options.bars, { coverageGates, historyBlocked });
   const eps = financials.eps;

@@ -300,7 +300,7 @@ export async function buildValidatedSnapshot(symbol: string, store: ValidatedSto
   const historyBlocked = historyIsBlocked(ticker, allBars, actions, decisions);
   const { history, yearLow, yearHigh } = priceScoringInputs(ticker, allBars, { historyBlocked });
   const splits = confirmedScoringSplits(actions, decisions);
-  const financials = financialScoringInputs(ticker, facts, { coverageGates: true, splits });
+  const financials = financialScoringInputs(ticker, facts, { coverageGates: true, splits, asOf: latest.trading_date });
 
   let change = 0;
   if (history.length >= 2) {
@@ -314,10 +314,11 @@ export async function buildValidatedSnapshot(symbol: string, store: ValidatedSto
   const pe = eps != null && eps > 0 ? price / eps : null;
 
   const meta = publishedMeta(ticker);
+  const storedShares = facts.some((row) => String(row.concept).replace(/^metric:/, "") === "shares_outstanding");
   const marketCap =
     shares != null && shares > 0
       ? shares * price
-      : splits.length === 0 && meta?.marketCap != null && Number.isFinite(meta.marketCap)
+      : !storedShares && splits.length === 0 && meta?.marketCap != null && Number.isFinite(meta.marketCap)
         ? meta.marketCap
         : null;
   const retrievedAt = latest.retrieved_at && Number.isFinite(Date.parse(latest.retrieved_at)) ? latest.retrieved_at : null;
