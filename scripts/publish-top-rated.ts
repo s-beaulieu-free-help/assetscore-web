@@ -8,7 +8,7 @@ import type { ScoreObservation } from "../src/lib/score-history";
 import {
   assembleCanonicalPublication,
   canonicalMembers,
-  methodology4HistoryAppend,
+  methodology5HistoryAppend,
   type PublishedScoreRow,
 } from "../src/lib/ranking-publication";
 import { rankingPublicationGate } from "./ranking-publication-gate";
@@ -160,8 +160,8 @@ async function main() {
     {
       symbol: string;
       name: string;
-      score: number;
-      band: string;
+      score: number | null;
+      band: string | null;
       indexes: string[];
       price: number | null;
       marketCap: number | null;
@@ -179,8 +179,11 @@ async function main() {
       sector: string | null;
       industry: string | null;
       industryGroup: string;
-      methodologyVersion: "4";
-      scoreStatus: "current";
+      methodologyVersion: "5";
+      scoreStatus: "current" | "unavailable";
+      unscoredReason: string | null;
+      availablePillars: string[];
+      missingPillars: string[];
     }
   >();
   let index = 0;
@@ -218,35 +221,37 @@ async function main() {
       industry: classification.industry,
       statementDate: stored.statementDate,
     });
-    if (result.score != null && result.band) {
-      const pillar = (label: string) => result.pillars.find((item) => item.label === label)?.score ?? null;
-      scored.set(symbol, {
-        symbol,
-        name: nameByMarket.get(symbol) || stored.name || symbol,
-        score: result.score,
-        band: result.band,
-        indexes: indexesByMarket.get(symbol) ?? [],
-        price,
-        marketCap: stored.marketCap,
-        pe: stored.pe,
-        annualPe: stored.annualPe,
-        revenueGrowth: stored.revenueGrowth,
-        netMargin: stored.netMargin,
-        currentRatio: stored.currentRatio,
-        debtToEquity: stored.debtToEquity,
-        value: pillar("Value"),
-        growth: pillar("Growth"),
-        quality: pillar("Quality"),
-        health: pillar("Financial Health"),
-        momentum: pillar("Momentum"),
-        sector: classification.sector,
-        industry: classification.industry,
-        industryGroup: result.industryGroup,
-        methodologyVersion: "4",
-        scoreStatus: "current",
-      });
-    } else {
-      console.log(`${index}/${symbols.length} ${symbol} has no new score, membership retained`);
+    const pillar = (label: string) => result.pillars.find((item) => item.label === label)?.score ?? null;
+    scored.set(symbol, {
+      symbol,
+      name: nameByMarket.get(symbol) || stored.name || symbol,
+      score: result.score,
+      band: result.band,
+      indexes: indexesByMarket.get(symbol) ?? [],
+      price,
+      marketCap: stored.marketCap,
+      pe: stored.pe,
+      annualPe: stored.annualPe,
+      revenueGrowth: stored.revenueGrowth,
+      netMargin: stored.netMargin,
+      currentRatio: stored.currentRatio,
+      debtToEquity: stored.debtToEquity,
+      value: pillar("Value"),
+      growth: pillar("Growth"),
+      quality: pillar("Quality"),
+      health: pillar("Financial Health"),
+      momentum: pillar("Momentum"),
+      sector: classification.sector,
+      industry: classification.industry,
+      industryGroup: result.industryGroup,
+      methodologyVersion: "5",
+      scoreStatus: result.score != null && result.band ? "current" : "unavailable",
+      unscoredReason: result.unscoredReason,
+      availablePillars: result.availablePillars,
+      missingPillars: result.missingPillars,
+    });
+    if (result.score == null) {
+      console.log(`${index}/${symbols.length} ${symbol} is unscored, membership retained`);
     }
     if (index % 25 === 0) console.log(`${index}/${symbols.length} scored ${scored.size}`);
   }
@@ -308,8 +313,8 @@ async function main() {
   } catch {
     existing = [];
   }
-  const observations = methodology4HistoryAppend(existing, published.universe, asOf) as ScoreObservation[];
-  const today = observations.filter((row) => row.asOf === asOf && row.methodologyVersion === "4");
+  const observations = methodology5HistoryAppend(existing, published.universe, asOf) as ScoreObservation[];
+  const today = observations.filter((row) => row.asOf === asOf && row.methodologyVersion === "5");
   // Snapshots persist before either JSON file is written, so a failed upsert
   // leaves the published dataset unchanged and the workflow commits nothing.
   await upsertSnapshots(today, asOf);
@@ -330,7 +335,7 @@ async function upsertSnapshots(rows: ScoreObservation[], asOf: string) {
   const payload = rows.map((row) => ({
     symbol: row.symbol,
     as_of: asOf,
-    methodology_version: "4",
+    methodology_version: "5",
     company_name: row.name,
     industry_group: row.industryGroup,
     score: row.score,

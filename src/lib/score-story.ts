@@ -33,9 +33,11 @@ export function scoreStory(pillars: Pillar[]): ScoreStory {
     .sort((left, right) => right.score - left.score);
 
   const summary =
-    strongest.label === softest.label
-      ? `${strongest.label} is the only pillar with data, at ${strongest.score}. The overall score is that reading. It describes the latest figures and does not predict the share price.`
-      : `${strongest.label} is supporting the score at ${strongest.score}. ${softest.label} is the softest reading at ${softest.score}. The overall score pulls the available pillar scores slightly toward their middle, then rounds that average. It describes those characteristics and does not predict future returns.`;
+    scored.length < 5
+      ? `${strongest.label} is the strongest available reading at ${strongest.score}. The overall AssetScore is unavailable until all five pillars have sufficient evidence. Missing pillars are not treated as zero.`
+      : strongest.label === softest.label
+        ? `The pillars sit close together. The overall score pulls those five readings slightly toward their middle, then rounds that average. It describes the latest figures and does not predict the share price.`
+        : `${strongest.label} is supporting the score at ${strongest.score}. ${softest.label} is the softest reading at ${softest.score}. The overall score pulls the five pillar scores slightly toward their middle, then rounds that average. It describes those characteristics and does not predict future returns.`;
 
   const monitor = [
     ...weaknesses.map((pillar) => ({

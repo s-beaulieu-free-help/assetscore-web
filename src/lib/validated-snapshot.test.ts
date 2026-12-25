@@ -102,7 +102,7 @@ describe("buildValidatedSnapshot", () => {
     assert.equal(snapshot.debtToEquity, 0.4);
     assert.ok(snapshot.history.length > 0);
     const scored = scoreSnapshot({ ...snapshot });
-    assert.equal(scored.methodologyVersion, "4");
+    assert.equal(scored.methodologyVersion, "5");
     assert.ok(scored.pillars.length >= 1);
   });
 

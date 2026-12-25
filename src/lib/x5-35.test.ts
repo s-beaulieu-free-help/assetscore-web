@@ -273,10 +273,11 @@ describe("X5.35 MRNA pillar correction", () => {
     };
     const stale = scoreSnapshot({ ...shared, operatingCashFlow: 588_000_000 });
     const omitted = scoreSnapshot({ ...shared, operatingCashFlow: null });
-    assert.equal(stale.pillars.find((pillar) => pillar.label === "Financial Health")?.score, 63);
-    assert.equal(omitted.pillars.find((pillar) => pillar.label === "Financial Health")?.score, 55);
+    assert.equal(stale.pillars.find((pillar) => pillar.label === "Financial Health")?.score, null);
+    assert.equal(omitted.pillars.find((pillar) => pillar.label === "Financial Health")?.score, null);
     assert.equal(stale.pillars.find((pillar) => pillar.label === "Value")?.score, null);
-    assert.equal(omitted.methodologyVersion, "4");
+    assert.equal(omitted.methodologyVersion, "5");
+    assert.equal(omitted.score, null);
   });
 
   it("keeps Goldman scoring inputs eligible once stored revenue metrics are marked safe", () => {
@@ -400,6 +401,7 @@ function ddFacts(cashFlowPeriod: string | null, cashFlow: number | null, revenue
     metricFact("DD", "inventory", 1_172_000_000, revenuePeriod),
     metricFact("DD", "operating_income", -800_000_000, revenuePeriod),
     metricFact("DD", "shareholders_equity", 10_000_000_000, revenuePeriod),
+    metricFact("DD", "total_debt", 8_000_000_000, revenuePeriod),
   ];
   if (cashFlowPeriod && cashFlow != null) rows.push(metricFact("DD", "operating_cash_flow", cashFlow, cashFlowPeriod));
   return rows;
@@ -477,8 +479,8 @@ describe("X5.35 shared score-consistency correction", () => {
     const live = scoreSnapshot({ ...snapshot });
     assert.equal(snapshot.operatingCashFlow, null);
     assert.equal(ranking.inputs.operatingCashFlow, null);
-    assert.equal(live.pillars.find((pillar) => pillar.label === "Financial Health")?.score, 55);
-    assert.equal(ranking.scored.pillars.find((pillar) => pillar.label === "Financial Health")?.score, 55);
+    assert.equal(live.pillars.find((pillar) => pillar.label === "Financial Health")?.score, ranking.scored.pillars.find((pillar) => pillar.label === "Financial Health")?.score);
+    assert.notEqual(live.pillars.find((pillar) => pillar.label === "Financial Health")?.score, null);
     assert.equal(live.score, ranking.scored.score);
   });
 
@@ -499,7 +501,8 @@ describe("X5.35 shared score-consistency correction", () => {
     const ranking = scoreFromShared("DD", 150.38, facts, true, "Basic Materials", "Chemicals");
     assert.equal(snapshot.operatingCashFlow, null);
     assert.equal(ranking.inputs.operatingCashFlow, null);
-    assert.equal(scoreSnapshot({ ...snapshot }).pillars.find((pillar) => pillar.label === "Financial Health")?.score, 55);
+    assert.equal(scoreSnapshot({ ...snapshot }).pillars.find((pillar) => pillar.label === "Financial Health")?.score, ranking.scored.pillars.find((pillar) => pillar.label === "Financial Health")?.score);
+    assert.notEqual(scoreSnapshot({ ...snapshot }).pillars.find((pillar) => pillar.label === "Financial Health")?.score, null);
     assert.equal(scoreSnapshot({ ...snapshot }).score, ranking.scored.score);
   });
 
@@ -624,8 +627,9 @@ describe("X5.35 shared score-consistency correction", () => {
     });
     assert.equal(published.length, 1);
     assert.equal(published[0]?.symbol, "ECHO");
-    assert.equal(published[0]?.score, 39);
-    assert.equal(published[0]?.scoreStatus, "carried-forward");
+    assert.equal(published[0]?.score, null);
+    assert.equal(published[0]?.scoreStatus, "unavailable");
+    assert.equal(published[0]?.methodologyVersion, null);
   });
 
   it("uses the shared scoring-input module in ranking and on-demand consumers", () => {

@@ -270,34 +270,35 @@ async function main() {
         metricDiffs,
       });
     }
-    if (rankingResult.score != null && rankingResult.band) {
-      const pillar = (label: string) => rankingResult.pillars.find((item) => item.label === label)?.score ?? null;
-      current.set(symbol, {
-        symbol,
-        name: company.name || symbol,
-        score: rankingResult.score,
-        band: rankingResult.band,
-        indexes: company.indexes ?? [],
-        price,
-        marketCap: rankingInputs.marketCap,
-        pe: rankingInputs.pe,
-        annualPe: rankingInputs.annualPe,
-        revenueGrowth: rankingInputs.revenueGrowth,
-        netMargin: rankingInputs.netMargin,
-        currentRatio: rankingInputs.currentRatio,
-        debtToEquity: rankingInputs.debtToEquity,
-        value: pillar("Value"),
-        growth: pillar("Growth"),
-        quality: pillar("Quality"),
-        health: pillar("Financial Health"),
-        momentum: pillar("Momentum"),
-        sector,
-        industry,
-        industryGroup: rankingResult.industryGroup,
-        methodologyVersion: "4",
-        scoreStatus: "current",
-      });
-    }
+    const pillar = (label: string) => rankingResult.pillars.find((item) => item.label === label)?.score ?? null;
+    current.set(symbol, {
+      symbol,
+      name: company.name || symbol,
+      score: rankingResult.score,
+      band: rankingResult.band,
+      indexes: company.indexes ?? [],
+      price,
+      marketCap: rankingInputs.marketCap,
+      pe: rankingInputs.pe,
+      annualPe: rankingInputs.annualPe,
+      revenueGrowth: rankingInputs.revenueGrowth,
+      netMargin: rankingInputs.netMargin,
+      currentRatio: rankingInputs.currentRatio,
+      debtToEquity: rankingInputs.debtToEquity,
+      value: pillar("Value"),
+      growth: pillar("Growth"),
+      quality: pillar("Quality"),
+      health: pillar("Financial Health"),
+      momentum: pillar("Momentum"),
+      sector,
+      industry,
+      industryGroup: rankingResult.industryGroup,
+      methodologyVersion: "5",
+      scoreStatus: rankingResult.score != null && rankingResult.band ? "current" : "unavailable",
+      unscoredReason: rankingResult.unscoredReason,
+      availablePillars: rankingResult.availablePillars,
+      missingPillars: rankingResult.missingPillars,
+    });
     scored.push({
       symbol,
       published: company.score ?? null,
@@ -347,7 +348,9 @@ async function main() {
     dropped: dataset.universe.filter((row) => !publishedUniverse.some((item) => item.symbol === row.symbol)).map((row) => row.symbol),
     publishedAt: dataset.publishedAt ?? null,
   };
-  const report = storedOnly ? REPORT.replace(/\.json$/, "-stored.json") : REPORT;
+  const report = storedOnly
+    ? path.join(process.cwd(), "shadow", "sec", "x535-m5-ranking-preview-stored.json")
+    : REPORT.replace(/\.json$/, "-m5.json");
   mkdirSync(path.dirname(report), { recursive: true });
   writeFileSync(report, JSON.stringify({ ...summary, scored, publishedUniverse }, null, 2));
   console.log(JSON.stringify(summary, null, 2));

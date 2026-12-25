@@ -52,7 +52,20 @@ describe("sector rankings", () => {
 
   it("reads the sector stored on a published company", () => {
     const dataset = datasetFromPublished({
-      universe: [{ symbol: "AVGO", name: "Broadcom", score: 70, band: "Solid", indexes: ["nasdaq100"], sector: "Technology" }],
+      universe: [{
+        symbol: "AVGO",
+        name: "Broadcom",
+        score: 70,
+        band: "Solid",
+        indexes: ["nasdaq100"],
+        sector: "Technology",
+        methodologyVersion: "5",
+        value: 70,
+        growth: 70,
+        quality: 70,
+        health: 70,
+        momentum: 70,
+      }],
     });
     assert.equal(dataset.rows[0]?.sector, "Technology");
     assert.equal(rankSectors(dataset.rows)[0]?.entries[0]?.symbol, "AVGO");

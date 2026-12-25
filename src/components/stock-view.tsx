@@ -182,6 +182,14 @@ export function StockView({
               {stock.score == null ? "Not enough inputs for a score." : `${stock.score} of 100`}
             </h2>
             {stock.band ? <p className="score-band mt-2 text-lg text-foreground">{stock.band}</p> : null}
+            {stock.score == null ? (
+              <p className="mt-2 text-sm leading-6 text-muted">
+                Rating unavailable
+                {stock.unscoredReason ? ` · ${stock.unscoredReason}` : ""}. Available pillars: {stock.availablePillars?.length ? stock.availablePillars.join(", ") : "none"}. Missing pillars: {stock.missingPillars?.length ? stock.missingPillars.join(", ") : "none"}.
+              </p>
+            ) : (
+              <p className="mt-2 text-sm leading-6 text-muted">Full coverage: {stock.coverage?.available ?? 5} of 5 pillars. Methodology {stock.methodologyVersion}.</p>
+            )}
             <HowItsScored
               className="mt-4 max-w-xl"
               summary="AssetScore integrates five analytical pillars: Value, Growth, Quality, Financial Health, and Momentum. A median-based normalization model adjusts individual components to account for relative dispersion and central tendency."

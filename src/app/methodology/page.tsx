@@ -37,14 +37,13 @@ export default function MethodologyPage() {
         <section className="mt-12">
           <h2 className="text-2xl font-medium tracking-[-0.03em]">The overall score</h2>
           <p className="mt-4 text-sm leading-7 text-muted">
-            {HEADLINE_SCORE_SUMMARY} The middle score is the median. With an odd count, that is the center value. With
-            an even count, it is the average of the two center values. The median and the adjusted scores are not
-            rounded. The average of the adjusted scores is rounded, then kept between 0 and 100.
+            {HEADLINE_SCORE_SUMMARY} The middle score is the median of the five pillar scores. With five values, that
+            is the center value. The median and the adjusted scores are not rounded. The average of the adjusted
+            scores is rounded, then kept between 0 and 100.
           </p>
           <p className="mt-4 text-sm leading-7 text-muted">
-            One available pillar is the AssetScore, with no pull toward a middle. Two available pillars move toward
-            their midpoint, so their average does not change before that final rounding. A high overall score does not
-            mean every pillar is strong. For example, pillar scores of 90, 80, 75, 70, and 20 have a median of 75.
+            A company with fewer than five valid pillars has no overall score and no rating. A high overall score does
+            not mean every pillar is strong. For example, pillar scores of 90, 80, 75, 70, and 20 have a median of 75.
             After each score moves 15% of the way toward 75, they average 68.2, which rounds to 68. The 90 does not
             erase the 20, and the 20 is not left as extreme as it started.
           </p>
@@ -115,8 +114,9 @@ export default function MethodologyPage() {
             current ratio is still reported, and a high current ratio alone cannot produce a perfect Financial Health score.
           </p>
           <p className="mt-4 text-sm leading-7 text-muted">
-            Banks and insurers keep Value, Growth, and Momentum. Quality and Financial Health are omitted. Real estate
-            investment trusts keep Growth and Momentum. Value, Quality, and Financial Health are omitted. Other
+            Banks, insurers, and real estate investment trusts remain in the published universe. Quality and Financial
+            Health are omitted for banks and insurers. Value, Quality, and Financial Health are omitted for real estate
+            investment trusts. Those companies stay unscored until sector-appropriate metrics are stored. Other
             financial companies stay on the operating-company formulas. The omitted ratios are not replaced with
             another number. Capital ratios, underwriting results, and funds from operations are not in the data
             AssetScore stores today.
@@ -126,10 +126,10 @@ export default function MethodologyPage() {
             file. Older rows in score history stay as they were stored. They are not recalculated.
           </p>
           <p className="mt-4 text-sm leading-7 text-muted">
-            The available pillar scores contribute equally to the overall AssetScore after the median adjustment. A
+            The five pillar scores contribute equally to the overall AssetScore after the median adjustment. A
             company can outrank another because its earnings multiple,
             revenue change, profit margin, balance sheet, or price position is different. One strong pillar does not
-            erase a weak one when both have data.
+            erase a weak one.
           </p>
           <p className="mt-4 text-sm leading-7 text-muted">
             A high score means the available pillars average higher. A low score means they average lower. On a stock
@@ -138,8 +138,8 @@ export default function MethodologyPage() {
           </p>
           <p className="mt-4 text-sm leading-7 text-muted">
             Quantitative scoring has limits. It does not include dividends, analyst opinions, or a target price. Annual
-            statements and the quote can come from different periods. A missing figure narrows the average instead of
-            filling in a guess. The result describes the latest available inputs. It is not a prediction of the share
+            statements and the quote can come from different periods. A missing figure leaves the company unscored
+            instead of filling in a guess. The result describes the latest available inputs. It is not a prediction of the share
             price and it is not investment advice.
           </p>
         </section>
@@ -147,10 +147,10 @@ export default function MethodologyPage() {
         <section className="mt-12">
           <h2 className="text-2xl font-medium tracking-[-0.03em]">Missing data</h2>
           <p className="mt-4 text-sm leading-7 text-muted">
-            If a figure is not returned, the page says so and that pillar is omitted from the headline score when it has
-            nothing to score. For an operating company, Financial Health can still be scored from whichever of the
-            current ratio or debt to equity was returned. Amounts are shown in US dollars. A dash is a missing figure,
-            not a zero. A pillar left out because of the industry is also excluded, and the page says why.
+            If a figure is not returned, the page says so and that pillar stays unavailable. The overall score is also
+            unavailable until every required pillar has sufficient evidence. For an operating company, Financial Health
+            needs both a liquidity measure and a leverage measure. Amounts are shown in US dollars. A dash is a missing
+            figure, not a zero. A pillar left out because of the industry is also unavailable, and the page says why.
           </p>
           <p className="mt-4 text-sm leading-7 text-muted">
             Annual ratios and annual revenue growth can be from a different reporting period than today’s quote. The

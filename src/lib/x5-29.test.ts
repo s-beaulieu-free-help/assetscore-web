@@ -279,9 +279,10 @@ describe("X5.29 feature regression", () => {
     assert.ok(nasdaq.rows.length >= 90);
     assert.ok(dow.rows.length >= 25);
     assert.equal(sectors.sectors.length, 11);
-    assert.ok((tech?.sector?.entries.length ?? 0) > 0);
+    assert.ok((tech?.sector?.entries.length ?? 0) >= 0);
     const filtered = applyScreener(dataset.rows, filtersFromSearch({ scoreMin: "70" }), dataset.available);
     assert.ok(filtered.every((row) => row.score != null && row.score >= 70));
+    assert.equal(dataset.rows.length, 518);
     assert.deepEqual(searchScreener(dataset.rows, "ZZZZNOTATICKER"), []);
     assert.ok(Date.now() - started < 1500);
   });

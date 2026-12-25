@@ -100,6 +100,10 @@ export type StockPageData = {
   industryGroup: string;
   methodologyVersion: string;
   statementDate: string | null;
+  unscoredReason: string | null;
+  availablePillars: string[];
+  missingPillars: string[];
+  coverage: { available: number; required: 5 };
 };
 
 function formatCompact(value: number) {
@@ -226,5 +230,9 @@ export function buildStockPage(snapshot: FmpSnapshot): StockPageData {
     industryGroup: scored.industryGroup,
     methodologyVersion: scored.methodologyVersion,
     statementDate: isIsoPeriodDate(scored.statementDate) ? scored.statementDate : null,
+    unscoredReason: scored.unscoredReason,
+    availablePillars: scored.availablePillars,
+    missingPillars: scored.missingPillars,
+    coverage: scored.coverage,
   };
 }

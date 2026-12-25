@@ -61,7 +61,7 @@ const principles = [
 const available = [
   {
     title: "US stock analysis",
-    body: "A 0–100 AssetScore from value, growth, quality, financial health, and momentum. Available scores move slightly toward their middle, then the result is rounded. Missing inputs are left out.",
+    body: "A 0–100 AssetScore from value, growth, quality, financial health, and momentum. All five pillars are required. Missing inputs leave the company unscored. They are not treated as zero.",
   },
   {
     title: "Stock comparison",

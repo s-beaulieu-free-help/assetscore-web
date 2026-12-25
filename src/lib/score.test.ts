@@ -43,16 +43,16 @@ describe("headline score", () => {
     assert.equal(headlineScore([90, 80, 75, 70, 20]), 68);
   });
 
-  it("leaves the average of two scores unchanged", () => {
-    assert.equal(headlineScore([90, 60]), 75);
+  it("does not score two pillars", () => {
+    assert.equal(headlineScore([90, 60]), null);
   });
 
-  it("uses a single score unchanged", () => {
-    assert.equal(headlineScore([82]), 82);
+  it("does not score a single pillar", () => {
+    assert.equal(headlineScore([82]), null);
   });
 
-  it("ignores missing dimensions", () => {
-    assert.equal(headlineScore([90, null, 70, undefined, 30]), 64);
+  it("does not redistribute missing pillar weights", () => {
+    assert.equal(headlineScore([90, null, 70, undefined, 30]), null);
   });
 
   it("stays put when every score is equal", () => {
@@ -64,12 +64,12 @@ describe("headline score", () => {
   });
 
   it("keeps boundary and decimal inputs inside 0–100", () => {
-    assert.equal(headlineScore([0, 0, 0]), 0);
-    assert.equal(headlineScore([100, 100, 100]), 100);
-    assert.equal(headlineScore([0, 100]), 50);
-    assert.equal(headlineScore([99.6]), 100);
-    assert.equal(headlineScore([10.2, 80.4, 40.5]), 43);
-    const score = headlineScore([0.4, 99.8, 50.2]);
+    assert.equal(headlineScore([0, 0, 0, 0, 0]), 0);
+    assert.equal(headlineScore([100, 100, 100, 100, 100]), 100);
+    assert.equal(headlineScore([0, 100, 0, 100, 50]), 50);
+    assert.equal(headlineScore([99.6, 99.6, 99.6, 99.6, 99.6]), 100);
+    assert.equal(headlineScore([10.2, 80.4, 40.5, 50, 60]), 48);
+    const score = headlineScore([0.4, 99.8, 50.2, 40, 60]);
     assert.ok(score != null && score >= 0 && score <= 100);
   });
 });

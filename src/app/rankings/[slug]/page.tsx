@@ -144,9 +144,11 @@ export default async function RankingPage({ params }: RankingPageProps) {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row, index) => (
+                {rows.map((row, index) => {
+                  const rank = row.score == null ? null : rows.slice(0, index + 1).filter((item) => item.score != null).length;
+                  return (
                   <tr key={row.symbol} className="border-b border-line last:border-b-0">
-                    <td className="px-4 py-3 font-mono text-muted tabular-nums">{index + 1}</td>
+                    <td className="px-4 py-3 font-mono text-muted tabular-nums">{rank ?? "—"}</td>
                     <td className="px-4 py-3">
                       <Link href={`/stocks/${row.symbol}`} className="font-medium hover:text-accent">
                         {row.name}
@@ -154,9 +156,10 @@ export default async function RankingPage({ params }: RankingPageProps) {
                       <span className="mt-1 block font-mono text-xs text-muted">{row.symbol}</span>
                     </td>
                     <td className={`px-4 py-3 font-mono tabular-nums ${scoreTextClass(row.score)}`}>{row.score ?? "—"}</td>
-                    <td className="px-4 py-3 text-muted">{row.scoreStatus === "carried-forward" ? `${row.band} · previously published` : row.scoreStatus === "unavailable" ? "Unavailable" : row.band}</td>
+                    <td className="px-4 py-3 text-muted">{row.score == null || row.scoreStatus === "unavailable" ? "Unavailable" : row.band}</td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>

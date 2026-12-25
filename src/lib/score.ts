@@ -12,10 +12,17 @@ export type Pillar = {
 
 export type IndustryGroup = "general" | "bank" | "insurance" | "reit";
 
-export type MethodologyVersion = "1" | "2" | "3" | "4";
+export type MethodologyVersion = "1" | "2" | "3" | "4" | "5";
+
+export type UnscoredReason =
+  | "incomplete-pillars"
+  | "sector-metrics-unavailable"
+  | "insufficient-inputs";
+
+export const REQUIRED_PILLARS = ["Value", "Growth", "Quality", "Financial Health", "Momentum"] as const;
 
 export const HEADLINE_SCORE_SUMMARY =
-  "AssetScore looks at up to five pillars: Value, Growth, Quality, Financial Health, and Momentum. Only pillars with a score are included, and each included pillar has the same weight. Each of those scores is moved 15% of the way toward the middle score of the group. The AssetScore is the rounded average of those adjusted scores. A missing pillar is left out. It is not treated as zero.";
+  "AssetScore uses five pillars: Value, Growth, Quality, Financial Health, and Momentum. An overall score is calculated only when all five pillars have sufficient valid inputs. Each pillar has the same weight. Each of those scores is moved 15% of the way toward the middle score of the group. The AssetScore is the rounded average of those adjusted scores. A missing pillar is left unavailable. It is not treated as zero, and its weight is not given to the other pillars.";
 
 export type ScoreInput = {
   price: number;
@@ -52,6 +59,10 @@ export type ScoreResult = {
   methodologyVersion: MethodologyVersion;
   industryGroup: IndustryGroup;
   statementDate: string | null;
+  unscoredReason: UnscoredReason | null;
+  availablePillars: PillarLabel[];
+  missingPillars: PillarLabel[];
+  coverage: { available: number; required: 5 };
 };
 
 const INDUSTRY_OMITTED: Record<Exclude<IndustryGroup, "general">, Partial<Record<PillarLabel, string>>> = {
@@ -108,12 +119,15 @@ function median(values: number[]) {
 }
 
 export function headlineScore(values: Array<number | null | undefined>) {
-  const available = values.filter((value): value is number => typeof value === "number" && Number.isFinite(value));
-  if (available.length === 0) return null;
-  if (available.length === 1) return roundScore(available[0]);
-  const middle = median(available);
-  const adjusted = available.map((score) => score + 0.15 * (middle - score));
+  if (values.length !== REQUIRED_PILLARS.length) return null;
+  if (!values.every((value): value is number => typeof value === "number" && Number.isFinite(value))) return null;
+  const middle = median(values);
+  const adjusted = values.map((score) => score + 0.15 * (middle - score));
   return roundScore(adjusted.reduce((sum, score) => sum + score, 0) / adjusted.length);
+}
+
+export function completePillarScores(values: Array<number | null | undefined>) {
+  return values.length === REQUIRED_PILLARS.length && values.every((value) => typeof value === "number" && Number.isFinite(value));
 }
 
 export function bandFor(score: number) {
@@ -343,9 +357,41 @@ function currentRatioPart(currentRatio: number) {
   return roundScore(Math.min(80, 20 + currentRatio * 40));
 }
 
+function liquidityEvidence(input: ScoreInput) {
+  if (input.currentRatio != null && Number.isFinite(input.currentRatio)) return true;
+  if (
+    typeof input.cash === "number" &&
+    Number.isFinite(input.cash) &&
+    typeof input.currentLiabilities === "number" &&
+    input.currentLiabilities > 0
+  ) {
+    return true;
+  }
+  return (
+    typeof input.currentAssets === "number" &&
+    typeof input.inventory === "number" &&
+    typeof input.currentLiabilities === "number" &&
+    input.currentLiabilities > 0
+  );
+}
+
+function leverageEvidence(input: ScoreInput) {
+  if (negativeEquity(input)) return true;
+  if (input.debtToEquity != null && Number.isFinite(input.debtToEquity) && input.debtToEquity >= 0) return true;
+  return typeof input.totalDebt === "number" && Number.isFinite(input.totalDebt);
+}
+
 function healthScore(input: ScoreInput): Pillar {
   const currentRatio = input.currentRatio;
   const debtToEquity = input.debtToEquity;
+  if (!liquidityEvidence(input) || !leverageEvidence(input)) {
+    return {
+      label: "Financial Health",
+      score: null,
+      note: "Financial Health needs both a liquidity measure and a leverage measure. One incidental balance-sheet figure is not enough.",
+      why: null,
+    };
+  }
   const parts: number[] = [];
   const bits: string[] = [];
   if (currentRatio != null && Number.isFinite(currentRatio)) {
@@ -490,6 +536,36 @@ function momentumScore(input: ScoreInput): Pillar {
   return { label: "Momentum", score: null, note: "A 52-week range was not returned.", why: null };
 }
 
+function coverageOf(pillars: Pillar[]) {
+  const availablePillars = pillars.filter((pillar) => pillar.score != null).map((pillar) => pillar.label);
+  const missingPillars = pillars.filter((pillar) => pillar.score == null).map((pillar) => pillar.label);
+  return {
+    availablePillars,
+    missingPillars,
+    coverage: { available: availablePillars.length, required: 5 as const },
+  };
+}
+
+function unscoredResult(
+  input: ScoreInput,
+  industryGroup: IndustryGroup,
+  pillars: Pillar[],
+  reason: UnscoredReason,
+  message: string,
+): ScoreResult {
+  return {
+    score: null,
+    band: null,
+    pillars,
+    reasons: [message],
+    methodologyVersion: "5",
+    industryGroup,
+    statementDate: input.statementDate ?? null,
+    unscoredReason: reason,
+    ...coverageOf(pillars),
+  };
+}
+
 export function scoreSnapshot(input: ScoreInput): ScoreResult {
   const industryGroup = industryGroupFor(input.sector, input.industry);
   const omissions = industryGroup === "general" ? {} : INDUSTRY_OMITTED[industryGroup];
@@ -505,29 +581,34 @@ export function scoreSnapshot(input: ScoreInput): ScoreResult {
     return { label: pillar.label, score: null, note, why: null, omitted: true };
   });
   const scored = pillars.filter((pillar): pillar is Pillar & { score: number } => pillar.score != null);
-  if (scored.length === 0) {
-    return {
-      score: null,
-      band: null,
-      pillars,
-      reasons: ["The inputs used for a score were not returned."],
-      methodologyVersion: "4",
+  if (industryGroup !== "general") {
+    return unscoredResult(
+      input,
       industryGroup,
-      statementDate: input.statementDate ?? null,
-    };
+      pillars,
+      "sector-metrics-unavailable",
+      "This company stays in the universe, but it is unscored until sector-appropriate metrics are stored. General-company ratios are not used as substitutes.",
+    );
   }
-
-  const score = headlineScore(scored.map((pillar) => pillar.score));
-  if (score == null) {
-    return {
-      score: null,
-      band: null,
-      pillars,
-      reasons: ["The inputs used for a score were not returned."],
-      methodologyVersion: "4",
+  if (scored.length === 0) {
+    return unscoredResult(
+      input,
       industryGroup,
-      statementDate: input.statementDate ?? null,
-    };
+      pillars,
+      "insufficient-inputs",
+      "The inputs used for a score were not returned.",
+    );
+  }
+  const pillarScores = pillars.map((pillar) => pillar.score);
+  const score = headlineScore(pillarScores);
+  if (score == null) {
+    return unscoredResult(
+      input,
+      industryGroup,
+      pillars,
+      "incomplete-pillars",
+      "An overall AssetScore requires all five pillars. Missing pillars are left unavailable. Their weight is not given to the remaining pillars.",
+    );
   }
   const band = bandFor(score);
   const strongest = [...scored].sort((left, right) => right.score - left.score)[0];
@@ -541,8 +622,10 @@ export function scoreSnapshot(input: ScoreInput): ScoreResult {
     band,
     pillars,
     reasons: [...scored.flatMap((pillar) => (pillar.why ? [pillar.why] : [])), closing],
-    methodologyVersion: "4",
+    methodologyVersion: "5",
     industryGroup,
     statementDate: input.statementDate ?? null,
+    unscoredReason: null,
+    ...coverageOf(pillars),
   };
 }

@@ -78,7 +78,7 @@ export const RANKING_FAQS: Record<RankingSlug, Array<{ question: string; answer:
     {
       question: "Does a high rank mean the shares are undervalued?",
       answer:
-        "No. Value is one pillar, based on the trailing twelve-month price-to-earnings ratio when that pillar applies. The headline rank uses every pillar that has data, after each score is moved slightly toward the middle of that group.",
+        "No. Value is one pillar, based on the trailing twelve-month price-to-earnings ratio when that pillar applies. The headline rank uses all five pillars. A company missing any required pillar is listed as unscored.",
     },
   ],
 };
@@ -105,7 +105,11 @@ export function rankedIndex(indexId: ScreenerIndexId) {
   const dataset = loadScreenerDataset();
   const rows = dataset.rows
     .filter((row) => row.indexes.includes(indexId))
-    .sort((left, right) => (right.score ?? -1) - (left.score ?? -1) || left.symbol.localeCompare(right.symbol));
+    .sort((left, right) => {
+      const leftScore = left.score ?? Number.NEGATIVE_INFINITY;
+      const rightScore = right.score ?? Number.NEGATIVE_INFINITY;
+      return rightScore - leftScore || left.symbol.localeCompare(right.symbol);
+    });
   return { publishedAt: dataset.publishedAt, rows };
 }
 
@@ -140,10 +144,10 @@ export function rankChanges(indexId: ScreenerIndexId, current: Array<{ symbol: s
   if (prior.size < Math.ceil(members.size * 0.8)) return new Map<string, RankChange>();
   const previousRank = new Map(
     [...prior.values()]
-      .map((row) => ({
-        symbol: row.symbol,
-        score: headlineScore([row.value, row.growth, row.quality, row.health, row.momentum]) ?? row.score,
-      }))
+      .flatMap((row) => {
+        const score = headlineScore([row.value, row.growth, row.quality, row.health, row.momentum]);
+        return score == null ? [] : [{ symbol: row.symbol, score }];
+      })
       .sort((left, right) => right.score - left.score || left.symbol.localeCompare(right.symbol))
       .map((row, index) => [row.symbol, index + 1] as const),
   );
@@ -191,6 +195,7 @@ export function ranksForSymbol(symbol: string) {
   const indexRanks = RANKING_PAGES.flatMap((page) => {
     const rows = dataset.rows
       .filter((row) => row.indexes.includes(page.indexId))
+      .filter((row) => row.score != null)
       .sort((left, right) => (right.score ?? -1) - (left.score ?? -1) || left.symbol.localeCompare(right.symbol));
     const index = rows.findIndex((row) => row.symbol === symbol);
     if (index < 0) return [];
@@ -198,9 +203,9 @@ export function ranksForSymbol(symbol: string) {
   });
   const company = dataset.rows.find((row) => row.symbol === symbol);
   const sector = gicsSector(company?.sector);
-  if (!sector) return indexRanks;
+  if (!sector || company?.score == null) return indexRanks;
   const peers = dataset.rows
-    .filter((row) => gicsSector(row.sector)?.slug === sector.slug)
+    .filter((row) => row.score != null && gicsSector(row.sector)?.slug === sector.slug)
     .sort((left, right) => (right.score ?? -1) - (left.score ?? -1) || left.symbol.localeCompare(right.symbol));
   const position = peers.findIndex((row) => row.symbol === symbol);
   if (position < 0) return indexRanks;

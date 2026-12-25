@@ -51,7 +51,7 @@ function asGroup(value: string): IndustryGroup | null {
 }
 
 function asVersion(value: string): MethodologyVersion | null {
-  if (value === "1" || value === "2" || value === "3" || value === "4") return value;
+  if (value === "1" || value === "2" || value === "3" || value === "4" || value === "5") return value;
   return null;
 }
 

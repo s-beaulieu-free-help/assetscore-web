@@ -25,7 +25,7 @@ export const homeFaqs = [
   {
     question: "Does a higher score mean a stock is a better investment?",
     answer:
-      "No. A higher score means the available pillars average higher. It does not predict a return, and AssetScore does not provide investment advice.",
+      "No. A higher score means the five pillars average higher. It does not predict a return, and AssetScore does not provide investment advice.",
   },
   {
     question: "What happens after my 30-day free trial?",

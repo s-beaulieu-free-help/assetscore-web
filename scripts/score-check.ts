@@ -22,7 +22,7 @@ function pillar(input: ScoreInput, label: string) {
 
 const general = scoreSnapshot({ ...base, sector: "Technology", industry: "Software" });
 assert(general.industryGroup === "general", "technology stays on the operating-company path");
-assert(general.methodologyVersion === "3", "live scores use methodology 3");
+assert(general.methodologyVersion === "5", "live scores use methodology 5");
 assert(general.score != null && general.score >= 0 && general.score <= 100, "overall stays inside 0–100");
 assert(pillar(base, "Value")?.score === Math.round(100 - (15 - 8) * 1.6), "value formula unchanged");
 assert(pillar(base, "Growth")?.score === Math.round(50 + 0.1 * 80), "growth formula unchanged");
@@ -37,7 +37,7 @@ assert(expensive.score != null && expensive.score <= 100, "extreme inputs stay i
 
 const missing = scoreSnapshot({ ...base, pe: null, sector: "Consumer Defensive", industry: "Beverages" });
 assert(pillar({ ...base, pe: null }, "Value")?.score == null, "missing price-to-earnings is omitted");
-assert(missing.score != null, "a missing pillar does not erase the other scores");
+assert(missing.score == null, "a missing pillar leaves the overall score unavailable");
 
 const bankInput = { ...base, sector: "Financial Services", industry: "Banks - Diversified" };
 const bank = scoreSnapshot(bankInput);
@@ -46,6 +46,7 @@ assert(pillar(bankInput, "Quality")?.omitted === true && pillar(bankInput, "Qual
 assert(pillar(bankInput, "Financial Health")?.score == null, "banks do not use the current ratio or debt-to-equity");
 assert(pillar(bankInput, "Value")?.score === pillar(base, "Value")?.score, "bank value still uses price-to-earnings");
 assert(pillar(bankInput, "Growth")?.score === pillar(base, "Growth")?.score, "bank growth still uses revenue growth");
+assert(bank.score == null && bank.unscoredReason === "sector-metrics-unavailable", "banks stay unscored until sector metrics exist");
 
 const insurer = scoreSnapshot({ ...base, sector: "Financial Services", industry: "Insurance - Property & Casualty" });
 assert(insurer.industryGroup === "insurance", "insurance industry is recognized");
@@ -55,6 +56,7 @@ const reit = scoreSnapshot({ ...base, sector: "Real Estate", industry: "REIT - R
 assert(reit.industryGroup === "reit", "reit industry is recognized");
 assert(pillar({ ...base, industry: "REIT - Retail" }, "Value")?.score == null, "reits do not use price-to-earnings");
 assert(pillar({ ...base, industry: "REIT - Retail" }, "Growth")?.score != null, "reits still use revenue growth");
+assert(reit.score == null && reit.unscoredReason === "sector-metrics-unavailable", "reits stay unscored until sector metrics exist");
 
 const industrial = scoreSnapshot({ ...base, sector: "Industrials", industry: "Machinery" });
 assert(industrial.score === general.score, "industrial companies use the same formulas as other operating companies");

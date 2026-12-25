@@ -64,6 +64,29 @@ describe("X5.35 ranking publication fails closed on snapshot persistence", () =>
           { trading_date: "2025-12-15", high: 280, low: 200, close: 230 },
           { trading_date: "2026-12-22", high: 260, low: 240, close: 250 },
         ]));
+      } else if (aapl && request.url?.startsWith("/rest/v1/sec_statement_facts?")) {
+        const period_end = "2026-09-26";
+        const metric = (concept: string, value: number) => ({
+          concept: `metric:${concept}`,
+          value,
+          period_end,
+          validation_status: "valid",
+          filed: "2026-11-03",
+          method: "annual",
+          limitation: null,
+        });
+        response.end(JSON.stringify([
+          metric("annual_revenue", 400_000_000_000),
+          metric("revenue_growth", 0.08),
+          metric("net_margin", 0.25),
+          metric("current_ratio", 1.02),
+          metric("total_debt", 100_000_000_000),
+          metric("operating_income", 120_000_000_000),
+          metric("shareholders_equity", 70_000_000_000),
+          metric("operating_cash_flow", 110_000_000_000),
+          metric("ttm_diluted_eps", 7),
+          metric("shares_outstanding", 15_000_000_000),
+        ]));
       } else {
         response.end("[]");
       }

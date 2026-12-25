@@ -30,8 +30,8 @@ export function CuratedUnavailableState({
         </p>
         {publishedScore != null ? (
           <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
-            The previously published AssetScore is {publishedScore}
-            {methodologyVersion ? `, methodology ${methodologyVersion}` : ""}. That carried-forward score is not a current methodology 4 score.
+            A previously published AssetScore of {publishedScore}
+            {methodologyVersion ? `, methodology ${methodologyVersion}` : ""} is historical only. It is not a current methodology 5 score.
           </p>
         ) : (
           <p className="mt-4 max-w-xl text-sm leading-6 text-muted">No published score is available for {ticker}.</p>

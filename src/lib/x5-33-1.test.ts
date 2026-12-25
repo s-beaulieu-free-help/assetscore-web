@@ -66,7 +66,7 @@ function currentAapl(): PublishedScoreRow {
     sector: "Information Technology",
     industry: "Consumer Electronics",
     industryGroup: "general",
-    methodologyVersion: "4",
+    methodologyVersion: "5",
     scoreStatus: "current",
   };
 }
@@ -147,11 +147,11 @@ describe("X5.33.1 ECHO availability and canonical publication", () => {
     });
     assert.equal(missingPrice.length, 2);
     const echo = missingPrice.find((row) => row.symbol === "ECHO");
-    assert.equal(echo?.score, 39);
-    assert.equal(echo?.methodologyVersion, "3");
-    assert.equal(echo?.scoreStatus, "carried-forward");
+    assert.equal(echo?.score, null);
+    assert.equal(echo?.methodologyVersion, null);
+    assert.equal(echo?.scoreStatus, "unavailable");
     assert.deepEqual(echo?.indexes, ["sp500"]);
-    assert.equal(missingPrice.find((row) => row.symbol === "AAPL")?.methodologyVersion, "4");
+    assert.equal(missingPrice.find((row) => row.symbol === "AAPL")?.methodologyVersion, "5");
     assert.equal(missingPrice.find((row) => row.symbol === "AAPL")?.scoreStatus, "current");
 
     const missingFundamentals = assembleCanonicalPublication({
@@ -159,7 +159,8 @@ describe("X5.33.1 ECHO availability and canonical publication", () => {
       previous,
       current: new Map([["AAPL", currentAapl()]]),
     });
-    assert.equal(missingFundamentals.find((row) => row.symbol === "ECHO")?.scoreStatus, "carried-forward");
+    assert.equal(missingFundamentals.find((row) => row.symbol === "ECHO")?.scoreStatus, "unavailable");
+    assert.equal(missingFundamentals.find((row) => row.symbol === "ECHO")?.score, null);
 
     const unavailable = assembleCanonicalPublication({
       members: [{ symbol: "ECHO", name: "EchoStar", indexes: ["sp500"] }],
@@ -172,7 +173,7 @@ describe("X5.33.1 ECHO availability and canonical publication", () => {
     assert.equal(unavailable[0]?.methodologyVersion, null);
   });
 
-  it("appends methodology 4 history only for newly calculated scores and keeps methodology 3 rows", () => {
+  it("appends methodology 5 history only for newly calculated scores and keeps methodology 3 rows", () => {
     const existing = [
       {
         symbol: "ECHO",
@@ -211,23 +212,23 @@ describe("X5.33.1 ECHO availability and canonical publication", () => {
     });
     const next = methodology4HistoryAppend(existing, published, "2026-12-22");
     assert.equal(next.filter((row) => row.methodologyVersion === "3").length, 2);
-    assert.equal(next.some((row) => row.symbol === "ECHO" && row.methodologyVersion === "4"), false);
-    assert.equal(next.some((row) => row.symbol === "AAPL" && row.methodologyVersion === "4" && row.score === 64), true);
+    assert.equal(next.some((row) => row.symbol === "ECHO" && row.methodologyVersion === "5"), false);
+    assert.equal(next.some((row) => row.symbol === "AAPL" && row.methodologyVersion === "5" && row.score === 64), true);
     assert.equal(next.find((row) => row.symbol === "AAPL" && row.methodologyVersion === "3")?.score, 70);
   });
 
-  it("records a methodology 4 observation after ECHO later recovers a calculable score", () => {
-    const recovered = { ...previousEcho(), score: 41, methodologyVersion: "4" as const, scoreStatus: "current" as const };
+  it("records a methodology 5 observation after ECHO later recovers a calculable score", () => {
+    const recovered = { ...previousEcho(), score: 41, methodologyVersion: "5" as const, scoreStatus: "current" as const };
     const published = assembleCanonicalPublication({
       members: [{ symbol: "ECHO", name: "EchoStar", indexes: ["sp500"] }],
       previous: new Map([["ECHO", previousEcho()]]),
       current: new Map([["ECHO", recovered]]),
     });
     assert.equal(published[0]?.scoreStatus, "current");
-    assert.equal(published[0]?.methodologyVersion, "4");
+    assert.equal(published[0]?.methodologyVersion, "5");
     const history = methodology4HistoryAppend([], published, "2026-12-23");
     assert.equal(history.length, 1);
-    assert.equal(history[0]?.methodologyVersion, "4");
+    assert.equal(history[0]?.methodologyVersion, "5");
     assert.equal(history[0]?.score, 41);
   });
 

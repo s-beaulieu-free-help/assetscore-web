@@ -16,7 +16,7 @@ const sources = [
   {
     pillar: "Financial Health",
     source:
-      "Annual current ratio and debt compared with equity. When both exist, the pillar is their average. When only one exists, that one is the pillar. Negative shareholders' equity scores as a warning, not as low debt.",
+      "Annual liquidity and leverage together. A current ratio, cash coverage, or quick ratio is not enough by itself, and neither is debt alone. Negative shareholders' equity scores as a warning, not as low debt.",
   },
   {
     pillar: "Momentum",
@@ -45,8 +45,9 @@ export function HowItsScored({
           ))}
         </ul>
         <p>
-          Banks and insurers leave out Quality and Financial Health. Real estate investment trusts leave out Value,
-          Quality, and Financial Health. An omitted pillar is excluded from the average.
+          Banks, insurers, and real estate investment trusts stay in the universe and remain unscored until
+          sector-appropriate metrics are stored. General-company ratios are not used as substitutes, and missing
+          pillars are not given extra weight.
         </p>
         <p>
           <Link href="/methodology" className="text-foreground hover:text-accent">

@@ -1,7 +1,7 @@
 import { readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import type { Access } from "@/lib/billing/entitlement";
-import { bandFor, headlineScore } from "@/lib/score";
+import { bandFor, completePillarScores, headlineScore } from "@/lib/score";
 
 export const SCREENER_INDEXES = [
   { id: "sp500", name: "S&P 500" },
@@ -19,6 +19,9 @@ export type ScreenerRow = {
   indexes: ScreenerIndexId[];
   methodologyVersion?: string | null;
   scoreStatus?: "current" | "carried-forward" | "unavailable";
+  unscoredReason?: string | null;
+  availablePillars?: string[];
+  missingPillars?: string[];
   price: number | null;
   marketCap: number | null;
   pe: number | null;
@@ -262,30 +265,30 @@ function numberOrNull(value: unknown) {
 function normalizeRow(raw: Partial<ScreenerRow> & { symbol?: string; indexes?: string[] }, fallbackIndex?: ScreenerIndexId): ScreenerRow | null {
   const symbol = raw.symbol?.trim().toUpperCase();
   if (!symbol) return null;
-  const publishedScore = typeof raw.score === "number" && Number.isFinite(raw.score) ? raw.score : null;
   const indexes = (raw.indexes ?? (fallbackIndex ? [fallbackIndex] : []))
     .map((item) => asIndex(item))
     .filter((item): item is ScreenerIndexId => item != null);
-  const recomputed = headlineScore([
+  const pillars = [
     numberOrNull(raw.value),
     numberOrNull(raw.growth),
     numberOrNull(raw.quality),
     numberOrNull(raw.health),
     numberOrNull(raw.momentum),
-  ]);
-  const score = publishedScore == null ? null : recomputed ?? publishedScore;
+  ];
+  const methodologyVersion = typeof raw.methodologyVersion === "string" ? raw.methodologyVersion : null;
+  const recomputed = methodologyVersion === "5" && completePillarScores(pillars) ? headlineScore(pillars) : null;
+  const score = recomputed;
   return {
     symbol,
     name: raw.name?.trim() || symbol,
     score,
-    band: score == null ? raw.band || "Unavailable" : recomputed == null ? raw.band || "" : bandFor(score),
+    band: score == null ? "Unavailable" : bandFor(score),
     indexes,
-    methodologyVersion: typeof raw.methodologyVersion === "string" ? raw.methodologyVersion : null,
-    scoreStatus: raw.scoreStatus === "current" || raw.scoreStatus === "carried-forward" || raw.scoreStatus === "unavailable"
-      ? raw.scoreStatus
-      : score == null
-        ? "unavailable"
-        : "current",
+    methodologyVersion,
+    scoreStatus: score == null ? "unavailable" : "current",
+    unscoredReason: score == null ? (typeof raw.unscoredReason === "string" ? raw.unscoredReason : "incomplete-pillars") : null,
+    availablePillars: Array.isArray(raw.availablePillars) ? raw.availablePillars.filter((item): item is string => typeof item === "string") : undefined,
+    missingPillars: Array.isArray(raw.missingPillars) ? raw.missingPillars.filter((item): item is string => typeof item === "string") : undefined,
     price: numberOrNull(raw.price),
     marketCap: numberOrNull(raw.marketCap),
     pe: numberOrNull(raw.pe),

@@ -167,8 +167,8 @@ describe("X5.33 BYND split, earnings quality, and financial health", () => {
       }),
     );
     const health = beforeStyle.pillars.find((pillar) => pillar.label === "Financial Health");
-    assert.equal(health?.score, 70);
-    assert.notEqual(health?.score, 100);
+    assert.equal(health?.score, null);
+    assert.match(health?.note ?? "", /liquidity measure and a leverage measure/);
   });
 
   it("does not unfairly penalize an ordinary profitable company", () => {

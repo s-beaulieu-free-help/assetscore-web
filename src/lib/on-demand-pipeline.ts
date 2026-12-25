@@ -178,7 +178,7 @@ export async function loadOnDemandPage(rawTicker: string, runtime: OnDemandRunti
   }
 
   const cached = pageFromStore(runtime, ticker);
-  if (cached.snapshot && cached.status === "ready") {
+  if (cached.snapshot && !cached.stale && (cached.status === "ready" || cached.status === "partial")) {
     return { ...cached, metrics: { ...cached.metrics, cacheHit: true } };
   }
 
