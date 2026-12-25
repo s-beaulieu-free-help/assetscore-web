@@ -1,26 +1,27 @@
 import Link from "next/link";
 import { CountingNumber } from "@/components/score-gauge";
 import { SectorRankings } from "@/components/sector-rankings";
-import { RANKING_PAGES, rankChanges, rankedIndex, rankedSectors } from "@/lib/rankings";
+import { RANK_CHANGE_UNAVAILABLE, RANKING_PAGES, rankChangeComparison, rankedIndex, rankedSectors } from "@/lib/rankings";
 import { scoreFillClass, scoreTextClass } from "@/lib/score";
 
 export function TopRatedLists() {
   const lists = RANKING_PAGES.map((page) => {
     const ranked = rankedIndex(page.indexId);
-    const changes = rankChanges(page.indexId, ranked.rows);
+    const comparison = rankChangeComparison(page.indexId, ranked.rows);
     return {
       id: page.slug,
       name: page.name,
       href: `/rankings/${page.slug}`,
       marketHref: `/markets#${page.marketAnchor}`,
       publishedAt: ranked.publishedAt,
+      rankChangesAvailable: comparison.available,
       entries: ranked.rows.slice(0, 8).map((row, index) => ({
         rank: index + 1,
         symbol: row.symbol,
         name: row.name,
         score: row.score,
         band: row.band,
-        change: changes.get(row.symbol) ?? null,
+        change: comparison.available ? comparison.changes.get(row.symbol) ?? null : null,
       })),
     };
   });
@@ -45,6 +46,7 @@ export function TopRatedLists() {
         <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
           These lists are published from the daily ranking.
           {publishedLabel ? ` Published ${publishedLabel}.` : ""} Scores use the same annual figures and quote as the stock page.
+          {lists.some((list) => !list.rankChangesAvailable) ? ` ${RANK_CHANGE_UNAVAILABLE}` : ""}
         </p>
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
           {lists.map((list) => (

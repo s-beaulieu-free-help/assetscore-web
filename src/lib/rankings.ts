@@ -1,7 +1,8 @@
-import { headlineScore, HEADLINE_SCORE_SUMMARY } from "@/lib/score";
+import { headlineScore, HEADLINE_SCORE_SUMMARY, type MethodologyVersion } from "@/lib/score";
 import { loadScoreHistory } from "@/lib/score-history";
 import { loadScreenerDataset, SCREENER_INDEXES, type ScreenerIndexId, type ScreenerRow } from "@/lib/screener";
 import { gicsSector, rankSectors, sectorBySlug } from "@/lib/sectors";
+import { labeledMethodologyVersion } from "@/lib/watchlist";
 
 export const RANKING_PAGES = [
   {
@@ -125,23 +126,57 @@ export function rankedSector(slug: string) {
 
 export type RankChange = { label: string; direction: "up" | "down" | "new"; title: string };
 
-export function rankChanges(indexId: ScreenerIndexId, current: Array<{ symbol: string }>) {
-  const ranked = rankedIndex(indexId);
-  const members = new Set(ranked.rows.map((row) => row.symbol));
-  const history = loadScoreHistory().filter((row) => members.has(row.symbol));
-  const publishedDay = ranked.publishedAt?.slice(0, 10) ?? null;
-  const previousDay = [...new Set(history.map((row) => row.asOf))]
-    .filter((day) => !publishedDay || day < publishedDay)
-    .sort()
-    .at(-1);
-  if (!previousDay || members.size === 0) return new Map<string, RankChange>();
-  const prior = new Map<string, (typeof history)[number]>();
-  for (const row of history) {
-    if (row.asOf !== previousDay) continue;
-    const existing = prior.get(row.symbol);
-    if (!existing || row.methodologyVersion > existing.methodologyVersion) prior.set(row.symbol, row);
+export const RANK_CHANGE_UNAVAILABLE =
+  "Rank changes are unavailable because a comparable ranking from the same methodology is not yet available.";
+
+export type RankChangeCurrentRow = {
+  symbol: string;
+  methodologyVersion?: string | null;
+};
+
+export type RankChangePreviousRow = {
+  symbol: string;
+  methodologyVersion?: string | null;
+  value: number | null;
+  growth: number | null;
+  quality: number | null;
+  health: number | null;
+  momentum: number | null;
+};
+
+export function completeDatasetMethodology(rows: Array<{ methodologyVersion?: string | null }>): MethodologyVersion | null {
+  if (rows.length === 0) return null;
+  const versions = rows.map((row) => labeledMethodologyVersion(row.methodologyVersion));
+  if (versions.some((version) => version == null)) return null;
+  return versions.every((version) => version === versions[0]) ? versions[0] : null;
+}
+
+export function currentDatasetMethodology(rows: Array<{ methodologyVersion?: string | null }>): MethodologyVersion | null {
+  return completeDatasetMethodology(rows);
+}
+
+export function previousDatasetMethodology(rows: Array<{ methodologyVersion?: string | null }>): MethodologyVersion | null {
+  return completeDatasetMethodology(rows);
+}
+
+export function rankChangesFromDatasets(
+  current: RankChangeCurrentRow[],
+  previous: RankChangePreviousRow[],
+): { available: boolean; methodologyVersion: MethodologyVersion | null; changes: Map<string, RankChange> } {
+  const currentVersion = currentDatasetMethodology(current);
+  const previousVersion = previousDatasetMethodology(previous);
+  if (!currentVersion || !previousVersion || currentVersion !== previousVersion) {
+    return { available: false, methodologyVersion: null, changes: new Map() };
   }
-  if (prior.size < Math.ceil(members.size * 0.8)) return new Map<string, RankChange>();
+  const members = new Set(current.map((row) => row.symbol));
+  const prior = new Map<string, RankChangePreviousRow>();
+  for (const row of previous) {
+    if (!members.has(row.symbol)) continue;
+    prior.set(row.symbol, row);
+  }
+  if (prior.size < Math.ceil(members.size * 0.8)) {
+    return { available: false, methodologyVersion: currentVersion, changes: new Map() };
+  }
   const previousRank = new Map(
     [...prior.values()]
       .flatMap((row) => {
@@ -175,7 +210,31 @@ export function rankChanges(indexId: ScreenerIndexId, current: Array<{ symbol: s
       });
     }
   });
-  return changes;
+  return { available: true, methodologyVersion: currentVersion, changes };
+}
+
+export function rankChangeComparison(indexId: ScreenerIndexId, current: RankChangeCurrentRow[]) {
+  const ranked = rankedIndex(indexId);
+  const members = new Set(ranked.rows.map((row) => row.symbol));
+  const history = loadScoreHistory().filter((row) => members.has(row.symbol));
+  const publishedDay = ranked.publishedAt?.slice(0, 10) ?? null;
+  const previousDay = [...new Set(history.map((row) => row.asOf))]
+    .filter((day) => !publishedDay || day < publishedDay)
+    .sort()
+    .at(-1);
+  if (!previousDay || members.size === 0) {
+    return { available: false, methodologyVersion: null, changes: new Map<string, RankChange>() };
+  }
+  const previous = history.filter((row) => row.asOf === previousDay);
+  const currentRows = current.map((row) => ({
+    symbol: row.symbol,
+    methodologyVersion: row.methodologyVersion ?? ranked.rows.find((item) => item.symbol === row.symbol)?.methodologyVersion ?? null,
+  }));
+  return rankChangesFromDatasets(currentRows, previous);
+}
+
+export function rankChanges(indexId: ScreenerIndexId, current: RankChangeCurrentRow[]) {
+  return rankChangeComparison(indexId, current).changes;
 }
 
 export function rankingSymbols() {

@@ -399,6 +399,10 @@ export function StockView({
         <section className="mt-4 rounded-2xl border border-line bg-card p-6 sm:p-8">
           <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">Score evolution</p>
           <h2 className="mt-3 text-2xl font-medium tracking-[-0.03em]">Stored AssetScore observations.</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+            Each stored observation keeps the methodology version it was recorded with. Scores from different methodology
+            versions are not directly comparable. Earlier observations are preserved and are not recalculated.
+          </p>
           <ScoreEvolution rows={scoreHistory} />
           {scoreHistory.length === 0 ? (
             <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">
@@ -413,6 +417,8 @@ export function StockView({
                   <p className="font-mono text-xs text-muted">{formatDay(row.asOf)}</p>
                   <p className="mt-1 font-mono tabular-nums">
                     Score <span className={scoreTextClass(row.score)}>{row.score}</span>
+                    <span className="px-2 text-white/20">·</span>
+                    Methodology {row.methodologyVersion || "—"}
                   </p>
                   <p className="mt-1 text-xs leading-5 text-muted">
                     Value {row.value ?? "—"} · Growth {row.growth ?? "—"} · Quality {row.quality ?? "—"} · Health {row.health ?? "—"} · Momentum {row.momentum ?? "—"}
@@ -425,6 +431,7 @@ export function StockView({
                 <thead className="text-xs tracking-[0.12em] text-muted uppercase">
                   <tr>
                     <th className="py-2 pr-4 font-normal">Date</th>
+                    <th className="py-2 pr-4 font-normal">Methodology</th>
                     <th className="py-2 pr-4 font-normal">Score</th>
                     <th className="py-2 pr-4 font-normal">Value</th>
                     <th className="py-2 pr-4 font-normal">Growth</th>
@@ -437,6 +444,7 @@ export function StockView({
                   {scoreHistory.map((row) => (
                     <tr key={`${row.asOf}-${row.methodologyVersion}`} className="border-t border-line">
                       <td className="py-2 pr-4 font-mono tabular-nums">{formatDay(row.asOf)}</td>
+                      <td className="py-2 pr-4 font-mono tabular-nums">{row.methodologyVersion || "—"}</td>
                       <td className="py-2 pr-4 font-mono tabular-nums">{row.score}</td>
                       <td className="py-2 pr-4 font-mono tabular-nums">{row.value ?? "—"}</td>
                       <td className="py-2 pr-4 font-mono tabular-nums">{row.growth ?? "—"}</td>

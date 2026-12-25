@@ -25,7 +25,7 @@ export async function FavoritesBoard() {
           Favorite stocks
         </h2>
         <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">
-          A favorite is flagged on this page when its stored AssetScore moves by 5 points or more, or a pillar falls by 8 points, compared with the last stored observation. The notice appears here. No email is sent.
+          A favorite is flagged on this page when its stored AssetScore moves by 5 points or more, or a pillar falls by 8 points, compared with the last stored observation of the same methodology. If the methodology changed, the page explains that a comparable observation is not yet available. The notice appears here. No email is sent.
         </p>
         {!user || !supabase ? (
           <p className="mt-6 max-w-xl text-sm leading-6 text-muted">
@@ -89,7 +89,7 @@ export async function FavoriteList({ userId }: { userId: string }) {
 function favoriteFromPublished(
   favorite: { id: string; ticker: string; created_at: string },
   quote: ListedQuote | null,
-  saved: { name: string; score: number | null; band: string; price: number | null; marketCap: number | null; health: number | null; sector?: string | null; value: number | null; growth: number | null; quality: number | null; momentum: number | null },
+  saved: { name: string; score: number | null; band: string; price: number | null; marketCap: number | null; health: number | null; sector?: string | null; value: number | null; growth: number | null; quality: number | null; momentum: number | null; methodologyVersion?: string | null },
 ): FavoriteCardModel {
   const pillars = [
     ["Value", saved.value],
@@ -113,7 +113,7 @@ function favoriteFromPublished(
     band: saved.band || null,
     ...favoriteReturns(quote?.history ?? []),
     pillars,
-    notices: watchlistNotices({ score: saved.score, pillars }, previous),
+    notices: watchlistNotices({ score: saved.score, pillars, methodologyVersion: saved.methodologyVersion }, previous),
   };
 }
 
@@ -149,7 +149,7 @@ function favoriteCard(
     band: stock?.band ?? saved?.band ?? null,
     ...returns,
     pillars,
-    notices: stock ? watchlistNotices({ score: stock.score, pillars: stock.pillars }, previous) : [],
+    notices: stock ? watchlistNotices({ score: stock.score, pillars: stock.pillars, methodologyVersion: stock.methodologyVersion }, previous) : [],
   };
 }
 

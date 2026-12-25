@@ -15,10 +15,11 @@ export function ScoreEvolution({ rows }: { rows: ScoreObservation[] }) {
   const path = series.map((row, index) => `${index === 0 ? "M" : "L"} ${xFor(index).toFixed(1)} ${yFor(row.score).toFixed(1)}`).join(" ");
   const first = series[0];
   const last = series[series.length - 1];
+  const version = series[0]?.methodologyVersion;
   const sentence =
     direction.label === "stable"
-      ? `The stored AssetScore is stable, within 5 points, from ${first.score} on ${first.asOf} to ${last.score} on ${last.asOf}.`
-      : `The stored AssetScore is ${direction.label}, ${direction.change > 0 ? "up" : "down"} ${Math.abs(direction.change)} from ${first.score} on ${first.asOf} to ${last.score} on ${last.asOf}.`;
+      ? `The stored Methodology ${version} AssetScore is stable, within 5 points, from ${first.score} on ${first.asOf} to ${last.score} on ${last.asOf}.`
+      : `The stored Methodology ${version} AssetScore is ${direction.label}, ${direction.change > 0 ? "up" : "down"} ${Math.abs(direction.change)} from ${first.score} on ${first.asOf} to ${last.score} on ${last.asOf}.`;
 
   return (
     <div className="mt-4">
@@ -36,7 +37,7 @@ export function ScoreEvolution({ rows }: { rows: ScoreObservation[] }) {
           <circle key={`${row.asOf}-${row.methodologyVersion}`} cx={xFor(index)} cy={yFor(row.score)} r="4.5" className={scoreTextClass(row.score)} fill="currentColor" />
         ))}
       </svg>
-      <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">{sentence} Missing days are not filled in. This describes stored scores, not a forecast.</p>
+      <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">{sentence} The chart uses only the latest methodology series. Earlier methodology rows stay in the table and are not plotted. Missing days are not filled in. This describes stored scores, not a forecast.</p>
     </div>
   );
 }
