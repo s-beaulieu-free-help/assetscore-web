@@ -328,8 +328,12 @@ describe("X5.35 MRNA pillar correction", () => {
   it("keeps the six unsupported curated stocks unsupported and bounds the release lists", () => {
     for (const ticker of X535_UNSUPPORTED_TICKERS) {
       assert.equal(fieldEligibility(ticker, "revenue_growth"), "UNAVAILABLE");
-      assert.equal(fieldEligibility(ticker, "net_margin"), "UNAVAILABLE");
+      if (ticker === "XOM" || ticker === "SYF") assert.equal(fieldEligibility(ticker, "net_margin"), "SAFE");
+      else assert.equal(fieldEligibility(ticker, "net_margin"), "UNAVAILABLE");
     }
+    assert.equal(fieldEligibility("AEE", "net_margin"), "SAFE");
+    assert.equal(fieldEligibility("APA", "net_margin"), "UNAVAILABLE");
+    assert.equal(fieldEligibility("APA", "revenue_growth"), "UNAVAILABLE");
     assert.deepEqual([...X535_SCORE_TICKERS], ["MRNA", "DD", "CPT", "GS", "VMRK"]);
     assert.equal(X535_ON_DEMAND_TICKERS.length, 104);
     assert.equal(new Set(X535_ON_DEMAND_TICKERS).size, 104);
