@@ -1,138 +1,251 @@
-import { buildHoldingSnapshots, closeOnOrBefore } from "../src/lib/portfolio-history";
+import { realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { planPortfolioHistorySnapshot, type JobPrice } from "../src/lib/portfolio-history-job";
 
-type HoldingRow = { portfolio_id: string; ticker: string; shares: number | string | null };
-type PricePoint = { date: string; price: number };
+const PAGE_SIZE = 1000;
+const PUBLISH_ATTEMPTS = 3;
+const RETRYABLE_PUBLISH_CODES = new Set(["40P01", "55P03"]);
 
-const snapshotDate = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+type Fetch = (input: string, init?: RequestInit) => Promise<Response>;
 
-function projectUrl() {
-  return (process.env.SUPABASE_URL ?? "").replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
-}
+export type PortfolioHistoryJobOptions = {
+  url: string;
+  key: string;
+  snapshotDate: string;
+  fetch?: Fetch;
+  log?: (message: string) => void;
+  sleep?: (ms: number) => Promise<void>;
+};
 
-async function restAll<T>(path: string) {
-  const pageSize = 1000;
-  const rows: T[] = [];
-  for (let offset = 0; ; offset += pageSize) {
-    const separator = path.includes("?") ? "&" : "?";
-    const response = await rest(`${path}${separator}limit=${pageSize}&offset=${offset}`);
-    const chunk = (await response.json()) as T[];
-    rows.push(...chunk);
-    if (chunk.length < pageSize) return rows;
+class RestError extends Error {
+  constructor(
+    message: string,
+    readonly code: string | null,
+  ) {
+    super(message);
   }
 }
 
-async function insertIgnore(table: string, payload: unknown[]) {
-  for (let index = 0; index < payload.length; index += 200) {
-    const chunk = payload.slice(index, index + 200);
-    if (chunk.length === 0) continue;
-    await rest(table, {
-      method: "POST",
-      headers: { Prefer: "resolution=ignore-duplicates" },
-      body: JSON.stringify(chunk),
-    });
+function errorCode(body: string) {
+  try {
+    const code = (JSON.parse(body) as { code?: unknown } | null)?.code;
+    return typeof code === "string" ? code : null;
+  } catch {
+    return null;
   }
 }
 
-async function rest(path: string, init?: RequestInit) {
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const url = projectUrl();
+function projectUrl(raw: string) {
+  return raw.replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
+}
+
+function contentRange(response: Response, label: string) {
+  const header = response.headers.get("content-range") ?? "";
+  const match = /^(?:(\d+)-(\d+)|\*)\/(\d+)$/.exec(header);
+  if (!match) throw new Error(`${label} returned no exact row count.`);
+  return {
+    start: match[1] === undefined ? null : Number(match[1]),
+    end: match[2] === undefined ? null : Number(match[2]),
+    total: Number(match[3]),
+  };
+}
+
+function text(value: unknown, label: string) {
+  if (typeof value !== "string" || value === "") throw new Error(`${label} returned an invalid row.`);
+  return value;
+}
+
+export async function publishPortfolioHistory(options: PortfolioHistoryJobOptions) {
+  const { key, snapshotDate } = options;
+  const url = projectUrl(options.url);
+  const send: Fetch = options.fetch ?? fetch;
+  const log = options.log ?? console.log;
+  const sleep = options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
   if (!url || !key) throw new Error("Supabase credentials are missing.");
-  const response = await fetch(`${url}/rest/v1/${path}`, {
-    ...init,
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      "Content-Type": "application/json",
-      ...(init?.headers ?? {}),
-    },
-  });
-  if (!response.ok) {
-    const body = await response.text();
-    throw new Error(`Supabase returned ${response.status}: ${body.slice(0, 240)}`);
-  }
-  return response;
-}
 
-async function closesFor(ticker: string) {
-  const from = new Date(`${snapshotDate}T00:00:00Z`);
-  from.setUTCDate(from.getUTCDate() - 14);
-  const query = new URLSearchParams({
-    select: "trading_date,close",
-    ticker: `eq.${ticker}`,
-    validation_status: "eq.valid",
-    normalization_version: "eq.1",
-    trading_date: `gte.${from.toISOString().slice(0, 10)}`,
-    order: "trading_date.asc",
-  });
-  const response = await rest(`normalized_price_bars?${query.toString()}`);
-  const rows = (await response.json()) as Array<{ trading_date?: string; close?: number }>;
-  if (!Array.isArray(rows)) return [];
-  return rows.flatMap((row) =>
-    row.trading_date && row.close != null && row.close > 0 ? [{ date: row.trading_date, price: Number(row.close) }] : [],
-  );
-}
+  async function rest(path: string, init?: RequestInit) {
+    const label = path.split("?")[0];
+    const response = await send(`${url}/rest/v1/${path}`, {
+      ...init,
+      headers: {
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+        ...(init?.headers ?? {}),
+      },
+    });
+    if (!response.ok) {
+      const body = await response.text();
+      throw new RestError(`${label}: Supabase returned ${response.status}: ${body.slice(0, 240)}`, errorCode(body));
+    }
+    return response;
+  }
 
-async function main() {
-  const portfolioIds = (await restAll<{ id: string }>("portfolios?select=id")).map((row) => row.id);
-  const known = new Set((await restAll<{ portfolio_id: string }>("portfolio_history_days?select=portfolio_id")).map((row) => row.portfolio_id));
-  const holdings = await restAll<HoldingRow>("portfolio_stocks?select=portfolio_id,ticker,shares");
-  const portfolios = new Map<string, { ticker: string; shares: number }[]>();
-  for (const row of holdings) {
-    const shares = Number(row.shares);
-    if (!(shares > 0)) continue;
-    const list = portfolios.get(row.portfolio_id) ?? [];
-    list.push({ ticker: row.ticker.toUpperCase(), shares });
-    portfolios.set(row.portfolio_id, list);
+  function rpcInit(body: Record<string, unknown>, headers: Record<string, string> = {}): RequestInit {
+    return { method: "POST", body: JSON.stringify(body), headers };
   }
-  const tickers = [...new Set([...portfolios.values()].flatMap((rows) => rows.map((row) => row.ticker)))];
-  const prices = new Map<string, PricePoint[]>();
-  for (const ticker of tickers) {
-    prices.set(ticker, await closesFor(ticker));
-    await new Promise((resolve) => setTimeout(resolve, 220));
+
+  async function readAll<T>(path: string, order: string, keyOf: (row: T) => string, init: RequestInit = {}) {
+    const label = path.split("?")[0];
+    const separator = path.includes("?") ? "&" : "?";
+    const rows: T[] = [];
+    const seen = new Set<string>();
+    let total: number | null = null;
+    for (;;) {
+      const offset = rows.length;
+      const response = await rest(`${path}${separator}order=${order}&limit=${PAGE_SIZE}&offset=${offset}`, {
+        ...init,
+        headers: { ...(init.headers ?? {}), Prefer: "count=exact" },
+      });
+      const range = contentRange(response, label);
+      const chunk = (await response.json()) as unknown;
+      if (!Array.isArray(chunk)) throw new Error(`${label} did not return a list of rows.`);
+      if (total === null) total = range.total;
+      else if (range.total !== total) throw new Error(`${label} changed while it was being read.`);
+      if (chunk.length === 0) {
+        if (offset === total) return rows;
+        throw new Error(`${label} ended after ${offset} of ${total} rows.`);
+      }
+      if (range.start !== offset || range.end !== offset + chunk.length - 1 || offset + chunk.length > total) {
+        throw new Error(`${label} returned an inconsistent page at offset ${offset}.`);
+      }
+      for (const row of chunk as T[]) {
+        const id = keyOf(row);
+        if (seen.has(id)) throw new Error(`${label} returned a duplicate row.`);
+        seen.add(id);
+        rows.push(row);
+      }
+      if (rows.length === total) return rows;
+    }
   }
-  const days: { portfolio_id: string; snapshot_date: string; currency: string }[] = [];
-  const rows: ReturnType<typeof buildHoldingSnapshots> = [];
-  for (const portfolioId of portfolioIds) {
-    const positions = portfolios.get(portfolioId) ?? [];
-    if (positions.length === 0) {
-      if (known.has(portfolioId)) days.push({ portfolio_id: portfolioId, snapshot_date: snapshotDate, currency: "USD" });
-      continue;
-    }
-    const ready = positions.every((position) => closeOnOrBefore(prices.get(position.ticker) ?? [], snapshotDate));
-    if (!ready) {
-      console.log(`${portfolioId}: skipped because a close was unavailable.`);
-      continue;
-    }
-    days.push({ portfolio_id: portfolioId, snapshot_date: snapshotDate, currency: "USD" });
-    rows.push(
-      ...buildHoldingSnapshots({
-        portfolioId,
-        snapshotDate,
-        holdings: positions,
-        prices: positions.flatMap((position) => (prices.get(position.ticker) ?? []).map((price) => ({ ticker: position.ticker, ...price }))),
-      }).map((row) => row),
+
+  function readRpc<T>(name: string, order: string, keyOf: (row: T) => string) {
+    return readAll<T>(`rpc/${name}`, order, keyOf, rpcInit({}));
+  }
+
+  async function closesFor(ticker: string) {
+    const from = new Date(`${snapshotDate}T00:00:00Z`);
+    from.setUTCDate(from.getUTCDate() - 14);
+    const query = new URLSearchParams({
+      select: "trading_date,close",
+      ticker: `eq.${ticker}`,
+      validation_status: "eq.valid",
+      normalization_version: "eq.1",
+      trading_date: `gte.${from.toISOString().slice(0, 10)}`,
+      order: "trading_date.asc",
+    });
+    const response = await rest(`normalized_price_bars?${query.toString()}`);
+    const rows = (await response.json()) as Array<{ trading_date?: string; close?: number }>;
+    if (!Array.isArray(rows)) throw new Error("normalized_price_bars did not return a list of rows.");
+    return rows.flatMap((row) =>
+      row.trading_date && row.close != null && row.close > 0 ? [{ date: row.trading_date, price: Number(row.close) }] : [],
     );
   }
-  if (days.length === 0 && rows.length === 0) {
-    console.log("No complete portfolio snapshot was available.");
+
+  const portfolioIds = (
+    await readRpc<{ id: string }>("portfolio_history_job_portfolios", "id.asc", (row) =>
+      text(row?.id, "rpc/portfolio_history_job_portfolios"),
+    )
+  ).map((row) => row.id);
+  if (portfolioIds.length === 0) {
+    log("No portfolios are available for history publication.");
     return;
   }
-  await insertIgnore("portfolio_history_days", days);
-  await insertIgnore("portfolio_holding_history", rows.map((row) => ({
-    portfolio_id: row.portfolioId,
-    snapshot_date: row.snapshotDate,
-    ticker: row.ticker,
-    shares: row.shares,
-    close_price: row.closePrice,
-    price_date: row.priceDate,
-    market_value: row.marketValue,
-    allocation_percent: row.allocationPercent,
-    currency: row.currency,
-  })));
-  console.log(`Stored ${rows.length} holding rows across ${days.length} portfolios for ${snapshotDate}. Existing rows were left unchanged.`);
+  const known = new Set(
+    (
+      await readAll<{ portfolio_id: string; snapshot_date: string }>(
+        "portfolio_history_days?select=portfolio_id,snapshot_date",
+        "portfolio_id.asc,snapshot_date.asc",
+        (row) => JSON.stringify([text(row?.portfolio_id, "portfolio_history_days"), text(row?.snapshot_date, "portfolio_history_days")]),
+      )
+    ).map((row) => row.portfolio_id),
+  );
+  const holdings = (
+    await readRpc<{ portfolio_id: string; ticker: string; shares: number | string | null }>(
+      "portfolio_history_job_holdings",
+      "portfolio_id.asc,ticker.asc",
+      (row) =>
+        JSON.stringify([
+          text(row?.portfolio_id, "rpc/portfolio_history_job_holdings"),
+          text(row?.ticker, "rpc/portfolio_history_job_holdings"),
+        ]),
+    )
+  ).flatMap((row) => {
+    const shares = Number(row.shares);
+    return shares > 0 ? [{ portfolioId: row.portfolio_id, ticker: row.ticker.toUpperCase(), shares }] : [];
+  });
+  const tickers = [...new Set(holdings.map((row) => row.ticker))];
+  const prices = new Map<string, JobPrice[]>();
+  for (const ticker of tickers) {
+    prices.set(ticker, await closesFor(ticker));
+  }
+  const planned = planPortfolioHistorySnapshot({
+    snapshotDate,
+    portfolioIds,
+    holdings,
+    knownPortfolioIds: known,
+    prices,
+  });
+  for (const skip of planned.skipped) {
+    log(`${skip.portfolioId}: skipped because a close was unavailable.`);
+  }
+  if (planned.days.length === 0 && planned.rows.length === 0) {
+    log("No complete portfolio snapshot was available.");
+    return;
+  }
+  const payload = rpcInit({
+    p_days: planned.days,
+    p_holdings: planned.rows.map((row) => ({
+      portfolio_id: row.portfolioId,
+      snapshot_date: row.snapshotDate,
+      ticker: row.ticker,
+      shares: row.shares,
+      close_price: row.closePrice,
+      price_date: row.priceDate,
+      market_value: row.marketValue,
+      allocation_percent: row.allocationPercent,
+      currency: row.currency,
+    })),
+  });
+  let response: Response;
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      response = await rest("rpc/publish_portfolio_history_snapshot", payload);
+      break;
+    } catch (error) {
+      if (!(error instanceof RestError) || error.code === null || !RETRYABLE_PUBLISH_CODES.has(error.code)) throw error;
+      if (attempt >= PUBLISH_ATTEMPTS) throw error;
+      log(`rpc/publish_portfolio_history_snapshot hit ${error.code}; retrying.`);
+      await sleep(attempt * 1000);
+    }
+  }
+  const result = (await response.json()) as { days_inserted?: unknown; holdings_inserted?: unknown } | null;
+  if (typeof result?.days_inserted !== "number" || typeof result.holdings_inserted !== "number") {
+    throw new Error("rpc/publish_portfolio_history_snapshot returned an invalid result.");
+  }
+  log(
+    `Stored ${result.holdings_inserted} holding rows across ${result.days_inserted} portfolios for ${snapshotDate}. Existing rows were left unchanged.`,
+  );
+  return { daysInserted: result.days_inserted, holdingsInserted: result.holdings_inserted };
 }
 
-main().catch((error: unknown) => {
-  console.error(error instanceof Error ? error.message : "Portfolio history failed.");
-  process.exit(1);
-});
+function isDirectRun() {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return realpathSync(entry) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+
+if (isDirectRun()) {
+  publishPortfolioHistory({
+    url: process.env.SUPABASE_URL ?? "",
+    key: process.env.SUPABASE_SERVICE_ROLE_KEY ?? "",
+    snapshotDate: new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date()),
+  }).catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : "Portfolio history failed.");
+    process.exit(1);
+  });
+}
