@@ -11,6 +11,8 @@ import { SiteHeader } from "@/components/site-header";
 import { buildStockPage } from "@/lib/fmp";
 import { getStockSnapshot } from "@/lib/stock-snapshot";
 import { entryShareUpdates, type AllocationStrategy, type InputMode } from "@/lib/portfolio-allocation";
+import { shareFillWrite } from "@/lib/portfolio-holding-write";
+import { applyShareFillDisplay, type ShareFillResult } from "@/lib/portfolio-share-fill";
 import { portfolioHistory, type HoldingSnapshot } from "@/lib/portfolio-history";
 import { analyzePortfolio, PORTFOLIO_METHODOLOGY_VERSION, presentPortfolio } from "@/lib/portfolio-quality";
 import { recordPortfolioSnapshot } from "@/lib/portfolio-snapshots";
@@ -36,6 +38,11 @@ type StoredHolding = {
   allocation: number | string;
   amount?: number | string | null;
   shares?: number | string | null;
+  freeze_price?: number | string | null;
+  freeze_price_date?: string | null;
+  freeze_source?: string | null;
+  freeze_currency?: string | null;
+  freeze_exchange?: string | null;
 };
 
 type SnapshotRow = {
@@ -74,13 +81,17 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
 
   const holdingResult = await supabase
     .from("portfolio_stocks")
-    .select("id, ticker, allocation, amount, shares")
+    .select("id, ticker, allocation, amount, shares, freeze_price, freeze_price_date, freeze_source, freeze_currency, freeze_exchange")
     .eq("portfolio_id", portfolio.id)
     .order("created_at", { ascending: true });
-  const legacyHoldings = holdingResult.error
+  const shareHoldings = holdingResult.error
+    ? await supabase.from("portfolio_stocks").select("id, ticker, allocation, amount, shares").eq("portfolio_id", portfolio.id).order("created_at", { ascending: true })
+    : null;
+  const legacyHoldings = holdingResult.error && shareHoldings?.error
     ? await supabase.from("portfolio_stocks").select("id, ticker, allocation").eq("portfolio_id", portfolio.id).order("created_at", { ascending: true })
     : null;
-  const storedRows = (holdingResult.data ?? legacyHoldings?.data ?? []) as StoredHolding[];
+  const storedRows = (holdingResult.data ?? shareHoldings?.data ?? legacyHoldings?.data ?? []) as StoredHolding[];
+  const freezeKnown = !holdingResult.error;
 
   const snapshotResult = await supabase
     .from("portfolio_analysis_snapshots")
@@ -102,6 +113,12 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
           allocation,
           amount,
           shares,
+          freezePrice: numberOrNull(row.freeze_price),
+          freezePriceDate: row.freeze_price_date ?? null,
+          freezeSource: row.freeze_source ?? null,
+          freezeCurrency: row.freeze_currency ?? null,
+          freezeExchange: row.freeze_exchange ?? null,
+          freezeKnown,
           price: stock.price,
           name: stock.name,
           score: stock.score,
@@ -119,6 +136,12 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
           allocation,
           amount,
           shares,
+          freezePrice: numberOrNull(row.freeze_price),
+          freezePriceDate: row.freeze_price_date ?? null,
+          freezeSource: row.freeze_source ?? null,
+          freezeCurrency: row.freeze_currency ?? null,
+          freezeExchange: row.freeze_exchange ?? null,
+          freezeKnown,
           price: null,
           name: "Market data unavailable",
           score: null,
@@ -134,18 +157,28 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
   );
   const owner = user?.id === portfolio.user_id;
   const shareUpdates = owner ? entryShareUpdates(quoted, { mode: inputMode, baseValue }) : [];
+  const fillResults: ShareFillResult[] = [];
   if (shareUpdates.length > 0) {
-    await Promise.all(
-      shareUpdates.map((update) =>
-        supabase.from("portfolio_stocks").update({ shares: update.shares, amount: update.amount }).eq("id", update.id),
-      ),
-    );
+    for (const update of shareUpdates) {
+      const current = quoted.find((holding) => holding.id === update.id);
+      const payload = current ? shareFillWrite(current, update, null) : null;
+      if (!payload) {
+        fillResults.push({
+          id: update.id,
+          error: { code: null, message: "Share count was not saved because a complete freeze set is unavailable." },
+          updatedIds: [],
+        });
+        continue;
+      }
+      const written = await supabase.from("portfolio_stocks").update(payload).eq("id", update.id).select("id");
+      fillResults.push({
+        id: update.id,
+        error: written.error,
+        updatedIds: (written.data ?? []).map((row) => String(row.id)),
+      });
+    }
   }
-  const frozen = new Map(shareUpdates.map((update) => [update.id, update]));
-  const holdings = quoted.map((holding) => {
-    const update = frozen.get(holding.id);
-    return update ? { ...holding, shares: update.shares, amount: update.amount } : holding;
-  });
+  const holdings = applyShareFillDisplay(quoted, shareUpdates, fillResults);
 
   const stored = snapshotResult.error ? [] : ((snapshotResult.data ?? []) as SnapshotRow[]);
   const today = new Date().toISOString().slice(0, 10);

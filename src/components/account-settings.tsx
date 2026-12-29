@@ -2,6 +2,8 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import { DeletionNotice } from "@/components/deletion-notice";
+import { deletionConfirmation, performDeletion } from "@/lib/portfolio-deletion";
 import { createSupabaseBrowser } from "@/lib/supabase/browser";
 
 const inputClass =
@@ -73,11 +75,12 @@ export function AccountSettings({
   }
 
   async function deleteAccount() {
-    if (!window.confirm("Delete your account, portfolios, favorites, and reviews? This cannot be undone.")) return;
+    if (!window.confirm(deletionConfirmation("Delete your account, portfolios, favorites, and reviews? This cannot be undone."))) return;
     const supabase = createSupabaseBrowser();
-    const { error } = await supabase.rpc("delete_own_account");
-    if (error) {
-      setDeleteMessage(error.message);
+    setDeleteMessage("");
+    const outcome = await performDeletion("account", () => supabase.rpc("delete_own_account"));
+    if (outcome.status !== "deleted") {
+      setDeleteMessage(outcome.message);
       return;
     }
     await supabase.auth.signOut();
@@ -138,12 +141,12 @@ export function AccountSettings({
       <section className="rounded-2xl border border-line bg-card p-6">
         <h2 className="text-lg font-medium">Delete account</h2>
         <p className="mt-2 text-sm leading-6 text-muted">
-          This removes your profile, portfolios, favorite stocks, and reviews.
+          This removes your profile, portfolios, favorite stocks, and reviews. Deletion is refused if unresolved historical portfolio data remains.
         </p>
         <button type="button" onClick={deleteAccount} className="mt-4 h-11 rounded-full bg-[#f0a3a8] px-5 text-sm font-medium text-ink">
           Delete account
         </button>
-        <p className="mt-3 min-h-5 text-[13px] text-[#f0a3a8]">{deleteMessage}</p>
+        <DeletionNotice message={deleteMessage} className="mt-3 min-h-5 text-[13px] text-[#f0a3a8]" />
       </section>
     </div>
   );

@@ -6,11 +6,14 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import {
   percentWeights,
   portfolioPositions,
+  positiveNumber,
   roundMoney,
-  sharesForCost,
   type AllocationStrategy,
   type InputMode,
 } from "@/lib/portfolio-allocation";
+import { holdingAllocationWrite, holdingAmountWrite, holdingInsertWrite } from "@/lib/portfolio-holding-write";
+import { DeletionNotice } from "@/components/deletion-notice";
+import { deletionConfirmation, performDeletion } from "@/lib/portfolio-deletion";
 import { allocationTotal } from "@/lib/portfolio-score";
 import { scoreTextClass } from "@/lib/score";
 import { createSupabaseBrowser } from "@/lib/supabase/browser";
@@ -22,6 +25,14 @@ export type HoldingView = {
   allocation: number;
   amount: number | null;
   shares: number | null;
+  provisionalShares?: number | null;
+  shareNotice?: string | null;
+  freezePrice?: number | null;
+  freezePriceDate?: string | null;
+  freezeSource?: string | null;
+  freezeCurrency?: string | null;
+  freezeExchange?: string | null;
+  freezeKnown?: boolean;
   price: number | null;
   name: string;
   score: number | null;
@@ -84,13 +95,16 @@ export function PortfolioEditor({
   const positions = portfolioPositions(holdings, { mode, strategy: plan, baseValue });
   const dollarTotal = holdings.reduce((sum, holding) => sum + (holding.amount ?? 0), 0);
 
-  async function run(task: () => PromiseLike<{ error: { message: string } | null }>, success: string, after?: () => void) {
+  async function run(task: () => PromiseLike<{ error: { message: string; code?: string } | null }>, success: string, after?: () => void) {
     setPending(true);
     setMessage("");
     const result = await task();
     setPending(false);
     if (result.error) {
-      setMessage(result.error.message);
+      const preservation = result.error.code === "55000" && result.error.message === "portfolio_guard: legacy share count is preserved";
+      setMessage(preservation
+        ? "The stored share count is preserved and was not recalculated."
+        : result.error.message);
       return;
     }
     after?.();
@@ -160,13 +174,14 @@ export function PortfolioEditor({
           ? percentWeights([...(priorAmounts as number[]), amount])
           : null;
       const allocation = modeRef.current === "percent" ? entered : (weights?.[weights.length - 1] ?? 100);
-      let result = await supabase.from("portfolio_stocks").insert({
+      let result = await supabase.from("portfolio_stocks").insert(holdingInsertWrite({
         portfolio_id: id,
         ticker,
         allocation,
         amount,
         shares: null,
-      });
+        freezeColumnsAvailable: holdings[0]?.freezeKnown !== false,
+      }));
       if (result.error) {
         const legacy = await supabase.from("portfolio_stocks").insert({ portfolio_id: id, ticker, allocation });
         if (legacy.error) return result;
@@ -193,17 +208,20 @@ export function PortfolioEditor({
     }
     const supabase = createSupabaseBrowser();
     if (mode === "percent") {
-      const shares = plan === "market" && holding.amount && holding.price ? sharesForCost(holding.amount, holding.price) : holding.shares;
       await run(
-        () => supabase.from("portfolio_stocks").update({ allocation: entered, shares }).eq("id", holdingId),
+        () => supabase.from("portfolio_stocks").update(holdingAllocationWrite(entered)).eq("id", holdingId),
         "Allocation saved.",
       );
       return;
     }
     const amount = roundMoney(entered);
-    const shares = holding.price ? sharesForCost(amount, holding.price) : null;
+    const payload = holdingAmountWrite(holding, amount, null, holding.freezeKnown !== false);
+    if (!payload) {
+      setMessage("The stored share count is preserved and was not recalculated.");
+      return;
+    }
     await run(async () => {
-      const saved = await supabase.from("portfolio_stocks").update({ amount, shares }).eq("id", holdingId);
+      const saved = await supabase.from("portfolio_stocks").update(payload).eq("id", holdingId);
       if (saved.error) return saved;
       const amounts = holdings.map((item) => (item.id === holdingId ? amount : item.amount));
       if (amounts.some((value) => value == null || !(value > 0))) return saved;
@@ -218,9 +236,22 @@ export function PortfolioEditor({
   }
 
   async function removeHolding(holdingId: string) {
-    if (!window.confirm("Remove this stock from the portfolio?")) return;
+    if (!window.confirm(deletionConfirmation("Remove this stock from the portfolio?"))) return;
     const supabase = createSupabaseBrowser();
-    await run(() => supabase.from("portfolio_stocks").delete().eq("id", holdingId), "Stock removed.");
+    setPending(true);
+    setMessage("");
+    const outcome = await performDeletion(
+      "holding",
+      () => supabase.from("portfolio_stocks").delete().eq("id", holdingId).select("id"),
+      holdingId,
+    );
+    setPending(false);
+    if (outcome.status !== "deleted") {
+      setMessage(outcome.message);
+      return;
+    }
+    setMessage("Stock removed.");
+    router.refresh();
   }
 
   async function complete() {
@@ -469,10 +500,17 @@ export function PortfolioEditor({
                     Value {money(position?.marketValue ?? null)}
                     {" · "}
                     Current {pct(position?.currentPercent ?? null)}
-                    {plan === "fixed" ? ` · Target ${pct(position?.targetPercent ?? null)} · Gap ${signedPct(position?.gap ?? null)}` : ` · Shares ${position?.shares == null ? "—" : position.shares.toFixed(4)}`}
+                    {plan === "fixed" ? ` · Target ${pct(position?.targetPercent ?? null)} · Gap ${signedPct(position?.gap ?? null)}` : ""}
+                    {" · "}
+                    Stored shares {holding.shares == null ? "—" : holding.shares}
+                    {holding.provisionalShares != null ? ` · Provisional shares ${holding.provisionalShares} (not saved)` : ""}
                     {" · "}
                     Gain <span className={gainClass(position?.gain ?? null)}>{signedMoney(position?.gain ?? null)}</span>
                   </p>
+                  {holding.shareNotice ? <p className="mt-2 text-sm text-muted">{holding.shareNotice}</p> : null}
+                  {!positiveNumber(holding.shares) && position?.shares != null ? (
+                    <p className="mt-2 text-sm text-muted">Value and gain use provisional shares and are not based on a stored share count.</p>
+                  ) : null}
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
                   <p className="font-mono text-sm tabular-nums">
@@ -700,11 +738,16 @@ export function DeletePortfolioButton({ id }: { id: string }) {
   const [message, setMessage] = useState("");
 
   async function remove() {
-    if (!window.confirm("Delete this portfolio and its stocks?")) return;
+    if (!window.confirm(deletionConfirmation("Delete this portfolio and its stocks?"))) return;
     const supabase = createSupabaseBrowser();
-    const { error } = await supabase.from("portfolios").delete().eq("id", id);
-    if (error) {
-      setMessage(error.message);
+    setMessage("");
+    const outcome = await performDeletion(
+      "portfolio",
+      () => supabase.from("portfolios").delete().eq("id", id).select("id"),
+      id,
+    );
+    if (outcome.status !== "deleted") {
+      setMessage(outcome.message);
       return;
     }
     router.push("/portfolios");
@@ -716,7 +759,7 @@ export function DeletePortfolioButton({ id }: { id: string }) {
       <button type="button" onClick={remove} className="text-sm text-muted hover:text-foreground">
         Delete portfolio
       </button>
-      {message ? <p className="mt-2 text-[13px] text-[#f0a3a8]">{message}</p> : null}
+      <DeletionNotice message={message} className="mt-2 text-[13px] text-[#f0a3a8]" />
     </div>
   );
 }
