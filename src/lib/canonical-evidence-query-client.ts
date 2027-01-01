@@ -2,6 +2,10 @@ import { readFileSync } from "node:fs";
 import { checkServerIdentity, type ConnectionOptions as TlsConnectionOptions } from "node:tls";
 import { Pool, type PoolConfig } from "pg";
 import type { EvidenceQueryClient } from "./canonical-evidence-database";
+import {
+  createVerifiedPoolQueryClient,
+  type RestrictedDatabasePool,
+} from "./restricted-database-identity";
 
 const SSL_QUERY_KEYS = new Set([
   "ssl",
@@ -18,6 +22,9 @@ const INSECURE_SSLMODES = new Set(["disable", "allow", "prefer", "no-verify"]);
 
 export const EVIDENCE_DATABASE_URL_ENV = "ASSETSCORE_EVIDENCE_DATABASE_URL";
 export const EVIDENCE_DATABASE_SSL_CA_ENV = "ASSETSCORE_EVIDENCE_DATABASE_SSL_CA";
+export const EVIDENCE_READ_ROLE = "canonical_scoring_read";
+const EVIDENCE_IDENTITY_REJECTED = "canonical evidence database session identity was rejected";
+const EVIDENCE_IDENTITY_QUERY_FAILED = "canonical evidence database identity query failed";
 
 function redact(message: string) {
   return message
@@ -118,21 +125,28 @@ export function evidenceDatabasePoolConfig(
   };
 }
 
+export function createEvidenceQueryClientFromPool(pool: RestrictedDatabasePool): EvidenceQueryClient {
+  if (typeof window !== "undefined") {
+    throw new Error("canonical evidence query client is server-only");
+  }
+  return createVerifiedPoolQueryClient({
+    pool,
+    expectedUser: EVIDENCE_READ_ROLE,
+    identityRejectedMessage: EVIDENCE_IDENTITY_REJECTED,
+    identityQueryFailedMessage: EVIDENCE_IDENTITY_QUERY_FAILED,
+    queryFailedMessage: "evidence database query failed",
+    redact,
+  });
+}
+
 export function createEvidenceQueryClientFromEnvironment(
   env: NodeJS.ProcessEnv = process.env,
 ): EvidenceQueryClient | null {
+  if (typeof window !== "undefined") {
+    throw new Error("canonical evidence query client is server-only");
+  }
   const databaseUrl = env[EVIDENCE_DATABASE_URL_ENV];
   if (!databaseUrl || !databaseUrl.trim()) return null;
   const pool = new Pool(evidenceDatabasePoolConfig(databaseUrl, env));
-  return {
-    async query<T>(sql: string, params: unknown[] = []) {
-      try {
-        const result = await pool.query(sql, params);
-        return result.rows as T[];
-      } catch (error) {
-        const message = error instanceof Error ? error.message : "evidence database query failed";
-        throw new Error(redact(message));
-      }
-    },
-  };
+  return createEvidenceQueryClientFromPool(pool);
 }

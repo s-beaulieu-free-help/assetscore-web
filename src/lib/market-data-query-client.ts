@@ -1,6 +1,10 @@
 import { readFileSync } from "node:fs";
 import { checkServerIdentity, type ConnectionOptions as TlsConnectionOptions } from "node:tls";
 import { Pool, type PoolConfig } from "pg";
+import {
+  createVerifiedPoolQueryClient,
+  type RestrictedDatabasePool,
+} from "./restricted-database-identity";
 
 const SSL_QUERY_KEYS = new Set([
   "ssl",
@@ -19,6 +23,8 @@ export const MARKET_DATA_ADAPTER_ENV = "ASSETSCORE_MARKET_DATA_ADAPTER";
 export const MARKET_DATA_DATABASE_URL_ENV = "ASSETSCORE_MARKET_DATA_DATABASE_URL";
 export const MARKET_DATA_DATABASE_SSL_CA_ENV = "ASSETSCORE_MARKET_DATA_DATABASE_SSL_CA";
 export const MARKET_DATA_READ_ROLE = "market_data_scoring_read";
+const MARKET_DATA_IDENTITY_REJECTED = "market-data database session identity was rejected";
+const MARKET_DATA_IDENTITY_QUERY_FAILED = "market-data database identity query failed";
 
 export const FORBIDDEN_MARKET_DATA_ROLES = [
   "postgres",
@@ -168,23 +174,30 @@ export function marketDataAdapterKind(env: NodeJS.ProcessEnv = process.env) {
   return kind ? kind : null;
 }
 
+export function createMarketDataQueryClientFromPool(pool: RestrictedDatabasePool): MarketDataQueryClient {
+  if (typeof window !== "undefined") {
+    throw new Error("market-data query client is server-only");
+  }
+  return createVerifiedPoolQueryClient({
+    pool,
+    expectedUser: MARKET_DATA_READ_ROLE,
+    identityRejectedMessage: MARKET_DATA_IDENTITY_REJECTED,
+    identityQueryFailedMessage: MARKET_DATA_IDENTITY_QUERY_FAILED,
+    queryFailedMessage: "market-data database query failed",
+    redact,
+  });
+}
+
 export function createMarketDataQueryClientFromEnvironment(
   env: NodeJS.ProcessEnv = process.env,
 ): MarketDataQueryClient | null {
+  if (typeof window !== "undefined") {
+    throw new Error("market-data query client is server-only");
+  }
   const databaseUrl = env[MARKET_DATA_DATABASE_URL_ENV];
   if (!databaseUrl || !databaseUrl.trim()) return null;
   const pool = new Pool(marketDataDatabasePoolConfig(databaseUrl, env));
-  return {
-    async query<T>(sql: string, params: unknown[] = []) {
-      try {
-        const result = await pool.query(sql, params);
-        return result.rows as T[];
-      } catch (error) {
-        const message = error instanceof Error ? error.message : "market-data database query failed";
-        throw new Error(redact(message));
-      }
-    },
-  };
+  return createMarketDataQueryClientFromPool(pool);
 }
 
 export function requireMarketDataQueryClientFromEnvironment(
