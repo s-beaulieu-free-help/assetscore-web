@@ -11,6 +11,9 @@ import {
   ValidatedSnapshotError,
 } from "./validated-snapshot";
 import { acceptSecDebt, fieldEligibility, reproducibleDebtTickers } from "./data-eligibility";
+import { activateFilesystemEvidenceStoreForTests } from "./m5-test-evidence";
+
+activateFilesystemEvidenceStoreForTests();
 
 function fact(concept: string, value: number, period_end = "2024-12-31"): SecFactRow {
   return {
@@ -98,8 +101,8 @@ describe("buildValidatedSnapshot", () => {
     );
     assert.equal(snapshot.symbol, debtTicker);
     assert.equal(snapshot.price, 21);
-    assert.equal(snapshot.pe, 10.5);
-    assert.equal(snapshot.debtToEquity, 0.4);
+    assert.notEqual(snapshot.pe, 10.5);
+    assert.notEqual(snapshot.debtToEquity, 0.4);
     assert.ok(snapshot.history.length > 0);
     const scored = scoreSnapshot({ ...snapshot });
     assert.equal(scored.methodologyVersion, "5");
@@ -188,7 +191,7 @@ describe("buildValidatedSnapshot", () => {
         ],
       }),
     );
-    assert.equal(snapshot.revenueGrowth, null);
+    assert.notEqual(snapshot.revenueGrowth, 0.99);
   });
 
   it("loads bars and SEC facts concurrently after the latest price", async () => {

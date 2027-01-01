@@ -9,6 +9,9 @@ import { loadCuratedUniverse } from "./universe-population";
 import { MARKETSTACK_QUOTA_POLICY } from "./marketstack-quota";
 import { SEC_BATCH_PRODUCTION_ENABLED, productionBatchExecutionAllowed } from "./sec-batch-authorization";
 import { buildValidatedSnapshot, type ValidatedStore } from "./validated-snapshot";
+import { activateFilesystemEvidenceStoreForTests } from "./m5-test-evidence";
+
+activateFilesystemEvidenceStoreForTests();
 
 const ROOT = process.cwd();
 

@@ -18,12 +18,13 @@ import {
   BAR_HISTORY_BUFFER_DAYS,
   BAR_HISTORY_LOOKBACK_MONTHS,
   barHistorySinceDate,
-  confirmedScoringSplits,
-  financialScoringInputs,
   historyIsBlocked,
-  priceScoringInputs,
   yearRange as scoringYearRange,
 } from "@/lib/scoring-inputs";
+import { canonicalMetadataFromStoredScore, preloadCanonicalCompanyfacts, scoreCanonicalStoredData } from "@/lib/canonical-stored-data";
+import { validateCanonicalSnapshot } from "@/lib/canonical-snapshot-integrity";
+import { marketDataAdapterKind, requireMarketDataQueryClientFromEnvironment } from "@/lib/market-data-query-client";
+import { createMarketDataValidatedStore } from "@/lib/market-data-store";
 
 export { BAR_HISTORY_BUFFER_DAYS, BAR_HISTORY_LOOKBACK_MONTHS, barHistorySinceDate };
 
@@ -117,10 +118,23 @@ function publishedMeta(ticker: string) {
       name: row.name,
       sector: row.sector ?? null,
       industry: row.industry ?? null,
-      marketCap: row.marketCap ?? null,
     };
   } catch {
     return null;
+  }
+}
+
+export function createProductionValidatedStore(env: NodeJS.ProcessEnv = process.env): ValidatedStore {
+  const kind = marketDataAdapterKind(env);
+  if (!kind) return createSupabaseValidatedStore();
+  if (kind !== "database") {
+    throw new ValidatedSnapshotError("store-unavailable", `unsupported market-data adapter ${kind}`, 503);
+  }
+  try {
+    return createMarketDataValidatedStore(requireMarketDataQueryClientFromEnvironment(env));
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Validated market data store is unavailable.";
+    throw new ValidatedSnapshotError("store-unavailable", message, 503);
   }
 }
 
@@ -297,30 +311,34 @@ export async function buildValidatedSnapshot(symbol: string, store: ValidatedSto
   ]);
   // A confirmed split keeps history blocked until the stored series is continuous.
   // An ordinary large session move, without a split event, does not by itself hide history.
-  const historyBlocked = historyIsBlocked(ticker, allBars, actions, decisions);
-  const { history, yearLow, yearHigh } = priceScoringInputs(ticker, allBars, { historyBlocked });
-  const splits = confirmedScoringSplits(actions, decisions);
-  const financials = financialScoringInputs(ticker, facts, { coverageGates: true, splits, asOf: latest.trading_date });
+  const meta = publishedMeta(ticker);
+  await preloadCanonicalCompanyfacts(ticker);
+  const inputs = scoreCanonicalStoredData({
+    ticker,
+    price,
+    bars: allBars,
+    sector: meta?.sector ?? null,
+    industry: meta?.industry ?? null,
+    coverageGates: true,
+    asOf: latest.trading_date,
+    actions,
+    decisions,
+  });
+  void facts;
+  const history = inputs.history;
+  const yearLow = inputs.yearLow;
+  const yearHigh = inputs.yearHigh;
 
   let change = 0;
   if (history.length >= 2) {
     change = history[history.length - 1].price - history[history.length - 2].price;
-  } else if (allBars.length >= 2 && !historyBlocked) {
+  } else if (allBars.length >= 2 && !historyIsBlocked(ticker, allBars, actions, decisions)) {
     const previous = finitePrice(asNumber(allBars[allBars.length - 2].close));
     if (previous != null) change = price - previous;
   }
-  const eps = financials.eps;
-  const shares = financials.shares;
-  const pe = eps != null && eps > 0 ? price / eps : null;
-
-  const meta = publishedMeta(ticker);
-  const storedShares = facts.some((row) => String(row.concept).replace(/^metric:/, "") === "shares_outstanding");
-  const marketCap =
-    shares != null && shares > 0
-      ? shares * price
-      : !storedShares && splits.length === 0 && meta?.marketCap != null && Number.isFinite(meta.marketCap)
-        ? meta.marketCap
-        : null;
+  const eps = inputs.eps;
+  const pe = inputs.pe;
+  const marketCap = inputs.marketCap;
   const retrievedAt = latest.retrieved_at && Number.isFinite(Date.parse(latest.retrieved_at)) ? latest.retrieved_at : null;
   const freshness = quoteFreshnessStatus(
     {
@@ -340,29 +358,29 @@ export async function buildValidatedSnapshot(symbol: string, store: ValidatedSto
     marketCap,
     pe,
     annualPe: null,
-    revenue: financials.revenue,
-    revenueGrowth: financials.revenueGrowth,
-    netMargin: financials.netMargin,
-    currentRatio: financials.currentRatio,
-    debtToEquity: financials.debtToEquity,
-    operatingIncome: financials.operatingIncome,
+    revenue: inputs.revenue,
+    revenueGrowth: inputs.revenueGrowth,
+    netMargin: inputs.netMargin,
+    currentRatio: inputs.currentRatio,
+    debtToEquity: inputs.debtToEquity,
+    operatingIncome: inputs.operatingIncome,
     eps,
-    shareholdersEquity: financials.shareholdersEquity,
-    operatingCashFlow: financials.operatingCashFlow,
-    cash: financials.cash,
-    currentLiabilities: financials.currentLiabilities,
-    currentAssets: financials.currentAssets,
-    inventory: financials.inventory,
-    totalDebt: financials.totalDebt,
-    interestExpense: financials.interestExpense,
-    exceptionalGainLoss: financials.exceptionalGainLoss,
+    shareholdersEquity: inputs.shareholdersEquity,
+    operatingCashFlow: inputs.operatingCashFlow,
+    cash: inputs.cash,
+    currentLiabilities: inputs.currentLiabilities,
+    currentAssets: inputs.currentAssets,
+    inventory: inputs.inventory,
+    totalDebt: inputs.totalDebt,
+    interestExpense: inputs.interestExpense,
+    exceptionalGainLoss: inputs.exceptionalGainLoss,
     volume: null,
     yearLow,
     yearHigh,
     sector: meta?.sector ?? null,
     industry: meta?.industry ?? null,
     isEtf: false,
-    statementDate: financials.statementDate,
+    statementDate: inputs.statementDate,
     fetchedAt: new Date().toISOString(),
     priceDate: isIsoPeriodDate(latest.trading_date) ? latest.trading_date : null,
     providerUpdatedAt: null,
@@ -370,11 +388,12 @@ export async function buildValidatedSnapshot(symbol: string, store: ValidatedSto
     quoteFreshness: freshness,
     quoteKind: "eod-close",
     history,
+    canonicalMetadata: canonicalMetadataFromStoredScore(inputs),
   };
 }
 
 async function loadValidatedSnapshotUncached(ticker: string): Promise<FmpSnapshot> {
-  return buildValidatedSnapshot(ticker, createSupabaseValidatedStore());
+  return buildValidatedSnapshot(ticker, createProductionValidatedStore());
 }
 
 /**
@@ -386,7 +405,7 @@ export const getValidatedSnapshot = cache(async (symbol: string): Promise<FmpSna
   if (!ticker) {
     throw new ValidatedSnapshotError("invalid-ticker", "Ticker is invalid.", 404);
   }
-  return unstable_cache(
+  const snapshot = await unstable_cache(
     () => loadValidatedSnapshotUncached(ticker),
     validatedSnapshotCacheKey(ticker),
     {
@@ -394,4 +413,6 @@ export const getValidatedSnapshot = cache(async (symbol: string): Promise<FmpSna
       tags: [validatedSnapshotTag(ticker)],
     },
   )();
+  if (validateCanonicalSnapshot(snapshot).accepted) return snapshot;
+  return loadValidatedSnapshotUncached(ticker);
 });

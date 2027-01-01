@@ -1,6 +1,6 @@
 import { classifyPopulation } from "./universe-population";
 import { loadMarketstackBudgetConfig } from "./marketstack-budget";
-import { createSupabaseValidatedStore, type ValidatedStore, ValidatedSnapshotError } from "./validated-snapshot";
+import { createProductionValidatedStore, type ValidatedStore, ValidatedSnapshotError } from "./validated-snapshot";
 import { finitePrice } from "./data-eligibility";
 import { parseTicker } from "./stocks";
 import type { FmpSnapshot } from "./fmp";
@@ -13,7 +13,8 @@ import { loadSharedOnDemandPage } from "./shared-on-demand";
 import { createSharedProductionProviders } from "./shared-production-providers";
 import { isIsoPeriodDate } from "./annual-statement-date";
 import { priceCacheIsFresh, quoteMarketDate } from "./on-demand-quote";
-import { scoreInputsFromStoredData } from "./scoring-inputs";
+import { canonicalMetadataFromStoredScore, preloadCanonicalCompanyfacts, scoreCanonicalStoredData } from "./canonical-stored-data";
+import { validateCanonicalSnapshot } from "./canonical-snapshot-integrity";
 
 export type ProductionOnDemandPage = {
   ticker: string;
@@ -35,15 +36,16 @@ export async function buildStoredOnDemandSnapshot(ticker: string, store: Validat
     store.getCorporateActions ? store.getCorporateActions(ticker) : Promise.resolve([]),
     store.getNormalizationDecisions ? store.getNormalizationDecisions(ticker) : Promise.resolve([]),
   ]);
-  const inputs = scoreInputsFromStoredData({
+  await preloadCanonicalCompanyfacts(ticker);
+  const inputs = scoreCanonicalStoredData({
     ticker,
     price,
-    facts,
     bars,
     coverageGates: false,
     actions,
     decisions,
   });
+  void facts;
   return {
     symbol: ticker,
     companyName: ticker,
@@ -81,6 +83,7 @@ export async function buildStoredOnDemandSnapshot(ticker: string, store: Validat
     providerUpdatedAt: null,
     cacheRetrievedAt: null,
     history: inputs.history,
+    canonicalMetadata: canonicalMetadataFromStoredScore(inputs),
   };
 }
 
@@ -113,8 +116,13 @@ function sharedCacheFresh(
   return priceCacheIsFresh(cache, now) && fundamentalsFresh;
 }
 
+function scoreValidatedSnapshot(snapshot: FmpSnapshot) {
+  if (!validateCanonicalSnapshot(snapshot).accepted) return { score: null as number | null, canonical: false };
+  return { score: scoreSnapshot({ ...snapshot }).score, canonical: true };
+}
+
 function fromStored(ticker: string, snapshot: FmpSnapshot, stale: boolean, message: string): ProductionOnDemandPage {
-  const scored = scoreSnapshot({ ...snapshot });
+  const scored = scoreValidatedSnapshot(snapshot);
   return {
     ticker,
     status: stale ? "stale" : scored.score == null ? "partial" : "ready",
@@ -122,7 +130,7 @@ function fromStored(ticker: string, snapshot: FmpSnapshot, stale: boolean, messa
     score: scored.score,
     lastUpdated: snapshot.providerUpdatedAt ?? snapshot.priceDate ?? null,
     stale,
-    message,
+    message: scored.canonical ? message : "Canonical snapshot metadata is absent or invalid. Score omitted.",
   };
 }
 
@@ -135,7 +143,7 @@ function fromStored(ticker: string, snapshot: FmpSnapshot, stale: boolean, messa
  */
 export async function loadProductionOnDemandPage(
   rawTicker: string,
-  store: ValidatedStore = createSupabaseValidatedStore(),
+  store: ValidatedStore = createProductionValidatedStore(),
   runtime?: OnDemandRuntime,
 ): Promise<ProductionOnDemandPage> {
   void runtime;
@@ -166,7 +174,7 @@ export async function loadProductionOnDemandPage(
   try {
     const cached = await shared.readCache(ticker);
     if (cached?.snapshot && sharedCacheFresh(cached)) {
-      const scored = scoreSnapshot({ ...cached.snapshot });
+      const scored = scoreValidatedSnapshot(cached.snapshot);
       return {
         ticker,
         status: scored.score == null ? "partial" : "ready",
@@ -174,9 +182,11 @@ export async function loadProductionOnDemandPage(
         score: scored.score,
         lastUpdated: cached.snapshot.providerUpdatedAt ?? cached.price_retrieved_at ?? cached.snapshot.priceDate ?? null,
         stale: false,
-        message: scored.score == null
-          ? "Partial data is available. A score is omitted until the required inputs exist."
-          : "Shared cache hit.",
+        message: !scored.canonical
+          ? "Canonical snapshot metadata is absent or invalid. Score omitted."
+          : scored.score == null
+            ? "Partial data is available. A score is omitted until the required inputs exist."
+            : "Shared cache hit.",
       };
     }
   } catch {
@@ -185,7 +195,7 @@ export async function loadProductionOnDemandPage(
         ticker,
         stored,
         false,
-        scoreSnapshot({ ...stored }).score == null
+        scoreValidatedSnapshot(stored).score == null
           ? "Partial data is available. A score is omitted until the required inputs exist."
           : "Stored on-demand data loaded.",
       );
@@ -207,7 +217,7 @@ export async function loadProductionOnDemandPage(
       ticker,
       stored,
       false,
-      scoreSnapshot({ ...stored }).score == null
+      scoreValidatedSnapshot(stored).score == null
         ? "Partial data is available. A score is omitted until the required inputs exist."
         : "Stored on-demand data loaded.",
     );

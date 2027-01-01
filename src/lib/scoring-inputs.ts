@@ -11,6 +11,7 @@ import {
 } from "./data-eligibility";
 import { hasSplitSizedDiscontinuity } from "./corporate-actions";
 import { confirmedSplitEvents, normalizePerShareMetrics, type ConfirmedSplit } from "./share-basis";
+import { reconciliationAllowsScoring, type CanonicalReconciliationResult } from "./canonical-reconciliation";
 
 /** Align with FMP historyWindow (~18 months) plus calendar buffer for weekends/holidays. */
 export const BAR_HISTORY_LOOKBACK_MONTHS = 18;
@@ -28,6 +29,7 @@ export type ScoringFactRow = MetricPeriodRow & {
   filed?: string | null;
   method?: string | null;
   limitation?: string | null;
+  accession?: string | null;
 };
 
 export type ScoringBarRow = {
@@ -79,6 +81,41 @@ export function statementPeriodEnd(facts: ScoringFactRow[]): string | null {
   return row ? periodOf(row) : null;
 }
 
+export function canonicalPe(price: number, eps: number | null): number | null {
+  return eps != null && eps > 0 && Number.isFinite(price) ? price / eps : null;
+}
+
+export function canonicalMarketCap(price: number, shares: number | null): number | null {
+  return shares != null && shares > 0 && Number.isFinite(price) ? shares * price : null;
+}
+
+/** Shared split-sensitive contract. Mixed or unproven basis stays unavailable. */
+export function splitSensitivePerShare(
+  facts: ScoringFactRow[],
+  splits: ConfirmedSplit[],
+): { eps: number | null; shares: number | null; reason: string } {
+  if (!splits.length) {
+    return {
+      eps: latestValue(facts, "ttm_diluted_eps"),
+      shares: latestValue(facts, "shares_outstanding"),
+      reason: "no confirmed split requires a share-basis rewrite",
+    };
+  }
+  const normalized = normalizePerShareMetrics(
+    facts.map((fact) => ({
+      concept: String(fact.concept ?? fact.metric ?? ""),
+      value: asNumber(fact.value),
+      validation_status: String(fact.validation_status ?? "valid"),
+      period_end: periodOf(fact) ?? "",
+      filed: fact.filed,
+      method: fact.method,
+      limitation: fact.limitation,
+    })),
+    splits,
+  );
+  return { eps: normalized.eps, shares: normalized.shares, reason: normalized.reason };
+}
+
 function latestValue(facts: ScoringFactRow[], name: string) {
   const row = latestPeriodMetric(facts, name);
   return row ? asNumber(row.value) : null;
@@ -106,12 +143,62 @@ function usableShareCount(facts: ScoringFactRow[], statementEnd: string | null, 
   return value;
 }
 
+function reconciliationFor(metric: string, reconciliation: CanonicalReconciliationResult[] | undefined) {
+  return reconciliation?.find((row) => row.metric === metric || (metric === "net_margin" && row.metric === "net_income"));
+}
+
+function gatedMetricValue(
+  facts: ScoringFactRow[],
+  metric: string,
+  reconciliation: CanonicalReconciliationResult[] | undefined,
+  read: () => number | null,
+) {
+  const result = reconciliationFor(metric, reconciliation);
+  if (result && !reconciliationAllowsScoring(result)) return null;
+  if (result && reconciliationAllowsScoring(result) && metric === "annual_revenue" && result.selected?.value != null) {
+    return result.selected.value;
+  }
+  if (metric === "net_margin" && reconciliation) {
+    const income = reconciliationFor("net_income", reconciliation);
+    const revenue = reconciliationFor("annual_revenue", reconciliation);
+    if (income && !reconciliationAllowsScoring(income)) return null;
+    if (income && revenue && reconciliationAllowsScoring(income) && reconciliationAllowsScoring(revenue) && income.selected?.value != null && revenue.selected?.value != null && revenue.selected.value !== 0) {
+      if (!income.periodEnd || !revenue.periodEnd || income.periodEnd === revenue.periodEnd) return income.selected.value / revenue.selected.value;
+    }
+  }
+  return read();
+}
+
 export function financialScoringInputs(
   ticker: string,
   facts: ScoringFactRow[],
-  options: { coverageGates?: boolean; splits?: ConfirmedSplit[]; asOf?: string | null } = {},
+  options: { coverageGates?: boolean; splits?: ConfirmedSplit[]; asOf?: string | null; reconciliation?: CanonicalReconciliationResult[] } = {},
 ): FinancialScoringInputs {
   const coverageGates = options.coverageGates !== false;
+  const reconciliation = options.reconciliation;
+  if (!reconciliation || reconciliation.length === 0) {
+    return {
+      revenue: null,
+      revenueGrowth: null,
+      netMargin: null,
+      currentRatio: null,
+      debtToEquity: null,
+      operatingIncome: null,
+      shareholdersEquity: null,
+      operatingCashFlow: null,
+      cash: null,
+      currentLiabilities: null,
+      currentAssets: null,
+      inventory: null,
+      totalDebt: null,
+      interestExpense: null,
+      exceptionalGainLoss: null,
+      eps: null,
+      shares: null,
+      statementDate: null,
+      statementEnd: null,
+    };
+  }
   const statementEnd = statementPeriodEnd(facts);
   const growth = latestValue(facts, "revenue_growth");
   const margin = latestValue(facts, "net_margin");
@@ -135,9 +222,9 @@ export function financialScoringInputs(
   const storedShares = usableShareCount(facts, statementEnd, options.asOf ?? null);
   const sharesEligible = !coverageGates || fieldEligibility(ticker, "shares_outstanding") === "SAFE";
   return {
-    revenue: latestValue(facts, "annual_revenue"),
+    revenue: gatedMetricValue(facts, "annual_revenue", reconciliation, () => latestValue(facts, "annual_revenue")),
     revenueGrowth: coverageGates && fieldEligibility(ticker, "revenue_growth") !== "SAFE" ? null : growth,
-    netMargin: coverageGates && fieldEligibility(ticker, "net_margin") !== "SAFE" ? null : margin,
+    netMargin: gatedMetricValue(facts, "net_margin", reconciliation, () => coverageGates && fieldEligibility(ticker, "net_margin") !== "SAFE" ? null : margin),
     currentRatio: coverageGates ? acceptSecCurrentRatio(ticker, currentRaw) : currentRaw,
     debtToEquity: coverageGates ? acceptSecDebt(ticker, debtRaw) : debtRaw,
     operatingIncome: alignedValue(facts, "operating_income", statementEnd, "same-period"),
@@ -150,14 +237,14 @@ export function financialScoringInputs(
     totalDebt: alignedValue(facts, "total_debt", statementEnd, "not-stale"),
     interestExpense: alignedValue(facts, "interest_expense", statementEnd, "same-period"),
     exceptionalGainLoss: alignedValue(facts, "exceptional_gain_loss", statementEnd, "same-period"),
-    eps: normalized ? normalized.eps : latestValue(facts, "ttm_diluted_eps"),
-    shares: normalized
+    eps: gatedMetricValue(facts, "ttm_diluted_eps", reconciliation, () => normalized ? normalized.eps : latestValue(facts, "ttm_diluted_eps")),
+    shares: gatedMetricValue(facts, "shares_outstanding", reconciliation, () => normalized
       ? sharesEligible && usableShareCount(facts, statementEnd, options.asOf ?? null) != null
         ? normalized.shares
         : null
       : sharesEligible
         ? storedShares
-        : null,
+        : null),
     statementDate: annualStatementDate(facts),
     statementEnd,
   };
@@ -234,6 +321,50 @@ export function confirmedScoringSplits(
   );
 }
 
+export const PERSISTED_SCORING_INPUTS = [
+  "annual_revenue",
+  "net_income",
+  "net_margin",
+  "ttm_diluted_eps",
+  "shares_outstanding",
+] as const;
+
+export type PersistedScoringMetric = {
+  metric: string;
+  value: number | null;
+  scoringEligible: boolean;
+};
+
+export function overlayPersistedScoringMetrics<T extends {
+  revenue: number | null;
+  netMargin: number | null;
+  eps: number | null;
+  shares: number | null;
+}>(
+  financials: T,
+  metrics: PersistedScoringMetric[],
+): T {
+  const byMetric = new Map(metrics.map((row) => [row.metric, row]));
+  const eligibleValue = (metric: string) => {
+    const row = byMetric.get(metric);
+    if (!row?.scoringEligible || row.value == null || !Number.isFinite(row.value)) return null;
+    return row.value;
+  };
+  const revenue = eligibleValue("annual_revenue");
+  const income = eligibleValue("net_income");
+  const persistedMargin = eligibleValue("net_margin");
+  const netMargin = persistedMargin ?? (
+    income != null && revenue != null && revenue !== 0 ? income / revenue : null
+  );
+  return {
+    ...financials,
+    revenue,
+    netMargin,
+    eps: eligibleValue("ttm_diluted_eps"),
+    shares: eligibleValue("shares_outstanding"),
+  };
+}
+
 export function scoreInputsFromStoredData(options: {
   ticker: string;
   price: number;
@@ -245,17 +376,18 @@ export function scoreInputsFromStoredData(options: {
   asOf?: string | null;
   actions?: Array<{ action_date?: string; date?: string; factor: number | null }>;
   decisions?: Array<{ published_date?: string; publishedDate?: string; action: string }>;
+  reconciliation?: CanonicalReconciliationResult[];
 }) {
   const coverageGates = options.coverageGates !== false;
   const splits = confirmedScoringSplits(options.actions ?? [], options.decisions ?? []);
   const asOf = options.asOf ?? options.bars.at(-1)?.trading_date ?? null;
-  const financials = financialScoringInputs(options.ticker, options.facts, { coverageGates, splits, asOf });
+  const financials = financialScoringInputs(options.ticker, options.facts, { coverageGates, splits, asOf, reconciliation: options.reconciliation });
   const historyBlocked = historyIsBlocked(options.ticker, options.bars, options.actions ?? [], options.decisions ?? [], { coverageGates });
   const prices = priceScoringInputs(options.ticker, options.bars, { coverageGates, historyBlocked });
   const eps = financials.eps;
   return {
     price: options.price,
-    pe: eps != null && eps > 0 ? options.price / eps : null,
+    pe: canonicalPe(options.price, eps),
     annualPe: null as number | null,
     revenueGrowth: financials.revenueGrowth,
     netMargin: financials.netMargin,
@@ -275,7 +407,7 @@ export function scoreInputsFromStoredData(options: {
     yearLow: prices.yearLow,
     yearHigh: prices.yearHigh,
     history: prices.history,
-    marketCap: financials.shares != null && financials.shares > 0 ? financials.shares * options.price : null,
+    marketCap: canonicalMarketCap(options.price, financials.shares),
     sector: options.sector ?? null,
     industry: options.industry ?? null,
     statementDate: financials.statementDate,

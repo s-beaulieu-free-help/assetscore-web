@@ -1,0 +1,2598 @@
+{
+  "version": "phase12-stage1-recovery-35",
+  "preserved": [
+    {
+      "ticker": "CAT",
+      "issuerCik": "0000018230",
+      "contentHash": "0fe50d57bf90ee91f2997ca309353b4b86c2adc192ba9c469623ea7c2f52cfb7",
+      "observationCount": 39887
+    },
+    {
+      "ticker": "ORCL",
+      "issuerCik": "0001341439",
+      "contentHash": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
+      "observationCount": 26733
+    },
+    {
+      "ticker": "ACN",
+      "issuerCik": "0001467373",
+      "contentHash": "aafa8f1a1fa49d7a71cb38a8628c520cb5e55ee31eea833294ddc7e91d2127a9",
+      "observationCount": 30673
+    }
+  ],
+  "accepted": [
+    {
+      "issuerCik": "0000001800",
+      "contentHash": "07c6a6a73334630e83560b643ca9721fbf092ef2c843cb8fb0d449ffb8bfacf8",
+      "observationCount": 23233
+    },
+    {
+      "issuerCik": "0000002488",
+      "contentHash": "dcde3491321ccee802ee64ede0c7253ea4f7e4708709122b685ba2a1d7488be8",
+      "observationCount": 24249
+    },
+    {
+      "issuerCik": "0000002969",
+      "contentHash": "e6a080ce04a75442b094bfd7ee9bb4aa5673123268a16fb990bed96797743209",
+      "observationCount": 35364
+    },
+    {
+      "issuerCik": "0000004281",
+      "contentHash": "efb7515e04b3b23ecffca457a089bee7d554020bd6bb4e6aad539b9637ba1ec5",
+      "observationCount": 33021
+    },
+    {
+      "issuerCik": "0000004904",
+      "contentHash": "c9040e99381d768142f28e73688dbd888766a5619dd7f701d653a7905d17b84d",
+      "observationCount": 35727
+    },
+    {
+      "issuerCik": "0000004962",
+      "contentHash": "e0f88341930d943f34039276fcd1ff8650219870001b035dc6e107e7f74d87a9",
+      "observationCount": 32224
+    },
+    {
+      "issuerCik": "0000004977",
+      "contentHash": "a6bcc64e6d8c4b7254ced5e6ec327c8bb8a4c53042cab0c93d2a63cd68d779e0",
+      "observationCount": 36397
+    },
+    {
+      "issuerCik": "0000005272",
+      "contentHash": "4fbf21830f4f9cee54491ce97d823e332c1de00043e3911b40fe611106c66c66",
+      "observationCount": 46463
+    },
+    {
+      "issuerCik": "0000006951",
+      "contentHash": "7113a5f5e94e1c64fc1e6ce049e0f938af9a6d324bd38b696d460c8ab678eacf",
+      "observationCount": 30818
+    },
+    {
+      "issuerCik": "0000007084",
+      "contentHash": "147bc815eca3608ebd4be6fb40c6f4ec365d95b556d1c4a3a62543df769e1554",
+      "observationCount": 31215
+    },
+    {
+      "issuerCik": "0000008670",
+      "contentHash": "07750ac1435f5c4569011de779d0c4e42bd293b9355eba6b28d62fac77c68a6d",
+      "observationCount": 33014
+    },
+    {
+      "issuerCik": "0000008818",
+      "contentHash": "3e67c2dbdb5e797f3794910b62dd3438e836862513789e95b3e07b8041318b4e",
+      "observationCount": 21968
+    },
+    {
+      "issuerCik": "0000009389",
+      "contentHash": "2f05c914613781de32f880389dc92eb1e3ee9421a716a29b49ce44ad781b04e4",
+      "observationCount": 26703
+    },
+    {
+      "issuerCik": "0000010456",
+      "contentHash": "85e24f003ab1700a62f81d0481b482becf2c74f1d6c56b26ee9561c274fd531c",
+      "observationCount": 31515
+    },
+    {
+      "issuerCik": "0000010795",
+      "contentHash": "2c762992e4de34f331b0074093d89060d19594fea73d75af1e7f39bd7060fb28",
+      "observationCount": 23621
+    },
+    {
+      "issuerCik": "0000011544",
+      "contentHash": "3854c8dd4d54fd7ef4b53522c8daa6445a4b53d403bd6b64ce032a9f609ba797",
+      "observationCount": 30803
+    },
+    {
+      "issuerCik": "0000012927",
+      "contentHash": "794d5fb4c83e163b258afbc6828a6d9ce6657f3dae28d5fce0c29623619a957d",
+      "observationCount": 34924
+    },
+    {
+      "issuerCik": "0000014272",
+      "contentHash": "6f5d8ef98f7142e3ee53f4559aa773a4265f795075575fb6fddc8bfb02168b90",
+      "observationCount": 38182
+    },
+    {
+      "issuerCik": "0000014693",
+      "contentHash": "b0915789165d8d3a71f6baf4635cc40598ef3e40c00c4afc6d6c9b80ce6f940c",
+      "observationCount": 21205
+    },
+    {
+      "issuerCik": "0000016918",
+      "contentHash": "353e727136ceadadc684b9c5e2a2a452acd9ee01b6e0b6a48a6afe74f90d7a1c",
+      "observationCount": 25354
+    },
+    {
+      "issuerCik": "0000019617",
+      "contentHash": "391787a275903a780939f7ff174390462197f5265d2dfafcbf3dc608ece95c2d",
+      "observationCount": 56206
+    },
+    {
+      "issuerCik": "0000021665",
+      "contentHash": "334b53709b5e5d67c058029e4f6c27a8a6395c46b4e707b248e1f5b0b8fb49b2",
+      "observationCount": 24184
+    },
+    {
+      "issuerCik": "0000024741",
+      "contentHash": "76e82ad0d8b2fcae3cd6b14cf5d75f950c0f5be54a6cb744127592faa8cc93fb",
+      "observationCount": 27810
+    },
+    {
+      "issuerCik": "0000026172",
+      "contentHash": "1ed2cf4f4734876ae16db0f19431cf8e0d62534b76d10443ac6428753b111449",
+      "observationCount": 33024
+    },
+    {
+      "issuerCik": "0000027419",
+      "contentHash": "d95c8313e8b4cd5355b753a1075c2831b3fe213abb307daff05fccabff7d879b",
+      "observationCount": 25641
+    },
+    {
+      "issuerCik": "0000027904",
+      "contentHash": "08a05d5964c562d66d720308669e646ae9c84b3cacb5b467c59b9db1947e04ba",
+      "observationCount": 22441
+    },
+    {
+      "issuerCik": "0000029534",
+      "contentHash": "794f536d6c3b8838ad834903fe210c84fa3582f48d73dad012cf9147d64166b8",
+      "observationCount": 16941
+    },
+    {
+      "issuerCik": "0000029905",
+      "contentHash": "8390be6428f137ceedf65142a76a027053c178f806f7dec9ab88375404378cb2",
+      "observationCount": 33193
+    },
+    {
+      "issuerCik": "0000029989",
+      "contentHash": "51cefbf639f8e8453b2cb0a1304bd4f17a61e3d078407f7630386fa6ed08c3ce",
+      "observationCount": 25496
+    },
+    {
+      "issuerCik": "0000031462",
+      "contentHash": "2e70dce750294cadaabba4ff96b04c9774d29050442107417aac334c83de4986",
+      "observationCount": 30339
+    },
+    {
+      "issuerCik": "0000031791",
+      "contentHash": "322a824a1e793fa7adb869a4c71ae9df6512729dcbcd06050d3ee351fcded01f",
+      "observationCount": 28907
+    },
+    {
+      "issuerCik": "0000032604",
+      "contentHash": "e5346c9cec8986637f8399c6e3034a84e3544bf07df3089de52ae70af6b27030",
+      "observationCount": 25291
+    },
+    {
+      "issuerCik": "0000033185",
+      "contentHash": "fa133e3ed2ee80a4aee1b4d0377dc8dfe7d245533c3b9a9fab2a71df6f5a43d7",
+      "observationCount": 24939
+    },
+    {
+      "issuerCik": "0000033213",
+      "contentHash": "255490ea64724f3be7352698a1363f03a27871578963b6e4c71f4ddd2222154f",
+      "observationCount": 26568
+    },
+    {
+      "issuerCik": "0000034903",
+      "contentHash": "bf677f94049e0a06afbe2ecf5240415023bcc5c4d41abc69861db83fa679874f",
+      "observationCount": 21284
+    },
+    {
+      "issuerCik": "0000035527",
+      "contentHash": "787381ab6f1dbedc72ce929344c5294105f8dc763d2d2a1de9ca33fb666566c3",
+      "observationCount": 49577
+    },
+    {
+      "issuerCik": "0000037996",
+      "contentHash": "a572be781d554ea39f47c7b478d31b137f91b87d769f044ce2cb922ac7d36189",
+      "observationCount": 24873
+    },
+    {
+      "issuerCik": "0000038777",
+      "contentHash": "5d62758db1c70f16adc7f289d6e08663efcdd4c4b11e6560e3956376f118f04f",
+      "observationCount": 29495
+    },
+    {
+      "issuerCik": "0000040533",
+      "contentHash": "83cb3ecff7ec6855f24d2198a1ae9e4e4963bf61c4d6af223a88db413eb15afa",
+      "observationCount": 24524
+    },
+    {
+      "issuerCik": "0000040545",
+      "contentHash": "95ed2ee4383e17c8c50ea84b475a90b8172dc9d1728a330787ec0b7fada60216",
+      "observationCount": 40899
+    },
+    {
+      "issuerCik": "0000040987",
+      "contentHash": "956bf62f8f6a8b2b2d1a3728de57c5937a7ca28a5d2c7af95ec098e67fa11a0b",
+      "observationCount": 22857
+    },
+    {
+      "issuerCik": "0000045012",
+      "contentHash": "ab1e3695455db5eff9863c3bc49deb01932753b1ddec1d00cbacd4d129f0f13e",
+      "observationCount": 21689
+    },
+    {
+      "issuerCik": "0000046080",
+      "contentHash": "30d3e0f50432c374da4aa0c841c67dd8689f4eb9c8d9d165fc618b36cc1ceeb0",
+      "observationCount": 27380
+    },
+    {
+      "issuerCik": "0000047111",
+      "contentHash": "eda9c4b82fe8dfa45bce49e7c37d28940fd5f7496cfb8b37e3e6bb93ca61f9e3",
+      "observationCount": 30584
+    },
+    {
+      "issuerCik": "0000047217",
+      "contentHash": "95ce51b43b7d49a115d42227847f59ef11a19112cc7d7c52260f582a9768f4b3",
+      "observationCount": 33773
+    },
+    {
+      "issuerCik": "0000048465",
+      "contentHash": "c6f785ac24cc9c10f05c11d05bc1b58857813e2765018c18912952753843fcdd",
+      "observationCount": 23796
+    },
+    {
+      "issuerCik": "0000048898",
+      "contentHash": "f000f6d6d946646ac30f474ba7936c0fe09f588082cdace8379a79ad15903e2f",
+      "observationCount": 25943
+    },
+    {
+      "issuerCik": "0000049071",
+      "contentHash": "dbcb26838f1989b01eb88689b3a05b886d700bb8cf8ab0c70cd060228699b0e9",
+      "observationCount": 30111
+    },
+    {
+      "issuerCik": "0000049196",
+      "contentHash": "67d0c435fd385a098e353981e7d68f77e1ce47e291381f2bc90d7627ca9fecb3",
+      "observationCount": 43195
+    },
+    {
+      "issuerCik": "0000050863",
+      "contentHash": "9c568557a91cfbc234c999183d6434f8bbf7b8ebf2f29577f28d761a9becb59d",
+      "observationCount": 28815
+    },
+    {
+      "issuerCik": "0000051143",
+      "contentHash": "8f580c3d1b6b9b0ed42ce362faba8484c1892d49c511db4e10974665ea134d7b",
+      "observationCount": 38042
+    },
+    {
+      "issuerCik": "0000051434",
+      "contentHash": "f275d7b0302d7945198de128259ac2c0b45ff963df0e1812bf79ff9295c7e083",
+      "observationCount": 32641
+    },
+    {
+      "issuerCik": "0000052988",
+      "contentHash": "3bc0786484c82e2ad806171350da7a319a0ddbdb333eec32fce39ba2f373a635",
+      "observationCount": 29531
+    },
+    {
+      "issuerCik": "0000055785",
+      "contentHash": "1017f427c12ec6bab41cfa7a0ca09c7b47af1410aae13397a649b394109f2686",
+      "observationCount": 23939
+    },
+    {
+      "issuerCik": "0000056873",
+      "contentHash": "c459e75eb91436402c548c52dd11a34ea480ffc2c7f131fa5873c4c18cb46036",
+      "observationCount": 26564
+    },
+    {
+      "issuerCik": "0000059478",
+      "contentHash": "72ec001637e16887021c76251eaf05056bdaaf9a4e68ef62316b9be99861dbdc",
+      "observationCount": 23489
+    },
+    {
+      "issuerCik": "0000060086",
+      "contentHash": "a6347b0867da2c3405608f89a8a5ab04876de2df139c9ad36455da0d3e1c6028",
+      "observationCount": 31140
+    },
+    {
+      "issuerCik": "0000060667",
+      "contentHash": "728985d8461419111c2bb51a7092f1c3e858910a505eee0f37ed4e2b857e5da2",
+      "observationCount": 25574
+    },
+    {
+      "issuerCik": "0000062709",
+      "contentHash": "9da677119301ac5c7c61fd0e057dc108ea91eafb8fbb0006b2eec08e75aa9b7b",
+      "observationCount": 34238
+    },
+    {
+      "issuerCik": "0000062996",
+      "contentHash": "96b6d405e5298e6a07a80226ef655717a09ce3a41cac07bf97a1fc994f36937a",
+      "observationCount": 29375
+    },
+    {
+      "issuerCik": "0000063754",
+      "contentHash": "e5ba126c6a42efdb508b7459d6a885d1df610cb2093b75cdb2cc360d3b7cef1b",
+      "observationCount": 22369
+    },
+    {
+      "issuerCik": "0000063908",
+      "contentHash": "426688e51562a0bf08a4ede782fbaa7ff97eed5c18477bcffab165b3d5743359",
+      "observationCount": 24218
+    },
+    {
+      "issuerCik": "0000064040",
+      "contentHash": "79c39e9f5b0efda9d851cb0a6ecf629f958360bd47c71a80a5430574773587bb",
+      "observationCount": 29427
+    },
+    {
+      "issuerCik": "0000064803",
+      "contentHash": "e2151290dfbb08cd7846cdaae3910d145e6181d2dba3320e0fa67461ae013589",
+      "observationCount": 30108
+    },
+    {
+      "issuerCik": "0000065984",
+      "contentHash": "3cdbcdab9c4a521e3553beabfe831051557f6e8d8ca564305e945f1a6da04a7c",
+      "observationCount": 32330
+    },
+    {
+      "issuerCik": "0000066740",
+      "contentHash": "f386e2155c94359b4e3f3a688c4b1d008d8082be0f87279cea40c15d6a04d209",
+      "observationCount": 35747
+    },
+    {
+      "issuerCik": "0000068505",
+      "contentHash": "638927485cb4ee563e18fc325d6d0408ff5975a669967edd885b052d3ff697dc",
+      "observationCount": 36136
+    },
+    {
+      "issuerCik": "0000070858",
+      "contentHash": "f4131e8eea26b77dc338c4f7c8c26d1f4225f237a8a9d8357f316d5439a18e0a",
+      "observationCount": 46964
+    },
+    {
+      "issuerCik": "0000072741",
+      "contentHash": "e188d2e3ec734e7bf2f7e3a2e3d8480ccb2e9ea02ac405e33bc2bc16b6680ad5",
+      "observationCount": 25218
+    },
+    {
+      "issuerCik": "0000072903",
+      "contentHash": "485b042553a1813247b9ec918659b1138e814c97a6394fb89a581e22c6fe2799",
+      "observationCount": 29396
+    },
+    {
+      "issuerCik": "0000072971",
+      "contentHash": "326e44bdd8b7b12404e01936c8ec884d80c07b31af4fe47baec8380336ba34b8",
+      "observationCount": 52903
+    },
+    {
+      "issuerCik": "0000075362",
+      "contentHash": "175b5d91142bbefcd93dde4e72eba7c09cad99aaadb2fdce31da70a4a91b87f0",
+      "observationCount": 20746
+    },
+    {
+      "issuerCik": "0000075677",
+      "contentHash": "57264bed3cdbf4c1c90e4892d2ead5c8acf1d9e0e6be39c4bb443562f399e20a",
+      "observationCount": 24355
+    },
+    {
+      "issuerCik": "0000076334",
+      "contentHash": "a5cfe8c9b3de17b8376cab3fa20a3b8645511ae2b313aeefa17592a74d336390",
+      "observationCount": 26660
+    },
+    {
+      "issuerCik": "0000077360",
+      "contentHash": "718bdaaaa4dbb773f15f8beb0bbfb4ec85f7c58095a6688bb6ee80faa362dd5f",
+      "observationCount": 33284
+    },
+    {
+      "issuerCik": "0000077476",
+      "contentHash": "a764921d09591614e55f734fd3e5f3532319c68fab9d691c61c17fc03b8a396b",
+      "observationCount": 33428
+    },
+    {
+      "issuerCik": "0000078003",
+      "contentHash": "8f379293683cf844f7305fbf11e15716090a9cfe2a2af9cc0ef35bb4d77c6bce",
+      "observationCount": 33707
+    },
+    {
+      "issuerCik": "0000079282",
+      "contentHash": "18f7d48a25b7f5444a96d7e33052fc8ec7cf2205f47814270e42ba9b1d85819d",
+      "observationCount": 26652
+    },
+    {
+      "issuerCik": "0000079879",
+      "contentHash": "b4630cc7bd7a453a39b4e2365dd217310c7f51458fc0f0d8f7afa77b861f4ac1",
+      "observationCount": 37034
+    },
+    {
+      "issuerCik": "0000080424",
+      "contentHash": "c6ae61e012a2b4aadeaa49400847842dd637a4a4a03cbdf4dfff27dffd78f8d1",
+      "observationCount": 26466
+    },
+    {
+      "issuerCik": "0000080661",
+      "contentHash": "26495558eb833e768e3b0b2d280b15bd7452acfb8fa027ea5c20e93cf7257a18",
+      "observationCount": 35670
+    },
+    {
+      "issuerCik": "0000084839",
+      "contentHash": "51d2c2a13616dc72cb7a0bb899210968f61b9febc70ff619b2cf97048abbcdd7",
+      "observationCount": 20236
+    },
+    {
+      "issuerCik": "0000086312",
+      "contentHash": "590033535bac24bbe16b0f90a3e3fb051e6c8d800643ee9cb654acb6a4a69b61",
+      "observationCount": 29495
+    },
+    {
+      "issuerCik": "0000087347",
+      "contentHash": "d5b4b3ed52883c18109b18edb7c44e71cd2e963b7fd6b8e1a6ccdd09e8a306f6",
+      "observationCount": 26001
+    },
+    {
+      "issuerCik": "0000089800",
+      "contentHash": "736f5bac1390cbeee698eeb7d7dd6bd7037470e5e8ce88a9c70cb0370bf04e5a",
+      "observationCount": 30729
+    },
+    {
+      "issuerCik": "0000091142",
+      "contentHash": "a58dd019da32e0aaa23572a3ccdcd48bf625533ef33d74c1de7d440142d43f86",
+      "observationCount": 20721
+    },
+    {
+      "issuerCik": "0000091419",
+      "contentHash": "833ec1e626be84e26cff6522e01256dfd56cfced94cb8248ab5856cfa25eeee7",
+      "observationCount": 23958
+    },
+    {
+      "issuerCik": "0000091440",
+      "contentHash": "a58d7ce09df62f8347063499fb4484e1f43d66f393882a7bfd0ca2664b3395f7",
+      "observationCount": 29680
+    },
+    {
+      "issuerCik": "0000091576",
+      "contentHash": "930210fdbdb19bdc1b5ae901d446d9b3018b114b871c11d77cd086c44b57bb50",
+      "observationCount": 42841
+    },
+    {
+      "issuerCik": "0000092230",
+      "contentHash": "1a02be35eefd2e3c0ce33d01f37d85c097211ad31f11189c2480b2414f8cb42b",
+      "observationCount": 40688
+    },
+    {
+      "issuerCik": "0000093410",
+      "contentHash": "43eaec6a9fa044700a81b6c2283acf92d0e29e710c1c33150429ef5e68e70336",
+      "observationCount": 32476
+    },
+    {
+      "issuerCik": "0000093556",
+      "contentHash": "396b3d84f5494a6498c8e3c15fcf819cd8a2c9d9fdb86204f96fe285109f68e5",
+      "observationCount": 34566
+    },
+    {
+      "issuerCik": "0000093751",
+      "contentHash": "995c328f3ff0ba8dd1044ea0f78ef35104573a085ed45e274be447f62382c4ff",
+      "observationCount": 41651
+    },
+    {
+      "issuerCik": "0000097210",
+      "contentHash": "2fd91361ee3902917c0a1e3d72dfae1c4113bc809c0f4f375a302b7a965119fb",
+      "observationCount": 34746
+    },
+    {
+      "issuerCik": "0000097476",
+      "contentHash": "5ac0e3044f2368fe3dcce665440317bda9ce766feb27fd382e563593192ee80d",
+      "observationCount": 24804
+    },
+    {
+      "issuerCik": "0000097745",
+      "contentHash": "c1702c20855e7f135eaea324dd0f46468bcd51f5a4f6846cc3f62e36cc71cf69",
+      "observationCount": 35178
+    },
+    {
+      "issuerCik": "0000100493",
+      "contentHash": "fb84f3b9f7e5cdd1898ab7001da50619905c1f85099fbd4abdc50e492a4ac916",
+      "observationCount": 24202
+    },
+    {
+      "issuerCik": "0000100517",
+      "contentHash": "101840ea02f81817974e0ef31a52eb7ad0f28185ec8057063f9f103b5a9471e0",
+      "observationCount": 23802
+    },
+    {
+      "issuerCik": "0000100885",
+      "contentHash": "0ad87b2eccbaeb0c2685e9aa7de2d79142b3885986a3a94ee64de2e3eb1b5d6f",
+      "observationCount": 24516
+    },
+    {
+      "issuerCik": "0000101829",
+      "contentHash": "24494083f9c3c39826a9fe6ce29da4dcd4777701e72c59b507e8e2dd15d15ed5",
+      "observationCount": 34272
+    },
+    {
+      "issuerCik": "0000104169",
+      "contentHash": "05aff527f9a1343daa31292b3747885b9dc4dade59223c65e2e142698f9fe93b",
+      "observationCount": 25528
+    },
+    {
+      "issuerCik": "0000105634",
+      "contentHash": "2ab9e9658f3209dfc07ca67cf10cf02930f5208e01d300b09ca76eb7afcd585c",
+      "observationCount": 24858
+    },
+    {
+      "issuerCik": "0000105770",
+      "contentHash": "0f0ccb5caf9038a68f85c6231ffd7b1583edef2f974f2e51c0d82d12491e2766",
+      "observationCount": 28233
+    },
+    {
+      "issuerCik": "0000106040",
+      "contentHash": "40160bdeb0eac939896bcb6a9f79b436fc467c41b473c17ef673e26fdccb80e7",
+      "observationCount": 28484
+    },
+    {
+      "issuerCik": "0000106535",
+      "contentHash": "fda6d386e901362836d7bfe3a7b199a331d19d81a94e3d11eabaeec39e29a877",
+      "observationCount": 22917
+    },
+    {
+      "issuerCik": "0000107263",
+      "contentHash": "a38b0b57b26ca66457650d6dd0aa6206cf92e4ccf57396303e4769f04f710a67",
+      "observationCount": 32661
+    },
+    {
+      "issuerCik": "0000109198",
+      "contentHash": "1eabbb0bafa52957d9fca626970501dbbe5a2b663fec8b10de72cfa76e872e1d",
+      "observationCount": 25027
+    },
+    {
+      "issuerCik": "0000200406",
+      "contentHash": "9ce98e50414e9a6704eaf485e1868c2298c6ae36acc85a82c0a3737485303be7",
+      "observationCount": 27849
+    },
+    {
+      "issuerCik": "0000202058",
+      "contentHash": "1ad218fa34b3618900cbe3758bb0efce217de5260bbcf0a7f43f26dbf2f278c0",
+      "observationCount": 28592
+    },
+    {
+      "issuerCik": "0000217346",
+      "contentHash": "00e3e23a2dcdf24f16701cef75d6bff63b120fc48bc0db447cf9c8d6d3b0a727",
+      "observationCount": 23875
+    },
+    {
+      "issuerCik": "0000277135",
+      "contentHash": "782706ee47b27a93f356d229fb32c963543e3a12ae9dab9203e68c2ed8da510c",
+      "observationCount": 24523
+    },
+    {
+      "issuerCik": "0000277948",
+      "contentHash": "59e87be010209bd73b7ca64b02c3be02b607eafd0b899c4fc33f733c308fabfa",
+      "observationCount": 20006
+    },
+    {
+      "issuerCik": "0000310158",
+      "contentHash": "b8c8442de6a33be22bd258e1649763fc3cd7f0dd9ed678e77f0f0ce982706358",
+      "observationCount": 29757
+    },
+    {
+      "issuerCik": "0000310764",
+      "contentHash": "2ff28133788bce8e3978865aae39c56b504011bb3b9cff99bd1fa98d9330f34e",
+      "observationCount": 25039
+    },
+    {
+      "issuerCik": "0000313616",
+      "contentHash": "490c60712f8b9aafe5ad232e8d053a26205b5517f8f4679432503f7768574efb",
+      "observationCount": 30790
+    },
+    {
+      "issuerCik": "0000313927",
+      "contentHash": "812667819bcd18f13c2f87b65548b882ad260044a1a84517771ec1b0083b9324",
+      "observationCount": 26330
+    },
+    {
+      "issuerCik": "0000315189",
+      "contentHash": "7a6da869daef40a5097ff6015a34e2aa1b900e69ad87c14f89574f955bf146fe",
+      "observationCount": 36204
+    },
+    {
+      "issuerCik": "0000315293",
+      "contentHash": "0b8b6dd4df9025ba7445bbc51054e1ab9a5cdb769d5a64b80247c85a8ff9ca23",
+      "observationCount": 32145
+    },
+    {
+      "issuerCik": "0000316709",
+      "contentHash": "55ba2c693da17a4f00ec4050154f31146ea0a3983902b444aae844cd41df7923",
+      "observationCount": 35330
+    },
+    {
+      "issuerCik": "0000318154",
+      "contentHash": "fc0346d9b99fb7e42d6d7a4c1f2c674c89a41002ee7c7bc3656e980b3d8d0c75",
+      "observationCount": 25007
+    },
+    {
+      "issuerCik": "0000319201",
+      "contentHash": "8ea6c6f7736584ef70736dfcaea371bcad8d442708a590ad93332f13cff9125f",
+      "observationCount": 33323
+    },
+    {
+      "issuerCik": "0000320187",
+      "contentHash": "d7aeceae21e6649e163d195729849349b27d909ab1a6eb4630a7c0c227acd890",
+      "observationCount": 20203
+    },
+    {
+      "issuerCik": "0000320193",
+      "contentHash": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+      "observationCount": 25604
+    },
+    {
+      "issuerCik": "0000320335",
+      "contentHash": "d98bd20d8c21bfdb9a067a7bc2a492da18ad1030ceffe055aa849519f8aa42cd",
+      "observationCount": 32645
+    },
+    {
+      "issuerCik": "0000352541",
+      "contentHash": "2eee728dad8e851ef616fdf1c725bc0a0002cbc44ce1c7e50c184f5fa1ca69de",
+      "observationCount": 22654
+    },
+    {
+      "issuerCik": "0000352915",
+      "contentHash": "db2fd9343474d4964e34d336884f61f3fc500cafd4b42fd526044cad70cf1dd8",
+      "observationCount": 23533
+    },
+    {
+      "issuerCik": "0000354190",
+      "contentHash": "5b773cd7943953ca83570b2938f37d1bbdf0f73c0a07a11fa0aa3004d75b2f2a",
+      "observationCount": 26843
+    },
+    {
+      "issuerCik": "0000354950",
+      "contentHash": "0aa535de219a99716dc9bdcf2d26a28598ef883137f770741042ded520bd546c",
+      "observationCount": 21733
+    },
+    {
+      "issuerCik": "0000702165",
+      "contentHash": "1e39cce9e1272a8703da3a11c2df8133f844bedd381ae72257d2f6aef6934c8c",
+      "observationCount": 20798
+    },
+    {
+      "issuerCik": "0000707549",
+      "contentHash": "46289dd93caeb9cf61ad8a0884f51999549c8179f17ad7b0ef9bdadfe9aff626",
+      "observationCount": 27384
+    },
+    {
+      "issuerCik": "0000711404",
+      "contentHash": "d98dc337efaae8a2b9a83742e05b97f5a3e95d40213861b9366f93b585a303c2",
+      "observationCount": 26019
+    },
+    {
+      "issuerCik": "0000713676",
+      "contentHash": "738b9dfc707d87b6e7effa7165c8137a6a575a76fa003ec9f4d87eab2a140343",
+      "observationCount": 40397
+    },
+    {
+      "issuerCik": "0000719955",
+      "contentHash": "3c16ae3ffc77012846542fd70deca4cd4f913a9d1cf8f54984277e5ce3b504ed",
+      "observationCount": 20709
+    },
+    {
+      "issuerCik": "0000720005",
+      "contentHash": "16bab63a2d38b95bb60c9f91154801cc8abab691b93bcd9ab89e66cb17a6ce83",
+      "observationCount": 37594
+    },
+    {
+      "issuerCik": "0000721371",
+      "contentHash": "d168e51953229a391e05371284220984cc69a5adb96b8a5ae986fae667ec3c6a",
+      "observationCount": 24772
+    },
+    {
+      "issuerCik": "0000723125",
+      "contentHash": "3fa636e9b2d1c3bc9f8df30000a7423cd418b7b4d55e0dd3e6d563fda8869680",
+      "observationCount": 27807
+    },
+    {
+      "issuerCik": "0000723254",
+      "contentHash": "676c90f6d174ea10925855beffde187c19954cb8efec5116fafc7c309368b989",
+      "observationCount": 23341
+    },
+    {
+      "issuerCik": "0000723531",
+      "contentHash": "20135ad9b74cf4699252808415c8b7b1a3353e2b8ad9d9bdb96218489a624bad",
+      "observationCount": 24077
+    },
+    {
+      "issuerCik": "0000726728",
+      "contentHash": "7fc49d6a70776de918b12b7ddcf465c865bc4e82e1930e517d9b850e35b745f2",
+      "observationCount": 22167
+    },
+    {
+      "issuerCik": "0000726958",
+      "contentHash": "a5167c243b10a09107470713f2109387427fcd1dab787ea06ccd3cf78c2e72bd",
+      "observationCount": 16874
+    },
+    {
+      "issuerCik": "0000728535",
+      "contentHash": "485ba42ec13e72c37aec5b7d83b50bfef69044f84aacf9c38f6da366fe800762",
+      "observationCount": 16084
+    },
+    {
+      "issuerCik": "0000731766",
+      "contentHash": "d75b31039d2282ac4c9725f96571a0acab3742ca8a34c034f625adaabdebe63b",
+      "observationCount": 29669
+    },
+    {
+      "issuerCik": "0000731802",
+      "contentHash": "2122d508b8a00bc537699f464883cbe89f96586c9b68724b0977914f22c34ee0",
+      "observationCount": 24165
+    },
+    {
+      "issuerCik": "0000732712",
+      "contentHash": "2c96d7090f7f3461177ad2d2dc84806d057380b1efe87a3129e1de9a845b6422",
+      "observationCount": 29353
+    },
+    {
+      "issuerCik": "0000732717",
+      "contentHash": "438d1c67733ab15339da5b9b964e209f8a496c484c62246af68d726c0b78285f",
+      "observationCount": 31552
+    },
+    {
+      "issuerCik": "0000740260",
+      "contentHash": "b6e01d4991a2e95d0dae531eb75190b764c6e302ff55e84364385aec602dbed4",
+      "observationCount": 30751
+    },
+    {
+      "issuerCik": "0000745732",
+      "contentHash": "6310bb034c7b7b228799f757b5117d1e6a173af3ff6304b656e851f492ccfaf9",
+      "observationCount": 21019
+    },
+    {
+      "issuerCik": "0000746515",
+      "contentHash": "0deec8f0c84f8a47f24c5fe90ba109246a42ad09319e5316f8b627580bdef4b9",
+      "observationCount": 21566
+    },
+    {
+      "issuerCik": "0000749251",
+      "contentHash": "29dee6ddf7f9d827dc0f8cbc9867cabb6e1c346dd261fa5c85c448cbe811c0cf",
+      "observationCount": 24457
+    },
+    {
+      "issuerCik": "0000753308",
+      "contentHash": "99e84510f602363147dc6c83321aa76859e185d0807019d1efc9e0da60491954",
+      "observationCount": 26332
+    },
+    {
+      "issuerCik": "0000759944",
+      "contentHash": "49196d068d53439f397075aee3b9554a989492e39baf5514ffecc464227c0cea",
+      "observationCount": 33137
+    },
+    {
+      "issuerCik": "0000764180",
+      "contentHash": "2c194634e0179023c99350e13ead15781d92091708f1886a3755f1eea70a01ad",
+      "observationCount": 25290
+    },
+    {
+      "issuerCik": "0000764478",
+      "contentHash": "52f9ef79c424bf8ef88e3549f393cfa678df923ba102c10ec42b52e04fe219ff",
+      "observationCount": 27714
+    },
+    {
+      "issuerCik": "0000764622",
+      "contentHash": "2bbd6ff6824e75117f2214df4da5d0cbf8c9d69206b3f97174581d4c6e62c074",
+      "observationCount": 28432
+    },
+    {
+      "issuerCik": "0000765880",
+      "contentHash": "b91c782a32257cd98fbb74a054ffbabe1ab7a4a4bd741010df8bb936cf43c0b0",
+      "observationCount": 32570
+    },
+    {
+      "issuerCik": "0000766704",
+      "contentHash": "00fe58886cbdd6ad1afc92e30ab06fae545c0063ed63618de7b99f2473503dec",
+      "observationCount": 37380
+    },
+    {
+      "issuerCik": "0000769397",
+      "contentHash": "5e5b795e1525b248f786ae433024d7f0cae9dc0437222ff2210be6a9a7a645c9",
+      "observationCount": 28199
+    },
+    {
+      "issuerCik": "0000773840",
+      "contentHash": "ef98dc309c39aebcf0b47b11a618b20d812b226b0c709bc4ef7f838e803aab68",
+      "observationCount": 30795
+    },
+    {
+      "issuerCik": "0000779152",
+      "contentHash": "10a6c2c5bf54fb9de862ed1771fa0e056151dda432712a42627ee90d06867497",
+      "observationCount": 22892
+    },
+    {
+      "issuerCik": "0000783325",
+      "contentHash": "d3ff040c70074e8d98a9333971011f615dd6576fdfab79ead478f175d410d6fc",
+      "observationCount": 28440
+    },
+    {
+      "issuerCik": "0000788784",
+      "contentHash": "d63a70dfd11f43969b625bc9a89f64fdd855e05c6e31abfe2d4ad4c01d77d288",
+      "observationCount": 27973
+    },
+    {
+      "issuerCik": "0000789019",
+      "contentHash": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+      "observationCount": 33058
+    },
+    {
+      "issuerCik": "0000789570",
+      "contentHash": "e58b883e06b1112114ea8614f09b0761534f5b4e08f181972aa489103ec2cefe",
+      "observationCount": 25890
+    },
+    {
+      "issuerCik": "0000796343",
+      "contentHash": "86a5689aa9aa7b0f9e95be21b48b0305376e014c8dbf3b8bb3b4b131f1b6a0c4",
+      "observationCount": 29088
+    },
+    {
+      "issuerCik": "0000797468",
+      "contentHash": "e619e346707090702d29bef82bec25e59a97905bdd05fa29d0381cf01471e32d",
+      "observationCount": 25859
+    },
+    {
+      "issuerCik": "0000798354",
+      "contentHash": "59d3dcf55d5911af067891cb80826defe1d66824bb6570729bb760dff84a32a0",
+      "observationCount": 25984
+    },
+    {
+      "issuerCik": "0000804328",
+      "contentHash": "8815957bbed4b0e3fedfd885ab4f8eba03cecf735a67aca37f6e7c0467541fbe",
+      "observationCount": 29376
+    },
+    {
+      "issuerCik": "0000811156",
+      "contentHash": "7e3f60918eb21168e7a5bbbd2815db917cd3d5ae41202df9440aa6bcd45f767c",
+      "observationCount": 25961
+    },
+    {
+      "issuerCik": "0000813672",
+      "contentHash": "977d8d6f1e734ae36782942fe5dcd7a2428633ae81589c7777d1ea88af5b44da",
+      "observationCount": 24772
+    },
+    {
+      "issuerCik": "0000814547",
+      "contentHash": "9c68dc7d4e26e3dc00fa95420e15a8444a50bef0bd79321b70ca078e156a0894",
+      "observationCount": 23109
+    },
+    {
+      "issuerCik": "0000815097",
+      "contentHash": "c207466469f69d3af50817c174fb9dc501bb65e4d2f64fdd51f2b3a3b9f3e5c9",
+      "observationCount": 18460
+    },
+    {
+      "issuerCik": "0000815556",
+      "contentHash": "4b49d6f2199b5a4a558d808ddd14e97773606885631f81e1b6a5c8c93d9f75da",
+      "observationCount": 18469
+    },
+    {
+      "issuerCik": "0000820027",
+      "contentHash": "7729bfe55baf46db0c1b48a4420ad29527210441ba214b99ee45d7dd9bb74060",
+      "observationCount": 35654
+    },
+    {
+      "issuerCik": "0000820313",
+      "contentHash": "e2f254c81670b79471a615be4fd7b602663d737f96164bfdca03d226353aff3c",
+      "observationCount": 23939
+    },
+    {
+      "issuerCik": "0000820318",
+      "contentHash": "d755d49b1067037e8bd7500cdeb8fdc8df53923f988690696c4e4110148d23c2",
+      "observationCount": 27833
+    },
+    {
+      "issuerCik": "0000821189",
+      "contentHash": "fa2e9b2550a36481305e3a627fcc9e4540a9387f8c8e8249ba6e5b0c499d5786",
+      "observationCount": 23649
+    },
+    {
+      "issuerCik": "0000822416",
+      "contentHash": "17025e7329aa829a6e793d63006b00178e179b40e818afd2934a8e68f4a2c063",
+      "observationCount": 24382
+    },
+    {
+      "issuerCik": "0000823768",
+      "contentHash": "f1319453df01c540de4ef887d12cc466fe215a75ba581da2c8020c2ef3586aa2",
+      "observationCount": 24640
+    },
+    {
+      "issuerCik": "0000827052",
+      "contentHash": "09629d6d15fe1dd4e4fb03cda6a1d0efbacdf4e835c56b6db35491cd27f80809",
+      "observationCount": 27121
+    },
+    {
+      "issuerCik": "0000827054",
+      "contentHash": "c6af8d449e954a6864ce1f968885d311f2cb2fd8c30558aa00dd28843e7cbc57",
+      "observationCount": 29085
+    },
+    {
+      "issuerCik": "0000829224",
+      "contentHash": "0deec882c9ad1727f308f0279acd19cbfa52669bb724fdcd1ce75d970d67015e",
+      "observationCount": 28413
+    },
+    {
+      "issuerCik": "0000831001",
+      "contentHash": "f80b5a57383d44ab14da6bb96b509eedc9d489ab4e5712eaa4581b08234f97f6",
+      "observationCount": 66761
+    },
+    {
+      "issuerCik": "0000849395",
+      "contentHash": "7ba4ecc12e7bdb75be4b2d992f72c6645b1bda4fd42f68eba4224f84449b40fc",
+      "observationCount": 10050
+    },
+    {
+      "issuerCik": "0000849399",
+      "contentHash": "55d27dd6328ee1bd8fabb9ced2458578d0a4628c285e26961348ac8c6bd4f335",
+      "observationCount": 27802
+    },
+    {
+      "issuerCik": "0000857005",
+      "contentHash": "e992cb24b2ede817a22e7a910d92e019967705ea454bfc6cb081d7797a58ea50",
+      "observationCount": 26357
+    },
+    {
+      "issuerCik": "0000858877",
+      "contentHash": "116df5651469d30584b108643a0227d4c286d6881b0c406af8f8fa9bdd0d3b86",
+      "observationCount": 42024
+    },
+    {
+      "issuerCik": "0000860731",
+      "contentHash": "a6869f8b01dfd86de5bcb8490d37d86432b278eb81b8ea990f4132a9de6e2aec",
+      "observationCount": 20807
+    },
+    {
+      "issuerCik": "0000864749",
+      "contentHash": "023b19668214050b8d488d40e2aa2af062bd18f7d6fefedc61e4933009b16bbb",
+      "observationCount": 25806
+    },
+    {
+      "issuerCik": "0000865752",
+      "contentHash": "8c146f270b02f9524d76c29ff719339cf38c134ee9b1ed5b36c9a047a9942382",
+      "observationCount": 22224
+    },
+    {
+      "issuerCik": "0000866374",
+      "contentHash": "67c6235672c998d42cf063b663ee8ab22f704e9a0526549cfdcbca45372e7524",
+      "observationCount": 22378
+    },
+    {
+      "issuerCik": "0000866787",
+      "contentHash": "aefdc90b78adea6e752d78cd38bf6bca4975bb446cec19be85258b930bc98123",
+      "observationCount": 23368
+    },
+    {
+      "issuerCik": "0000872589",
+      "contentHash": "d47a08403f501788b73699104a957f2d6d7877282e690058c932754a96d1455e",
+      "observationCount": 19776
+    },
+    {
+      "issuerCik": "0000874716",
+      "contentHash": "7744c87025441e0703b0778d4f80a6690661522e03fd5a0cb7b4f9347dae3ce1",
+      "observationCount": 27265
+    },
+    {
+      "issuerCik": "0000874761",
+      "contentHash": "007d8a1840ff2a0a646147c52c93f9656713e9b0475789497ed678f3bbbc7cb0",
+      "observationCount": 42064
+    },
+    {
+      "issuerCik": "0000875045",
+      "contentHash": "61389e4963242629c5440129978761851e52624625fecff6fa504cf852b1fc5e",
+      "observationCount": 31437
+    },
+    {
+      "issuerCik": "0000875320",
+      "contentHash": "f945af214c4a738f8210c12cd72e3aeedd9257f77a8e0c060a23262ac1ae4e25",
+      "observationCount": 26332
+    },
+    {
+      "issuerCik": "0000877212",
+      "contentHash": "7df193dd4b4e7ebc5fc8cfc4288a2608e04f08d83b5e43f600c21343bf95d1ac",
+      "observationCount": 29626
+    },
+    {
+      "issuerCik": "0000878927",
+      "contentHash": "4913d926755a3f9f843db8ed171ef3e223a89d0ee3b9319f437387886151cee4",
+      "observationCount": 15628
+    },
+    {
+      "issuerCik": "0000879101",
+      "contentHash": "77cbaa37fc2bd130ce34fe74c433bb218a2c0c4ac6ac6e27948ae3302abf5f65",
+      "observationCount": 31703
+    },
+    {
+      "issuerCik": "0000879169",
+      "contentHash": "80127d44b7d5d00650869f6b7f89d6622040dd95e916cd49b40a0a4de5f92140",
+      "observationCount": 20456
+    },
+    {
+      "issuerCik": "0000882095",
+      "contentHash": "1c6c241ddb137215b2d1c2496e64895b3287ae59ae2fe963cf4fa725d0856e3d",
+      "observationCount": 31248
+    },
+    {
+      "issuerCik": "0000882184",
+      "contentHash": "c696619c614b575ab989d31d76d31d7b305ca3a200e1c734f3fa9471fe323cc1",
+      "observationCount": 21196
+    },
+    {
+      "issuerCik": "0000882835",
+      "contentHash": "ece9f67c61024d8355401cb9145e7f787215cb5d7d7f765b11c25e2c27b61121",
+      "observationCount": 23225
+    },
+    {
+      "issuerCik": "0000883241",
+      "contentHash": "785f37a91f7ecd7992b85088c2f9644aa126848c74d3acf830d705e4a2df5b60",
+      "observationCount": 29201
+    },
+    {
+      "issuerCik": "0000884887",
+      "contentHash": "deb91409d270b8cb379468e4067bdaf7407618e406237a092fcd36e27ce60720",
+      "observationCount": 23130
+    },
+    {
+      "issuerCik": "0000885725",
+      "contentHash": "db60d53053b1712fa075531108fd8dd74e303c21960775db7f4908a4deb5393e",
+      "observationCount": 32546
+    },
+    {
+      "issuerCik": "0000886982",
+      "contentHash": "9a25f58106e5e21ae7f5f1aa6ccc35d08305f3cad32222ed85b6654897935aee",
+      "observationCount": 42872
+    },
+    {
+      "issuerCik": "0000895421",
+      "contentHash": "5e0da5434f0086b94917b6b4f991f3f2ed07403f71ecf46343c33e1c948463a9",
+      "observationCount": 49603
+    },
+    {
+      "issuerCik": "0000896878",
+      "contentHash": "15b91e0ad3c1ed3fcf9b161bde1db511f93a8ca5fc4dfd1dcbb4488f22198886",
+      "observationCount": 30103
+    },
+    {
+      "issuerCik": "0000898173",
+      "contentHash": "d8455ae8b64585f733c464df366495c4dd2a4ba99e323437a357fe1ce2e1e69e",
+      "observationCount": 20459
+    },
+    {
+      "issuerCik": "0000898293",
+      "contentHash": "1f22f88fd212bb32b1c3099e00c5d41c95a3b180db96bd5a44cb96bc9d26d037",
+      "observationCount": 26230
+    },
+    {
+      "issuerCik": "0000899051",
+      "contentHash": "d2efb1e34a68874b389397dbce0bd97a26c6ff7435d5432adc38018d23d24352",
+      "observationCount": 39556
+    },
+    {
+      "issuerCik": "0000900075",
+      "contentHash": "9f89612e2ca1667a0471adfec7b9f514264a94ac1b1e6cb16d43f638af4c4414",
+      "observationCount": 23639
+    },
+    {
+      "issuerCik": "0000906107",
+      "contentHash": "37c83ad0c835de423704177ce4071e2c62fcc9349f98adb1e86b17762b97c600",
+      "observationCount": 31992
+    },
+    {
+      "issuerCik": "0000906163",
+      "contentHash": "efd9c7ccb7f1e87202804d8c38692949292498c98ce0d34eee627032e3585f6f",
+      "observationCount": 14371
+    },
+    {
+      "issuerCik": "0000906345",
+      "contentHash": "daef56baaa796edced2688d492d51f9155484332e8b334e0dc91bbe80e420e87",
+      "observationCount": 25431
+    },
+    {
+      "issuerCik": "0000909832",
+      "contentHash": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
+      "observationCount": 25177
+    },
+    {
+      "issuerCik": "0000910521",
+      "contentHash": "1b12d2ca83a74f796726decba28a56bfaa31378a005d9216bbfda326baa701f0",
+      "observationCount": 20473
+    },
+    {
+      "issuerCik": "0000910606",
+      "contentHash": "57af8e052d58b1775e4996fad2bf8c0a08547371c325c7602f98b7e690d08042",
+      "observationCount": 16116
+    },
+    {
+      "issuerCik": "0000912595",
+      "contentHash": "057e68283656c64efa2a38b97bde0ace0367fc9586b099086317c21b4b318477",
+      "observationCount": 16182
+    },
+    {
+      "issuerCik": "0000914208",
+      "contentHash": "06dd4ca1c1902fb2f53b4f427e0968e63c1d68728cbe8cd57fc76033f0d17933",
+      "observationCount": 27916
+    },
+    {
+      "issuerCik": "0000915913",
+      "contentHash": "ad660babec3a033d70547f3b90e731fba965a837926e7f47d5de508534f3d0c7",
+      "observationCount": 31736
+    },
+    {
+      "issuerCik": "0000916076",
+      "contentHash": "fbad1f9d43e7ff50c30e2b08151f7f2b7e31437ec349feccb768806a1ba4afe0",
+      "observationCount": 27373
+    },
+    {
+      "issuerCik": "0000916365",
+      "contentHash": "ca98edc4a5cbbfd95c4d2a25b12f151929153496e810f065202e1d17c89e69f3",
+      "observationCount": 22033
+    },
+    {
+      "issuerCik": "0000920148",
+      "contentHash": "024c2cf75688e055ad5622fdc92a79e3bcd20a8dab40b5cfe8ede52c0e1cd73f",
+      "observationCount": 29559
+    },
+    {
+      "issuerCik": "0000920522",
+      "contentHash": "8d316c2e147fd3fcbd941671b2860d82c5e38f8e61c591ef5ea628dc2c381e8e",
+      "observationCount": 24169
+    },
+    {
+      "issuerCik": "0000920760",
+      "contentHash": "91a7d0faa8e12a36a3fe382149ef599e14da99ab91ef7af12ae2bafc86b7aa8a",
+      "observationCount": 19357
+    },
+    {
+      "issuerCik": "0000922224",
+      "contentHash": "39e8ec896ba6f9d6ffae55e9c8d4449a5cd7bd7d5471cca5f57d78dc362c3dd5",
+      "observationCount": 33266
+    },
+    {
+      "issuerCik": "0000922621",
+      "contentHash": "c5fbcc96a53f4627be7d63e64f1bb5324861ba9fcf042dcf3676c0789433d955",
+      "observationCount": 17983
+    },
+    {
+      "issuerCik": "0000927066",
+      "contentHash": "d5869356de208fcbbbdedb3bd0fbdf7d1c6127ab62db147e33072ed1842182a2",
+      "observationCount": 30240
+    },
+    {
+      "issuerCik": "0000927628",
+      "contentHash": "d0636f65354d1d6406b56c14e3b9a2ba2c6afb2706df043a5aa72b8b33f03b26",
+      "observationCount": 44472
+    },
+    {
+      "issuerCik": "0000935703",
+      "contentHash": "84f9eb2dbbfcc94e8c5229ced5bd5966a72b8db6c543470e9bb17cc6778464ef",
+      "observationCount": 20146
+    },
+    {
+      "issuerCik": "0000936340",
+      "contentHash": "f35763759debdf4c5c3f30325dddb98d7c76e2b341a3bbccfae32e732c823fb8",
+      "observationCount": 33184
+    },
+    {
+      "issuerCik": "0000936395",
+      "contentHash": "1509a04d7425985760ef9bebdbbd21d18ff8e0093dc7ff3a23d137e196c61a31",
+      "observationCount": 26228
+    },
+    {
+      "issuerCik": "0000936468",
+      "contentHash": "4cb5d1418e5c1b20be5d26085998d96bf1eef45015395fa49df6bac2ac0ffad5",
+      "observationCount": 22516
+    },
+    {
+      "issuerCik": "0000937966",
+      "contentHash": "28be6fd0f5608350ec396ae5d5097e45da95f4f29ad3fbd19aac328a15cce3d4",
+      "observationCount": 11381
+    },
+    {
+      "issuerCik": "0000940944",
+      "contentHash": "2b3918ae3c88dafaaa29e36675a06ff6f460f720322ba549f29e6484d2f42211",
+      "observationCount": 28076
+    },
+    {
+      "issuerCik": "0000943452",
+      "contentHash": "0eb026df94883da614dc2dca61103a361bc47302f407a4eb5ca03f02c3c63fc6",
+      "observationCount": 28483
+    },
+    {
+      "issuerCik": "0000943819",
+      "contentHash": "df65211e9a4ea9289379502c66216d83781cea80bd3649a111e0637d998695c7",
+      "observationCount": 23245
+    },
+    {
+      "issuerCik": "0000946581",
+      "contentHash": "cd0eb49c1e2ec26a189ea7d7b14fd93d1480548f2600ab2084b2afda47419409",
+      "observationCount": 22394
+    },
+    {
+      "issuerCik": "0000947484",
+      "contentHash": "39500534315af80122f703b171ca32f029cc70b2146014e5fc8aafbecf8d6654",
+      "observationCount": 34567
+    },
+    {
+      "issuerCik": "0001000228",
+      "contentHash": "2d06103449d4536e0bbe9c13243ea12802cbb23a6c21ca84169e54ffb62f8749",
+      "observationCount": 27614
+    },
+    {
+      "issuerCik": "0001000697",
+      "contentHash": "2af1facaf3c3d0e96fbb4d70e43acb1ed0555e6f1e483943adf974c68c16aafa",
+      "observationCount": 30173
+    },
+    {
+      "issuerCik": "0001001250",
+      "contentHash": "5d8ff3b5833547b39bb54e9bf9c0c2ebfeb93de52dacd4b90d1c3c93fb74316e",
+      "observationCount": 25937
+    },
+    {
+      "issuerCik": "0001002047",
+      "contentHash": "5f9a3f2a9137d55ec5ce62e69294b0288567fcc7296d3bb874654b751a96b14d",
+      "observationCount": 29004
+    },
+    {
+      "issuerCik": "0001002910",
+      "contentHash": "1dbf62097916304fd1cdbef2625d004955010f316703d92adc9f8acda2d3fa4c",
+      "observationCount": 27679
+    },
+    {
+      "issuerCik": "0001004980",
+      "contentHash": "d93dbac689a7ffa7aee181522d98656237d07e111cb17eaaaab910dd66b56b3c",
+      "observationCount": 22050
+    },
+    {
+      "issuerCik": "0001013237",
+      "contentHash": "f4244a02108794574baed99e1c5e43e404e6a6b2f3c8aa926723102c193ed734",
+      "observationCount": 26426
+    },
+    {
+      "issuerCik": "0001013871",
+      "contentHash": "e6c3a79986c8c58b21fb882ccc6dc669c11d5b82bb173df1283da9bf54b57c68",
+      "observationCount": 34468
+    },
+    {
+      "issuerCik": "0001014473",
+      "contentHash": "05e685f8317fb5b3ada932917c10491ea152a49c34b18c87ecc807183c3925c6",
+      "observationCount": 22586
+    },
+    {
+      "issuerCik": "0001018724",
+      "contentHash": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
+      "observationCount": 30289
+    },
+    {
+      "issuerCik": "0001020569",
+      "contentHash": "e2652f5b8e114d37ca73200d46a4f43c33427987470f2955fb6d1c1dae29e225",
+      "observationCount": 32032
+    },
+    {
+      "issuerCik": "0001022079",
+      "contentHash": "09c4c56d1f8e8f97aee78bbd00f9c541df50228d673371597e4b01925dde28b9",
+      "observationCount": 27994
+    },
+    {
+      "issuerCik": "0001022671",
+      "contentHash": "7189ceb2a99f88caa8e5491d1a158fc26d01ba10a79db6a0f3ba5d578f57a9ef",
+      "observationCount": 22308
+    },
+    {
+      "issuerCik": "0001024478",
+      "contentHash": "9a76c327b41fce460d5b58e6114bab6385a61f1aae7400a656fbff268d223b08",
+      "observationCount": 28074
+    },
+    {
+      "issuerCik": "0001031296",
+      "contentHash": "223cf20ee41bd3a300b2a050d84424c5ff41a7bf51e98e1a5c68c5350ac06ec3",
+      "observationCount": 29740
+    },
+    {
+      "issuerCik": "0001032208",
+      "contentHash": "f7e87ebb996c534892ab4c214373b88cb828346e2a732371a209b3bec01b49af",
+      "observationCount": 33541
+    },
+    {
+      "issuerCik": "0001034054",
+      "contentHash": "669b9da976a59fa6ffb30555d5e655ebfd517468b126ceb7ef2848b7d7a749ad",
+      "observationCount": 27285
+    },
+    {
+      "issuerCik": "0001035002",
+      "contentHash": "ba9baadcf9568df5228d6340a7308e4c5d9252d5a98542b2f4302927c97a9e6a",
+      "observationCount": 27462
+    },
+    {
+      "issuerCik": "0001035267",
+      "contentHash": "d578eb4badb770a0bc4d6c3108818e197c42f62ac62728431139f877f9108f0d",
+      "observationCount": 28249
+    },
+    {
+      "issuerCik": "0001035443",
+      "contentHash": "d313686325f67640706a10fba77d38bdb1582082886d8f18d7a28f26e7082076",
+      "observationCount": 26797
+    },
+    {
+      "issuerCik": "0001035983",
+      "contentHash": "7d6c19138261bfae55c46e7affd1597e9e15c49ded87b4d7b8d108608821bfdc",
+      "observationCount": 21826
+    },
+    {
+      "issuerCik": "0001037038",
+      "contentHash": "660fec696166b17059697399699b3369d41fc7a63160e1209e86032c675a2f8b",
+      "observationCount": 27809
+    },
+    {
+      "issuerCik": "0001037540",
+      "contentHash": "3d37574f2cc838fdf137bd98d2ee7442126c345dd316659436f63a0c9431f1a2",
+      "observationCount": 29674
+    },
+    {
+      "issuerCik": "0001037646",
+      "contentHash": "430556682a6b4cb1203c82e19f514044589d63a7dc91193899eaa0ceeb85eb22",
+      "observationCount": 24822
+    },
+    {
+      "issuerCik": "0001037868",
+      "contentHash": "1a8710b0eb74471f0d5bd178d8f7a0cea09347ec72ac1760f811444d47ccdf3d",
+      "observationCount": 24634
+    },
+    {
+      "issuerCik": "0001039684",
+      "contentHash": "d6d8401ab409287ad60d8a7ffe810a62c058121784a2146f45d627505d0e57ba",
+      "observationCount": 29552
+    },
+    {
+      "issuerCik": "0001041061",
+      "contentHash": "386d743b02f52d3e9ba688b192f67b16a1bda3b2105876fffb957e4c59bc8dee",
+      "observationCount": 24407
+    },
+    {
+      "issuerCik": "0001043277",
+      "contentHash": "f854c7daf107715a22589bc78f6ec15a419737139346059b3c075839ecc6a2ac",
+      "observationCount": 22276
+    },
+    {
+      "issuerCik": "0001045609",
+      "contentHash": "bf02fc24ba58c247ecabb4cd90539833f2823d85d3c925b9aa587081881cc00d",
+      "observationCount": 23446
+    },
+    {
+      "issuerCik": "0001045810",
+      "contentHash": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66",
+      "observationCount": 27660
+    },
+    {
+      "issuerCik": "0001047862",
+      "contentHash": "e88e2df120f04be833242091b8aa38d81d773e6456889c71e7f06dd2ec342d07",
+      "observationCount": 28015
+    },
+    {
+      "issuerCik": "0001048286",
+      "contentHash": "c616767908efc003b27a5d1cfc3695330effb981849fcf5fdb0daf99bf38a31c",
+      "observationCount": 21841
+    },
+    {
+      "issuerCik": "0001048695",
+      "contentHash": "bd670c10466cdd2b35e18dbd83ac246e8811d6c58110c21d7e4e4069860f7fc2",
+      "observationCount": 24480
+    },
+    {
+      "issuerCik": "0001048911",
+      "contentHash": "2d6033b0ba4434bb71d5eb31f4e118ebff1f1152e181694d4aac8efd258816b8",
+      "observationCount": 23675
+    },
+    {
+      "issuerCik": "0001050446",
+      "contentHash": "95319c1afa32d24e5d29e9f376899ab034f2ef63f9d5ca6146f13b61798f5233",
+      "observationCount": 20303
+    },
+    {
+      "issuerCik": "0001050915",
+      "contentHash": "3209aeb6ae940090ef8f4908a9c1c057b4e2d1ed747f602207de61785878a868",
+      "observationCount": 32136
+    },
+    {
+      "issuerCik": "0001051470",
+      "contentHash": "be82cc4293b227d37eef728b95c2646e647158d807042bd2ce0b1b24306606de",
+      "observationCount": 25750
+    },
+    {
+      "issuerCik": "0001053507",
+      "contentHash": "70cabab7ecb7a40801111e2e584a2d503ed276a1e95791c140254098e7c330ff",
+      "observationCount": 33115
+    },
+    {
+      "issuerCik": "0001057352",
+      "contentHash": "4757685182915bae5745fc643d1cf1bcb9e039b1feb2340d7146b2c7797c10c1",
+      "observationCount": 23239
+    },
+    {
+      "issuerCik": "0001058090",
+      "contentHash": "f5fd6d411e43d180a358ef5dd9f380bc7d224dd2c7e03e54609e3f3eed7a80b4",
+      "observationCount": 20486
+    },
+    {
+      "issuerCik": "0001058290",
+      "contentHash": "832bc2e6327c8c9ed73ebbe3533623836b085231c7c2df6a1f41c1e9e87f4e16",
+      "observationCount": 25502
+    },
+    {
+      "issuerCik": "0001059556",
+      "contentHash": "e19d147d869001e46cc47a59ca31a4a48cfe80d8c24ad1f44563d0b333927b0a",
+      "observationCount": 35843
+    },
+    {
+      "issuerCik": "0001060391",
+      "contentHash": "9496c83cf52613db5e8668ca4c0d01862df32e104d52a78bd2c180f046e23d5e",
+      "observationCount": 33581
+    },
+    {
+      "issuerCik": "0001063761",
+      "contentHash": "e4f43ff40c09100b97b57f7e57333907aa651008b58f29cac0aec34f8bff1dbe",
+      "observationCount": 22060
+    },
+    {
+      "issuerCik": "0001065088",
+      "contentHash": "371b87340f99c6a666c5a1cb6d74fe332cbbf779e7f1809af0e433ced1572a9a",
+      "observationCount": 27581
+    },
+    {
+      "issuerCik": "0001065280",
+      "contentHash": "fd31bc147b36495f6912e063188aea71434077236f4e995268620b47fda99e61",
+      "observationCount": 24306
+    },
+    {
+      "issuerCik": "0001067701",
+      "contentHash": "79e2ce1d675e620c256486b2f00c9601f2ea80ee3943dc56cfe5ab6677794ccb",
+      "observationCount": 18915
+    },
+    {
+      "issuerCik": "0001067983",
+      "contentHash": "ecdd61c2ed055d8c38a9ba64cd3135a27f94580d3a35eba1aad6bd8352f7896c",
+      "observationCount": 18566
+    },
+    {
+      "issuerCik": "0001069183",
+      "contentHash": "26c59c6d23e394a33f8f3c4d7e9a9a7e57974900fe18ee90dd9b045ac0c03abc",
+      "observationCount": 23316
+    },
+    {
+      "issuerCik": "0001069202",
+      "contentHash": "abc8d16c9593f72f2188411880a614a7a9abfbae98aab207f7f2cacf2f96b5d6",
+      "observationCount": 29343
+    },
+    {
+      "issuerCik": "0001070750",
+      "contentHash": "bd0ee60204b7f8abe7a894a68d3facd881bc016d8e6397f239d6571618c62ae5",
+      "observationCount": 19975
+    },
+    {
+      "issuerCik": "0001071739",
+      "contentHash": "4f2b4099952ac1e179fa542f6b7e740ac8beabab1993f499d158ce0f90412d58",
+      "observationCount": 26332
+    },
+    {
+      "issuerCik": "0001075124",
+      "contentHash": "c353aa3147d404626d66c8309d37fab81d638280ebdd97f78e2dcaada9caf8d4",
+      "observationCount": 8320
+    },
+    {
+      "issuerCik": "0001075531",
+      "contentHash": "1206610ebae819504bc302b900be11414aeedcd065a313b1140b71183f37b742",
+      "observationCount": 22614
+    },
+    {
+      "issuerCik": "0001086222",
+      "contentHash": "a95d270abe638614e4bad75ddf18922cde37fc1f03091696a25f51e54e90a755",
+      "observationCount": 26457
+    },
+    {
+      "issuerCik": "0001090012",
+      "contentHash": "7f6f48f01f3e2ba5851095ad5e1c080e2767d8db0f8c1215a49d17692389fd95",
+      "observationCount": 33846
+    },
+    {
+      "issuerCik": "0001090727",
+      "contentHash": "fae9ab510b51d90a294d7a1e769c35012ef39127d87ecd36ed99ea60146dce1e",
+      "observationCount": 27064
+    },
+    {
+      "issuerCik": "0001090872",
+      "contentHash": "1ca2f0e7e5198273557d5a1aaef5c08b3adb1af29d5a0b17d4c44eb4d910f7e3",
+      "observationCount": 34764
+    },
+    {
+      "issuerCik": "0001091667",
+      "contentHash": "d1f58b3bb3351166a6c1876517d75cdf7e89f9b8a028d482ab628280883e5a36",
+      "observationCount": 21603
+    },
+    {
+      "issuerCik": "0001093557",
+      "contentHash": "df15465e89f092e6b10c1ef309d5c529b07c13961153a7319b3ac1d84e926472",
+      "observationCount": 20706
+    },
+    {
+      "issuerCik": "0001094285",
+      "contentHash": "ba42c8659f9a867fcb919ff291febfc5d7b5459f34f480bfcd66074ab98d1a46",
+      "observationCount": 24055
+    },
+    {
+      "issuerCik": "0001095073",
+      "contentHash": "20e401a0f855b0b96c0f8640fe18872231cd959156353056b930d524fa7b60f3",
+      "observationCount": 31473
+    },
+    {
+      "issuerCik": "0001097149",
+      "contentHash": "6b2cc56278b81b8f379ce2e42268246a6be0766956f2cc7c58f748250888ac50",
+      "observationCount": 22507
+    },
+    {
+      "issuerCik": "0001097864",
+      "contentHash": "034ea39734b6dc0a8ec0d32e5356e54cb827a07e5c6fde67aca515c39a0b6881",
+      "observationCount": 31279
+    },
+    {
+      "issuerCik": "0001099219",
+      "contentHash": "14cba5f6f625024d02253e998dc548d1cd196fbc9547553bf9c8f9a0554852e0",
+      "observationCount": 63285
+    },
+    {
+      "issuerCik": "0001101239",
+      "contentHash": "38113921e38b2e743f28f388036bd28a34b97f157816299378d2580d901ef78a",
+      "observationCount": 32840
+    },
+    {
+      "issuerCik": "0001103982",
+      "contentHash": "5b1da475f3941c1bd5d2c07d1909f0d73a3b83d06bd5546cb0541c0cadf53a4b",
+      "observationCount": 30105
+    },
+    {
+      "issuerCik": "0001108524",
+      "contentHash": "b3dcfe9190ea38765fe8752e5cf2a9727b1ee31e9586595521f09dde5fcc29e4",
+      "observationCount": 31867
+    },
+    {
+      "issuerCik": "0001109357",
+      "contentHash": "ef3c1307410a62e1ab5b578fd3fece7a0a2fb431b8e0af8227be6d23df3328c2",
+      "observationCount": 35294
+    },
+    {
+      "issuerCik": "0001110803",
+      "contentHash": "cf3644fa4d3398dbff32695db7b422a8ade2169b9442aeb9f9a0b368a5c8d47a",
+      "observationCount": 24089
+    },
+    {
+      "issuerCik": "0001111711",
+      "contentHash": "aa6789c8777e9f58597c2067c40f459b2ab871f5de77691368f8c5bd9dee8258",
+      "observationCount": 33419
+    },
+    {
+      "issuerCik": "0001113169",
+      "contentHash": "69f797c3e549f70692a6e3e3dbad3eb2487aa7619e7c275a5427eda87cf3b087",
+      "observationCount": 19944
+    },
+    {
+      "issuerCik": "0001116132",
+      "contentHash": "4d165f7517b02359551200aa5225a495a12cb91006f3a1174595904142c258e4",
+      "observationCount": 26205
+    },
+    {
+      "issuerCik": "0001120193",
+      "contentHash": "d4aee59387759d831635d520c225a811bc66520b0da000455397a2707b33c5fb",
+      "observationCount": 28744
+    },
+    {
+      "issuerCik": "0001121788",
+      "contentHash": "567204c4d80bc5faa014f1f2b9c5c89b0b2caa81943bea46678c5b72d4854171",
+      "observationCount": 25633
+    },
+    {
+      "issuerCik": "0001123360",
+      "contentHash": "d3928e29f3438de59bf3b30f2daeb4dc742494b30be03894dfcaff0e286107a3",
+      "observationCount": 27909
+    },
+    {
+      "issuerCik": "0001126328",
+      "contentHash": "6346ee4d9bfea93dc6e91498a6149e65b2dc26117ba8f850ac64772d7a132e5f",
+      "observationCount": 35942
+    },
+    {
+      "issuerCik": "0001130310",
+      "contentHash": "c8c789fb5a1d3d93597f2ef22738086bba6d36fa68ef1e2eb6a3fa368a82d399",
+      "observationCount": 28343
+    },
+    {
+      "issuerCik": "0001133421",
+      "contentHash": "4b2d23018cc5e052fe2453ec6c8607d0bf198997ee6a77cf1fd7eaf4b361cd2f",
+      "observationCount": 24674
+    },
+    {
+      "issuerCik": "0001136869",
+      "contentHash": "afc2bc659aa29977778f1737ada88edf80bced7ea5faeada9c9891278e36e533",
+      "observationCount": 27914
+    },
+    {
+      "issuerCik": "0001136893",
+      "contentHash": "176002c3637b22d75b4bbcd1e54395ca850b3391f41351a4d321822641d78a8d",
+      "observationCount": 30128
+    },
+    {
+      "issuerCik": "0001137774",
+      "contentHash": "615cc4423c8e91ded6597ad1c52c215cfcf30ef5861237bc2522e08afff932fb",
+      "observationCount": 45735
+    },
+    {
+      "issuerCik": "0001138118",
+      "contentHash": "dd75ccdc9c13f83b764492963007f35d20b9468fea07e6bfcfe7edb6c409cd1a",
+      "observationCount": 28494
+    },
+    {
+      "issuerCik": "0001140536",
+      "contentHash": "566a1b4d0dd1407a8376f9d3b0bc696a2318bf426c50be86013b56d87b73d248",
+      "observationCount": 33957
+    },
+    {
+      "issuerCik": "0001140859",
+      "contentHash": "b0f070f9d648146f45af4567b37ff57cabf8f6156f4f75cb352dc9a7c08dad25",
+      "observationCount": 26627
+    },
+    {
+      "issuerCik": "0001141391",
+      "contentHash": "eec2f64179fe268380a6f9f4b5e3da53a9c1c5adb988aa31cc40c8372c0d8899",
+      "observationCount": 27820
+    },
+    {
+      "issuerCik": "0001145197",
+      "contentHash": "ec5298b9bf1cff30e1d47e37f1fd91791c48944b5a1cb2f60deba7104d5fa28a",
+      "observationCount": 23696
+    },
+    {
+      "issuerCik": "0001156039",
+      "contentHash": "92363eeffac02977276492b72bbc9bf1a53fdaaca4dcb0d53588eb613be92f8f",
+      "observationCount": 40593
+    },
+    {
+      "issuerCik": "0001163165",
+      "contentHash": "ff9fe5718463fb92148c7a1c1d8d55118337258af6533d896723d4935729b4c2",
+      "observationCount": 33377
+    },
+    {
+      "issuerCik": "0001164727",
+      "contentHash": "26775f107d7e26532edfb2fee083de83a64de460b2a7490699253eef02f2e69a",
+      "observationCount": 38583
+    },
+    {
+      "issuerCik": "0001166691",
+      "contentHash": "cd3a48ec93cc91658861b64fc2970b9d3d00c3746da566da27af6996627b18be",
+      "observationCount": 25416
+    },
+    {
+      "issuerCik": "0001174922",
+      "contentHash": "8a03b72b6afc197c812eca8f49d86d8c3eb306f62f51b1de2e7d33814f62b263",
+      "observationCount": 25690
+    },
+    {
+      "issuerCik": "0001175454",
+      "contentHash": "2938eeb50451d5c22e76a05b1e0524fa9ccbf1d7cef66cdc85b87c614598271e",
+      "observationCount": 25631
+    },
+    {
+      "issuerCik": "0001176948",
+      "contentHash": "018f907c07880df881202855b9f36b487050fccd19c9245a8699cf3b46031175",
+      "observationCount": 9427
+    },
+    {
+      "issuerCik": "0001178670",
+      "contentHash": "7a92f09e1eae9dbf6bfa1b2d2a0021b33accafbdcffa2d7c2a7b70725aba9731",
+      "observationCount": 17137
+    },
+    {
+      "issuerCik": "0001181412",
+      "contentHash": "286ce06020ae7184141be501b7106afaefae456380f804d56d1ff6466eb5a89a",
+      "observationCount": 855
+    },
+    {
+      "issuerCik": "0001260221",
+      "contentHash": "b7274fecc041af37f5255baa597d6889f52e35e82854009010704e12e1dcab3c",
+      "observationCount": 22796
+    },
+    {
+      "issuerCik": "0001262039",
+      "contentHash": "b29f9cfd9dc88b77b7ee4e957ac36599da40d1923ff1102ae0c82f3c2c78f1ae",
+      "observationCount": 23666
+    },
+    {
+      "issuerCik": "0001267238",
+      "contentHash": "d3ce0a74ff000976d72c48a13c89cc1e3a3f066f2717b550705d658503302e47",
+      "observationCount": 33152
+    },
+    {
+      "issuerCik": "0001274494",
+      "contentHash": "f06c3b11399700b05057db8a105b3417c4503c2a4db88d2f67e115f7f20d5244",
+      "observationCount": 32212
+    },
+    {
+      "issuerCik": "0001280452",
+      "contentHash": "40108f7c8e34dc73f41152eed82cd4326c115ed44b56dc1f1c2411018f7f6608",
+      "observationCount": 24125
+    },
+    {
+      "issuerCik": "0001281761",
+      "contentHash": "1c1e0d7c91e8afe729c6e46e71f02e4d36e96ba8f2d588971708c3c290888736",
+      "observationCount": 44934
+    },
+    {
+      "issuerCik": "0001285785",
+      "contentHash": "800981760034225703e3f5133acd90caf8aeba1c7a976b71b8c77bc9040ad809",
+      "observationCount": 30282
+    },
+    {
+      "issuerCik": "0001286681",
+      "contentHash": "e115762cca3f1ac00a9b1fcf7bd7ee7c1cf80343e230647936431c783dc1c8aa",
+      "observationCount": 19849
+    },
+    {
+      "issuerCik": "0001289490",
+      "contentHash": "19875bc639a878eae88467df920bf2d4c2f6a230926294874830769fa3d3128a",
+      "observationCount": 23188
+    },
+    {
+      "issuerCik": "0001297996",
+      "contentHash": "838cdf3278a14084e7da17fa62a306c49787118f1f9b53dc5b73c10db992c531",
+      "observationCount": 24669
+    },
+    {
+      "issuerCik": "0001300514",
+      "contentHash": "0e1cc74137108f134eca0c0e3b4f5fe5491ac5e834c838ddce1213325b07869e",
+      "observationCount": 24591
+    },
+    {
+      "issuerCik": "0001318605",
+      "contentHash": "c951e0ae2402dd8cf8f39319928adccc4196b997941fe40b0d4d6b8060802db1",
+      "observationCount": 24544
+    },
+    {
+      "issuerCik": "0001321655",
+      "contentHash": "2065b0809667e777bd4d328054beef84f271da4ec2f29481765a63009f19f7f8",
+      "observationCount": 8134
+    },
+    {
+      "issuerCik": "0001324404",
+      "contentHash": "8a761a6287236f6ce2b97f9658baf64224b11ce2cd2729ffa579dc91ccc36069",
+      "observationCount": 27939
+    },
+    {
+      "issuerCik": "0001324424",
+      "contentHash": "9750f86952d20e12f9c8a4d0516c37d4be37a5737e783897d61504b612fc3afe",
+      "observationCount": 23243
+    },
+    {
+      "issuerCik": "0001326160",
+      "contentHash": "d4ba5f503c8ca958712e56729c5ef5620fe84e189f6bd3eec97d16e1659c28b5",
+      "observationCount": 35107
+    },
+    {
+      "issuerCik": "0001326801",
+      "contentHash": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7",
+      "observationCount": 18499
+    },
+    {
+      "issuerCik": "0001327567",
+      "contentHash": "9be33326fbb9c4c7413aab9c30d0f33047efdfb99d6d8f5d55c4f6a2a2bf4e87",
+      "observationCount": 21431
+    },
+    {
+      "issuerCik": "0001327811",
+      "contentHash": "f3ab5b80cb55104226db9a2a3697a89d50956a3e4e4b88e8f74d8f2f87d9d6e5",
+      "observationCount": 22544
+    },
+    {
+      "issuerCik": "0001335258",
+      "contentHash": "0562fdd0c89666b7854fe9f9cb7546158849b89470502f2259f3659f41e197c9",
+      "observationCount": 24688
+    },
+    {
+      "issuerCik": "0001336920",
+      "contentHash": "d9c65470cd9e859454f4753563d7567e7e0d59d700ca92156fee2b72e5a18ff0",
+      "observationCount": 26919
+    },
+    {
+      "issuerCik": "0001373715",
+      "contentHash": "427e2a9a58b944b34e0c7bb9560fdb7183de326e4fa9d880b5957e3025a0687e",
+      "observationCount": 22063
+    },
+    {
+      "issuerCik": "0001374310",
+      "contentHash": "8509c38505fa6b2a8032dff37ce349030cdfffb499075c3546fd9b4fcbcb1164",
+      "observationCount": 26346
+    },
+    {
+      "issuerCik": "0001375365",
+      "contentHash": "b7fe47a311867b97b646727f34c214761acb54be03a1caad026bdaa1423d5638",
+      "observationCount": 24768
+    },
+    {
+      "issuerCik": "0001381197",
+      "contentHash": "5e3c6758eb1d568ae48f9b0b246d6f04011f33538347ebc6ab130ba3bccf8492",
+      "observationCount": 21032
+    },
+    {
+      "issuerCik": "0001383312",
+      "contentHash": "d8bbb40eb99ba7d4f5e64ed90dd98038a7562398a95351f2d02227c3391db2bf",
+      "observationCount": 24870
+    },
+    {
+      "issuerCik": "0001385157",
+      "contentHash": "4f4c8b4bb32a88b48045000e125c2311ab2f4037c10e678e97817dc1f6265b5b",
+      "observationCount": 26903
+    },
+    {
+      "issuerCik": "0001389170",
+      "contentHash": "7e9329408950ebe51686c98904cda86840452a14dd5c0954790748cd18aa1d4e",
+      "observationCount": 26231
+    },
+    {
+      "issuerCik": "0001390777",
+      "contentHash": "041821f9c2db3ed74eb102e87fa19c012311f5c218e2cf280353eca8b925605d",
+      "observationCount": 53195
+    },
+    {
+      "issuerCik": "0001393818",
+      "contentHash": "87c3e84295dba99c9f8893e09ebd76248bc15aa9692b23512b856cd07b848106",
+      "observationCount": 23928
+    },
+    {
+      "issuerCik": "0001396009",
+      "contentHash": "f21a0a7b057ed607b28fca5394bcb8bbbad4d1c1b2e59d059f24c6dc8593e14c",
+      "observationCount": 35128
+    },
+    {
+      "issuerCik": "0001397187",
+      "contentHash": "ac080d87eaaee3f3cd93fb41c4609dfeb444511018fe64755b21ed20bf96138f",
+      "observationCount": 20310
+    },
+    {
+      "issuerCik": "0001402057",
+      "contentHash": "b2af9df23455df5608379c082784d59870917207ff1b865024964232e1abd6b0",
+      "observationCount": 20686
+    },
+    {
+      "issuerCik": "0001403161",
+      "contentHash": "ee7a0ed9219778eec48220f160c7650949fe002b6cf786c716ddbbb648a1181b",
+      "observationCount": 24176
+    },
+    {
+      "issuerCik": "0001403568",
+      "contentHash": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
+      "observationCount": 17415
+    },
+    {
+      "issuerCik": "0001404912",
+      "contentHash": "e4d77cbcbcb8b0bda1e151d17dc24ed366396c46462a4d84d8e43f6eefccc5cd",
+      "observationCount": 20748
+    },
+    {
+      "issuerCik": "0001408198",
+      "contentHash": "aca20794f56b4262ca4fa85cbf2e62c953670abefcee8ed17d2a74d2288bc091",
+      "observationCount": 28074
+    },
+    {
+      "issuerCik": "0001410636",
+      "contentHash": "4e6cceeeacd74fb03ced2b13209a913336a001826722cec211b9cd742db904af",
+      "observationCount": 26334
+    },
+    {
+      "issuerCik": "0001413329",
+      "contentHash": "f58cd15a2dadd8202ce34e64dbba0b73ab8710032a0b52ea973cb241a6138709",
+      "observationCount": 27937
+    },
+    {
+      "issuerCik": "0001413447",
+      "contentHash": "1993126ee402d59f6b21eaf43559a9b86dc6b62db080fc2d771542a89d0e4d86",
+      "observationCount": 18103
+    },
+    {
+      "issuerCik": "0001415404",
+      "contentHash": "100552fb682b621e48f108c4653b26dd5494dcf930a62f6addb0ff247f1ec08c",
+      "observationCount": 28348
+    },
+    {
+      "issuerCik": "0001418135",
+      "contentHash": "8508d47fed5d73c411d926c851c29d677244a5d13f3f51b2ea12da02e13a6e30",
+      "observationCount": 34733
+    },
+    {
+      "issuerCik": "0001442145",
+      "contentHash": "0d742f95fa1dc7bc670e899eaa682eda2550dea9be39c5a822af934f2b32ab39",
+      "observationCount": 31639
+    },
+    {
+      "issuerCik": "0001447669",
+      "contentHash": "584c5665529ddb70e15b97e5b4a3f1b76d8091d9d8ad5c9116e138638d25102d",
+      "observationCount": 15855
+    },
+    {
+      "issuerCik": "0001466258",
+      "contentHash": "de22dd94633abf600208e753e8143de51ee3c7f5962fec12b65a27171a2e2859",
+      "observationCount": 29374
+    },
+    {
+      "issuerCik": "0001467858",
+      "contentHash": "e62161d8f058c3b37c42fd90f779e6bf9945a54c71e384e3e6a3ddab68fc6c49",
+      "observationCount": 23880
+    },
+    {
+      "issuerCik": "0001468522",
+      "contentHash": "b9f32215552ed0bba24dafe9278c4b655de8463f44c28fd178ecb5e725a3db7a",
+      "observationCount": 730
+    },
+    {
+      "issuerCik": "0001474432",
+      "contentHash": "8f209aec4962857e73a1493caba98446933244f9f4feba60fa2a58bf9aa4606d",
+      "observationCount": 17771
+    },
+    {
+      "issuerCik": "0001474735",
+      "contentHash": "b1dfa4d14c2e3dc30589fcfb096903c3f869b867a38b28a3cf8aa5057c1ea9e3",
+      "observationCount": 23902
+    },
+    {
+      "issuerCik": "0001478242",
+      "contentHash": "3b9e8281bf95caea639823eb1308ea0eaffa9262b5b0a1ddb2efd4824830bdb1",
+      "observationCount": 21437
+    },
+    {
+      "issuerCik": "0001489393",
+      "contentHash": "a7dccdac1a57250e0f11f25532bee770d3e726c838b056337e6e385d8fc32cc5",
+      "observationCount": 25461
+    },
+    {
+      "issuerCik": "0001501585",
+      "contentHash": "09121cdf98f002a6e7d6a9049eb5f8061e5b0ec5e16e158c89eea09f193738f8",
+      "observationCount": 20612
+    },
+    {
+      "issuerCik": "0001506307",
+      "contentHash": "5ed99f3559ea50200ac7c0d1302ee5e42c8e16a47be5839802df893577f475f3",
+      "observationCount": 25535
+    },
+    {
+      "issuerCik": "0001510295",
+      "contentHash": "b70c0bdd5687638ae19151d8d52cf18ffac7f4c9af124e7e48e0ba1ae6779027",
+      "observationCount": 28599
+    },
+    {
+      "issuerCik": "0001512673",
+      "contentHash": "a37b3729cbea8e5201a10f8d72dfbd2d969e3478c037498f9cc1f1046f3eafa0",
+      "observationCount": 18466
+    },
+    {
+      "issuerCik": "0001513761",
+      "contentHash": "1f27ce5be4f0a30dd72a3a2865f022a1a92f585cc512ad533544224b3f3b0fbf",
+      "observationCount": 18188
+    },
+    {
+      "issuerCik": "0001513845",
+      "contentHash": "7e21951ecf0fed0fb2a26b5e2464c7b15d69bcdd1928d8cda52a875a29ca04f7",
+      "observationCount": 9561
+    },
+    {
+      "issuerCik": "0001521332",
+      "contentHash": "44383c5cca03ff214c59dd69ef200cde9206f70dc382860df4ee6fc4dfe2e475",
+      "observationCount": 31943
+    },
+    {
+      "issuerCik": "0001524472",
+      "contentHash": "9c8d47831be36e140ebd9dc9e987f4dd3f1b81ef8668e4a01427338fc029df4b",
+      "observationCount": 26835
+    },
+    {
+      "issuerCik": "0001534701",
+      "contentHash": "02eb06ab4e8ee39f1e46400ead103eeee7f158ca19a0ae956e749430498c97a8",
+      "observationCount": 24654
+    },
+    {
+      "issuerCik": "0001535527",
+      "contentHash": "548a35b1b41837c602b93c13d7d3b7ede62aef1ed15a943f543aa00aafd82ed8",
+      "observationCount": 13278
+    },
+    {
+      "issuerCik": "0001539838",
+      "contentHash": "cbbf9c52ee07dec22dd4d13bafb4e82e3c7005e7e1e9c14e9d3704575f24a422",
+      "observationCount": 24080
+    },
+    {
+      "issuerCik": "0001543151",
+      "contentHash": "3326ae628b12beb6f58b286f3f6c15bca809be047bec724f7eee5017577eb263",
+      "observationCount": 14094
+    },
+    {
+      "issuerCik": "0001551152",
+      "contentHash": "6ec0b9f0faeeb8ec745ed192956acb87604fe695b36755173727c0c789411ff6",
+      "observationCount": 20999
+    },
+    {
+      "issuerCik": "0001551182",
+      "contentHash": "c1ef3cbb7cc1226ff23bdd5c364f0923c23121844efb9d82d188fe2a667b2761",
+      "observationCount": 19839
+    },
+    {
+      "issuerCik": "0001555280",
+      "contentHash": "fa87cafa44b96542d8061589094bc996446f7bd26bdf86c98ef75b2bec4f70c1",
+      "observationCount": 24108
+    },
+    {
+      "issuerCik": "0001559720",
+      "contentHash": "84c3ff1f4d1c2a59b9ec83e7712f507ba202df8dab48dabd673a7856a5795b28",
+      "observationCount": 8253
+    },
+    {
+      "issuerCik": "0001561550",
+      "contentHash": "fb081a2414449772b46ce0ff959acb927a0945b160f2b100b567a32b811583d9",
+      "observationCount": 10619
+    },
+    {
+      "issuerCik": "0001564708",
+      "contentHash": "81055c4a271aa44e32c168a8a192bf36523370e4128d0c8805420488dfe194be",
+      "observationCount": 21036
+    },
+    {
+      "issuerCik": "0001571949",
+      "contentHash": "1f3210ff7e7862c3f1242fccdccecefbb351d7ba94f5b87a849141f82e5d4bc5",
+      "observationCount": 24569
+    },
+    {
+      "issuerCik": "0001571996",
+      "contentHash": "615013fbbf0711b9488310cefeafc7543227a4c8a8890fb80ed999cf22876281",
+      "observationCount": 24159
+    },
+    {
+      "issuerCik": "0001579241",
+      "contentHash": "c20f19d1f86a5b090d2b6aaea7535d73d798313b49a695deafd630e85d2cc704",
+      "observationCount": 19689
+    },
+    {
+      "issuerCik": "0001585689",
+      "contentHash": "c27897718118767822c0a30ce049d6d8bdc207543270beb95df541b02bec3dd1",
+      "observationCount": 21100
+    },
+    {
+      "issuerCik": "0001594805",
+      "contentHash": "1202314de96b87f617c7ea86379c9def933e4753dcd174c3248dfd5cee0b966d",
+      "observationCount": 5931
+    },
+    {
+      "issuerCik": "0001596532",
+      "contentHash": "3c6e88dae7c6ee8891f2c4eacdfff23599876320021bb2c568754ace3015a457",
+      "observationCount": 20563
+    },
+    {
+      "issuerCik": "0001601046",
+      "contentHash": "f25333de6cdb2b39d4f6b315916fcf3b1e03c981771bf0a698c9e902f5103f6e",
+      "observationCount": 23929
+    },
+    {
+      "issuerCik": "0001601712",
+      "contentHash": "b56b3494241ae4242ec00997634ea336e3012880022e4205bfd5f265e7718dfb",
+      "observationCount": 18978
+    },
+    {
+      "issuerCik": "0001609711",
+      "contentHash": "7b92f306f816554dc29ebd98595e8546b58223893a6cab1353eb5602c332baf2",
+      "observationCount": 15761
+    },
+    {
+      "issuerCik": "0001613103",
+      "contentHash": "87e2fbd1578b7a4558bc13b580d4e22603bc8c52cf4807ff7cefddd3ca3a4619",
+      "observationCount": 21786
+    },
+    {
+      "issuerCik": "0001633917",
+      "contentHash": "629b6b2b1214630c1da3bff44fb1edf7187d3f61c97ece88d10982fecf3843e1",
+      "observationCount": 21009
+    },
+    {
+      "issuerCik": "0001633978",
+      "contentHash": "eba01ff45ebf4ee4c93d52c30d8d467b1d384e4516ac65ddb919dbea2fb350ed",
+      "observationCount": 21848
+    },
+    {
+      "issuerCik": "0001637459",
+      "contentHash": "0f08734d95cc07e9bd0c1869a2307448ed8c0bdd1a74f53e6e4267607231b4de",
+      "observationCount": 22870
+    },
+    {
+      "issuerCik": "0001645590",
+      "contentHash": "995f7d427338c4ec6e5f867a735e6919ff27ec68de38e8e5cda9493cd2bfdf9b",
+      "observationCount": 24011
+    },
+    {
+      "issuerCik": "0001650107",
+      "contentHash": "37e2010c89b66980e2da585b5329220607a431d1584d7dc945a05e94de309f43",
+      "observationCount": 9897
+    },
+    {
+      "issuerCik": "0001652044",
+      "contentHash": "e4b7685f57b8d6fc9be74c23dc891dfd81de5716d0551338914385fa11bf43a6",
+      "observationCount": 21510
+    },
+    {
+      "issuerCik": "0001659166",
+      "contentHash": "1f3171bbb098c949b52fbf53a65e476d349ef85d60f1b12b4fc4f722e072184e",
+      "observationCount": 16835
+    },
+    {
+      "issuerCik": "0001660134",
+      "contentHash": "25f74ade034fc0e909b26538087a483ff908af4d088165b47445a83db5acf7c9",
+      "observationCount": 13395
+    },
+    {
+      "issuerCik": "0001664703",
+      "contentHash": "7680d329aec9de53ab3ee6c1cf50ee373d586c21d9e719244bc1a6c00ccf6bf9",
+      "observationCount": 17295
+    },
+    {
+      "issuerCik": "0001666700",
+      "contentHash": "6378506e1f207a8d0ee88b63280497130963c84d2f72277f7d7c526e50798613",
+      "observationCount": 21395
+    },
+    {
+      "issuerCik": "0001674101",
+      "contentHash": "0577f6f8237c923220fb909046a8354e87c0cecaa57b8a10245d02c31e80a263",
+      "observationCount": 12022
+    },
+    {
+      "issuerCik": "0001679788",
+      "contentHash": "0206e8a8e19418d06a025c32266b284709920daf85bfece27f6e83734856a182",
+      "observationCount": 9282
+    },
+    {
+      "issuerCik": "0001682852",
+      "contentHash": "bd7e019c7861dc6435c40fd42f45394902666dbc1532f2d71437bbc6620d4888",
+      "observationCount": 12596
+    },
+    {
+      "issuerCik": "0001687229",
+      "contentHash": "349827a7959d269875e7c15f3f122dc6d84e88264fc063cd03e2a3357e975f76",
+      "observationCount": 17261
+    },
+    {
+      "issuerCik": "0001690820",
+      "contentHash": "5d7a23edc938f08a6cf634b710bcde0aa6a583ef3cf11c4c20c0553e5c068aab",
+      "observationCount": 12422
+    },
+    {
+      "issuerCik": "0001692819",
+      "contentHash": "4d2345d460a729356565747520cc82ee318f4e33f0525eb8d98f0a906d257308",
+      "observationCount": 17620
+    },
+    {
+      "issuerCik": "0001699150",
+      "contentHash": "5b52a2c88f1aae1e9d12cb551ede19f92fc59581267c82b30528a2c3141a0ba9",
+      "observationCount": 17835
+    },
+    {
+      "issuerCik": "0001701605",
+      "contentHash": "847066a66b2d2f5ae769dcb854315a70b9539c4075df62f4088bb29634572d19",
+      "observationCount": 14640
+    },
+    {
+      "issuerCik": "0001705696",
+      "contentHash": "cddf7b29d411f9c678bbfcc8c4999e3b085117ad5591a6acea037c9e1c4e8e2d",
+      "observationCount": 11923
+    },
+    {
+      "issuerCik": "0001707925",
+      "contentHash": "faeccf860ecf8f18af89c7f059191b0aa900d00645f1a0168b8511b1cbbe1b9f",
+      "observationCount": 14684
+    },
+    {
+      "issuerCik": "0001711269",
+      "contentHash": "307342a0a7d889af23eae44a88cfb33e984796cc11320de68af7f078da1c46e2",
+      "observationCount": 13769
+    },
+    {
+      "issuerCik": "0001713445",
+      "contentHash": "ee03b63c72e5f834c49f9e82e19347b1f0cbcdab40f4cd4ab7e28520ff058ea0",
+      "observationCount": 3637
+    },
+    {
+      "issuerCik": "0001730168",
+      "contentHash": "41cb318ed73daae2eff67e236942c4eaeb39eb8971baa6a3416e8da627967011",
+      "observationCount": 16014
+    },
+    {
+      "issuerCik": "0001736297",
+      "contentHash": "27da7d93e8aa340559d9a5908ccad4741d297e5c6123bea14f4ce809f92be18c",
+      "observationCount": 3316
+    },
+    {
+      "issuerCik": "0001737806",
+      "contentHash": "eb9ff78bd9a69ea0497df69e77b95c900a28c0562cbcd39c08b27a702cf178a8",
+      "observationCount": 4517
+    },
+    {
+      "issuerCik": "0001739940",
+      "contentHash": "2e6c78570c378432a9447c8fd21829962747fd7df221af96a5c30f06a99ecc82",
+      "observationCount": 13024
+    },
+    {
+      "issuerCik": "0001744489",
+      "contentHash": "e1ec77cdb22f421ebc1d9c03c4a46526ad642a668682e50a9e8cdf262c81b210",
+      "observationCount": 17133
+    },
+    {
+      "issuerCik": "0001748790",
+      "contentHash": "a417158eabc91330eac86336f6fc81d9c31e9880d4e7e6adc4e5280c653ca5f4",
+      "observationCount": 14810
+    },
+    {
+      "issuerCik": "0001751008",
+      "contentHash": "5a74cbf4b23978e7967e78dc9fff11def18a0b96af2315f4c81bb4891fdf1789",
+      "observationCount": 7627
+    },
+    {
+      "issuerCik": "0001751788",
+      "contentHash": "1c64351d4eafc2c9595fbef8317df11583f0fb0271763186cf6eb1f2ce92195f",
+      "observationCount": 17466
+    },
+    {
+      "issuerCik": "0001754301",
+      "contentHash": "b7642e9635c53c3956992b620e19be8393d79e7e7b74d8b4ee71a12ab051797d",
+      "observationCount": 9952
+    },
+    {
+      "issuerCik": "0001757898",
+      "contentHash": "31662bb2d28f49164fa3547e04a1031902a5f81754718dc53cfdb59c6f5d9194",
+      "observationCount": 15418
+    },
+    {
+      "issuerCik": "0001769628",
+      "contentHash": "02f2e4d850c0d4ca4cf30791d4abbde58dd3459e9eb38bbd7799baa1a840327e",
+      "observationCount": 3189
+    },
+    {
+      "issuerCik": "0001781335",
+      "contentHash": "e1ef2765cab170993e8edeab60c457a6bedd8e650f28562ad6897a1a5f905072",
+      "observationCount": 12448
+    },
+    {
+      "issuerCik": "0001783180",
+      "contentHash": "29bbfcd8eeb00a5f1cdbb1dcc87a23b8a9fd5e19327297a2c9cb044aa61842ef",
+      "observationCount": 13006
+    },
+    {
+      "issuerCik": "0001783879",
+      "contentHash": "d28568285c96306f186e381906b682ee8bd3304c76e637762af6d89046eb270e",
+      "observationCount": 9254
+    },
+    {
+      "issuerCik": "0001792044",
+      "contentHash": "d604630f1fd66ec4129e97525f8d1bfe5de16dd94505b2570550e07ac6e6af2f",
+      "observationCount": 11087
+    },
+    {
+      "issuerCik": "0001792789",
+      "contentHash": "8692fb4908bf63881bd64e996bf177dd13ea64791504923f18cdda1a79743f2b",
+      "observationCount": 9397
+    },
+    {
+      "issuerCik": "0001811074",
+      "contentHash": "e2b97277647fb13e21caa8e160a784b61d87789d29f0228e1de2f5c7c1dc4a4b",
+      "observationCount": 7486
+    },
+    {
+      "issuerCik": "0001819994",
+      "contentHash": "af61983123ec6359c0ef30526b3e6c279ca59072e000567e2d20a5fb0b12ced8",
+      "observationCount": 8482
+    },
+    {
+      "issuerCik": "0001835632",
+      "contentHash": "c27d48e6c5ded6b8dc1194e893c96061d3dca964f87f7e5227f276a504e2c6fa",
+      "observationCount": 8827
+    },
+    {
+      "issuerCik": "0001841666",
+      "contentHash": "edbdd61cba1d64adb82269d6e2a1851b9261f1c1108f2ee69d381bd698aa81ca",
+      "observationCount": 9405
+    },
+    {
+      "issuerCik": "0001858681",
+      "contentHash": "e6d998d9788801fc40eae6c336b242cd4cee7cc12f6f026387eed1ab7a7ef325",
+      "observationCount": 9546
+    },
+    {
+      "issuerCik": "0001868275",
+      "contentHash": "a8687375ee9f368b8d024f1541f8aafbb4f082c1f0b27dfea8abf79fa7e16a08",
+      "observationCount": 9288
+    },
+    {
+      "issuerCik": "0001932393",
+      "contentHash": "5941140207ff0fc3427a9a31b20115cee6ca7eb8b3dac715a2b95af4d7e2183b",
+      "observationCount": 8030
+    },
+    {
+      "issuerCik": "0001964738",
+      "contentHash": "62fa8ee4e1bd0491b659de7264c460b846a48671c863abfc766aa5ca2d22e91c",
+      "observationCount": 3631
+    },
+    {
+      "issuerCik": "0001967680",
+      "contentHash": "cea924f6c24f5a777d601a032963b4199cffa50c351b153b4d1ccb88eff75c10",
+      "observationCount": 4075
+    },
+    {
+      "issuerCik": "0001973239",
+      "contentHash": "651fdfaf59d4812668f2a390a44d3a9fb6387f308a4d0aad0436d239455b0935",
+      "observationCount": 4745
+    },
+    {
+      "issuerCik": "0001973266",
+      "contentHash": "21101e992bc50c84b4a02bd6fc2249dedefa45880035c0c72ec4a271969b7d38",
+      "observationCount": 6010
+    },
+    {
+      "issuerCik": "0001996810",
+      "contentHash": "1f824563aae3bc13d97f82cb379cf644d9bdc2c1e10fa12493f7dfb626cbdfce",
+      "observationCount": 4593
+    },
+    {
+      "issuerCik": "0001996862",
+      "contentHash": "b7cb9530f0308a00f633c18b8ebc9b5e333a08a5e51fe86bc9b346eb995c023e",
+      "observationCount": 5726
+    },
+    {
+      "issuerCik": "0002005951",
+      "contentHash": "57083577580c73207de12a9ec4d1403cf48d53f8142202e548a1bf1ab84d6325",
+      "observationCount": 3778
+    },
+    {
+      "issuerCik": "0002011641",
+      "contentHash": "23a916b9ccce628a847dfb9f2664a2a3b76087fbd916d02206609c4e032e13b3",
+      "observationCount": 3899
+    },
+    {
+      "issuerCik": "0002012383",
+      "contentHash": "433252efcac82512f7ddea1f332d5ad9f8946a6cca98c85c2db11fc6c3caff94",
+      "observationCount": 3782
+    },
+    {
+      "issuerCik": "0002023554",
+      "contentHash": "33374cf440b069e7563af577070e9cc66a43923f3e9b9fcf0dab800308435768",
+      "observationCount": 3421
+    },
+    {
+      "issuerCik": "0002041610",
+      "contentHash": "e6d795db73b64405e8bc80c035092a0422da223a162c40c49b5af1c3f9fe01da",
+      "observationCount": 2326
+    },
+    {
+      "issuerCik": "0002058873",
+      "contentHash": "8fe82cf124df0a475dbac55c391db9f997f2a6e1a8df6aed1298eacef45309bf",
+      "observationCount": 1991
+    },
+    {
+      "issuerCik": "0002082247",
+      "contentHash": "53195eb9cec47a32c020c0e6043aa70e1adf5577ded75a1bf0f9fe29722d0c4c",
+      "observationCount": 684
+    },
+    {
+      "issuerCik": "0002089271",
+      "contentHash": "7adc84b96c8605c575790ee6691fa99bfbf3f2aaf2a5441d9c149699cb517d93",
+      "observationCount": 676
+    },
+    {
+      "issuerCik": "0002115436",
+      "contentHash": "a645889498c0edf616388372a882fc895a0ed1e6f0e5e3892b99388302552d21",
+      "observationCount": 555
+    },
+    {
+      "issuerCik": "0002128626",
+      "contentHash": "d12103d0314f1bab3c0996d165438a1f358584ddf40a6d7d6d4e6c6c9ab4ac0f",
+      "observationCount": 464
+    }
+  ],
+  "recovery": [
+    {
+      "issuerCik": "0000004127",
+      "contentHash": "38be05065784685e8f86fb63eb7114ba5c7f09cd7076e036b8bd00ddddc8e6e0",
+      "observationCount": 22146
+    },
+    {
+      "issuerCik": "0000006281",
+      "contentHash": "79536334886d063310079ce5b7f391648060e9116e6051de10a3eeeba3609c56",
+      "observationCount": 30002
+    },
+    {
+      "issuerCik": "0000020286",
+      "contentHash": "0427b07e354714688cf419f01cb9ef9648af5fd04eaf54f6fcf57bc07c905efe",
+      "observationCount": 28902
+    },
+    {
+      "issuerCik": "0000021076",
+      "contentHash": "f9b61f8b3fed2f3b2a75c062d778ff639e9a9467fbd186d3c1bf3d23d90ce5ce",
+      "observationCount": 24944
+    },
+    {
+      "issuerCik": "0000021344",
+      "contentHash": "87a4173fcd3d662d18d19e0e885095aa5e3812b74c54d1ee55808ff1540a8081",
+      "observationCount": 34489
+    },
+    {
+      "issuerCik": "0000036104",
+      "contentHash": "9935f7b9ec285ccd840dde4dbf9f462014b3b9d0fb83f08c3cb957efdf7b8ee2",
+      "observationCount": 45601
+    },
+    {
+      "issuerCik": "0000036270",
+      "contentHash": "6a66e2337559b7bee16e321507854117d17150649ab2604753853aa3283ab483",
+      "observationCount": 41007
+    },
+    {
+      "issuerCik": "0000040704",
+      "contentHash": "39a030429fa862550607005655d5a4af329b1a407f41013ce8d0274ab5c5097d",
+      "observationCount": 30276
+    },
+    {
+      "issuerCik": "0000049826",
+      "contentHash": "849bbcb9ef5868b505ee92e7e87e427eced4fced4dbb4db6d931fc507a581833",
+      "observationCount": 23827
+    },
+    {
+      "issuerCik": "0000051253",
+      "contentHash": "b851711cffac9c08bab1fb59d51f7185f6cd4a1f466a4b9cc78defad6bf00efa",
+      "observationCount": 26661
+    },
+    {
+      "issuerCik": "0000072331",
+      "contentHash": "5aef257d943133630151e4d40ff1e4e962f812d1a9371ef1bbf11d114dae1840",
+      "observationCount": 22443
+    },
+    {
+      "issuerCik": "0000073124",
+      "contentHash": "38eb730cef595d46316715eec564bfac1616c1f3b759c67a9053c1596b6b191d",
+      "observationCount": 40100
+    },
+    {
+      "issuerCik": "0000073309",
+      "contentHash": "7a8ed4a66082eb2d497764f546f99a4ce5238e6d6155508da84d359dd0f6113e",
+      "observationCount": 26822
+    },
+    {
+      "issuerCik": "0000074208",
+      "contentHash": "c86a01aaa729d429a7cd3eef739d1221db47430fd8a9f4f5a79dd4459ca14ffc",
+      "observationCount": 27886
+    },
+    {
+      "issuerCik": "0000092122",
+      "contentHash": "018f20266a7e64fcfc41bf1775aa5d8c12acd1043f3ccab2ac9e0395f156d2db",
+      "observationCount": 27784
+    },
+    {
+      "issuerCik": "0000092380",
+      "contentHash": "1d6503344364d624931047a53450e85a668b6f7f7b94295c24ee624320756033",
+      "observationCount": 27463
+    },
+    {
+      "issuerCik": "0000096021",
+      "contentHash": "5c1381fa84d410bd2f4ed1af6ab8184886f3dd037b8ca9146b8c25d02eabca2a",
+      "observationCount": 26915
+    },
+    {
+      "issuerCik": "0000715957",
+      "contentHash": "09d685b457ae23698c3e2bf5beb0cd3540b905a2008f6b6008282d23f6cc59ec",
+      "observationCount": 37570
+    },
+    {
+      "issuerCik": "0000831259",
+      "contentHash": "f05706467b417185e1d3642922d33ecdfc84f6feda5c69fecb3ac1e84b436bb6",
+      "observationCount": 29382
+    },
+    {
+      "issuerCik": "0000832101",
+      "contentHash": "9e6a0ba7a9e03f23fc37937badab1fa02b1c00f4dc3574f8a99a12ea6c55774b",
+      "observationCount": 26501
+    },
+    {
+      "issuerCik": "0000833444",
+      "contentHash": "c4174c72694a2b49d62f3c8965dda4a3505fa5ccfb29b670193e9caeb51526c4",
+      "observationCount": 34162
+    },
+    {
+      "issuerCik": "0000842023",
+      "contentHash": "84aa3576e5069f22390e3d5cea00af801a76b1f4d9700629c9ba6b502b5d11fb",
+      "observationCount": 24041
+    },
+    {
+      "issuerCik": "0000860730",
+      "contentHash": "5895f10c36e6da57e73c5a7354bcb97449c46b6de882a1106b2abd4907e53274",
+      "observationCount": 24259
+    },
+    {
+      "issuerCik": "0000874766",
+      "contentHash": "e5f9f62b9f64bff59e2c233598d540496ec8c143baa9e8461ea9c6c6472aed49",
+      "observationCount": 39729
+    },
+    {
+      "issuerCik": "0000895126",
+      "contentHash": "a7c52b7b1e343ac88b75eacf9ba4f51aab143bbc112301118deb9a6b66fa5dfc",
+      "observationCount": 32213
+    },
+    {
+      "issuerCik": "0000896159",
+      "contentHash": "2afcfb59864f71e3a8df4439cb3d06b4f8a19f7460a446b95d69da797e349dc3",
+      "observationCount": 36603
+    },
+    {
+      "issuerCik": "0000927653",
+      "contentHash": "e6d67430aae92b8cbc7bf08e0b5df96c5af533fc85947fa5a74e9d99c31b9604",
+      "observationCount": 28852
+    },
+    {
+      "issuerCik": "0001099590",
+      "contentHash": "e7b725c9e3a1ca27d9c8707a14942593e169a58357164b0aa00f7fd49b26e80f",
+      "observationCount": 26557
+    },
+    {
+      "issuerCik": "0001099800",
+      "contentHash": "e195d299388898d8dbc3b66bce5b16ff07cad4f2b35b2858b36e508af640e025",
+      "observationCount": 27480
+    },
+    {
+      "issuerCik": "0001100682",
+      "contentHash": "1aa2beb466c6aba7cfc3b04dd0355ec703b33d785addcd433d6f6cda3cdb4928",
+      "observationCount": 31939
+    },
+    {
+      "issuerCik": "0001137789",
+      "contentHash": "427554dd43058a9b743b8cfabff1e59f481448c3bd99927b100a87c403955829",
+      "observationCount": 25053
+    },
+    {
+      "issuerCik": "0001156375",
+      "contentHash": "8b12c0ae5c33f2d035d7d0c0c17a2fd1f23849c155f69f9e1fc6d98e19f62914",
+      "observationCount": 27794
+    },
+    {
+      "issuerCik": "0001283699",
+      "contentHash": "37c19bd2a568588477360bbc93987a1e5e1f50a132c6e52c556c4003a0d60bc4",
+      "observationCount": 30087
+    },
+    {
+      "issuerCik": "0001393052",
+      "contentHash": "205028bc3f79743528bb74525f83d3e14d9e873b94123c64af7245a2e3a540a0",
+      "observationCount": 19453
+    },
+    {
+      "issuerCik": "0001393311",
+      "contentHash": "22d98c6a08bd115d1dd0238c430966b60f19d70e80d3ecdabca20bb1dba931ea",
+      "observationCount": 21493
+    }
+  ],
+  "totals": {
+    "prewriteRaw": 480,
+    "prewriteObservations": 12012185,
+    "postwriteRaw": 515,
+    "postwriteObservations": 13042621,
+    "derivedMetrics": 15,
+    "snapshots": 3,
+    "acceptedObservationCount": 11914892,
+    "recoveryObservationCount": 1030436,
+    "preservedObservationCount": 97293
+  }
+}

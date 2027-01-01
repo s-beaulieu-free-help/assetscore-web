@@ -1,0 +1,3680 @@
+{
+  "kind": "local-postgresql-17-scope-b-validation",
+  "note": "Local evidence only. Not Supabase platform evidence. The harness was driven through a local SQL stand-in for the Supabase API.",
+  "operator": "Grok",
+  "started_at": "2026-12-28T20:09:27.478Z",
+  "manifest_sha256": "978fcbd23391f1955e732e0ef759432fce63dc62936bdcf31c331c363682ab52",
+  "files": {
+    "harness/scope-b-harness.mjs": "4834dd8e5ebfc71fca465ba17e19556836d3df65c82adb1e5b978e00203743b1",
+    "harness/scope-b-lib.mjs": "3eade47929e4114c478ba0b4d948e2ce42360c21831d398e46e987b7dd1c78d4",
+    "reference/derivation.json": "ebf64dabda589bcae629ea979cff390067e9ece91ffc537f1d943d65cd2fc28c",
+    "reference/procedure.md": "b9d2e67ec573ca4e0a1a389d2007d3c166207a99b651476b3941bdef5d06258c",
+    "reference/production-baseline.json": "f6aefcb96ab857c3e67d8134a578cc67b1c8098dc11f1a33aaf25e548c1e23c6",
+    "sql/00_bind_rehearsal_identity.sql": "95124749314c2077126931f28b8fede2a2ebb96ebf1f1d185e3b2c7b1c79edcc",
+    "sql/01_schema_fixture.sql": "b1ea3121dbef31a27a7b6684ff7accdbac010796678c6dad9a8414a72174c27f",
+    "sql/environment_evidence.sql": "170c2ffde1edd795706fab550101344ce43b1e4f7e4ae2179be54ea0f67c42b1",
+    "sql/portfolio_guard_legacy_reconciliation.sql": "25c3774d0663521e66fe290d7c2c300368f399991a7829faa966d1c228d65baf",
+    "sql/portfolio_guard_orphans.sql": "d2c21fb324e90070bba9b27022fd8ada833fe80b6dca94d66453e0df568c9fb9",
+    "sql/portfolio_guard_precheck.sql": "f3a1d59efe045d847bc68c26fb59a7fe1e7a0372b7e7ec5cc6e9ab52ddf726c3",
+    "sql/scope_b_deletion_only_v1.sql": "439feb24c7df8461d71cd24b24fd9c6a608659efee7fb23e2484b183cdb245bc",
+    "sql/scope_b_rollback.sql": "61b16ef48c837933a6483b190f3dd8cc77df7f042299bc9d3e361b32a1de4236",
+    "sql/scope_b_verify.sql": "5aac43595374da5253f88fb833e8dec81a3634ab8c29fa8714f4cdf27c790dc4"
+  },
+  "application_handler": {
+    "path": "src/lib/portfolio-deletion.ts",
+    "sha256": "a479cc0f758868ac64a3d9fa7c3356deda31560edb9ddbd37bcc86a6b6fc4b27"
+  },
+  "runtime": {
+    "node": "v24.19.0",
+    "pg": "8.23.1",
+    "platform": "win32 10.0.19045",
+    "host": "127.0.0.1",
+    "project_ref": "locallocalvalidation"
+  },
+  "tooling": {
+    "build-candidate.mjs": "b7151fb3c7a9ac9b02f821173434be1466cf3aefe815dc3dbeaa6902634eb5f5",
+    "derive-pins.mjs": "4117681b80c893b3784218d25ac92e750f25d3adecc6bcec0d6c1eb244b5b1cb",
+    "build-manifest.mjs": "69056113e4a0945e775a9828db77b9b981235330641996f83b19376c44e67359",
+    "local-cluster.mjs": "9a5d0dc316defabc8c07d5f52f693ca45fc0a3b8c3b1393e728a8c0b53d230b3",
+    "local-api.mjs": "da4594d615ca53ebeb43634d9f29c73368a3a85ddde7338fea92042e8daca681",
+    "platform-stub.sql": "d33dc1ac5c2c151aa630a5127e5056448a61157390372f6d76d8248fef68c7a1",
+    "validate-local-pg17.mjs": "469873f1e31264f637ed360702512cb1bb1d9a726d792fd7b76615f18e7b8448",
+    "scope-b.test.mjs": "685b8148cdb5e9faffeb9e1bd6cf9ab1ebad9ab03e03cb7571854b9c75cc38a5"
+  },
+  "checks": [
+    {
+      "id": "ENV",
+      "name": "PostgreSQL 17 on loopback",
+      "ok": true,
+      "detail": "PostgreSQL 17.12 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit"
+    },
+    {
+      "id": "HARNESS",
+      "name": "scope-b-bind completes locally",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "id": "SB-01",
+      "name": "harness: Record environment evidence and bind",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "server_version": "17.12",
+          "current_user": "postgres",
+          "session_user": "postgres",
+          "database": "postgres",
+          "cluster_id": "7724449580702132168",
+          "auth_users": {
+            "acl": "{supabase_auth_admin=arwdDxtm/supabase_auth_admin,postgres=arwdDxtm/supabase_auth_admin,dashboard_user=arwdDxtm/supabase_auth_admin}",
+            "owner": "supabase_auth_admin",
+            "postgres_delete": true,
+            "postgres_select": true,
+            "postgres_update": true,
+            "postgres_trigger": true
+          },
+          "comparison": {
+            "baseline_source": "docs/m5-optimization-phase12-stage-b3-14/o9-raw-evidence.json and the B3.8 inspection output",
+            "production_auth_users": {
+              "owner": "supabase_auth_admin",
+              "acl": "{supabase_auth_admin=arwdDxtm/supabase_auth_admin,dashboard_user=arwdDxtm/supabase_auth_admin,postgres=ar*wdDxtm/supabase_auth_admin}"
+            },
+            "production_default_acl": [
+              {
+                "acl": "{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}",
+                "type": "S",
+                "schema": "public",
+                "creator": "supabase_admin"
+              },
+              {
+                "acl": "{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}",
+                "type": "r",
+                "schema": "public",
+                "creator": "supabase_admin"
+              },
+              {
+                "acl": "{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}",
+                "type": "f",
+                "schema": "public",
+                "creator": "supabase_admin"
+              },
+              {
+                "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+                "type": "r",
+                "schema": "storage",
+                "creator": "postgres"
+              },
+              {
+                "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+                "type": "f",
+                "schema": "storage",
+                "creator": "postgres"
+              },
+              {
+                "acl": "{postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}",
+                "type": "S",
+                "schema": "storage",
+                "creator": "postgres"
+              },
+              {
+                "acl": "{postgres=arwdDxtm/supabase_auth_admin,dashboard_user=arwdDxtm/supabase_auth_admin}",
+                "type": "r",
+                "schema": "auth",
+                "creator": "supabase_auth_admin"
+              },
+              {
+                "acl": "{postgres=rwU/supabase_auth_admin,dashboard_user=rwU/supabase_auth_admin}",
+                "type": "S",
+                "schema": "auth",
+                "creator": "supabase_auth_admin"
+              },
+              {
+                "acl": "{postgres=X/supabase_auth_admin,dashboard_user=X/supabase_auth_admin}",
+                "type": "f",
+                "schema": "auth",
+                "creator": "supabase_auth_admin"
+              },
+              {
+                "acl": "{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}",
+                "type": "S",
+                "schema": "graphql_public",
+                "creator": "supabase_admin"
+              },
+              {
+                "acl": "{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}",
+                "type": "r",
+                "schema": "graphql_public",
+                "creator": "supabase_admin"
+              },
+              {
+                "acl": "{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}",
+                "type": "f",
+                "schema": "graphql_public",
+                "creator": "supabase_admin"
+              },
+              {
+                "acl": "{postgres=a*r*w*d*D*x*t*m*/supabase_admin}",
+                "type": "r",
+                "schema": "extensions",
+                "creator": "supabase_admin"
+              },
+              {
+                "acl": "{postgres=X*/supabase_admin}",
+                "type": "f",
+                "schema": "extensions",
+                "creator": "supabase_admin"
+              },
+              {
+                "acl": "{postgres=r*w*U*/supabase_admin}",
+                "type": "S",
+                "schema": "extensions",
+                "creator": "supabase_admin"
+              },
+              {
+                "acl": "{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}",
+                "type": "r",
+                "schema": "graphql",
+                "creator": "supabase_admin"
+              },
+              {
+                "acl": "{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}",
+                "type": "f",
+                "schema": "graphql",
+                "creator": "supabase_admin"
+              },
+              {
+                "acl": "{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}",
+                "type": "S",
+                "schema": "graphql",
+                "creator": "supabase_admin"
+              },
+              {
+                "acl": "{postgres=rwU/supabase_admin,dashboard_user=rwU/supabase_admin}",
+                "type": "S",
+                "schema": "realtime",
+                "creator": "supabase_admin"
+              },
+              {
+                "acl": "{postgres=X/supabase_admin,dashboard_user=X/supabase_admin}",
+                "type": "f",
+                "schema": "realtime",
+                "creator": "supabase_admin"
+              },
+              {
+                "acl": "{postgres=a*r*wdDxtm/supabase_admin,dashboard_user=arwdDxtm/supabase_admin}",
+                "type": "r",
+                "schema": "realtime",
+                "creator": "supabase_admin"
+              },
+              {
+                "acl": "{postgres=rwU/postgres}",
+                "type": "S",
+                "schema": "public",
+                "creator": "postgres"
+              },
+              {
+                "acl": "{postgres=X/postgres}",
+                "type": "f",
+                "schema": "public",
+                "creator": "postgres"
+              },
+              {
+                "acl": "{postgres=arwdDxtm/postgres}",
+                "type": "r",
+                "schema": "public",
+                "creator": "postgres"
+              }
+            ],
+            "default_acl": [
+              {
+                "acl": "{anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+                "type": "r",
+                "schema": "public",
+                "creator": "postgres"
+              },
+              {
+                "acl": "{anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+                "type": "f",
+                "schema": "public",
+                "creator": "postgres"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "HARNESS",
+      "name": "scope-b-install completes locally",
+      "ok": true,
+      "detail": 24
+    },
+    {
+      "id": "SB-02",
+      "name": "harness: Run precheck",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "role": "postgres",
+          "precheck": "passed",
+          "checked_at": "2026-12-28T15:09:32.827511-05:00"
+        }
+      }
+    },
+    {
+      "id": "SB-03",
+      "name": "harness: Install candidate and verify",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "stage": "scope_b_deletion_only_v1",
+          "checked_entries": 143
+        }
+      }
+    },
+    {
+      "id": "SB-04",
+      "name": "harness: Inspect guard functions and triggers",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "schema": {
+            "owner": "postgres",
+            "acl": "{postgres=UC/postgres}"
+          },
+          "functions": [
+            {
+              "name": "admit",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "all_amounts",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "close_operation",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "derive_weights",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "enter",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "finite",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "held",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "history_eligible",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "holding_gate",
+              "owner": "postgres",
+              "definer": true,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "is_frozen",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "legacy_delete_guard",
+              "owner": "postgres",
+              "definer": true,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "legacy_share_preserve",
+              "owner": "postgres",
+              "definer": true,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "legacy_unresolved",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "lock_draft_portfolio",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "lock_holdings",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "lock_portfolio",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "lock_portfolios",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "lock_user",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "locked_portfolio",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "open_operation",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "rank",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "record",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "removal_reweight",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            },
+            {
+              "name": "setting_ms",
+              "owner": "postgres",
+              "definer": false,
+              "config": "{\"search_path=\\\"\\\"\"}",
+              "acl": "{postgres=X/postgres}"
+            }
+          ],
+          "triggers": [
+            {
+              "name": "normalize_portfolio_ticker",
+              "enabled": "O"
+            },
+            {
+              "name": "zz_portfolio_stocks_legacy_delete",
+              "enabled": "A"
+            },
+            {
+              "name": "zz_portfolio_stocks_legacy_preserve",
+              "enabled": "A"
+            },
+            {
+              "name": "zz_portfolio_stocks_legacy_truncate",
+              "enabled": "A"
+            },
+            {
+              "name": "zzz_portfolio_stocks_gate",
+              "enabled": "O"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "SB-05",
+      "name": "harness: Confirm omitted objects are absent",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "found": []
+        }
+      }
+    },
+    {
+      "id": "SB-06",
+      "name": "harness: Compare rows before and after installation",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "accounts": 5
+        }
+      }
+    },
+    {
+      "id": "SB-07",
+      "name": "harness: Run reconciliation",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "unresolved_count": 10,
+          "read_only": "on",
+          "rls_active": false
+        }
+      }
+    },
+    {
+      "id": "SB-10",
+      "name": "harness: DELETE user from auth.users",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "unchanged": true,
+          "out": [
+            {
+              "name": "auth.users",
+              "result": {
+                "ok": false,
+                "sqlstate": "LSD01",
+                "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+              }
+            }
+          ],
+          "digests": {
+            "before": {
+              "auth.users": "d674e340f69caeb0179c553a895df1b4",
+              "public.profiles": "7c950b49c139f4737f2b675d8f89104d",
+              "public.subscriptions": "406fd365e96916b4a8195f4e46284019",
+              "public.stock_evaluations": "c8799778ea43dc58b1f8a69e4d7f41a0",
+              "public.favorite_stocks": "43be3244d601c987674b0b293d842a2d",
+              "public.stock_reviews": "092f4f7d3a840b68b8ee18d18c046fd0",
+              "public.product_events": "7fc6525549ac1945972dd5dd48ac32a2",
+              "public.portfolios": "35b30fe9114c17fcaea3fba46a7d4380",
+              "public.portfolio_stocks": "bee92d9be87d6726a9754507d633ee53",
+              "public.portfolio_analysis_snapshots": "b9439aeecfe606a97216ea08b71d64b5",
+              "public.portfolio_history_days": "0b8ebdad44af3e106af36060983e9d85",
+              "public.portfolio_holding_history": "f362ebe4227a71d4481b5e322ebfd189"
+            },
+            "after": {
+              "auth.users": "d674e340f69caeb0179c553a895df1b4",
+              "public.profiles": "7c950b49c139f4737f2b675d8f89104d",
+              "public.subscriptions": "406fd365e96916b4a8195f4e46284019",
+              "public.stock_evaluations": "c8799778ea43dc58b1f8a69e4d7f41a0",
+              "public.favorite_stocks": "43be3244d601c987674b0b293d842a2d",
+              "public.stock_reviews": "092f4f7d3a840b68b8ee18d18c046fd0",
+              "public.product_events": "7fc6525549ac1945972dd5dd48ac32a2",
+              "public.portfolios": "35b30fe9114c17fcaea3fba46a7d4380",
+              "public.portfolio_stocks": "bee92d9be87d6726a9754507d633ee53",
+              "public.portfolio_analysis_snapshots": "b9439aeecfe606a97216ea08b71d64b5",
+              "public.portfolio_history_days": "0b8ebdad44af3e106af36060983e9d85",
+              "public.portfolio_holding_history": "f362ebe4227a71d4481b5e322ebfd189"
+            }
+          },
+          "foreign_keys": [
+            {
+              "rel": "favorite_stocks",
+              "name": "favorite_stocks_user_id_fkey",
+              "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+            },
+            {
+              "rel": "portfolio_stocks",
+              "name": "portfolio_stocks_portfolio_id_fkey",
+              "def": "FOREIGN KEY (portfolio_id) REFERENCES portfolios(id) ON DELETE CASCADE"
+            },
+            {
+              "rel": "portfolios",
+              "name": "portfolios_user_id_fkey",
+              "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+            },
+            {
+              "rel": "product_events",
+              "name": "product_events_user_id_fkey",
+              "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+            },
+            {
+              "rel": "profiles",
+              "name": "profiles_id_fkey",
+              "def": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE"
+            },
+            {
+              "rel": "stock_evaluations",
+              "name": "stock_evaluations_user_id_fkey",
+              "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+            },
+            {
+              "rel": "stock_reviews",
+              "name": "stock_reviews_user_id_fkey",
+              "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+            },
+            {
+              "rel": "subscriptions",
+              "name": "subscriptions_user_id_fkey",
+              "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "SB-12",
+      "name": "harness: TRUNCATE auth.users CASCADE",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "r": {
+            "ok": false,
+            "sqlstate": "LSD01",
+            "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+          },
+          "unchanged": true
+        }
+      }
+    },
+    {
+      "id": "SB-14",
+      "name": "harness: Delete dollar and percent unresolved holdings",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "unchanged": true,
+          "out": [
+            {
+              "name": "dollar",
+              "result": {
+                "status": 400,
+                "data": null,
+                "error": {
+                  "code": "LSD01",
+                  "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+                }
+              }
+            },
+            {
+              "name": "percent",
+              "result": {
+                "status": 400,
+                "data": null,
+                "error": {
+                  "code": "LSD01",
+                  "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+                }
+              }
+            }
+          ],
+          "digests": {
+            "before": {
+              "auth.users": "d674e340f69caeb0179c553a895df1b4",
+              "public.profiles": "7c950b49c139f4737f2b675d8f89104d",
+              "public.subscriptions": "406fd365e96916b4a8195f4e46284019",
+              "public.stock_evaluations": "c8799778ea43dc58b1f8a69e4d7f41a0",
+              "public.favorite_stocks": "43be3244d601c987674b0b293d842a2d",
+              "public.stock_reviews": "092f4f7d3a840b68b8ee18d18c046fd0",
+              "public.product_events": "7fc6525549ac1945972dd5dd48ac32a2",
+              "public.portfolios": "35b30fe9114c17fcaea3fba46a7d4380",
+              "public.portfolio_stocks": "bee92d9be87d6726a9754507d633ee53",
+              "public.portfolio_analysis_snapshots": "b9439aeecfe606a97216ea08b71d64b5",
+              "public.portfolio_history_days": "0b8ebdad44af3e106af36060983e9d85",
+              "public.portfolio_holding_history": "f362ebe4227a71d4481b5e322ebfd189"
+            },
+            "after": {
+              "auth.users": "d674e340f69caeb0179c553a895df1b4",
+              "public.profiles": "7c950b49c139f4737f2b675d8f89104d",
+              "public.subscriptions": "406fd365e96916b4a8195f4e46284019",
+              "public.stock_evaluations": "c8799778ea43dc58b1f8a69e4d7f41a0",
+              "public.favorite_stocks": "43be3244d601c987674b0b293d842a2d",
+              "public.stock_reviews": "092f4f7d3a840b68b8ee18d18c046fd0",
+              "public.product_events": "7fc6525549ac1945972dd5dd48ac32a2",
+              "public.portfolios": "35b30fe9114c17fcaea3fba46a7d4380",
+              "public.portfolio_stocks": "bee92d9be87d6726a9754507d633ee53",
+              "public.portfolio_analysis_snapshots": "b9439aeecfe606a97216ea08b71d64b5",
+              "public.portfolio_history_days": "0b8ebdad44af3e106af36060983e9d85",
+              "public.portfolio_holding_history": "f362ebe4227a71d4481b5e322ebfd189"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SB-15",
+      "name": "harness: Multi-row delete of mixed holdings",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "unchanged": true,
+          "out": [
+            {
+              "name": "holdings",
+              "result": {
+                "status": 400,
+                "data": null,
+                "error": {
+                  "code": "LSD01",
+                  "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+                }
+              }
+            }
+          ],
+          "digests": {
+            "before": {
+              "auth.users": "d674e340f69caeb0179c553a895df1b4",
+              "public.profiles": "7c950b49c139f4737f2b675d8f89104d",
+              "public.subscriptions": "406fd365e96916b4a8195f4e46284019",
+              "public.stock_evaluations": "c8799778ea43dc58b1f8a69e4d7f41a0",
+              "public.favorite_stocks": "43be3244d601c987674b0b293d842a2d",
+              "public.stock_reviews": "092f4f7d3a840b68b8ee18d18c046fd0",
+              "public.product_events": "7fc6525549ac1945972dd5dd48ac32a2",
+              "public.portfolios": "35b30fe9114c17fcaea3fba46a7d4380",
+              "public.portfolio_stocks": "bee92d9be87d6726a9754507d633ee53",
+              "public.portfolio_analysis_snapshots": "b9439aeecfe606a97216ea08b71d64b5",
+              "public.portfolio_history_days": "0b8ebdad44af3e106af36060983e9d85",
+              "public.portfolio_holding_history": "f362ebe4227a71d4481b5e322ebfd189"
+            },
+            "after": {
+              "auth.users": "d674e340f69caeb0179c553a895df1b4",
+              "public.profiles": "7c950b49c139f4737f2b675d8f89104d",
+              "public.subscriptions": "406fd365e96916b4a8195f4e46284019",
+              "public.stock_evaluations": "c8799778ea43dc58b1f8a69e4d7f41a0",
+              "public.favorite_stocks": "43be3244d601c987674b0b293d842a2d",
+              "public.stock_reviews": "092f4f7d3a840b68b8ee18d18c046fd0",
+              "public.product_events": "7fc6525549ac1945972dd5dd48ac32a2",
+              "public.portfolios": "35b30fe9114c17fcaea3fba46a7d4380",
+              "public.portfolio_stocks": "bee92d9be87d6726a9754507d633ee53",
+              "public.portfolio_analysis_snapshots": "b9439aeecfe606a97216ea08b71d64b5",
+              "public.portfolio_history_days": "0b8ebdad44af3e106af36060983e9d85",
+              "public.portfolio_holding_history": "f362ebe4227a71d4481b5e322ebfd189"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SB-16",
+      "name": "harness: remove_portfolio_holding",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "unchanged": true,
+          "out": [
+            {
+              "name": "dollar",
+              "result": {
+                "status": 400,
+                "data": null,
+                "error": {
+                  "code": "LSD01",
+                  "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+                }
+              }
+            },
+            {
+              "name": "percent",
+              "result": {
+                "status": 400,
+                "data": null,
+                "error": {
+                  "code": "LSD01",
+                  "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+                }
+              }
+            }
+          ],
+          "digests": {
+            "before": {
+              "auth.users": "d674e340f69caeb0179c553a895df1b4",
+              "public.profiles": "7c950b49c139f4737f2b675d8f89104d",
+              "public.subscriptions": "406fd365e96916b4a8195f4e46284019",
+              "public.stock_evaluations": "c8799778ea43dc58b1f8a69e4d7f41a0",
+              "public.favorite_stocks": "43be3244d601c987674b0b293d842a2d",
+              "public.stock_reviews": "092f4f7d3a840b68b8ee18d18c046fd0",
+              "public.product_events": "7fc6525549ac1945972dd5dd48ac32a2",
+              "public.portfolios": "35b30fe9114c17fcaea3fba46a7d4380",
+              "public.portfolio_stocks": "bee92d9be87d6726a9754507d633ee53",
+              "public.portfolio_analysis_snapshots": "b9439aeecfe606a97216ea08b71d64b5",
+              "public.portfolio_history_days": "0b8ebdad44af3e106af36060983e9d85",
+              "public.portfolio_holding_history": "f362ebe4227a71d4481b5e322ebfd189"
+            },
+            "after": {
+              "auth.users": "d674e340f69caeb0179c553a895df1b4",
+              "public.profiles": "7c950b49c139f4737f2b675d8f89104d",
+              "public.subscriptions": "406fd365e96916b4a8195f4e46284019",
+              "public.stock_evaluations": "c8799778ea43dc58b1f8a69e4d7f41a0",
+              "public.favorite_stocks": "43be3244d601c987674b0b293d842a2d",
+              "public.stock_reviews": "092f4f7d3a840b68b8ee18d18c046fd0",
+              "public.product_events": "7fc6525549ac1945972dd5dd48ac32a2",
+              "public.portfolios": "35b30fe9114c17fcaea3fba46a7d4380",
+              "public.portfolio_stocks": "bee92d9be87d6726a9754507d633ee53",
+              "public.portfolio_analysis_snapshots": "b9439aeecfe606a97216ea08b71d64b5",
+              "public.portfolio_history_days": "0b8ebdad44af3e106af36060983e9d85",
+              "public.portfolio_holding_history": "f362ebe4227a71d4481b5e322ebfd189"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SB-17",
+      "name": "harness: Delete mixed portfolio",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "unchanged": true,
+          "out": [
+            {
+              "name": "portfolio",
+              "result": {
+                "status": 400,
+                "data": null,
+                "error": {
+                  "code": "LSD01",
+                  "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+                }
+              }
+            }
+          ],
+          "digests": {
+            "before": {
+              "auth.users": "d674e340f69caeb0179c553a895df1b4",
+              "public.profiles": "7c950b49c139f4737f2b675d8f89104d",
+              "public.subscriptions": "406fd365e96916b4a8195f4e46284019",
+              "public.stock_evaluations": "c8799778ea43dc58b1f8a69e4d7f41a0",
+              "public.favorite_stocks": "43be3244d601c987674b0b293d842a2d",
+              "public.stock_reviews": "092f4f7d3a840b68b8ee18d18c046fd0",
+              "public.product_events": "7fc6525549ac1945972dd5dd48ac32a2",
+              "public.portfolios": "35b30fe9114c17fcaea3fba46a7d4380",
+              "public.portfolio_stocks": "bee92d9be87d6726a9754507d633ee53",
+              "public.portfolio_analysis_snapshots": "b9439aeecfe606a97216ea08b71d64b5",
+              "public.portfolio_history_days": "0b8ebdad44af3e106af36060983e9d85",
+              "public.portfolio_holding_history": "f362ebe4227a71d4481b5e322ebfd189"
+            },
+            "after": {
+              "auth.users": "d674e340f69caeb0179c553a895df1b4",
+              "public.profiles": "7c950b49c139f4737f2b675d8f89104d",
+              "public.subscriptions": "406fd365e96916b4a8195f4e46284019",
+              "public.stock_evaluations": "c8799778ea43dc58b1f8a69e4d7f41a0",
+              "public.favorite_stocks": "43be3244d601c987674b0b293d842a2d",
+              "public.stock_reviews": "092f4f7d3a840b68b8ee18d18c046fd0",
+              "public.product_events": "7fc6525549ac1945972dd5dd48ac32a2",
+              "public.portfolios": "35b30fe9114c17fcaea3fba46a7d4380",
+              "public.portfolio_stocks": "bee92d9be87d6726a9754507d633ee53",
+              "public.portfolio_analysis_snapshots": "b9439aeecfe606a97216ea08b71d64b5",
+              "public.portfolio_history_days": "0b8ebdad44af3e106af36060983e9d85",
+              "public.portfolio_holding_history": "f362ebe4227a71d4481b5e322ebfd189"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SB-18",
+      "name": "harness: delete_portfolios with clean first",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "unchanged": true,
+          "out": [
+            {
+              "name": "delete_portfolios",
+              "result": {
+                "status": 400,
+                "data": null,
+                "error": {
+                  "code": "LSD01",
+                  "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+                }
+              }
+            }
+          ],
+          "digests": {
+            "before": {
+              "auth.users": "d674e340f69caeb0179c553a895df1b4",
+              "public.profiles": "7c950b49c139f4737f2b675d8f89104d",
+              "public.subscriptions": "406fd365e96916b4a8195f4e46284019",
+              "public.stock_evaluations": "c8799778ea43dc58b1f8a69e4d7f41a0",
+              "public.favorite_stocks": "43be3244d601c987674b0b293d842a2d",
+              "public.stock_reviews": "092f4f7d3a840b68b8ee18d18c046fd0",
+              "public.product_events": "7fc6525549ac1945972dd5dd48ac32a2",
+              "public.portfolios": "35b30fe9114c17fcaea3fba46a7d4380",
+              "public.portfolio_stocks": "bee92d9be87d6726a9754507d633ee53",
+              "public.portfolio_analysis_snapshots": "b9439aeecfe606a97216ea08b71d64b5",
+              "public.portfolio_history_days": "0b8ebdad44af3e106af36060983e9d85",
+              "public.portfolio_holding_history": "f362ebe4227a71d4481b5e322ebfd189"
+            },
+            "after": {
+              "auth.users": "d674e340f69caeb0179c553a895df1b4",
+              "public.profiles": "7c950b49c139f4737f2b675d8f89104d",
+              "public.subscriptions": "406fd365e96916b4a8195f4e46284019",
+              "public.stock_evaluations": "c8799778ea43dc58b1f8a69e4d7f41a0",
+              "public.favorite_stocks": "43be3244d601c987674b0b293d842a2d",
+              "public.stock_reviews": "092f4f7d3a840b68b8ee18d18c046fd0",
+              "public.product_events": "7fc6525549ac1945972dd5dd48ac32a2",
+              "public.portfolios": "35b30fe9114c17fcaea3fba46a7d4380",
+              "public.portfolio_stocks": "bee92d9be87d6726a9754507d633ee53",
+              "public.portfolio_analysis_snapshots": "b9439aeecfe606a97216ea08b71d64b5",
+              "public.portfolio_history_days": "0b8ebdad44af3e106af36060983e9d85",
+              "public.portfolio_holding_history": "f362ebe4227a71d4481b5e322ebfd189"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SB-19",
+      "name": "harness: delete_own_account",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "unchanged": true,
+          "out": [
+            {
+              "name": "delete_own_account",
+              "result": {
+                "status": 400,
+                "data": null,
+                "error": {
+                  "code": "LSD01",
+                  "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+                }
+              }
+            }
+          ],
+          "digests": {
+            "before": {
+              "auth.users": "d674e340f69caeb0179c553a895df1b4",
+              "public.profiles": "7c950b49c139f4737f2b675d8f89104d",
+              "public.subscriptions": "406fd365e96916b4a8195f4e46284019",
+              "public.stock_evaluations": "c8799778ea43dc58b1f8a69e4d7f41a0",
+              "public.favorite_stocks": "43be3244d601c987674b0b293d842a2d",
+              "public.stock_reviews": "092f4f7d3a840b68b8ee18d18c046fd0",
+              "public.product_events": "7fc6525549ac1945972dd5dd48ac32a2",
+              "public.portfolios": "35b30fe9114c17fcaea3fba46a7d4380",
+              "public.portfolio_stocks": "bee92d9be87d6726a9754507d633ee53",
+              "public.portfolio_analysis_snapshots": "b9439aeecfe606a97216ea08b71d64b5",
+              "public.portfolio_history_days": "0b8ebdad44af3e106af36060983e9d85",
+              "public.portfolio_holding_history": "f362ebe4227a71d4481b5e322ebfd189"
+            },
+            "after": {
+              "auth.users": "d674e340f69caeb0179c553a895df1b4",
+              "public.profiles": "7c950b49c139f4737f2b675d8f89104d",
+              "public.subscriptions": "406fd365e96916b4a8195f4e46284019",
+              "public.stock_evaluations": "c8799778ea43dc58b1f8a69e4d7f41a0",
+              "public.favorite_stocks": "43be3244d601c987674b0b293d842a2d",
+              "public.stock_reviews": "092f4f7d3a840b68b8ee18d18c046fd0",
+              "public.product_events": "7fc6525549ac1945972dd5dd48ac32a2",
+              "public.portfolios": "35b30fe9114c17fcaea3fba46a7d4380",
+              "public.portfolio_stocks": "bee92d9be87d6726a9754507d633ee53",
+              "public.portfolio_analysis_snapshots": "b9439aeecfe606a97216ea08b71d64b5",
+              "public.portfolio_history_days": "0b8ebdad44af3e106af36060983e9d85",
+              "public.portfolio_holding_history": "f362ebe4227a71d4481b5e322ebfd189"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SB-20",
+      "name": "harness: Each route on empty and frozen controls",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": [
+          {
+            "kind": "empty",
+            "ok": true,
+            "classification": [
+              {
+                "portfolio": "c16a93ad-eea7-4984-bdab-9cea549b632e",
+                "st": [
+                  {
+                    "f": false,
+                    "u": false
+                  },
+                  {
+                    "f": false,
+                    "u": false
+                  }
+                ]
+              },
+              {
+                "portfolio": "37926b90-076b-4d5b-bea7-a6a136b1aa62",
+                "st": [
+                  {
+                    "f": false,
+                    "u": false
+                  },
+                  {
+                    "f": false,
+                    "u": false
+                  }
+                ]
+              },
+              {
+                "portfolio": "f1f42371-c42a-4af8-b716-48ce3bc89262",
+                "st": [
+                  {
+                    "f": false,
+                    "u": false
+                  },
+                  {
+                    "f": false,
+                    "u": false
+                  }
+                ]
+              },
+              {
+                "portfolio": "c9ac772d-c832-471a-8352-fb1dc30c528c",
+                "st": [
+                  {
+                    "f": false,
+                    "u": false
+                  },
+                  {
+                    "f": false,
+                    "u": false
+                  }
+                ]
+              },
+              {
+                "portfolio": "cf943b97-3ff4-4c2e-8d57-87c400d0888a",
+                "st": [
+                  {
+                    "f": false,
+                    "u": false
+                  },
+                  {
+                    "f": false,
+                    "u": false
+                  }
+                ]
+              }
+            ],
+            "results": [
+              {
+                "status": 200,
+                "data": [
+                  {
+                    "id": "ea4d9c9d-c1cf-48b2-9d67-634653f72fdc"
+                  }
+                ],
+                "error": null
+              },
+              {
+                "status": 200,
+                "data": "",
+                "error": null
+              },
+              {
+                "status": 200,
+                "data": [
+                  {
+                    "id": "f1930ff3-af15-43bf-aa7a-ebab60dfaf43"
+                  },
+                  {
+                    "id": "a1784745-d34e-415a-9f88-2aa170c25faa"
+                  }
+                ],
+                "error": null
+              },
+              {
+                "status": 200,
+                "data": [
+                  {
+                    "id": "f1f42371-c42a-4af8-b716-48ce3bc89262"
+                  }
+                ],
+                "error": null
+              },
+              {
+                "status": 200,
+                "data": 3,
+                "error": null
+              },
+              {
+                "status": 200,
+                "data": "",
+                "error": null
+              }
+            ]
+          },
+          {
+            "kind": "frozen",
+            "ok": true,
+            "classification": [
+              {
+                "portfolio": "0a909240-939a-47b6-9094-f62a3f436013",
+                "st": [
+                  {
+                    "f": true,
+                    "u": false
+                  },
+                  {
+                    "f": true,
+                    "u": false
+                  }
+                ]
+              },
+              {
+                "portfolio": "ab181d2b-8f42-400d-98cc-e89088e032ec",
+                "st": [
+                  {
+                    "f": true,
+                    "u": false
+                  },
+                  {
+                    "f": true,
+                    "u": false
+                  }
+                ]
+              },
+              {
+                "portfolio": "c4113e3b-f191-4b30-add8-9a87437d5c7c",
+                "st": [
+                  {
+                    "f": true,
+                    "u": false
+                  },
+                  {
+                    "f": true,
+                    "u": false
+                  }
+                ]
+              },
+              {
+                "portfolio": "f7ca233b-f2a5-4c4f-bc7d-28ef6fa55b82",
+                "st": [
+                  {
+                    "f": true,
+                    "u": false
+                  },
+                  {
+                    "f": true,
+                    "u": false
+                  }
+                ]
+              },
+              {
+                "portfolio": "365a4bae-ccd8-4608-89e8-5e340dce7bee",
+                "st": [
+                  {
+                    "f": true,
+                    "u": false
+                  },
+                  {
+                    "f": true,
+                    "u": false
+                  }
+                ]
+              }
+            ],
+            "results": [
+              {
+                "status": 200,
+                "data": [
+                  {
+                    "id": "7f9a216d-2816-4596-a3f4-0e9076532ff4"
+                  }
+                ],
+                "error": null
+              },
+              {
+                "status": 200,
+                "data": "",
+                "error": null
+              },
+              {
+                "status": 200,
+                "data": [
+                  {
+                    "id": "88f5500b-ab2d-451d-a7ea-43434a657148"
+                  },
+                  {
+                    "id": "5f5fb9ae-6b41-4941-9649-e81254c56152"
+                  }
+                ],
+                "error": null
+              },
+              {
+                "status": 200,
+                "data": [
+                  {
+                    "id": "c4113e3b-f191-4b30-add8-9a87437d5c7c"
+                  }
+                ],
+                "error": null
+              },
+              {
+                "status": 200,
+                "data": 3,
+                "error": null
+              },
+              {
+                "status": 200,
+                "data": "",
+                "error": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SB-21",
+      "name": "harness: auth.admin.deleteUser",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "r": {
+            "ok": false,
+            "status": 500,
+            "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+          },
+          "unchanged": true
+        }
+      }
+    },
+    {
+      "id": "SB-22",
+      "name": "harness: auth.admin.deleteUser",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "ok": true,
+          "status": 200,
+          "message": null
+        }
+      }
+    },
+    {
+      "id": "SB-23",
+      "name": "harness: auth.admin.deleteUser soft",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "r": {
+            "ok": true,
+            "status": 200,
+            "message": null
+          },
+          "deleted_at": "2026-12-28T20:09:33.409Z"
+        }
+      }
+    },
+    {
+      "id": "SB-26",
+      "name": "harness: Cross-user deletion attempts",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "a": {
+            "status": 200,
+            "data": [],
+            "error": null
+          },
+          "b": {
+            "status": 200,
+            "data": [],
+            "error": null
+          },
+          "d": {
+            "status": 400,
+            "data": null,
+            "error": {
+              "code": "P0001",
+              "message": "Portfolio not found or access denied"
+            }
+          },
+          "e": {
+            "status": 400,
+            "data": null,
+            "error": {
+              "code": "P0001",
+              "message": "Portfolio not found or access denied"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SB-27",
+      "name": "harness: Each API route",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": [
+          {
+            "role": "anon",
+            "name": "holding",
+            "result": {
+              "status": 400,
+              "data": null,
+              "error": {
+                "code": "42501",
+                "message": "permission denied for table portfolio_stocks"
+              }
+            }
+          },
+          {
+            "role": "anon",
+            "name": "portfolio",
+            "result": {
+              "status": 400,
+              "data": null,
+              "error": {
+                "code": "42501",
+                "message": "permission denied for table portfolios"
+              }
+            }
+          },
+          {
+            "role": "anon",
+            "name": "remove",
+            "result": {
+              "status": 400,
+              "data": null,
+              "error": {
+                "code": "42501",
+                "message": "permission denied for function remove_portfolio_holding"
+              }
+            }
+          },
+          {
+            "role": "anon",
+            "name": "delete",
+            "result": {
+              "status": 400,
+              "data": null,
+              "error": {
+                "code": "42501",
+                "message": "permission denied for function delete_portfolios"
+              }
+            }
+          },
+          {
+            "role": "anon",
+            "name": "account",
+            "result": {
+              "status": 400,
+              "data": null,
+              "error": {
+                "code": "42501",
+                "message": "permission denied for function delete_own_account"
+              }
+            }
+          },
+          {
+            "role": "service_role",
+            "name": "holding",
+            "result": {
+              "status": 400,
+              "data": null,
+              "error": {
+                "code": "42501",
+                "message": "permission denied for table portfolio_stocks"
+              }
+            }
+          },
+          {
+            "role": "service_role",
+            "name": "portfolio",
+            "result": {
+              "status": 400,
+              "data": null,
+              "error": {
+                "code": "42501",
+                "message": "permission denied for table portfolios"
+              }
+            }
+          },
+          {
+            "role": "service_role",
+            "name": "remove",
+            "result": {
+              "status": 400,
+              "data": null,
+              "error": {
+                "code": "42501",
+                "message": "permission denied for function remove_portfolio_holding"
+              }
+            }
+          },
+          {
+            "role": "service_role",
+            "name": "delete",
+            "result": {
+              "status": 400,
+              "data": null,
+              "error": {
+                "code": "42501",
+                "message": "permission denied for function delete_portfolios"
+              }
+            }
+          },
+          {
+            "role": "service_role",
+            "name": "account",
+            "result": {
+              "status": 400,
+              "data": null,
+              "error": {
+                "code": "42501",
+                "message": "permission denied for function delete_own_account"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "SB-28",
+      "name": "harness: Replica-mode holding delete and truncate",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "mode": "replica",
+          "del": {
+            "ok": false,
+            "sqlstate": "LSD01",
+            "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+          },
+          "trunc": {
+            "ok": false,
+            "sqlstate": "LSD01",
+            "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+          }
+        }
+      }
+    },
+    {
+      "id": "SB-29",
+      "name": "harness: Replica-mode parent and user delete",
+      "ok": true,
+      "detail": {
+        "status": "recorded",
+        "actual": {
+          "mode": "replica",
+          "parent": {
+            "ok": true,
+            "rows": 1
+          },
+          "user": {
+            "ok": true,
+            "rows": 1
+          },
+          "kept": 1
+        }
+      }
+    },
+    {
+      "id": "SB-30",
+      "name": "harness: Replica-mode delete_portfolios",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "mode": "replica",
+          "ok": false,
+          "sqlstate": "55000",
+          "message": "session_replication_role must be origin or local"
+        }
+      }
+    },
+    {
+      "id": "SB-31",
+      "name": "harness: Delete waits on a held row lock",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "waits": [
+            {
+              "pid": 13056,
+              "usename": "authenticator",
+              "wait_event_type": "Lock",
+              "blockers": [
+                10052
+              ]
+            }
+          ],
+          "r": {
+            "status": 400,
+            "data": null,
+            "error": {
+              "code": "LSD01",
+              "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "BR1",
+      "name": "local BR1 fixture is reserved with two long-ticker unresolved holdings and no dependents",
+      "ok": true,
+      "detail": [
+        {
+          "pid": "2de01d40-dc2e-47c8-ab45-685abe0f6350",
+          "user_id": "ee9cee99-f51d-4d66-ae45-1ba2c34c8984",
+          "status": "draft",
+          "input_mode": "percent",
+          "allocation_strategy": "fixed",
+          "is_public": false,
+          "base_value": "1000",
+          "id": "06a4c8ce-0043-4611-8399-3b6b5277bc28",
+          "portfolio_id": "2de01d40-dc2e-47c8-ab45-685abe0f6350",
+          "ticker": "SCOPEB-LEGACY-2",
+          "allocation": "100.0000",
+          "amount": null,
+          "shares": "2.500000"
+        },
+        {
+          "pid": "46fb98b9-36a2-41ba-aa6e-1356c312a898",
+          "user_id": "ee9cee99-f51d-4d66-ae45-1ba2c34c8984",
+          "status": "draft",
+          "input_mode": "dollar",
+          "allocation_strategy": "fixed",
+          "is_public": false,
+          "base_value": null,
+          "id": "261844b5-2352-43be-b666-032af85b9ec6",
+          "portfolio_id": "46fb98b9-36a2-41ba-aa6e-1356c312a898",
+          "ticker": "SCOPEB-LEGACY-1",
+          "allocation": "100.0000",
+          "amount": "100",
+          "shares": "1.234567890123456789"
+        }
+      ]
+    },
+    {
+      "id": "SB-07",
+      "name": "reconciliation ran as postgres and reported 10 unresolved rows",
+      "ok": true,
+      "detail": {
+        "cu": "postgres",
+        "su": "postgres",
+        "db": "postgres"
+      }
+    },
+    {
+      "id": "OP3",
+      "name": "reconciliation refuses a connection inside a transaction and rolls it back",
+      "ok": true,
+      "detail": "the reconciliation connection is not idle"
+    },
+    {
+      "id": "OP3",
+      "name": "reconciliation refuses a connection left in a failed transaction",
+      "ok": true,
+      "detail": "the reconciliation connection is not idle"
+    },
+    {
+      "id": "OP3",
+      "name": "reconciliation refuses a non-postgres role",
+      "ok": true,
+      "detail": "reconciliation must run as postgres in database postgres"
+    },
+    {
+      "id": "AM3",
+      "name": "reconciliation fails on an unexpected row set",
+      "ok": true,
+      "detail": "reconciliation check failed: row_set"
+    },
+    {
+      "id": "AM3",
+      "name": "reconciliation does not run when verification fails",
+      "ok": true,
+      "detail": "Scope B verification does not pass"
+    },
+    {
+      "id": "AM3",
+      "name": "reconciliation check rejects a different project reference",
+      "ok": true
+    },
+    {
+      "id": "HARNESS",
+      "name": "scope-b-dashboard-prepare completes locally",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "id": "SB-24",
+      "name": "local dashboard_user deletion of L4 is blocked",
+      "ok": true,
+      "detail": {
+        "l4": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "c3": 1
+      }
+    },
+    {
+      "id": "HARNESS",
+      "name": "scope-b-dashboard-check completes locally",
+      "ok": true,
+      "detail": 2
+    },
+    {
+      "id": "SB-24",
+      "name": "harness: Dashboard deletion attempt",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "observation": "portfolio_guard: deletion is blocked by unresolved legacy shares",
+          "unchanged": true
+        }
+      }
+    },
+    {
+      "id": "SB-25",
+      "name": "harness: Dashboard deletion of control",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "remaining": 0
+        }
+      }
+    },
+    {
+      "id": "HARNESS",
+      "name": "scope-b-final completes locally",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "id": "SB-40",
+      "name": "harness: Final verification, reconciliation, orphan check, row comparison",
+      "ok": true,
+      "detail": {
+        "status": "pass",
+        "actual": {
+          "stage": "scope_b_deletion_only_v1",
+          "unresolved_count": 10,
+          "accounts": [
+            "001d85e3-0a76-4040-a92b-3cc391d1a977",
+            "18ffeb20-f5ad-4db5-a0ef-696edda07655",
+            "a7f8916e-46ee-4c4a-9c4b-948e19ca12fc",
+            "b39ac3a4-6122-40f2-a5f7-f466826ece46",
+            "ee9cee99-f51d-4d66-ae45-1ba2c34c8984"
+          ],
+          "unchanged": true,
+          "orphans": {
+            "database": "postgres",
+            "read_only": "on",
+            "project_ref": "locallocalvalidation",
+            "current_user": "postgres",
+            "soft_deleted": [
+              {
+                "user_id": "001d85e3-0a76-4040-a92b-3cc391d1a977",
+                "deleted_at": "2026-12-28T15:09:33.409879-05:00",
+                "portfolio_id": "b6e90268-6d7c-432d-8f50-ef43773c5504"
+              },
+              {
+                "user_id": "001d85e3-0a76-4040-a92b-3cc391d1a977",
+                "deleted_at": "2026-12-28T15:09:33.409879-05:00",
+                "portfolio_id": "f6ba024a-cec8-4080-ba29-f2ae6d2f555d"
+              }
+            ],
+            "orphan_children": {
+              "portfolio_stocks": 0,
+              "portfolio_history_days": 0,
+              "portfolio_holding_history": 0,
+              "portfolio_analysis_snapshots": 0
+            },
+            "users_rls_active": false,
+            "orphan_portfolios": [],
+            "portfolios_rls_active": false,
+            "orphan_account_children": {
+              "profiles": 0,
+              "stock_reviews": 0,
+              "subscriptions": 0,
+              "product_events": 0,
+              "favorite_stocks": 0,
+              "stock_evaluations": 0
+            },
+            "account_children_rls_active": false
+          },
+          "dashboard": "run",
+          "browser": "not run"
+        }
+      }
+    },
+    {
+      "id": "HARNESS",
+      "name": "evidence index matches the written evidence",
+      "ok": true,
+      "detail": 55
+    },
+    {
+      "id": "HARNESS",
+      "name": "only scope-b phases are logged",
+      "ok": true,
+      "detail": [
+        "scope-b-bind",
+        "scope-b-install",
+        "scope-b-dashboard-prepare",
+        "scope-b-dashboard-check",
+        "scope-b-final"
+      ]
+    },
+    {
+      "id": "SB-38",
+      "name": "rollback refuses on the harness end state with 10 unresolved rows",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: rollback refused while unresolved legacy shares exist"
+      }
+    },
+    {
+      "id": "SB-39",
+      "name": "injected harness failure stops the run, records it, and leaves seeded accounts and the guard",
+      "ok": true,
+      "detail": {
+        "err": {
+          "phase": "scope-b-install",
+          "kind": "FatalError",
+          "error": "SB-21 fail",
+          "sqlstate": null
+        },
+        "users": 6
+      }
+    },
+    {
+      "id": "SB-39",
+      "name": "a later phase cannot follow a failed installation",
+      "ok": true,
+      "detail": "fail"
+    },
+    {
+      "id": "SB-02",
+      "name": "precheck passes",
+      "ok": true
+    },
+    {
+      "id": "SB-03",
+      "name": "verifier fails before installation",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "id": "SB-38",
+      "name": "rollback refuses when the candidate is not installed",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: Scope B candidate is not applied"
+      }
+    },
+    {
+      "id": "REG",
+      "name": "ordinary writes and unrelated errors match the baseline",
+      "ok": true,
+      "detail": {
+        "normalize": {
+          "ok": true,
+          "rowCount": 1,
+          "value": "SBLOW"
+        },
+        "duplicate": {
+          "ok": false,
+          "sqlstate": "23505",
+          "message": "duplicate key value violates unique constraint \"portfolio_stocks_portfolio_id_ticker_key\""
+        },
+        "update": {
+          "ok": true,
+          "rowCount": 1,
+          "value": "120"
+        },
+        "rename": {
+          "ok": true,
+          "rowCount": 1,
+          "value": "Renamed"
+        },
+        "missing": {
+          "ok": false,
+          "sqlstate": "42501",
+          "message": "new row violates row-level security policy for table \"portfolio_stocks\""
+        },
+        "badAllocation": {
+          "ok": false,
+          "sqlstate": "23514",
+          "message": "new row for relation \"portfolio_stocks\" violates check constraint \"portfolio_stocks_allocation_check\""
+        },
+        "freePortfolio": {
+          "ok": false,
+          "sqlstate": "42501",
+          "message": "This action is included with AssetScore Pro."
+        },
+        "freeHolding": {
+          "ok": false,
+          "sqlstate": "42501",
+          "message": "This action is included with AssetScore Pro."
+        },
+        "noLogin": {
+          "ok": false,
+          "sqlstate": "42501",
+          "message": "You need to be logged in."
+        },
+        "noLoginAccount": {
+          "ok": false,
+          "sqlstate": "P0001",
+          "message": "You need to be logged in to delete an account."
+        }
+      }
+    },
+    {
+      "id": "REG",
+      "name": "public tables, policies, columns, and other triggers match the baseline",
+      "ok": true,
+      "detail": {
+        "tables": 14,
+        "policies": 15,
+        "columns": 94,
+        "triggers": 9
+      }
+    },
+    {
+      "id": "SB-03",
+      "name": "candidate installs and verifies",
+      "ok": true,
+      "detail": {
+        "entries": 143,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "SB-03",
+      "name": "a second installation is refused",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: schema already exists"
+      }
+    },
+    {
+      "id": "SB-38",
+      "name": "rollback refuses: disabled deletion trigger",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: catalog does not match the Scope B pins: trigger public.portfolio_stocks.zz_portfolio_stocks_legacy_delete"
+      }
+    },
+    {
+      "id": "SB-38",
+      "name": "rollback refuses: altered classification function",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: catalog does not match the Scope B pins: function portfolio_guard.legacy_unresolved(public.portfolio_stocks)"
+      }
+    },
+    {
+      "id": "SB-38",
+      "name": "rollback refuses: forced row security",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: catalog does not match the Scope B pins: relation public.portfolio_stocks"
+      }
+    },
+    {
+      "id": "SB-38",
+      "name": "rollback refuses: missing ledger entry",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: Scope B candidate is not applied"
+      }
+    },
+    {
+      "id": "SB-38",
+      "name": "rollback refuses: wrong expected project reference",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "B1 identity: b1_rehearsal.expected_project_ref must equal the bound project reference"
+      }
+    },
+    {
+      "id": "SB-38",
+      "name": "rollback refuses: missing guard schema",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: schema portfolio_guard is missing"
+      }
+    },
+    {
+      "id": "SB-38",
+      "name": "rollback refuses: foreign ledger entry",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: another portfolio_guard migration is recorded"
+      }
+    },
+    {
+      "id": "SB-38",
+      "name": "a refusal aborts the rollback transaction",
+      "ok": true,
+      "detail": {
+        "code": "55000",
+        "status": "E",
+        "next": "25P02"
+      }
+    },
+    {
+      "id": "SB-38",
+      "name": "rollback refuses: exclusive lock unavailable",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: rollback could not lock public.portfolio_stocks: canceling statement due to lock timeout"
+      }
+    },
+    {
+      "id": "SB-38",
+      "name": "refusal block matches the generated definition",
+      "ok": true
+    },
+    {
+      "id": "SB-38",
+      "name": "refusal block: passes with no unresolved rows",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "rowCount": null,
+        "value": null
+      }
+    },
+    {
+      "id": "SB-38",
+      "name": "refusal block: missing exclusive lock",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: rollback does not hold the exclusive lock on public.portfolio_stocks"
+      }
+    },
+    {
+      "id": "SB-38",
+      "name": "refusal block: unclassifiable null result",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: rollback refused while unresolved legacy shares exist"
+      }
+    },
+    {
+      "id": "SB-38",
+      "name": "refusal block: classification error",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: rollback refused while unresolved legacy shares exist"
+      }
+    },
+    {
+      "id": "SB-38",
+      "name": "refusal block: row security active for the scanning role",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: rollback refused while row security is active on public.portfolio_stocks"
+      }
+    },
+    {
+      "id": "SB-38",
+      "name": "full rollback refuses when row security would apply to postgres",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: catalog does not match the Scope B pins: relation public.portfolio_stocks"
+      }
+    },
+    {
+      "id": "SB-38",
+      "name": "session settings do not override the refusal",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: rollback refused while unresolved legacy shares exist"
+      }
+    },
+    {
+      "id": "SB-38",
+      "name": "rollback succeeds with no unresolved rows and restores the baseline",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "value": null
+      }
+    },
+    {
+      "id": "SB-38",
+      "name": "freeze columns remain after rollback",
+      "ok": true
+    },
+    {
+      "id": "SB-38",
+      "name": "reinstallation verifies",
+      "ok": true
+    },
+    {
+      "id": "SB-11",
+      "name": "truncate is allowed when no unresolved row exists",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "rowCount": null,
+        "value": null
+      }
+    },
+    {
+      "id": "SB-06",
+      "name": "installation leaves seeded rows unchanged",
+      "ok": true
+    },
+    {
+      "id": "SB-05",
+      "name": "only the three deletion RPCs differ from the baseline public functions",
+      "ok": true,
+      "detail": [
+        "delete_own_account()",
+        "delete_portfolios(uuid[])",
+        "remove_portfolio_holding(uuid,uuid)"
+      ]
+    },
+    {
+      "id": "SB-04",
+      "name": "trigger order and ENABLE ALWAYS modes",
+      "ok": true,
+      "detail": [
+        "normalize_portfolio_ticker",
+        "zz_portfolio_stocks_legacy_delete",
+        "zz_portfolio_stocks_legacy_preserve",
+        "zz_portfolio_stocks_legacy_truncate",
+        "zzz_portfolio_stocks_gate"
+      ]
+    },
+    {
+      "id": "SB-04",
+      "name": "deletion guard owner, definer, search_path, ACL",
+      "ok": true,
+      "detail": {
+        "o": "postgres",
+        "d": true,
+        "c": "{\"search_path=\\\"\\\"\"}",
+        "a": "{postgres=X/postgres}"
+      }
+    },
+    {
+      "id": "SB-04",
+      "name": "deletion RPC ACLs",
+      "ok": true,
+      "detail": [
+        {
+          "a": "{postgres=X/postgres,authenticated=X/postgres}"
+        },
+        {
+          "a": "{postgres=X/postgres,authenticated=X/postgres}"
+        },
+        {
+          "a": "{postgres=X/postgres,authenticated=X/postgres}"
+        }
+      ]
+    },
+    {
+      "id": "SB-07",
+      "name": "reconciliation output matches and changes no rows or privileges",
+      "ok": true,
+      "detail": [
+        {
+          "state": "unresolved",
+          "amount": "100",
+          "freeze": {
+            "freeze_price": null,
+            "freeze_source": null,
+            "freeze_currency": null,
+            "freeze_exchange": null,
+            "freeze_price_date": null
+          },
+          "reason": "Share count stored without freeze data; contract requires a complete, consistent freeze or no shares",
+          "ticker": "SBONE",
+          "allocation": "50.0000",
+          "base_value": null,
+          "holding_id": "7814d6e9-5eca-4ee4-923b-a3586f3cba8b",
+          "portfolio_id": "ffffffff-ffff-4fff-bfff-ffffffffffff",
+          "portfolio_type": "dollar",
+          "original_shares": "1.234567890123456789",
+          "portfolio_status": "draft",
+          "allocation_strategy": "fixed",
+          "missing_or_invalid_fields": [
+            "freeze_price:missing",
+            "freeze_price_date:missing",
+            "freeze_source:missing"
+          ]
+        },
+        {
+          "state": "unresolved",
+          "amount": null,
+          "freeze": {
+            "freeze_price": null,
+            "freeze_source": null,
+            "freeze_currency": null,
+            "freeze_exchange": null,
+            "freeze_price_date": null
+          },
+          "reason": "Share count stored without freeze data; contract requires a complete, consistent freeze or no shares",
+          "ticker": "SBTHR",
+          "allocation": "100.0000",
+          "base_value": "1000",
+          "holding_id": "d421715c-bc35-47fd-b402-bcb7ad67472d",
+          "portfolio_id": "c0e6e907-6cc9-41ad-a0ba-c2337e3c72d8",
+          "portfolio_type": "percent",
+          "original_shares": "2.500000",
+          "portfolio_status": "draft",
+          "allocation_strategy": "fixed",
+          "missing_or_invalid_fields": [
+            "amount:missing",
+            "freeze_price:missing",
+            "freeze_price_date:missing",
+            "freeze_source:missing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OP3",
+      "name": "anon cannot call history_eligible",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "42501",
+        "message": "permission denied for schema portfolio_guard"
+      }
+    },
+    {
+      "id": "OP3",
+      "name": "authenticated cannot call history_eligible",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "42501",
+        "message": "permission denied for schema portfolio_guard"
+      }
+    },
+    {
+      "id": "OP3",
+      "name": "service_role cannot call history_eligible",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "42501",
+        "message": "permission denied for schema portfolio_guard"
+      }
+    },
+    {
+      "id": "SB-08",
+      "name": "postgres holding delete",
+      "ok": true,
+      "detail": {
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "SB-09",
+      "name": "postgres portfolio delete",
+      "ok": true,
+      "detail": {
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "SB-10",
+      "name": "postgres auth.users delete",
+      "ok": true,
+      "detail": {
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "SB-10",
+      "name": "supabase_auth_admin auth.users delete",
+      "ok": true,
+      "detail": {
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "SB-11",
+      "name": "truncate portfolio_stocks",
+      "ok": true,
+      "detail": {
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "SB-11",
+      "name": "truncate portfolios cascade",
+      "ok": true,
+      "detail": {
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "SB-12",
+      "name": "truncate auth.users cascade as postgres",
+      "ok": true,
+      "detail": {
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "SB-13",
+      "name": "truncate under REPEATABLE READ",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "P0001",
+        "message": "READ COMMITTED isolation is required"
+      }
+    },
+    {
+      "id": "SB-41",
+      "name": "portfolio delete under REPEATABLE READ",
+      "ok": true,
+      "detail": {
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "SB-14",
+      "name": "owner dollar holding delete",
+      "ok": true,
+      "detail": {
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "SB-14",
+      "name": "owner percent holding delete",
+      "ok": true,
+      "detail": {
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "SB-15",
+      "name": "multi-row holding delete",
+      "ok": true,
+      "detail": {
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "SB-16",
+      "name": "remove_portfolio_holding dollar",
+      "ok": true,
+      "detail": {
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "SB-16",
+      "name": "remove_portfolio_holding percent",
+      "ok": true,
+      "detail": {
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "SB-17",
+      "name": "owner portfolio delete",
+      "ok": true,
+      "detail": {
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "SB-18",
+      "name": "delete_portfolios clean first",
+      "ok": true,
+      "detail": {
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "SB-19",
+      "name": "delete_own_account",
+      "ok": true,
+      "detail": {
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "SB-34",
+      "name": "preservation: shares",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: legacy share count is preserved"
+      }
+    },
+    {
+      "id": "SB-34",
+      "name": "preservation: clear shares",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: legacy share count is preserved"
+      }
+    },
+    {
+      "id": "SB-34",
+      "name": "preservation: amount",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: legacy share count is preserved"
+      }
+    },
+    {
+      "id": "SB-34",
+      "name": "preservation: ticker",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: legacy share count is preserved"
+      }
+    },
+    {
+      "id": "SB-34",
+      "name": "preservation: portfolio",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: legacy share count is preserved"
+      }
+    },
+    {
+      "id": "SB-34",
+      "name": "preservation: id",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: legacy share count is preserved"
+      }
+    },
+    {
+      "id": "SB-34",
+      "name": "preservation: freeze_price",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: legacy share count is preserved"
+      }
+    },
+    {
+      "id": "SB-34",
+      "name": "preservation: freeze_price_date",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: legacy share count is preserved"
+      }
+    },
+    {
+      "id": "SB-34",
+      "name": "preservation: freeze_source",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: legacy share count is preserved"
+      }
+    },
+    {
+      "id": "SB-34",
+      "name": "preservation: freeze_currency",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: legacy share count is preserved"
+      }
+    },
+    {
+      "id": "SB-34",
+      "name": "preservation: freeze_exchange",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: legacy share count is preserved"
+      }
+    },
+    {
+      "id": "SB-34",
+      "name": "preservation: new unresolved row",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: legacy share count is preserved"
+      }
+    },
+    {
+      "id": "SB-34",
+      "name": "preservation: set shares on empty row",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: legacy share count is preserved"
+      }
+    },
+    {
+      "id": "SB-04",
+      "name": "guard still blocks when ordered after the gate",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "LSD01",
+        "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+      }
+    },
+    {
+      "id": "SB-04",
+      "name": "holding gate keeps the Pro requirement",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "42501",
+        "message": "This action is included with AssetScore Pro."
+      }
+    },
+    {
+      "id": "SB-04",
+      "name": "preservation fires before the holding gate",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: legacy share count is preserved"
+      }
+    },
+    {
+      "id": "SB-04",
+      "name": "deletion guard fails closed on an unexpected event",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: legacy deletion guard is attached to an unexpected event"
+      }
+    },
+    {
+      "id": "SB-36",
+      "name": "deletion guard fails closed on an unclassifiable row",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "LSD01",
+        "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+      }
+    },
+    {
+      "id": "SB-20",
+      "name": "empty controls delete through every route",
+      "ok": true,
+      "detail": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "SB-20",
+      "name": "frozen controls delete through every route",
+      "ok": true,
+      "detail": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "SB-42",
+      "name": "remaining holding is reweighted to 100",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "rowCount": 1,
+        "rows": [
+          {
+            "remove_portfolio_holding": ""
+          }
+        ],
+        "value": ""
+      }
+    },
+    {
+      "id": "SB-26",
+      "name": "cross-user attempts get zero rows or access denied",
+      "ok": true,
+      "detail": {
+        "o1": 0,
+        "o2": 0,
+        "o3": {
+          "ok": false,
+          "sqlstate": "P0001",
+          "message": "Portfolio not found or access denied"
+        },
+        "o4": {
+          "ok": false,
+          "sqlstate": "P0001",
+          "message": "Portfolio not found or access denied"
+        }
+      }
+    },
+    {
+      "id": "SB-27",
+      "name": "anon is refused with 42501",
+      "ok": true,
+      "detail": [
+        "42501",
+        "42501",
+        "42501",
+        "42501",
+        "42501"
+      ]
+    },
+    {
+      "id": "SB-27",
+      "name": "service_role is refused with 42501",
+      "ok": true,
+      "detail": [
+        "42501",
+        "42501",
+        "42501",
+        "42501",
+        "42501"
+      ]
+    },
+    {
+      "id": "ERR",
+      "name": "unrelated RPC errors keep their own messages",
+      "ok": true,
+      "detail": {
+        "nf": {
+          "ok": false,
+          "sqlstate": "P0001",
+          "message": "Holding not found"
+        },
+        "anonAcct": {
+          "ok": false,
+          "sqlstate": "P0001",
+          "message": "You need to be logged in to delete an account."
+        }
+      }
+    },
+    {
+      "id": "APP",
+      "name": "application handler maps actual LSD01 responses to the blocked message",
+      "ok": true,
+      "detail": {
+        "h1": {
+          "status": "blocked",
+          "message": "This stock was not deleted. Deletion is blocked because unresolved historical portfolio data remains. These historical share records are preserved, and nothing was removed."
+        },
+        "h2": {
+          "status": "blocked",
+          "message": "This portfolio was not deleted. Deletion is blocked because unresolved historical portfolio data remains. These historical share records are preserved, and nothing was removed."
+        },
+        "h3": {
+          "status": "blocked",
+          "message": "Your account was not deleted. Deletion is blocked because unresolved historical portfolio data remains. These historical share records are preserved, and nothing was removed."
+        }
+      }
+    },
+    {
+      "id": "APP",
+      "name": "application handler keeps unrelated outcomes distinct",
+      "ok": true,
+      "detail": {
+        "h4": {
+          "status": "failed",
+          "message": "This stock was not deleted. No matching record was removed."
+        },
+        "h5": {
+          "status": "failed",
+          "message": "You need to be logged in to delete an account."
+        },
+        "h6": {
+          "status": "failed",
+          "message": "Holding not found"
+        },
+        "h7": {
+          "status": "deleted"
+        }
+      }
+    },
+    {
+      "id": "SB-28",
+      "name": "replica-mode holding delete and truncate are blocked",
+      "ok": true,
+      "detail": [
+        {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        }
+      ]
+    },
+    {
+      "id": "SB-29",
+      "name": "replica-mode parent and user deletion leave the holding",
+      "ok": true,
+      "detail": {
+        "p": {
+          "ok": true,
+          "rowCount": 1,
+          "value": null
+        },
+        "u": {
+          "ok": true,
+          "rowCount": 1,
+          "value": null
+        },
+        "kept": 1
+      }
+    },
+    {
+      "id": "SB-30",
+      "name": "replica-mode delete_portfolios is refused by enter()",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "session_replication_role must be origin or local"
+      }
+    },
+    {
+      "id": "SB-31",
+      "name": "holding delete waits on a row lock, then LSD01",
+      "ok": true,
+      "detail": {
+        "waited": true,
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        }
+      }
+    },
+    {
+      "id": "SB-32",
+      "name": "remove_portfolio_holding waits on a portfolio lock, then LSD01",
+      "ok": true,
+      "detail": {
+        "waited": true,
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        }
+      }
+    },
+    {
+      "id": "SB-32",
+      "name": "delete_portfolios waits on a portfolio lock, then LSD01",
+      "ok": true,
+      "detail": {
+        "waited": true,
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        }
+      }
+    },
+    {
+      "id": "SB-32",
+      "name": "delete_own_account waits on a portfolio lock, then LSD01",
+      "ok": true,
+      "detail": {
+        "waited": true,
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        }
+      }
+    },
+    {
+      "id": "SB-33",
+      "name": "portfolio delete waits for an insert and then removes the new holding",
+      "ok": true,
+      "detail": {
+        "waited": true,
+        "r": {
+          "ok": true,
+          "rowCount": 1
+        }
+      }
+    },
+    {
+      "id": "SB-43",
+      "name": "concurrent account and holding deletes are both blocked",
+      "ok": true,
+      "detail": [
+        {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        }
+      ]
+    },
+    {
+      "id": "SB-36",
+      "name": "a row with partial freeze data is blocked",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "LSD01",
+        "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+      }
+    },
+    {
+      "id": "SB-37",
+      "name": "verifier detects disabled deletion trigger",
+      "ok": true,
+      "detail": [
+        "trigger public.portfolio_stocks.zz_portfolio_stocks_legacy_delete"
+      ]
+    },
+    {
+      "id": "SB-37",
+      "name": "verifier detects origin-only truncate trigger",
+      "ok": true,
+      "detail": [
+        "trigger public.portfolio_stocks.zz_portfolio_stocks_legacy_truncate"
+      ]
+    },
+    {
+      "id": "SB-37",
+      "name": "verifier detects invoker guard",
+      "ok": true,
+      "detail": [
+        "function portfolio_guard.legacy_delete_guard()"
+      ]
+    },
+    {
+      "id": "SB-37",
+      "name": "verifier detects granted history_eligible",
+      "ok": true,
+      "detail": [
+        "function portfolio_guard.history_eligible(uuid)"
+      ]
+    },
+    {
+      "id": "SB-37",
+      "name": "verifier detects subscriptions policy",
+      "ok": true,
+      "detail": [
+        "subscriptions_policies"
+      ]
+    },
+    {
+      "id": "SB-37",
+      "name": "verifier detects omitted RPC present",
+      "ok": true,
+      "detail": [
+        "omitted_public_rpcs"
+      ]
+    },
+    {
+      "id": "SB-37",
+      "name": "verifier detects omitted guard table present",
+      "ok": true,
+      "detail": [
+        "guard_columns portfolio_guard.capture_key",
+        "relation portfolio_guard.capture_key"
+      ]
+    },
+    {
+      "id": "SB-38",
+      "name": "rollback refuses while unresolved rows exist",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: rollback refused while unresolved legacy shares exist"
+      }
+    },
+    {
+      "id": "SB-38",
+      "name": "full rollback ignores override-style session settings",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "portfolio_guard: rollback refused while unresolved legacy shares exist"
+      }
+    },
+    {
+      "id": "SB-35",
+      "name": "holding delete after concurrent update",
+      "ok": true,
+      "detail": {
+        "waited": true,
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        }
+      }
+    },
+    {
+      "id": "SB-35",
+      "name": "remove_portfolio_holding after concurrent update",
+      "ok": true,
+      "detail": {
+        "waited": true,
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        }
+      }
+    },
+    {
+      "id": "SB-35",
+      "name": "portfolio delete after concurrent insert",
+      "ok": true,
+      "detail": {
+        "waited": true,
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        }
+      }
+    },
+    {
+      "id": "SB-35",
+      "name": "delete_portfolios after concurrent insert",
+      "ok": true,
+      "detail": {
+        "waited": true,
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        }
+      }
+    },
+    {
+      "id": "SB-35",
+      "name": "delete_own_account after concurrent insert",
+      "ok": true,
+      "detail": {
+        "waited": true,
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        }
+      }
+    },
+    {
+      "id": "SB-35",
+      "name": "delete_own_account after concurrent new portfolio",
+      "ok": true,
+      "detail": {
+        "waited": true,
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        }
+      }
+    },
+    {
+      "id": "SB-35",
+      "name": "insert after parent delete cannot attach",
+      "ok": true,
+      "detail": {
+        "waited": true,
+        "r": {
+          "ok": false,
+          "sqlstate": "23503",
+          "message": "insert or update on table \"portfolio_stocks\" violates foreign key constraint \"portfolio_stocks_portfolio_id_fkey\""
+        }
+      }
+    },
+    {
+      "id": "SB-35",
+      "name": "truncate after concurrent writer",
+      "ok": true,
+      "detail": {
+        "waited": true,
+        "r": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        }
+      }
+    },
+    {
+      "id": "SB-35",
+      "name": "preservation function restored",
+      "ok": true
+    }
+  ],
+  "server_version": "PostgreSQL 17.12 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit",
+  "br1_local": {
+    "label": "br1",
+    "id": "ee9cee99-f51d-4d66-ae45-1ba2c34c8984",
+    "email": "b1-my7pns1d-br1-5@example.invalid",
+    "subscription": {
+      "plan": "pro_monthly",
+      "status": "active",
+      "current_period_end": null,
+      "stripe_customer_id": null,
+      "stripe_subscription_id": null
+    },
+    "dependents": 0,
+    "rows": [
+      {
+        "pid": "2de01d40-dc2e-47c8-ab45-685abe0f6350",
+        "user_id": "ee9cee99-f51d-4d66-ae45-1ba2c34c8984",
+        "status": "draft",
+        "input_mode": "percent",
+        "allocation_strategy": "fixed",
+        "is_public": false,
+        "base_value": "1000",
+        "id": "06a4c8ce-0043-4611-8399-3b6b5277bc28",
+        "portfolio_id": "2de01d40-dc2e-47c8-ab45-685abe0f6350",
+        "ticker": "SCOPEB-LEGACY-2",
+        "allocation": "100.0000",
+        "amount": null,
+        "shares": "2.500000"
+      },
+      {
+        "pid": "46fb98b9-36a2-41ba-aa6e-1356c312a898",
+        "user_id": "ee9cee99-f51d-4d66-ae45-1ba2c34c8984",
+        "status": "draft",
+        "input_mode": "dollar",
+        "allocation_strategy": "fixed",
+        "is_public": false,
+        "base_value": null,
+        "id": "261844b5-2352-43be-b666-032af85b9ec6",
+        "portfolio_id": "46fb98b9-36a2-41ba-aa6e-1356c312a898",
+        "ticker": "SCOPEB-LEGACY-1",
+        "allocation": "100.0000",
+        "amount": "100",
+        "shares": "1.234567890123456789"
+      }
+    ]
+  },
+  "reconciliation": {
+    "role": {
+      "cu": "postgres",
+      "su": "postgres",
+      "db": "postgres"
+    },
+    "report": {
+      "policy": "OD12 preservation-and-block",
+      "read_only": "on",
+      "checked_at": "2026-12-28T15:09:33.128291-05:00",
+      "rls_active": false,
+      "unresolved": [
+        {
+          "state": "unresolved",
+          "amount": "100",
+          "freeze": {
+            "freeze_price": null,
+            "freeze_source": null,
+            "freeze_currency": null,
+            "freeze_exchange": null,
+            "freeze_price_date": null
+          },
+          "reason": "Share count stored without freeze data; contract requires a complete, consistent freeze or no shares",
+          "ticker": "SBONE",
+          "allocation": "100.0000",
+          "base_value": null,
+          "holding_id": "e4b7b479-d359-4963-ba7f-dfe846b5aa22",
+          "portfolio_id": "09eff09d-28e5-4a97-920b-824b07c1400b",
+          "portfolio_type": "dollar",
+          "original_shares": "1.234567890123456789",
+          "portfolio_status": "draft",
+          "allocation_strategy": "fixed",
+          "missing_or_invalid_fields": [
+            "freeze_price:missing",
+            "freeze_price_date:missing",
+            "freeze_source:missing"
+          ]
+        },
+        {
+          "state": "unresolved",
+          "amount": "100",
+          "freeze": {
+            "freeze_price": null,
+            "freeze_source": null,
+            "freeze_currency": null,
+            "freeze_exchange": null,
+            "freeze_price_date": null
+          },
+          "reason": "Share count stored without freeze data; contract requires a complete, consistent freeze or no shares",
+          "ticker": "SBONE",
+          "allocation": "100.0000",
+          "base_value": null,
+          "holding_id": "8a4e4220-80c9-4b03-bca0-998db39d964e",
+          "portfolio_id": "452309d3-5ff0-4b45-9e20-95d6ce42bbe5",
+          "portfolio_type": "dollar",
+          "original_shares": "1.234567890123456789",
+          "portfolio_status": "draft",
+          "allocation_strategy": "fixed",
+          "missing_or_invalid_fields": [
+            "freeze_price:missing",
+            "freeze_price_date:missing",
+            "freeze_source:missing"
+          ]
+        },
+        {
+          "state": "unresolved",
+          "amount": "100",
+          "freeze": {
+            "freeze_price": null,
+            "freeze_source": null,
+            "freeze_currency": null,
+            "freeze_exchange": null,
+            "freeze_price_date": null
+          },
+          "reason": "Share count stored without freeze data; contract requires a complete, consistent freeze or no shares",
+          "ticker": "SCOPEB-LEGACY-1",
+          "allocation": "100.0000",
+          "base_value": null,
+          "holding_id": "261844b5-2352-43be-b666-032af85b9ec6",
+          "portfolio_id": "46fb98b9-36a2-41ba-aa6e-1356c312a898",
+          "portfolio_type": "dollar",
+          "original_shares": "1.234567890123456789",
+          "portfolio_status": "draft",
+          "allocation_strategy": "fixed",
+          "missing_or_invalid_fields": [
+            "freeze_price:missing",
+            "freeze_price_date:missing",
+            "freeze_source:missing"
+          ]
+        },
+        {
+          "state": "unresolved",
+          "amount": "100",
+          "freeze": {
+            "freeze_price": null,
+            "freeze_source": null,
+            "freeze_currency": null,
+            "freeze_exchange": null,
+            "freeze_price_date": null
+          },
+          "reason": "Share count stored without freeze data; contract requires a complete, consistent freeze or no shares",
+          "ticker": "SBONE",
+          "allocation": "100.0000",
+          "base_value": null,
+          "holding_id": "1bc6cb03-5759-45db-b225-ba6b5fe22979",
+          "portfolio_id": "f6ba024a-cec8-4080-ba29-f2ae6d2f555d",
+          "portfolio_type": "dollar",
+          "original_shares": "1.234567890123456789",
+          "portfolio_status": "draft",
+          "allocation_strategy": "fixed",
+          "missing_or_invalid_fields": [
+            "freeze_price:missing",
+            "freeze_price_date:missing",
+            "freeze_source:missing"
+          ]
+        },
+        {
+          "state": "unresolved",
+          "amount": "100",
+          "freeze": {
+            "freeze_price": null,
+            "freeze_source": null,
+            "freeze_currency": null,
+            "freeze_exchange": null,
+            "freeze_price_date": null
+          },
+          "reason": "Share count stored without freeze data; contract requires a complete, consistent freeze or no shares",
+          "ticker": "SBONE",
+          "allocation": "50.0000",
+          "base_value": null,
+          "holding_id": "003a9bd9-b603-4eef-9b79-49198abd5857",
+          "portfolio_id": "ffffffff-ffff-4fff-bfff-ffffffffffff",
+          "portfolio_type": "dollar",
+          "original_shares": "1.234567890123456789",
+          "portfolio_status": "draft",
+          "allocation_strategy": "fixed",
+          "missing_or_invalid_fields": [
+            "freeze_price:missing",
+            "freeze_price_date:missing",
+            "freeze_source:missing"
+          ]
+        },
+        {
+          "state": "unresolved",
+          "amount": null,
+          "freeze": {
+            "freeze_price": null,
+            "freeze_source": null,
+            "freeze_currency": null,
+            "freeze_exchange": null,
+            "freeze_price_date": null
+          },
+          "reason": "Share count stored without freeze data; contract requires a complete, consistent freeze or no shares",
+          "ticker": "SCOPEB-LEGACY-2",
+          "allocation": "100.0000",
+          "base_value": "1000",
+          "holding_id": "06a4c8ce-0043-4611-8399-3b6b5277bc28",
+          "portfolio_id": "2de01d40-dc2e-47c8-ab45-685abe0f6350",
+          "portfolio_type": "percent",
+          "original_shares": "2.500000",
+          "portfolio_status": "draft",
+          "allocation_strategy": "fixed",
+          "missing_or_invalid_fields": [
+            "amount:missing",
+            "freeze_price:missing",
+            "freeze_price_date:missing",
+            "freeze_source:missing"
+          ]
+        },
+        {
+          "state": "unresolved",
+          "amount": null,
+          "freeze": {
+            "freeze_price": null,
+            "freeze_source": null,
+            "freeze_currency": null,
+            "freeze_exchange": null,
+            "freeze_price_date": null
+          },
+          "reason": "Share count stored without freeze data; contract requires a complete, consistent freeze or no shares",
+          "ticker": "SBTHR",
+          "allocation": "100.0000",
+          "base_value": "1000",
+          "holding_id": "4c3e9a5d-cb4a-4528-ac2b-46e0c00148ff",
+          "portfolio_id": "4fc8b964-c51d-4f10-aa6e-fd6b2176cf85",
+          "portfolio_type": "percent",
+          "original_shares": "2.500000",
+          "portfolio_status": "draft",
+          "allocation_strategy": "fixed",
+          "missing_or_invalid_fields": [
+            "amount:missing",
+            "freeze_price:missing",
+            "freeze_price_date:missing",
+            "freeze_source:missing"
+          ]
+        },
+        {
+          "state": "unresolved",
+          "amount": null,
+          "freeze": {
+            "freeze_price": null,
+            "freeze_source": null,
+            "freeze_currency": null,
+            "freeze_exchange": null,
+            "freeze_price_date": null
+          },
+          "reason": "Share count stored without freeze data; contract requires a complete, consistent freeze or no shares",
+          "ticker": "SBTHR",
+          "allocation": "100.0000",
+          "base_value": "1000",
+          "holding_id": "7540cfbf-44a4-4376-ba9e-fdd51c09dd4c",
+          "portfolio_id": "5ca6e35e-f347-4b91-bc66-defee7fbec20",
+          "portfolio_type": "percent",
+          "original_shares": "2.500000",
+          "portfolio_status": "draft",
+          "allocation_strategy": "fixed",
+          "missing_or_invalid_fields": [
+            "amount:missing",
+            "freeze_price:missing",
+            "freeze_price_date:missing",
+            "freeze_source:missing"
+          ]
+        },
+        {
+          "state": "unresolved",
+          "amount": null,
+          "freeze": {
+            "freeze_price": null,
+            "freeze_source": null,
+            "freeze_currency": null,
+            "freeze_exchange": null,
+            "freeze_price_date": null
+          },
+          "reason": "Share count stored without freeze data; contract requires a complete, consistent freeze or no shares",
+          "ticker": "SBTHR",
+          "allocation": "100.0000",
+          "base_value": "1000",
+          "holding_id": "5a577c65-ccb7-43c0-9ddd-dea4bc7bd5d6",
+          "portfolio_id": "b6e90268-6d7c-432d-8f50-ef43773c5504",
+          "portfolio_type": "percent",
+          "original_shares": "2.500000",
+          "portfolio_status": "draft",
+          "allocation_strategy": "fixed",
+          "missing_or_invalid_fields": [
+            "amount:missing",
+            "freeze_price:missing",
+            "freeze_price_date:missing",
+            "freeze_source:missing"
+          ]
+        },
+        {
+          "state": "unresolved",
+          "amount": null,
+          "freeze": {
+            "freeze_price": null,
+            "freeze_source": null,
+            "freeze_currency": null,
+            "freeze_exchange": null,
+            "freeze_price_date": null
+          },
+          "reason": "Share count stored without freeze data; contract requires a complete, consistent freeze or no shares",
+          "ticker": "SBTHR",
+          "allocation": "100.0000",
+          "base_value": "1000",
+          "holding_id": "b86c4635-8962-4fdd-91dd-6fa4508f5a96",
+          "portfolio_id": "ddd473d5-9c87-4d92-8ac9-a5c08ca12f2b",
+          "portfolio_type": "percent",
+          "original_shares": "2.500000",
+          "portfolio_status": "draft",
+          "allocation_strategy": "fixed",
+          "missing_or_invalid_fields": [
+            "amount:missing",
+            "freeze_price:missing",
+            "freeze_price_date:missing",
+            "freeze_source:missing"
+          ]
+        }
+      ],
+      "project_ref": "locallocalvalidation",
+      "contract_blocked": true,
+      "unresolved_count": 10,
+      "holdings_examined": 12,
+      "stale_dollar_weights": [],
+      "non_finite_base_value": [],
+      "completed_dollar_not_fully_frozen": []
+    }
+  },
+  "catalog": {
+    "schema": {
+      "owner": "postgres",
+      "acl": "{postgres=UC/postgres}"
+    },
+    "functions": [
+      {
+        "name": "admit",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "all_amounts",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "close_operation",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "derive_weights",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "enter",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "finite",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "held",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "history_eligible",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "holding_gate",
+        "owner": "postgres",
+        "definer": true,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "is_frozen",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "legacy_delete_guard",
+        "owner": "postgres",
+        "definer": true,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "legacy_share_preserve",
+        "owner": "postgres",
+        "definer": true,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "legacy_unresolved",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "lock_draft_portfolio",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "lock_holdings",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "lock_portfolio",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "lock_portfolios",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "lock_user",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "locked_portfolio",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "open_operation",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "rank",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "record",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "removal_reweight",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "name": "setting_ms",
+        "owner": "postgres",
+        "definer": false,
+        "config": "{\"search_path=\\\"\\\"\"}",
+        "acl": "{postgres=X/postgres}"
+      }
+    ],
+    "triggers": [
+      {
+        "name": "normalize_portfolio_ticker",
+        "enabled": "O"
+      },
+      {
+        "name": "zz_portfolio_stocks_legacy_delete",
+        "enabled": "A"
+      },
+      {
+        "name": "zz_portfolio_stocks_legacy_preserve",
+        "enabled": "A"
+      },
+      {
+        "name": "zz_portfolio_stocks_legacy_truncate",
+        "enabled": "A"
+      },
+      {
+        "name": "zzz_portfolio_stocks_gate",
+        "enabled": "O"
+      }
+    ]
+  },
+  "final_state": {
+    "stage": "scope_b_deletion_only_v1",
+    "unresolved_count": 10,
+    "accounts": [
+      "001d85e3-0a76-4040-a92b-3cc391d1a977",
+      "18ffeb20-f5ad-4db5-a0ef-696edda07655",
+      "a7f8916e-46ee-4c4a-9c4b-948e19ca12fc",
+      "b39ac3a4-6122-40f2-a5f7-f466826ece46",
+      "ee9cee99-f51d-4d66-ae45-1ba2c34c8984"
+    ],
+    "unchanged": true,
+    "orphans": {
+      "database": "postgres",
+      "read_only": "on",
+      "project_ref": "locallocalvalidation",
+      "current_user": "postgres",
+      "soft_deleted": [
+        {
+          "user_id": "001d85e3-0a76-4040-a92b-3cc391d1a977",
+          "deleted_at": "2026-12-28T15:09:33.409879-05:00",
+          "portfolio_id": "b6e90268-6d7c-432d-8f50-ef43773c5504"
+        },
+        {
+          "user_id": "001d85e3-0a76-4040-a92b-3cc391d1a977",
+          "deleted_at": "2026-12-28T15:09:33.409879-05:00",
+          "portfolio_id": "f6ba024a-cec8-4080-ba29-f2ae6d2f555d"
+        }
+      ],
+      "orphan_children": {
+        "portfolio_stocks": 0,
+        "portfolio_history_days": 0,
+        "portfolio_holding_history": 0,
+        "portfolio_analysis_snapshots": 0
+      },
+      "users_rls_active": false,
+      "orphan_portfolios": [],
+      "portfolios_rls_active": false,
+      "orphan_account_children": {
+        "profiles": 0,
+        "stock_reviews": 0,
+        "subscriptions": 0,
+        "product_events": 0,
+        "favorite_stocks": 0,
+        "stock_evaluations": 0
+      },
+      "account_children_rls_active": false
+    },
+    "dashboard": "run",
+    "browser": "not run"
+  },
+  "harness_cluster_removed": true,
+  "failure_cluster_removed": true,
+  "triggers": [
+    {
+      "name": "normalize_portfolio_ticker",
+      "enabled": "O",
+      "def": "CREATE TRIGGER normalize_portfolio_ticker BEFORE INSERT OR UPDATE OF ticker ON public.portfolio_stocks FOR EACH ROW EXECUTE FUNCTION normalize_ticker()"
+    },
+    {
+      "name": "zz_portfolio_stocks_legacy_delete",
+      "enabled": "A",
+      "def": "CREATE TRIGGER zz_portfolio_stocks_legacy_delete BEFORE DELETE ON public.portfolio_stocks FOR EACH ROW EXECUTE FUNCTION portfolio_guard.legacy_delete_guard()"
+    },
+    {
+      "name": "zz_portfolio_stocks_legacy_preserve",
+      "enabled": "A",
+      "def": "CREATE TRIGGER zz_portfolio_stocks_legacy_preserve BEFORE INSERT OR DELETE OR UPDATE ON public.portfolio_stocks FOR EACH ROW EXECUTE FUNCTION portfolio_guard.legacy_share_preserve()"
+    },
+    {
+      "name": "zz_portfolio_stocks_legacy_truncate",
+      "enabled": "A",
+      "def": "CREATE TRIGGER zz_portfolio_stocks_legacy_truncate BEFORE TRUNCATE ON public.portfolio_stocks FOR EACH STATEMENT EXECUTE FUNCTION portfolio_guard.legacy_delete_guard()"
+    },
+    {
+      "name": "zzz_portfolio_stocks_gate",
+      "enabled": "O",
+      "def": "CREATE TRIGGER zzz_portfolio_stocks_gate BEFORE INSERT OR DELETE OR UPDATE ON public.portfolio_stocks FOR EACH ROW EXECUTE FUNCTION portfolio_guard.holding_gate()"
+    }
+  ],
+  "sql_cluster_removed": true,
+  "finished_at": "2026-12-28T20:09:55.560Z",
+  "passed": 157,
+  "failed": 0,
+  "files_unchanged": true
+}

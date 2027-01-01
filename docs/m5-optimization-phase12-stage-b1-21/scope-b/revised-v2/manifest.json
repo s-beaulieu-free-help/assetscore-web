@@ -1,0 +1,40 @@
+{
+  "revision": "B1.21-scope-b-revised-v2",
+  "status": "PENDING OWNER REVIEW",
+  "scope": "Scope B deletion-only candidate with ENABLE ALWAYS portfolio-parent guards",
+  "frozen_preserved": {
+    "candidate_manifest_sha256": "978fcbd23391f1955e732e0ef759432fce63dc62936bdcf31c331c363682ab52",
+    "candidate_sql_sha256": "439feb24c7df8461d71cd24b24fd9c6a608659efee7fb23e2484b183cdb245bc",
+    "production_install_sha256": "6dd96d231a14c664222dcac37e6592872a7c8305cbf874b01d6e9dd241ed8753",
+    "production_verify_v2_sha256": "2a49865d152b687c4c8ec0bb2ad90355089e736f7279d7eb33e3dd3c4031a15a",
+    "production_rollback_sha256": "f1a831e0caaefb508da9b124a514b8ebf3b4bd0f86fd779440a9562693425216"
+  },
+  "parent_guard_body_md5": "b825a5f61ff79f05bc7551c851f71048",
+  "restore_verifier_v3": {
+    "supersedes_candidate": "sql/scope_b_restore_verify_v2.sql",
+    "supersedes_candidate_sha256": "19ef0bef95eab0c5b2474f8407907e1513de0bdd7d16d55996f25b756b5240f7",
+    "supersedes_production": "production/scope_b_production_restore_verify_v2.sql",
+    "supersedes_production_sha256": "e7f6fb056235d251f608f97449dba4cd2217944c88d92f8f755fb1ef6a39917f",
+    "candidate_ledger_identity": "scope_b_deletion_only_v2",
+    "production_ledger_identity": "scope_b_production_deletion_v2"
+  },
+  "files": {
+    "evidence/local-pg17-restore-verify-v3.json": "a0a0d9bafa14474eff0a1675c4e0bb86c17ca9454ce182a6171258c0b7f719af",
+    "evidence/local-pg17-revised-v2.json": "8f0f56db5d6805bb37fc9453c280827767c386570df5b822b97124270a47336e",
+    "production/scope_b_production_install_v2.sql": "5fe252d63cfaf80462628c7ebce522960f219b9be60b9082dc41d38bca8b31b3",
+    "production/scope_b_production_restore_verify_v2.sql": "e7f6fb056235d251f608f97449dba4cd2217944c88d92f8f755fb1ef6a39917f",
+    "production/scope_b_production_restore_verify_v3.sql": "ccb4e4d26e04e5a2b6e5140a38ce47efbc38ca5180ce14867cb639aafc3b7c7b",
+    "production/scope_b_production_rollback_v2.sql": "1e19f4600ae24ccdc6666b54b04266d14690e2a43fa6c45f856859a057ba006b",
+    "production/scope_b_production_verify_v3.sql": "ac1c41949a484c4632fd01a7fbed18b68aa81cd66c411c5f5a3fefc0bedc2eec",
+    "review/restore-verify-v3.md": "caeac045b49113aa08f7a14a3a6967deb23dc72294ced5a5c74ffc8b6435ba04",
+    "review/revised-v2-review.md": "0e05d525bd155bfb263368e1ef3f5feef664c59c46fdf32b1dd58ef42b78c398",
+    "sql/scope_b_deletion_only_v2.sql": "f57cdab406f66adc0848a645e390756a314d1119b1f11023b275e53544957d82",
+    "sql/scope_b_restore_verify_v2.sql": "19ef0bef95eab0c5b2474f8407907e1513de0bdd7d16d55996f25b756b5240f7",
+    "sql/scope_b_restore_verify_v3.sql": "d0400c844ab4281afa252b7719eefedeb865589841943cb612654e4ea39aaadf",
+    "sql/scope_b_rollback_v2.sql": "804fcbf493e9a03582a1c2afcfc96bc94934fa529e951647809b944d658a2327",
+    "sql/scope_b_verify_v2.sql": "5ce18b80763b654cfa81267548a71526bfa3758302e0a26fdb7f95d61b34812b",
+    "validation/derive-parent-guard-hash.mjs": "753109d0b03dcbdcd1d102716775aac581a52436a3e9842d8b084767d6f278b5",
+    "validation/validate-restore-verify-v3.mjs": "ac8cc74a9fd9ddc5bc608cf72fa0af8fe1dc7ad2451df727d9f74a1251a8a5be",
+    "validation/validate-revised-v2.mjs": "04cef155656f47ea6ac39346a96c98d797dc6713b0a56174887f7bc23c7127bd"
+  }
+}

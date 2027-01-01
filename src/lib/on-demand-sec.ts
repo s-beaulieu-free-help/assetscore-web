@@ -1,11 +1,15 @@
 import { annualSeriesInOneCurrency, conceptFacts, discreteQuarters, extractFacts } from "../../shadow/sec/facts";
 import { calculateMetrics } from "../../shadow/sec/metrics";
+import { applyReconciliationToMetricRows, reconcileIssuerMetrics, reconciliationAllowsScoring } from "./canonical-reconciliation";
 import { industryGroupFor } from "./score";
+import { observationContinuityDecision } from "./issuer-succession";
+import { companyfactsCikMatchesIssuer, filingObservationMatchesIssuer, identityAllowsFilingEvidence, normalizeCik, resolveSecurityIdentity } from "./security-identity";
 import { SEC_TICKER_CONCEPTS } from "./sec-ticker-ingest";
 import type { SecIngestRow } from "./sec-ingest-accounting";
 import { collapseDuplicateSubmittedKeys, partitionInvalidFiledCandidates } from "./sec-ingest-accounting";
 import type { IsolatedMarketStore } from "./isolated-market-store";
 import { isFresh } from "./data-freshness-policy";
+import { XBRL_PARSER_VERSION, type FilingObservation } from "./xbrl-observation";
 
 export type CompanyIdentity = {
   ticker: string;
@@ -65,16 +69,36 @@ export function lastFiledDate(rows: SecIngestRow[]): string | null {
   return dates.at(-1) ?? null;
 }
 
-export function metricRowsFromFacts(
+export function canonicalMetricBundle(
   ticker: string,
   factsTree: unknown,
   identity: CompanyIdentity,
   retrievedAt: string,
   splits: Array<{ date: string; factor: number }> = [],
-): SecIngestRow[] {
-  const extracted = extractFacts(factsTree as Parameters<typeof extractFacts>[0], ticker);
+  filingObservations: FilingObservation[] = [],
+) {
+  const resolved = resolveSecurityIdentity(ticker, identity.cik);
+  const verified = resolved.validationStatus === "verified" ? resolved : null;
+  const issuerCik = normalizeCik(identity.cik);
+  const companyfactsMatchIssuer = companyfactsCikMatchesIssuer(factsTree, issuerCik);
+  const usableFacts = companyfactsMatchIssuer ? factsTree : { cik: issuerCik, facts: {} };
+  const extracted = extractFacts(usableFacts as Parameters<typeof extractFacts>[0], ticker);
   const group = industryGroupFor(identity.sector, identity.industry);
-  return calculateMetrics(extracted, group, splits)
+  const acceptedFilingObservations = identityAllowsFilingEvidence(resolved) && companyfactsMatchIssuer
+    ? filingObservations.filter((row) => filingObservationMatchesIssuer(row, issuerCik) && observationContinuityDecision({
+      issuerCik,
+      accession: row.accession,
+      entityCik: row.entityIdentifier,
+    }).allowed)
+    : [];
+  const reconciliation = reconcileIssuerMetrics({
+    ticker,
+    identity: verified,
+    issuerCik,
+    companyfacts: companyfactsMatchIssuer ? usableFacts : factsTree,
+    filingObservations: acceptedFilingObservations,
+  });
+  const rows = calculateMetrics(extracted, group, splits)
     .filter((metric) => metric.end)
     .map((metric) => ({
       ticker,
@@ -90,6 +114,78 @@ export function metricRowsFromFacts(
       validation_status: metric.reliable && metric.accepted != null ? "valid" : "unsupported",
       limitation: metric.reason || null,
     }));
+  const gated = applyReconciliationToMetricRows(rows, reconciliation);
+  return {
+    rows: feedApprovedReconciliation(ticker, gated, reconciliation, retrievedAt),
+    reconciliation,
+    identityStatus: resolved.validationStatus,
+  };
+}
+
+export function metricRowsFromFacts(
+  ticker: string,
+  factsTree: unknown,
+  identity: CompanyIdentity,
+  retrievedAt: string,
+  splits: Array<{ date: string; factor: number }> = [],
+  filingObservations: FilingObservation[] = [],
+): SecIngestRow[] {
+  return canonicalMetricBundle(ticker, factsTree, identity, retrievedAt, splits, filingObservations).rows;
+}
+
+function feedApprovedReconciliation(
+  ticker: string,
+  rows: SecIngestRow[],
+  reconciliation: ReturnType<typeof reconcileIssuerMetrics>,
+  retrievedAt: string,
+): SecIngestRow[] {
+  const next = [...rows];
+  for (const result of reconciliation) {
+    if (!reconciliationAllowsScoring(result) || result.selected?.value == null || !result.periodEnd) continue;
+    if (result.metric !== "annual_revenue" && result.metric !== "net_income") continue;
+    const concept = `metric:${result.metric}`;
+    const existing = next.find((row) => row.concept === concept && row.period_end === result.periodEnd);
+    if (existing && existing.validation_status === "valid" && existing.value != null) continue;
+    const recovered: SecIngestRow = {
+      ticker,
+      concept,
+      period_end: result.periodEnd,
+      value: result.selected.value,
+      unit: result.unit,
+      form: result.form,
+      accession: result.accession,
+      filed: result.filingDate,
+      method: result.source === "filing" ? "reconciled_filing_observation" : "reconciled_companyfacts",
+      retrieved_at: retrievedAt,
+      validation_status: "valid",
+      limitation: result.selectionReason,
+    };
+    if (existing) Object.assign(existing, recovered);
+    else next.push(recovered);
+  }
+  const revenue = next.find((row) => row.concept === "metric:annual_revenue" && row.validation_status === "valid" && row.value != null);
+  const income = next.find((row) => row.concept === "metric:net_income" && row.validation_status === "valid" && row.value != null && row.period_end === revenue?.period_end);
+  if (revenue?.value != null && Number(revenue.value) !== 0 && income?.value != null) {
+    const margin = Number(income.value) / Number(revenue.value);
+    const existingMargin = next.find((row) => row.concept === "metric:net_margin" && row.period_end === revenue.period_end);
+    const marginRow: SecIngestRow = {
+      ticker,
+      concept: "metric:net_margin",
+      period_end: revenue.period_end,
+      value: margin,
+      unit: "pure",
+      form: income.form,
+      accession: income.accession,
+      filed: income.filed,
+      method: "same_period_as_revenue",
+      retrieved_at: retrievedAt,
+      validation_status: "valid",
+      limitation: null,
+    };
+    if (existingMargin && existingMargin.validation_status !== "valid") Object.assign(existingMargin, marginRow);
+    else if (!existingMargin) next.push(marginRow);
+  }
+  return next;
 }
 
 export async function ingestOnDemandSec(options: {
@@ -149,7 +245,11 @@ export async function ingestOnDemandSec(options: {
     const outcome = options.store.upsertFact(row);
     accounting[outcome] = (accounting[outcome] ?? 0) + 1;
   }
-  for (const row of metricRowsFromFacts(options.ticker, factsTree, identity, retrievedAt)) {
+  const persistedCik = normalizeCik(identity.cik);
+  const persistedObservations = persistedCik
+    ? options.store.getFilingEvidence(persistedCik, XBRL_PARSER_VERSION).flatMap((row) => row.observations)
+    : [];
+  for (const row of metricRowsFromFacts(options.ticker, factsTree, identity, retrievedAt, [], persistedObservations)) {
     options.store.upsertFact(row);
   }
   const stored = options.store.getFacts(options.ticker);

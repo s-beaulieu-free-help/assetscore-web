@@ -1,4 +1,4 @@
-import { createSupabaseValidatedStore } from "@/lib/validated-snapshot";
+import { createProductionValidatedStore } from "@/lib/validated-snapshot";
 import { finitePrice } from "@/lib/data-eligibility";
 import type { PricePoint } from "@/lib/fmp";
 
@@ -13,7 +13,7 @@ export type IndexSeries = {
 
 /** Reads stored Marketstack index prices. Does not call FMP or invent missing levels. */
 export async function getMarketIndexSeries(symbol: string): Promise<IndexSeries | null> {
-  const store = createSupabaseValidatedStore();
+  const store = createProductionValidatedStore();
   const latest = await store.getLatestPrice(symbol);
   const price = finitePrice(latest ? Number(latest.close) : null);
   if (!latest || price == null) return null;

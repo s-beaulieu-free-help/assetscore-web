@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { assembleCanonicalPublication, methodology5HistoryAppend, type PublishedScoreRow } from "./ranking-publication";
+import { assembleCanonicalPublication, currentSessionPriceFields, methodology5HistoryAppend, type PublishedScoreRow } from "./ranking-publication";
 import { datasetFromPublished, sortScreener } from "./screener";
 import { headlineScore, scoreSnapshot, type ScoreInput } from "./score";
 import { rankSectors } from "./sectors";
@@ -41,6 +41,7 @@ function publishedRow(overrides: Partial<PublishedScoreRow> = {}): PublishedScor
     band: "Mixed",
     indexes: ["sp500"],
     price: 20,
+    ...currentSessionPriceFields(),
     marketCap: null,
     pe: 20,
     annualPe: null,

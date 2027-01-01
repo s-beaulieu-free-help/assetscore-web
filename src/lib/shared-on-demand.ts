@@ -5,7 +5,8 @@ import { scoreSnapshot } from "./score";
 import type { FmpSnapshot } from "./fmp";
 import { isIsoPeriodDate } from "./annual-statement-date";
 import { priceCacheIsFresh, quoteMarketDate } from "./on-demand-quote";
-import { yearRange } from "./scoring-inputs";
+import { canonicalMarketCap, canonicalPe, yearRange } from "./scoring-inputs";
+import { validateCanonicalSnapshot, type CanonicalSnapshotMetadata } from "./canonical-snapshot-integrity";
 import {
   newOwnerToken,
   SharedCoordinationError,
@@ -40,6 +41,7 @@ export type SharedRefreshProviders = {
     interestExpense?: number | null;
     exceptionalGainLoss?: number | null;
     statementDate?: string | null;
+    canonicalMetadata?: CanonicalSnapshotMetadata | null;
   }>;
 };
 
@@ -91,7 +93,8 @@ function pageFromCache(
   operations: number,
 ): SharedPageResult {
   const snapshot = cache.snapshot;
-  const scored = snapshot ? scoreSnapshot({ ...snapshot }) : null;
+  const canonical = snapshot ? validateCanonicalSnapshot(snapshot).accepted : false;
+  const scored = snapshot && canonical ? scoreSnapshot({ ...snapshot }) : null;
   return {
     ticker,
     status: extras.status ?? (snapshot ? (scored?.score == null ? "partial" : "ready") : "unavailable"),
@@ -124,9 +127,10 @@ function buildSnapshot(
     .filter((bar) => Number.isFinite(bar.close) && bar.close > 0)
     .map((bar) => ({ date: bar.trading_date, price: bar.close }));
   const { yearLow, yearHigh } = yearRange(bars);
+  const priorCanonical = previous && validateCanonicalSnapshot(previous).accepted ? previous : null;
   const refreshed = <T,>(value: T | null | undefined, prior: T | null | undefined) =>
     fundamentals ? (value ?? null) : (prior ?? null);
-  const eps = refreshed(fundamentals?.eps, previous?.eps);
+  const eps = refreshed(fundamentals?.eps, priorCanonical?.eps);
   const shares = fundamentals ? (fundamentals.shares ?? null) : null;
   return {
     symbol: ticker,
@@ -134,25 +138,25 @@ function buildSnapshot(
     exchange: latest.exchange && latest.exchange.trim() !== "" ? latest.exchange : previous?.exchange ?? "—",
     price: latest.close,
     change: history.length >= 2 ? history[history.length - 1].price - history[history.length - 2].price : previous?.change ?? 0,
-    marketCap: shares != null && shares > 0 ? shares * latest.close : previous?.marketCap ?? null,
-    pe: eps != null && eps > 0 ? latest.close / eps : null,
+    marketCap: canonicalMarketCap(latest.close, shares),
+    pe: canonicalPe(latest.close, eps),
     annualPe: null,
-    revenue: refreshed(fundamentals?.revenue, previous?.revenue),
-    revenueGrowth: refreshed(fundamentals?.revenueGrowth, previous?.revenueGrowth),
-    netMargin: refreshed(fundamentals?.netMargin, previous?.netMargin),
-    currentRatio: refreshed(fundamentals?.currentRatio, previous?.currentRatio),
-    debtToEquity: refreshed(fundamentals?.debtToEquity, previous?.debtToEquity),
-    operatingIncome: refreshed(fundamentals?.operatingIncome, previous?.operatingIncome),
+    revenue: refreshed(fundamentals?.revenue, priorCanonical?.revenue),
+    revenueGrowth: refreshed(fundamentals?.revenueGrowth, priorCanonical?.revenueGrowth),
+    netMargin: refreshed(fundamentals?.netMargin, priorCanonical?.netMargin),
+    currentRatio: refreshed(fundamentals?.currentRatio, priorCanonical?.currentRatio),
+    debtToEquity: refreshed(fundamentals?.debtToEquity, priorCanonical?.debtToEquity),
+    operatingIncome: refreshed(fundamentals?.operatingIncome, priorCanonical?.operatingIncome),
     eps,
-    shareholdersEquity: refreshed(fundamentals?.shareholdersEquity, previous?.shareholdersEquity),
-    operatingCashFlow: refreshed(fundamentals?.operatingCashFlow, previous?.operatingCashFlow),
-    cash: refreshed(fundamentals?.cash, previous?.cash),
-    currentLiabilities: refreshed(fundamentals?.currentLiabilities, previous?.currentLiabilities),
-    currentAssets: refreshed(fundamentals?.currentAssets, previous?.currentAssets),
-    inventory: refreshed(fundamentals?.inventory, previous?.inventory),
-    totalDebt: refreshed(fundamentals?.totalDebt, previous?.totalDebt),
-    interestExpense: refreshed(fundamentals?.interestExpense, previous?.interestExpense),
-    exceptionalGainLoss: refreshed(fundamentals?.exceptionalGainLoss, previous?.exceptionalGainLoss),
+    shareholdersEquity: refreshed(fundamentals?.shareholdersEquity, priorCanonical?.shareholdersEquity),
+    operatingCashFlow: refreshed(fundamentals?.operatingCashFlow, priorCanonical?.operatingCashFlow),
+    cash: refreshed(fundamentals?.cash, priorCanonical?.cash),
+    currentLiabilities: refreshed(fundamentals?.currentLiabilities, priorCanonical?.currentLiabilities),
+    currentAssets: refreshed(fundamentals?.currentAssets, priorCanonical?.currentAssets),
+    inventory: refreshed(fundamentals?.inventory, priorCanonical?.inventory),
+    totalDebt: refreshed(fundamentals?.totalDebt, priorCanonical?.totalDebt),
+    interestExpense: refreshed(fundamentals?.interestExpense, priorCanonical?.interestExpense),
+    exceptionalGainLoss: refreshed(fundamentals?.exceptionalGainLoss, priorCanonical?.exceptionalGainLoss),
     volume: null,
     yearLow: yearLow ?? previous?.yearLow ?? null,
     yearHigh: yearHigh ?? previous?.yearHigh ?? null,
@@ -161,12 +165,13 @@ function buildSnapshot(
     isEtf: false,
     statementDate: fundamentals
       ? validatedStatementDate(fundamentals.statementDate)
-      : validatedStatementDate(previous?.statementDate),
+      : validatedStatementDate(priorCanonical?.statementDate),
     fetchedAt: now.toISOString(),
     priceDate,
     providerUpdatedAt: priceRefreshed ? now.toISOString() : previous?.providerUpdatedAt ?? null,
     cacheRetrievedAt: priceRefreshed ? now.toISOString() : previous?.cacheRetrievedAt ?? null,
     history: history.length ? history : previous?.history ?? [],
+    canonicalMetadata: fundamentals?.canonicalMetadata ?? priorCanonical?.canonicalMetadata ?? null,
   };
 }
 
@@ -268,7 +273,7 @@ export async function loadSharedOnDemandPage(options: {
   const priceFresh = priceCacheIsFresh(cache, now);
   const fundamentalsFresh = Boolean(cache && isFresh(cache.fundamentals_expires_at, now));
   if (cache?.snapshot && priceFresh && fundamentalsFresh) {
-    return pageFromCache(parsed, cache, { status: scoreSnapshot({ ...cache.snapshot }).score == null ? "partial" : "ready", message: "Shared cache hit." }, ops());
+    return pageFromCache(parsed, cache, { message: "Shared cache hit." }, ops());
   }
 
   const ownerToken = newOwnerToken();
@@ -353,12 +358,6 @@ export async function loadSharedOnDemandPage(options: {
       });
     }
     let fundamentals: Awaited<ReturnType<SharedRefreshProviders["fetchFundamentals"]>> | null = null;
-
-    if (needsFundamentals) {
-      fundamentals = await options.providers.fetchFundamentals(parsed);
-      secCalls += 1;
-      options.stats.secCalls += 1;
-    }
 
     let latestPrice: { trading_date: string; close: number; exchange: string | null } | null = cachedLatest(rechecked?.snapshot ?? null);
     let bars =
@@ -502,6 +501,12 @@ export async function loadSharedOnDemandPage(options: {
       }
     }
 
+    if (needsFundamentals) {
+      fundamentals = await options.providers.fetchFundamentals(parsed);
+      secCalls += 1;
+      options.stats.secCalls += 1;
+    }
+
     if (!latestPrice || latestPrice.close <= 0) {
       throw new Error("Marketstack latest price is unavailable.");
     }
@@ -518,7 +523,7 @@ export async function loadSharedOnDemandPage(options: {
       now: options.now ?? new Date(),
     });
 
-    const scored = scoreSnapshot({ ...snapshot });
+    const scored = validateCanonicalSnapshot(snapshot).accepted ? scoreSnapshot({ ...snapshot }) : { score: null };
     await store.commitCache({
       ticker: parsed,
       refreshType,

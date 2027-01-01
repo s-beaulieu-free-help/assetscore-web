@@ -1,5 +1,33 @@
 import { businessPayloadEqual, secFactKey, type SecIngestRow } from "./sec-ingest-accounting";
 import { cacheKey, expiresAtFor, type CacheRecord, type DataCategory } from "./data-freshness-policy";
+import type { FilingObservation } from "./xbrl-observation";
+
+export type PersistedRawFilingDocument = {
+  issuerCik: string;
+  accession: string;
+  document: string;
+  contentHash: string;
+  html: string;
+  storedAt: string;
+};
+
+export type PersistedFilingEvidence = {
+  issuerCik: string;
+  ticker: string;
+  accession: string;
+  document: string;
+  form: string | null;
+  filingDate: string | null;
+  reportDate: string | null;
+  parserVersion: string;
+  contentHash: string;
+  sourceHash: string;
+  observations: FilingObservation[];
+  storedAt: string;
+  amendmentOfAccession: string | null;
+  supersedesAccession: string | null;
+  evidenceStatus: "preserved" | "rejected" | "review_required";
+};
 
 export type LatestPrice = {
   ticker: string;
@@ -34,6 +62,8 @@ export class IsolatedMarketStore {
   latest = new Map<string, LatestPrice>();
   bars = new Map<string, PriceBar[]>();
   facts = new Map<string, SecIngestRow>();
+  filingEvidence = new Map<string, PersistedFilingEvidence>();
+  rawFilingDocuments = new Map<string, PersistedRawFilingDocument>();
   cache = new Map<string, CacheRecord>();
   scores = new Map<string, StoredScore>();
   writes = 0;
@@ -50,6 +80,49 @@ export class IsolatedMarketStore {
 
   getFacts(ticker: string): SecIngestRow[] {
     return [...this.facts.values()].filter((row) => row.ticker === ticker);
+  }
+
+  filingEvidenceKey(row: Pick<PersistedFilingEvidence, "issuerCik" | "accession" | "document" | "parserVersion" | "contentHash">) {
+    return `${row.issuerCik}|${row.accession}|${row.document}|${row.parserVersion}|${row.contentHash}`;
+  }
+
+  rawFilingDocumentKey(row: Pick<PersistedRawFilingDocument, "issuerCik" | "accession" | "document" | "contentHash">) {
+    return `${row.issuerCik}|${row.accession}|${row.document}|${row.contentHash}`;
+  }
+
+  persistRawFilingDocument(row: PersistedRawFilingDocument): "inserted" | "unchanged_identical" {
+    const key = this.rawFilingDocumentKey(row);
+    const existing = this.rawFilingDocuments.get(key);
+    if (existing) return "unchanged_identical";
+    this.rawFilingDocuments.set(key, row);
+    this.writes += 1;
+    return "inserted";
+  }
+
+  findRawFilingDocument(row: Pick<PersistedRawFilingDocument, "issuerCik" | "accession" | "document" | "contentHash">) {
+    return this.rawFilingDocuments.get(this.rawFilingDocumentKey(row)) ?? null;
+  }
+
+  persistFilingEvidence(row: PersistedFilingEvidence): "inserted" | "unchanged_identical" | "conflict_preserved" {
+    const key = this.filingEvidenceKey(row);
+    const existing = this.filingEvidence.get(key);
+    if (existing) {
+      const same = existing.contentHash === row.contentHash
+        && existing.parserVersion === row.parserVersion
+        && JSON.stringify(existing.observations) === JSON.stringify(row.observations);
+      return same ? "unchanged_identical" : "conflict_preserved";
+    }
+    this.filingEvidence.set(key, row);
+    this.writes += 1;
+    return "inserted";
+  }
+
+  findFilingEvidence(row: Pick<PersistedFilingEvidence, "issuerCik" | "accession" | "document" | "parserVersion" | "contentHash">) {
+    return this.filingEvidence.get(this.filingEvidenceKey(row)) ?? null;
+  }
+
+  getFilingEvidence(issuerCik: string, parserVersion?: string): PersistedFilingEvidence[] {
+    return [...this.filingEvidence.values()].filter((row) => row.issuerCik === issuerCik && (!parserVersion || row.parserVersion === parserVersion));
   }
 
   getCache(ticker: string, category: DataCategory): CacheRecord | null {

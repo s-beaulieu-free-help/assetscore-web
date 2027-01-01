@@ -5,7 +5,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { scoreSnapshot } from "../src/lib/score.ts";
-import { barHistorySinceDate, scoreInputsFromStoredData } from "../src/lib/scoring-inputs.ts";
+import { barHistorySinceDate } from "../src/lib/scoring-inputs.ts";
+import { preloadCanonicalCompanyfacts, scoreCanonicalStoredData } from "../src/lib/canonical-stored-data.ts";
 import { productionReader, restAll } from "./x535-production-read.ts";
 import {
   assembleCanonicalPublication,
@@ -25,7 +26,7 @@ function marketSymbol(symbol: string) {
   return symbol.replace(/\./g, "-");
 }
 
-function scoreFromInputs(inputs: ReturnType<typeof scoreInputsFromStoredData>, sector: string | null, industry: string | null) {
+function scoreFromInputs(inputs: ReturnType<typeof scoreCanonicalStoredData>, sector: string | null, industry: string | null) {
   return scoreSnapshot({
     price: inputs.price,
     pe: inputs.pe,
@@ -126,9 +127,9 @@ async function main() {
   for (const company of dataset.universe) {
     index += 1;
     const symbol = company.symbol;
-    const latestRows = await restAll<{ close: number; trading_date: string; exchange: string | null }>(
+    const latestRows = await restAll<{ close: number; trading_date: string; exchange: string | null; validation_status: string }>(
       url,
-      `latest_prices?select=close,trading_date,exchange&ticker=eq.${symbol}&validation_status=eq.valid`,
+      `latest_prices?select=close,trading_date,exchange,validation_status&ticker=eq.${symbol}&validation_status=eq.valid`,
     );
     const latest = latestRows[0];
     const price = finite(latest ? Number(latest.close) : null);
@@ -183,10 +184,10 @@ async function main() {
       url,
       `normalization_decisions?select=published_date,action&ticker=eq.${symbol}&normalization_version=eq.1`,
     );
-    const rankingInputs = scoreInputsFromStoredData({
+    await preloadCanonicalCompanyfacts(symbol);
+    const rankingInputs = scoreCanonicalStoredData({
       ticker: symbol,
       price,
-      facts,
       bars,
       sector,
       industry,
@@ -213,6 +214,8 @@ async function main() {
       band: rankingResult.band,
       indexes: company.indexes ?? [],
       price,
+      priceTradingDate: latest?.trading_date ?? null,
+      priceValidationStatus: latest?.validation_status ?? null,
       marketCap: rankingInputs.marketCap,
       pe: rankingInputs.pe,
       annualPe: rankingInputs.annualPe,

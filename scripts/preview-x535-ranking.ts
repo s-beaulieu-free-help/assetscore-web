@@ -8,7 +8,9 @@ import { secJson } from "../shadow/sec/client.ts";
 import { extractFacts } from "../shadow/sec/facts.ts";
 import { calculateMetrics } from "../shadow/sec/metrics.ts";
 import { industryGroupFor, scoreSnapshot } from "../src/lib/score.ts";
-import { barHistorySinceDate, scoreInputsFromStoredData } from "../src/lib/scoring-inputs.ts";
+import { barHistorySinceDate } from "../src/lib/scoring-inputs.ts";
+import { canonicalMetadataFromStoredScore, preloadCanonicalScoringEvidence, scoreCanonicalStoredData } from "../src/lib/canonical-stored-data.ts";
+import { validateCanonicalSnapshot } from "../src/lib/canonical-snapshot-integrity.ts";
 import { X535_CIK, X535_METRIC_TICKERS, X535_SCORE_TICKERS, assertX535WritesClosed } from "../src/lib/x5-35-release.ts";
 import { productionReader, restAll } from "./x535-production-read.ts";
 import {
@@ -29,7 +31,7 @@ function marketSymbol(symbol: string) {
   return symbol.replace(/\./g, "-");
 }
 
-function scoreFromInputs(inputs: ReturnType<typeof scoreInputsFromStoredData>, sector: string | null, industry: string | null) {
+function scoreFromInputs(inputs: ReturnType<typeof scoreCanonicalStoredData>, sector: string | null, industry: string | null) {
   return scoreSnapshot({
     price: inputs.price,
     pe: inputs.pe,
@@ -150,9 +152,9 @@ async function main() {
   for (const company of dataset.universe) {
     index += 1;
     const symbol = company.symbol;
-    const latestRows = await restAll<{ close: number; trading_date: string; exchange: string | null }>(
+    const latestRows = await restAll<{ close: number; trading_date: string; exchange: string | null; validation_status: string }>(
       url,
-      `latest_prices?select=close,trading_date,exchange&ticker=eq.${symbol}&validation_status=eq.valid`,
+      `latest_prices?select=close,trading_date,exchange,validation_status&ticker=eq.${symbol}&validation_status=eq.valid`,
     );
     const latest = latestRows[0];
     const price = finite(latest ? Number(latest.close) : null);
@@ -191,10 +193,10 @@ async function main() {
       : storedFacts;
     const sector = company.sector ?? null;
     const industry = company.industry ?? null;
-    const rankingInputs = scoreInputsFromStoredData({
+    await preloadCanonicalScoringEvidence(symbol);
+    const rankingInputs = scoreCanonicalStoredData({
       ticker: symbol,
       price,
-      facts,
       bars,
       sector,
       industry,
@@ -202,16 +204,25 @@ async function main() {
       actions,
       decisions,
     });
-    const rankingResult = scoreFromInputs(rankingInputs, sector, industry);
+    const rankingEligible = validateCanonicalSnapshot({
+      symbol,
+      revenue: rankingInputs.revenue,
+      eps: rankingInputs.eps,
+      marketCap: rankingInputs.marketCap,
+      canonicalMetadata: canonicalMetadataFromStoredScore(rankingInputs),
+    }).accepted;
+    const rankingResult = rankingEligible
+      ? scoreFromInputs(rankingInputs, sector, industry)
+      : scoreFromInputs({ ...rankingInputs, pe: null, revenue: null, netMargin: null, eps: null }, sector, industry);
     let liveScore: number | null = null;
-    let liveInputs: ReturnType<typeof scoreInputsFromStoredData> | null = null;
+    let liveInputs: ReturnType<typeof scoreCanonicalStoredData> | null = null;
     try {
       const snapshot = await buildValidatedSnapshot(symbol, memoryStore(symbol, latest, bars, facts, actions, decisions));
       liveScore = scoreSnapshot({ ...snapshot }).score;
-      liveInputs = scoreInputsFromStoredData({
+      await preloadCanonicalScoringEvidence(symbol);
+      liveInputs = scoreCanonicalStoredData({
         ticker: symbol,
         price: snapshot.price,
-        facts,
         bars,
         sector: snapshot.sector,
         industry: snapshot.industry,
@@ -278,6 +289,8 @@ async function main() {
       band: rankingResult.band,
       indexes: company.indexes ?? [],
       price,
+      priceTradingDate: latest?.trading_date ?? null,
+      priceValidationStatus: latest?.validation_status ?? null,
       marketCap: rankingInputs.marketCap,
       pe: rankingInputs.pe,
       annualPe: rankingInputs.annualPe,

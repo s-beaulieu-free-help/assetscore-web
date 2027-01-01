@@ -1,0 +1,43 @@
+ticker,published_pe,ttm_eps,ttm_reliable,ttm_reason,diluted_tag,root_cause,safe_pe_restoration
+ABNB,,,false,only 0 discrete quarters are available,false,companyfacts_omits_diluted_eps,not_yet_safe
+APH,26.724137931034484,,false,"share count jumps by a split factor and the trailing EPS quarters are not all on the post-split filing basis, so trailing earnings are unavailable and are not rescaled",true,split_basis_unproven_for_ttm,not_yet_safe
+APO,,-1.83,true,fourth quarter derived as annual minus year-to-date,true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+ARES,,,false,only 0 discrete quarters are available,false,companyfacts_omits_diluted_eps,not_yet_safe
+BKR,,-0.59,true,fourth quarter derived as annual minus year-to-date,true,companyfacts_eps_stale_after_dimensional_latest_filing,no_pe_earnings_not_positive
+BAX,,-1.4200000000000004,true,fourth quarter derived as annual minus year-to-date,true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+BRK-B,,,false,only 0 discrete quarters are available,false,companyfacts_omits_diluted_eps,not_yet_safe
+BKNG,10.97254530312168,,false,"share count jumps by a split factor and the trailing EPS quarters are not all on the post-split filing basis, so trailing earnings are unavailable and are not rescaled",true,split_basis_unproven_for_ttm,not_yet_safe
+CARR,,-2.21,true,fourth quarter derived as annual minus year-to-date,true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+LNG,,14.190000000000001,true,fourth quarter derived as annual minus year-to-date,true,constituent_absent_from_stored_published_universe,candidate_after_generalized_fix
+COIN,,-2.7399999999999998,true,fourth quarter derived as annual minus year-to-date,true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+STZ,,,false,only 0 discrete quarters are available,false,companyfacts_omits_diluted_eps,not_yet_safe
+CRWD,,,false,"share count jumps by a split factor and the trailing EPS quarters are not all on the post-split filing basis, so trailing earnings are unavailable and are not rescaled",true,split_basis_unproven_for_ttm,not_yet_safe
+DOW,,-2.21,true,fourth quarter derived as annual minus year-to-date,true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+DD,67.4268056228793,,false,"share count jumps by a split factor and the trailing EPS quarters are not all on the post-split filing basis, so trailing earnings are unavailable and are not rescaled",true,split_basis_unproven_for_ttm,not_yet_safe
+ERIE,,,false,only 0 discrete quarters are available,true,companyfacts_eps_stale_or_wrong_class,not_yet_safe
+FDXF,,,false,only 2 discrete quarters are available,true,insufficient_discrete_eps_quarters,not_yet_safe
+FISV,,-7.42,true,"share count jumps by a split factor, and the latest filed EPS quarters are already on the post-split basis",true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+F,,-1.9800000000000002,true,fourth quarter derived as annual minus year-to-date,true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+GIS,,-0.8700000000000001,true,"share count jumps by a split factor, and the latest filed EPS quarters are already on the post-split basis",true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+GILD,,-3.1599999999999993,true,"share count jumps by a split factor, and the latest filed EPS quarters are already on the post-split basis",true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+GPN,,-4.549999999999999,true,"share count jumps by a split factor, and the latest filed EPS quarters are already on the post-split basis",true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+HONA,,,false,only 2 discrete quarters are available,true,insufficient_discrete_eps_quarters,not_yet_safe
+HON,10.899619410085636,,false,"share count jumps by a split factor and the trailing EPS quarters are not all on the post-split filing basis, so trailing earnings are unavailable and are not rescaled",true,split_basis_unproven_for_ttm,not_yet_safe
+INTC,,-2.42,true,fourth quarter derived as annual minus year-to-date,true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+IP,,-6.56,true,four reported quarters,true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+IVZ,,-0.6900000000000002,true,fourth quarter derived as annual minus year-to-date,true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+KKR,,,false,only 0 discrete quarters are available,false,companyfacts_omits_diluted_eps,not_yet_safe
+KLAC,,,false,"share count jumps by a split factor and the trailing EPS quarters are not all on the post-split filing basis, so trailing earnings are unavailable and are not rescaled",true,split_basis_unproven_for_ttm,not_yet_safe
+KHC,,-2.9299999999999997,true,fourth quarter derived as annual minus year-to-date,true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+LYV,,-0.16999999999999993,true,fourth quarter derived as annual minus year-to-date,true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+LITE,,-89.61999999999999,true,fourth quarter derived as annual minus year-to-date,true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+MRNA,,-7.1,true,fourth quarter derived as annual minus year-to-date,true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+MNST,32.49635036496351,,false,"share count jumps by a split factor and the trailing EPS quarters are not all on the post-split filing basis, so trailing earnings are unavailable and are not rescaled",true,split_basis_unproven_for_ttm,not_yet_safe
+RKT,,0.55,true,fourth quarter derived as annual minus year-to-date,true,constituent_absent_from_stored_published_universe,candidate_after_generalized_fix
+ROIV,,-0.5700000000000001,true,"share count jumps by a split factor, and the latest filed EPS quarters are already on the post-split basis",true,constituent_absent_from_stored_published_universe,no_pe_earnings_not_positive
+SN,,5.960000000000001,true,fourth quarter derived as annual minus year-to-date,true,constituent_absent_from_stored_published_universe,candidate_after_generalized_fix
+TTWO,,-1.29,true,fourth quarter derived as annual minus year-to-date,true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+TRMB,,-0.6900000000000002,true,"share count jumps by a split factor, and the latest filed EPS quarters are already on the post-split basis",true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+VTRS,,-0.5299999999999998,true,"share count jumps by a split factor, and the latest filed EPS quarters are already on the post-split basis",true,trailing_diluted_eps_not_positive,no_pe_earnings_not_positive
+V,,,false,only 0 discrete quarters are available,false,companyfacts_omits_diluted_eps,candidate_after_generalized_fix
+VYLR,,,false,only 2 discrete quarters are available,true,insufficient_discrete_eps_quarters,not_yet_safe

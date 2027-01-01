@@ -74,6 +74,7 @@ export type FmpSnapshot = {
   cacheRetrievedAt?: string | null;
   quoteFreshness?: "current" | "stale" | "unavailable" | null;
   quoteKind?: "eod-close" | null;
+  canonicalMetadata?: import("./canonical-snapshot-integrity").CanonicalSnapshotMetadata | null;
 };
 
 export type StockPageData = {

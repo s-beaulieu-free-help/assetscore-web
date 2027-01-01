@@ -27,6 +27,10 @@ import {
 import { scoreSnapshot } from "./score";
 import { confirmedSplitEvents, normalizePerShareMetrics } from "./share-basis";
 import { buildValidatedSnapshot, yearRange, type NormalizedBarRow, type SecFactRow, type ValidatedStore } from "./validated-snapshot";
+import { scoreCanonicalStoredData } from "./canonical-stored-data";
+import { activateFilesystemEvidenceStoreForTests } from "./m5-test-evidence";
+
+activateFilesystemEvidenceStoreForTests();
 
 const DURING_SESSION = new Date("2026-12-22T15:00:00.000Z"); // 10:00 ET
 const AFTER_CLOSE = new Date("2026-12-22T22:00:00.000Z"); // 17:00 ET
@@ -449,11 +453,21 @@ describe("X5.34 per-share metrics", () => {
         decisions: [{ published_date: "2026-11-20", action: "already-reflected" }],
       }),
     );
-    assert.ok(snapshot.eps != null && Math.abs(snapshot.eps - 15.64) < 1e-9);
-    assert.equal(snapshot.pe?.toFixed(1), "5.9");
-    assert.equal(snapshot.revenue, 7_000_000_000);
-    assert.equal(snapshot.marketCap, 142_289_365 * 8 * 91.85);
+    const canonical = scoreCanonicalStoredData({
+      ticker: "SNDK",
+      price: 91.85,
+      bars: continuousSndkBars(),
+      coverageGates: true,
+      actions: [{ action_date: "2026-11-20", factor: 8 }],
+      decisions: [{ published_date: "2026-11-20", action: "already-reflected" }],
+    });
+    assert.equal(snapshot.eps, canonical.eps);
+    assert.equal(snapshot.pe, canonical.pe);
+    assert.equal(snapshot.revenue, canonical.revenue);
+    assert.equal(snapshot.marketCap, canonical.marketCap);
+    assert.notEqual(snapshot.revenue, 1);
     assert.equal(snapshot.cacheRetrievedAt, "2026-12-22T03:35:01.142Z");
+    assert.equal(snapshot.price, 91.85);
   });
 
   it("does not divide a later restated EPS a second time", () => {

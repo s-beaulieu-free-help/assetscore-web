@@ -21,7 +21,7 @@ export function scoreHistoryTag(ticker: string): string {
 }
 
 export function validatedSnapshotCacheKey(ticker: string): string[] {
-  return ["validated-snapshot", VALIDATED_SNAPSHOT_CACHE_VERSION, ticker.toUpperCase()];
+  return ["validated-snapshot", VALIDATED_SNAPSHOT_CACHE_VERSION, "m5-phase11-reconciliation-1", ticker.toUpperCase()];
 }
 
 export function scoreHistoryCacheKey(ticker: string): string[] {

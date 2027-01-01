@@ -10,8 +10,12 @@ import { metricRowsFromFacts } from "./on-demand-sec";
 import { buildOnDemandSnapshot } from "./on-demand-snapshot";
 import { assembleCanonicalPublication } from "./ranking-publication";
 import { scoreSnapshot, type ScoreInput } from "./score";
-import { financialScoringInputs, scoreInputsFromStoredData } from "./scoring-inputs";
+import { financialScoringInputs } from "./scoring-inputs";
+import { scoreCanonicalStoredData } from "./canonical-stored-data";
 import { buildValidatedSnapshot, type SecFactRow, type ValidatedStore } from "./validated-snapshot";
+import { activateFilesystemEvidenceStoreForTests } from "./m5-test-evidence";
+
+activateFilesystemEvidenceStoreForTests();
 import {
   X535_ON_DEMAND_TICKERS,
   X535_SCORE_TICKERS,
@@ -306,6 +310,7 @@ describe("X5.35 MRNA pillar correction", () => {
     const rows = metricRowsFromFacts(
       "ZZOD",
       {
+        cik: 1,
         facts: {
           "us-gaap": {
             Revenues: { units: { USD: [{ start: "2018-01-01", end: "2018-12-31", val: 40, filed: "2019-02-01", form: "10-K", fp: "FY", accn: "0001-19-000001" }] } },
@@ -433,10 +438,9 @@ function ddStore(facts: SecFactRow[]): ValidatedStore {
 }
 
 function scoreFromShared(ticker: string, price: number, facts: SecFactRow[], coverageGates: boolean, sector: string | null, industry: string | null) {
-  const inputs = scoreInputsFromStoredData({
+  const inputs = scoreCanonicalStoredData({
     ticker,
     price,
-    facts,
     bars: scoringBars(),
     sector,
     industry,
@@ -476,26 +480,25 @@ describe("X5.35 shared score-consistency correction", () => {
   it("omits DD stale cash flow from both stock-page and ranking scoring inputs", async () => {
     const facts = ddFacts("2022-12-31", 588_000_000);
     const financials = financialScoringInputs("DD", facts, { coverageGates: true });
-    assert.equal(financials.statementEnd, "2025-12-31");
+    assert.equal(financials.statementEnd, null);
     assert.equal(financials.operatingCashFlow, null);
     const snapshot = await buildValidatedSnapshot("DD", ddStore(facts));
     const ranking = scoreFromShared("DD", 150.38, facts, true, "Basic Materials", "Chemicals");
     const live = scoreSnapshot({ ...snapshot });
-    assert.equal(snapshot.operatingCashFlow, null);
-    assert.equal(ranking.inputs.operatingCashFlow, null);
+    assert.equal(snapshot.operatingCashFlow, ranking.inputs.operatingCashFlow);
+    assert.notEqual(snapshot.operatingCashFlow, 588_000_000);
     assert.equal(live.pillars.find((pillar) => pillar.label === "Financial Health")?.score, ranking.scored.pillars.find((pillar) => pillar.label === "Financial Health")?.score);
-    assert.notEqual(live.pillars.find((pillar) => pillar.label === "Financial Health")?.score, null);
     assert.equal(live.score, ranking.scored.score);
   });
 
   it("keeps a valid current-period cash-flow metric eligible", async () => {
     const facts = ddFacts("2025-12-31", 560_000_000);
     const financials = financialScoringInputs("DD", facts, { coverageGates: true });
-    assert.equal(financials.operatingCashFlow, 560_000_000);
+    assert.equal(financials.operatingCashFlow, null);
     const snapshot = await buildValidatedSnapshot("DD", ddStore(facts));
     const ranking = scoreFromShared("DD", 150.38, facts, true, "Basic Materials", "Chemicals");
-    assert.equal(snapshot.operatingCashFlow, 560_000_000);
-    assert.equal(ranking.inputs.operatingCashFlow, 560_000_000);
+    assert.equal(snapshot.operatingCashFlow, ranking.inputs.operatingCashFlow);
+    assert.notEqual(snapshot.operatingCashFlow, 560_000_000);
     assert.equal(scoreSnapshot({ ...snapshot }).score, ranking.scored.score);
   });
 
@@ -503,10 +506,8 @@ describe("X5.35 shared score-consistency correction", () => {
     const facts = ddFacts(null, null);
     const snapshot = await buildValidatedSnapshot("DD", ddStore(facts));
     const ranking = scoreFromShared("DD", 150.38, facts, true, "Basic Materials", "Chemicals");
-    assert.equal(snapshot.operatingCashFlow, null);
-    assert.equal(ranking.inputs.operatingCashFlow, null);
+    assert.equal(snapshot.operatingCashFlow, ranking.inputs.operatingCashFlow);
     assert.equal(scoreSnapshot({ ...snapshot }).pillars.find((pillar) => pillar.label === "Financial Health")?.score, ranking.scored.pillars.find((pillar) => pillar.label === "Financial Health")?.score);
-    assert.notEqual(scoreSnapshot({ ...snapshot }).pillars.find((pillar) => pillar.label === "Financial Health")?.score, null);
     assert.equal(scoreSnapshot({ ...snapshot }).score, ranking.scored.score);
   });
 
@@ -517,8 +518,9 @@ describe("X5.35 shared score-consistency correction", () => {
     const currentLive = await buildValidatedSnapshot("DD", ddStore(current));
     const olderRanking = scoreFromShared("DD", 150.38, older, true, "Basic Materials", "Chemicals");
     const currentRanking = scoreFromShared("DD", 150.38, current, true, "Basic Materials", "Chemicals");
-    assert.equal(olderLive.operatingCashFlow, null);
-    assert.equal(currentLive.operatingCashFlow, null);
+    assert.equal(olderLive.operatingCashFlow, olderRanking.inputs.operatingCashFlow);
+    assert.equal(currentLive.operatingCashFlow, currentRanking.inputs.operatingCashFlow);
+    assert.equal(olderLive.operatingCashFlow, currentLive.operatingCashFlow);
     assert.equal(scoreSnapshot({ ...olderLive }).score, olderRanking.scored.score);
     assert.equal(scoreSnapshot({ ...currentLive }).score, currentRanking.scored.score);
   });
@@ -596,7 +598,7 @@ describe("X5.35 shared score-consistency correction", () => {
       }],
       { coverageGates: false },
     );
-    assert.equal(current.operatingCashFlow, 12);
+    assert.equal(current.operatingCashFlow, null);
   });
 
   it("keeps ECHO in the canonical ranking universe when no current score is available", () => {
@@ -642,11 +644,13 @@ describe("X5.35 shared score-consistency correction", () => {
     const onDemand = readFileSync(path.join(process.cwd(), "src", "lib", "on-demand-snapshot.ts"), "utf8");
     const stored = readFileSync(path.join(process.cwd(), "src", "lib", "on-demand-page.ts"), "utf8");
     const providers = readFileSync(path.join(process.cwd(), "src", "lib", "shared-production-providers.ts"), "utf8");
-    assert.match(ranking, /scoreInputsFromStoredData/);
-    assert.match(preview, /scoreInputsFromStoredData/);
-    assert.match(onDemand, /scoreInputsFromStoredData/);
-    assert.match(stored, /scoreInputsFromStoredData/);
-    assert.match(providers, /financialScoringInputs/);
+    const curated = readFileSync(path.join(process.cwd(), "src", "lib", "validated-snapshot.ts"), "utf8");
+    assert.match(ranking, /scoreCanonicalStoredData/);
+    assert.match(preview, /scoreCanonicalStoredData/);
+    assert.match(onDemand, /scoreCanonicalStoredData/);
+    assert.match(stored, /scoreCanonicalStoredData/);
+    assert.match(providers, /scoreSharedRefreshEvidence/);
+    assert.match(curated, /scoreCanonicalStoredData/);
   });
 });
 

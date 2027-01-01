@@ -3,7 +3,7 @@ import { buildStockPage } from "@/lib/fmp";
 import { parseTicker } from "@/lib/stocks";
 import {
   buildValidatedSnapshot,
-  createSupabaseValidatedStore,
+  createProductionValidatedStore,
   ValidatedSnapshotError,
 } from "@/lib/validated-snapshot";
 
@@ -34,7 +34,7 @@ export async function GET(request: Request) {
   }
 
   try {
-    const snapshot = await buildValidatedSnapshot(ticker, createSupabaseValidatedStore());
+    const snapshot = await buildValidatedSnapshot(ticker, createProductionValidatedStore());
     const stock = buildStockPage(snapshot);
     return NextResponse.json({
       source: "validated",

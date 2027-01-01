@@ -8,11 +8,9 @@ import { secJson } from "../shadow/sec/client.ts";
 import { extractFacts } from "../shadow/sec/facts.ts";
 import { calculateMetrics } from "../shadow/sec/metrics.ts";
 import { industryGroupFor, scoreSnapshot } from "../src/lib/score.ts";
-import {
-  barHistorySinceDate,
-  financialScoringInputs,
-  scoreInputsFromStoredData,
-} from "../src/lib/scoring-inputs.ts";
+import { barHistorySinceDate } from "../src/lib/scoring-inputs.ts";
+import { canonicalMetadataFromStoredScore, preloadCanonicalScoringEvidence, scoreCanonicalStoredData } from "../src/lib/canonical-stored-data.ts";
+import { validateCanonicalSnapshot } from "../src/lib/canonical-snapshot-integrity.ts";
 import {
   X535_CIK,
   X535_METRIC_TICKERS,
@@ -159,10 +157,10 @@ async function main() {
     const corrected = overlayMetrics(ticker, stored, companyfacts.get(ticker), group);
     const sector = published?.sector ?? null;
     const industry = published?.industry ?? null;
-    const rankingInputs = scoreInputsFromStoredData({
+    await preloadCanonicalScoringEvidence(ticker);
+    const rankingInputs = scoreCanonicalStoredData({
       ticker,
       price,
-      facts: corrected,
       bars,
       sector,
       industry,
@@ -170,6 +168,16 @@ async function main() {
       actions,
       decisions,
     });
+    if (!validateCanonicalSnapshot({
+      symbol: ticker,
+      revenue: rankingInputs.revenue,
+      eps: rankingInputs.eps,
+      marketCap: rankingInputs.marketCap,
+      canonicalMetadata: canonicalMetadataFromStoredScore(rankingInputs),
+    }).accepted) {
+      preview.push({ ticker, error: "canonical snapshot is incomplete or unverified" });
+      continue;
+    }
     const rankingCorrected = scoreSnapshot({
       price: rankingInputs.price,
       pe: rankingInputs.pe,
@@ -200,7 +208,7 @@ async function main() {
       memoryStore(ticker, { close: price, trading_date: latestRows[0].trading_date }, bars, corrected, actions, decisions),
     );
     const liveCorrected = scoreSnapshot({ ...liveSnapshot });
-    const financials = financialScoringInputs(ticker, corrected, { coverageGates: true });
+    const financials = rankingInputs;
     preview.push({
       ticker,
       price,

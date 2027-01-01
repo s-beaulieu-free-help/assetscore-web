@@ -74,6 +74,12 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           ASSETSCORE_RANKING_PUBLISH_CONFIRM: ${{ inputs.confirm_publication }}
+          ASSETSCORE_EVIDENCE_ADAPTER: database
+          ASSETSCORE_EVIDENCE_DATABASE_URL: ${{ secrets.ASSETSCORE_EVIDENCE_DATABASE_URL }}
+          ASSETSCORE_EVIDENCE_DATABASE_SSL_CA: ${{ secrets.ASSETSCORE_EVIDENCE_DATABASE_SSL_CA }}
+          ASSETSCORE_MARKET_DATA_ADAPTER: ${{ vars.ASSETSCORE_MARKET_DATA_ADAPTER }}
+          ASSETSCORE_MARKET_DATA_DATABASE_URL: ${{ secrets.ASSETSCORE_MARKET_DATA_DATABASE_URL }}
+          ASSETSCORE_MARKET_DATA_DATABASE_SSL_CA: ${{ secrets.ASSETSCORE_MARKET_DATA_DATABASE_SSL_CA }}
         run: npx tsx scripts/publish-top-rated.ts
       - name: Save the dataset when it changes
         run: |

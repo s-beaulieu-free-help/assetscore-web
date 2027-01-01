@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, before, describe, it } from "node:test";
 import { RANKING_PUBLICATION_CONFIRMATION, RANKING_PUBLICATION_CONFIRMATION_ENV } from "../../scripts/ranking-publication-gate";
+import { lastExpectedUsSession } from "./us-market-calendar";
 
 const ROOT = process.cwd();
 const DATA_FILES = ["top-rated.json", "score-history.json"];
@@ -58,7 +59,7 @@ describe("X5.35 ranking publication fails closed on snapshot persistence", () =>
       response.writeHead(200, { "Content-Type": "application/json" });
       const aapl = request.url?.includes("ticker=eq.AAPL&") ?? false;
       if (aapl && request.url?.startsWith("/rest/v1/latest_prices?")) {
-        response.end(JSON.stringify([{ close: 250, trading_date: "2026-12-22", exchange: "XNAS" }]));
+        response.end(JSON.stringify([{ close: 250, trading_date: lastExpectedUsSession(), exchange: "XNAS", validation_status: "valid" }]));
       } else if (aapl && request.url?.startsWith("/rest/v1/normalized_price_bars?")) {
         response.end(JSON.stringify([
           { trading_date: "2025-12-15", high: 280, low: 200, close: 230 },
@@ -121,6 +122,7 @@ describe("X5.35 ranking publication fails closed on snapshot persistence", () =>
       GITHUB_ACTIONS: "true",
       GITHUB_EVENT_NAME: "workflow_dispatch",
       [RANKING_PUBLICATION_CONFIRMATION_ENV]: RANKING_PUBLICATION_CONFIRMATION,
+      ASSETSCORE_EVIDENCE_ADAPTER: "filesystem",
     });
     const child = spawn(
       process.execPath,

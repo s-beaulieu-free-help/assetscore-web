@@ -1,4 +1,13 @@
+import { quoteCoversLatestCompletedSession } from "./quote-freshness";
+import { lastExpectedUsSession } from "./us-market-calendar";
+
 export type ScoreStatus = "current" | "carried-forward" | "unavailable";
+
+export type CurrentRankingPriceGateReason =
+  | "latest-price-missing"
+  | "latest-price-invalid"
+  | "latest-price-unvalidated"
+  | "stale-price";
 
 export type CanonicalMember = {
   symbol: string;
@@ -13,6 +22,8 @@ export type PublishedScoreRow = {
   band: string | null;
   indexes: string[];
   price: number | null;
+  priceTradingDate?: string | null;
+  priceValidationStatus?: string | null;
   marketCap: number | null;
   pe: number | null;
   annualPe: number | null;
@@ -57,6 +68,29 @@ function completePillars(row: PublishedScoreRow) {
   return [row.value, row.growth, row.quality, row.health, row.momentum].every(finiteScore);
 }
 
+export function currentSessionPriceFields(now = new Date()) {
+  return {
+    priceTradingDate: lastExpectedUsSession(now),
+    priceValidationStatus: "valid" as const,
+  };
+}
+
+/**
+ * Current ranking publication requires a validated latest price that covers
+ * the last expected US trading session. Historical bars are never substituted
+ * for latest_prices, and a stale price is never carried forward as current.
+ */
+export function currentRankingPriceGate(
+  row: Pick<PublishedScoreRow, "price" | "priceTradingDate" | "priceValidationStatus"> | null | undefined,
+  now = new Date(),
+): { eligible: true; reason: null } | { eligible: false; reason: CurrentRankingPriceGateReason } {
+  if (!row || row.price == null) return { eligible: false, reason: "latest-price-missing" };
+  if (!Number.isFinite(row.price) || row.price <= 0) return { eligible: false, reason: "latest-price-invalid" };
+  if (row.priceValidationStatus !== "valid") return { eligible: false, reason: "latest-price-unvalidated" };
+  if (!quoteCoversLatestCompletedSession(row.priceTradingDate, now)) return { eligible: false, reason: "stale-price" };
+  return { eligible: true, reason: null };
+}
+
 export function canonicalMembers(
   lists: Array<{ id: string; members: Array<{ symbol: string; name: string }> }>,
   marketSymbol: (symbol: string) => string = (symbol) => symbol.replace(/\./g, "-"),
@@ -85,6 +119,8 @@ function unavailableRow(member: CanonicalMember, previous: PublishedScoreRow | u
     band: null,
     indexes: member.indexes,
     price: fresh?.price ?? null,
+    priceTradingDate: fresh?.priceTradingDate ?? null,
+    priceValidationStatus: fresh?.priceValidationStatus ?? null,
     marketCap: fresh?.marketCap ?? null,
     pe: fresh?.pe ?? null,
     annualPe: fresh?.annualPe ?? null,
@@ -117,10 +153,19 @@ export function assembleCanonicalPublication(options: {
   members: CanonicalMember[];
   previous: Map<string, PublishedScoreRow>;
   current: Map<string, PublishedScoreRow>;
+  now?: Date;
 }): PublishedScoreRow[] {
+  const now = options.now ?? new Date();
   return options.members.map((member) => {
     const fresh = options.current.get(member.symbol);
     if (fresh && fresh.methodologyVersion === "5" && finiteScore(fresh.score) && completePillars(fresh)) {
+      const priceGate = currentRankingPriceGate(fresh, now);
+      if (!priceGate.eligible) {
+        return unavailableRow(member, options.previous.get(member.symbol), {
+          ...fresh,
+          unscoredReason: priceGate.reason,
+        });
+      }
       return {
         ...fresh,
         symbol: member.symbol,

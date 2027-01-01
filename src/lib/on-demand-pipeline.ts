@@ -7,6 +7,7 @@ import { RefreshJobRegistry, type RefreshJob } from "./refresh-jobs";
 import { MarketstackBudgetError, MarketstackBudgetLedger, MARKETSTACK_REQUEST_TIMEOUT_MS } from "./marketstack-budget";
 import { ingestOnDemandSec, type CompanyIdentity, type SecProvider } from "./on-demand-sec";
 import { ingestOnDemandPrices, type PriceProvider } from "./on-demand-prices";
+import { preloadCanonicalCompanyfacts } from "./canonical-stored-data";
 import { buildOnDemandSnapshot, scoreOnDemandSnapshot } from "./on-demand-snapshot";
 import { barHistorySinceDate } from "./validated-snapshot";
 import type { FmpSnapshot } from "./fmp";
@@ -74,7 +75,8 @@ function lastUpdated(runtime: OnDemandRuntime, ticker: string): string | null {
   return stamps.sort().at(-1) ?? null;
 }
 
-function pageFromStore(runtime: OnDemandRuntime, ticker: string, extras: Partial<OnDemandPageResult> = {}): OnDemandPageResult {
+async function pageFromStore(runtime: OnDemandRuntime, ticker: string, extras: Partial<OnDemandPageResult> = {}): Promise<OnDemandPageResult> {
+  await preloadCanonicalCompanyfacts(ticker);
   const identity = runtime.identities.get(ticker);
   const snapshot = buildOnDemandSnapshot(ticker, runtime.store, identity);
   const scored = snapshot ? scoreOnDemandSnapshot(snapshot) : null;
@@ -120,6 +122,7 @@ async function refreshTicker(
     historyFrom: barHistorySinceDate(),
     timeoutMs: MARKETSTACK_REQUEST_TIMEOUT_MS,
   });
+  await preloadCanonicalCompanyfacts(ticker);
   const snapshot = buildOnDemandSnapshot(ticker, runtime.store, sec.identity);
   if (snapshot) {
     const scored = scoreOnDemandSnapshot(snapshot);
@@ -174,10 +177,10 @@ export async function loadOnDemandPage(rawTicker: string, runtime: OnDemandRunti
   }
   const ticker = assertOnDemandTicker(parsed, curated);
   if (UNSUPPORTED.has(ticker)) {
-    return pageFromStore(runtime, ticker, { status: "unsupported", message: "Ticker is unsupported." });
+    return await pageFromStore(runtime, ticker, { status: "unsupported", message: "Ticker is unsupported." });
   }
 
-  const cached = pageFromStore(runtime, ticker);
+  const cached = await pageFromStore(runtime, ticker);
   if (cached.snapshot && !cached.stale && (cached.status === "ready" || cached.status === "partial")) {
     return { ...cached, metrics: { ...cached.metrics, cacheHit: true } };
   }
@@ -190,7 +193,7 @@ export async function loadOnDemandPage(rawTicker: string, runtime: OnDemandRunti
         message: "Showing stored data. On-demand provider execution is disabled.",
       };
     }
-    return pageFromStore(runtime, ticker, {
+    return await pageFromStore(runtime, ticker, {
       status: "unavailable",
       message: "On-demand retrieval is disabled until Marketstack limits are verified.",
     });
@@ -217,18 +220,17 @@ export async function loadOnDemandPage(rawTicker: string, runtime: OnDemandRunti
   ]);
 
   if (waited.timedOut) {
-    const pending = pageFromStore(runtime, ticker, {
+    return await pageFromStore(runtime, ticker, {
       status: cached.snapshot ? cached.status : "pending",
       job: waited.job,
       message: cached.snapshot ? "Refreshing stored data." : "Retrieving data for this ticker.",
     });
-    return pending;
   }
 
   const job = waited.job;
   const duplicateCallsPrevented = runtime.jobs.created === beforeCreated ? 1 : Math.max(0, runtime.jobs.joined);
   if (job?.state === "quarantined") {
-    return pageFromStore(runtime, ticker, {
+    return await pageFromStore(runtime, ticker, {
       status: "unsupported",
       job,
       message: job.error ?? "Ticker is unsupported.",
@@ -236,7 +238,7 @@ export async function loadOnDemandPage(rawTicker: string, runtime: OnDemandRunti
     });
   }
   if (refreshError && /quota-exhausted|budget is exhausted/i.test(refreshError)) {
-    const stored = pageFromStore(runtime, ticker);
+    const stored = await pageFromStore(runtime, ticker);
     return {
       ...stored,
       status: stored.snapshot ? "stale" : "quota-exhausted",
@@ -249,7 +251,7 @@ export async function loadOnDemandPage(rawTicker: string, runtime: OnDemandRunti
     };
   }
   if (job?.state === "failed") {
-    const stored = pageFromStore(runtime, ticker);
+    const stored = await pageFromStore(runtime, ticker);
     return {
       ...stored,
       status: stored.snapshot ? stored.status : "unavailable",
@@ -258,7 +260,7 @@ export async function loadOnDemandPage(rawTicker: string, runtime: OnDemandRunti
       metrics: { ...callMetrics, duplicateCallsPrevented, cacheHit: Boolean(stored.snapshot) },
     };
   }
-  return pageFromStore(runtime, ticker, {
+  return await pageFromStore(runtime, ticker, {
     job,
     status: callMetrics.stale ? "stale" : undefined,
     stale: callMetrics.stale ? true : undefined,

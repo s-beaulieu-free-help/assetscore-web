@@ -4,7 +4,8 @@ import type { IsolatedMarketStore } from "./isolated-market-store";
 import { scoreSnapshot } from "./score";
 import { isIsoPeriodDate } from "./annual-statement-date";
 import { quoteMarketDate } from "./on-demand-quote";
-import { scoreInputsFromStoredData } from "./scoring-inputs";
+import { canonicalMetadataFromStoredScore, scoreCanonicalStoredData } from "./canonical-stored-data";
+import { validateCanonicalSnapshot } from "./canonical-snapshot-integrity";
 
 export function buildOnDemandSnapshot(
   ticker: string,
@@ -20,10 +21,9 @@ export function buildOnDemandSnapshot(
     low: bar.low,
     close: bar.close,
   }));
-  const inputs = scoreInputsFromStoredData({
+  const inputs = scoreCanonicalStoredData({
     ticker,
     price,
-    facts: store.getFacts(ticker),
     bars,
     sector: identity?.sector ?? null,
     industry: identity?.industry ?? null,
@@ -66,9 +66,13 @@ export function buildOnDemandSnapshot(
     providerUpdatedAt: store.getCache(ticker, "latest_price")?.retrievedAt ?? null,
     cacheRetrievedAt: store.getCache(ticker, "latest_price")?.retrievedAt ?? null,
     history: inputs.history,
+    canonicalMetadata: canonicalMetadataFromStoredScore(inputs),
   };
 }
 
 export function scoreOnDemandSnapshot(snapshot: FmpSnapshot) {
+  if (!validateCanonicalSnapshot(snapshot).accepted) {
+    return { ...scoreSnapshot({ ...snapshot, pe: null, revenue: null, netMargin: null, eps: null }), score: null };
+  }
   return scoreSnapshot({ ...snapshot });
 }

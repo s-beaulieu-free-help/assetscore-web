@@ -1,9 +1,14 @@
 import { accountedMarketstackPage } from "./marketstack-accounted";
 import { normalizeBars, planAdjustments, type RawBar, type SplitEvent } from "./corporate-actions";
-import { metricRowsFromFacts } from "./on-demand-sec";
-import { createProductionSecProvider } from "./on-demand-providers";
+import path from "node:path";
+import { createProductionSecProvider, getProductionSecPolicy } from "./on-demand-providers";
+import { FilingDocumentCache } from "./filing-document-cache";
+import { createSubmissionsLoader, FilingParseCache, refreshCanonicalFundamentals } from "./filing-acquisition";
 import type { SharedRefreshProviders } from "./shared-on-demand";
-import { barHistorySinceDate, financialScoringInputs } from "./scoring-inputs";
+import { barHistorySinceDate } from "./scoring-inputs";
+import { scoreSharedRefreshEvidence } from "./canonical-stored-data";
+import { canonicalSnapshotMetadata } from "./canonical-snapshot-integrity";
+import type { ConfirmedSplit } from "./share-basis";
 
 function takeNumber(value: unknown) {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
@@ -16,6 +21,11 @@ function takeNumber(value: unknown) {
  */
 export function createSharedProductionProviders(): SharedRefreshProviders {
   const sec = createProductionSecProvider();
+  const policy = getProductionSecPolicy();
+  const filingCache = new FilingDocumentCache(path.join(process.cwd(), ".cache", "sec-filings"), policy);
+  const parseCache = new FilingParseCache();
+  const loadSubmissions = createSubmissionsLoader(policy);
+  const splitsByTicker = new Map<string, ConfirmedSplit[]>();
   return {
     async fetchLatest(ticker: string) {
       const page = await accountedMarketstackPage<Record<string, unknown>>("on_demand", "/v2/eod/latest", { symbols: ticker });
@@ -76,6 +86,12 @@ export function createSharedProductionProviders(): SharedRefreshProviders {
         events.push({ symbol: ticker, date, factor });
       }
       const decisions = planAdjustments(bars, events);
+      splitsByTicker.set(
+        ticker,
+        events
+          .filter((event) => event.factor > 0 && event.factor !== 1)
+          .map((event) => ({ date: event.date, factor: event.factor })),
+      );
       return normalizeBars(bars, decisions).map((bar) => ({
         trading_date: bar.date,
         high: bar.high,
@@ -88,31 +104,55 @@ export function createSharedProductionProviders(): SharedRefreshProviders {
       if (!identity) throw new Error(`missing CIK for ${ticker}`);
       if (!identity.eligibleUs) throw new Error(`unsupported ticker ${ticker}`);
       const facts = await sec.fetchCompanyFacts(identity.cik);
-      const metrics = metricRowsFromFacts(ticker, facts, identity, new Date().toISOString());
-      const inputs = financialScoringInputs(ticker, metrics, { coverageGates: false });
+      const splits = splitsByTicker.get(ticker) ?? [];
+      const refreshed = await refreshCanonicalFundamentals({
+        ticker,
+        identity,
+        companyfacts: facts,
+        retrievedAt: new Date().toISOString(),
+        splits,
+        loadSubmissions,
+        cache: filingCache,
+        parseCache,
+      });
+      const scored = scoreSharedRefreshEvidence({
+        ticker,
+        issuerCik: identity.cik,
+        companyfacts: facts,
+        filingObservations: refreshed.observations,
+        splits,
+        sector: identity.sector,
+        industry: identity.industry,
+      });
       return {
         name: identity.name,
         sector: identity.sector,
         industry: identity.industry,
-        revenueGrowth: inputs.revenueGrowth,
-        netMargin: inputs.netMargin,
-        currentRatio: inputs.currentRatio,
-        debtToEquity: inputs.debtToEquity,
-        eps: inputs.eps,
-        shares: inputs.shares,
-        accession: metrics.find((row) => row.accession)?.accession ?? null,
-        revenue: inputs.revenue,
-        operatingIncome: inputs.operatingIncome,
-        shareholdersEquity: inputs.shareholdersEquity,
-        operatingCashFlow: inputs.operatingCashFlow,
-        cash: inputs.cash,
-        currentLiabilities: inputs.currentLiabilities,
-        currentAssets: inputs.currentAssets,
-        inventory: inputs.inventory,
-        totalDebt: inputs.totalDebt,
-        interestExpense: inputs.interestExpense,
-        exceptionalGainLoss: inputs.exceptionalGainLoss,
-        statementDate: inputs.statementDate,
+        revenueGrowth: scored.revenueGrowth,
+        netMargin: scored.netMargin,
+        currentRatio: scored.currentRatio,
+        debtToEquity: scored.debtToEquity,
+        eps: scored.eps,
+        shares: scored.shares,
+        accession: scored.bundle.rows.find((row) => row.accession)?.accession ?? null,
+        revenue: scored.revenue,
+        operatingIncome: scored.operatingIncome,
+        shareholdersEquity: scored.shareholdersEquity,
+        operatingCashFlow: scored.operatingCashFlow,
+        cash: scored.cash,
+        currentLiabilities: scored.currentLiabilities,
+        currentAssets: scored.currentAssets,
+        inventory: scored.inventory,
+        totalDebt: scored.totalDebt,
+        interestExpense: scored.interestExpense,
+        exceptionalGainLoss: scored.exceptionalGainLoss,
+        statementDate: scored.statementDate,
+        canonicalMetadata: canonicalSnapshotMetadata({
+          issuerCik: scored.bundle.issuerCik,
+          evidenceHash: scored.bundle.evidenceHash,
+          scoringPath: "shared-refresh",
+          reconciliation: scored.bundle.reconciliation,
+        }),
       };
     },
   };

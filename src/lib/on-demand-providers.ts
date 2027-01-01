@@ -4,11 +4,11 @@ import type { IsolatedMarketStore, PriceBar } from "./isolated-market-store";
 import type { CompanyIdentity, SecProvider } from "./on-demand-sec";
 import type { PriceProvider } from "./on-demand-prices";
 import { getRuntimeMarketstackLedger, type MarketstackBudgetLedger } from "./marketstack-budget";
+import { CompanyfactsPayloadCache } from "./companyfacts-snapshot";
+import { createSecRequestPolicy } from "./sec-request-policy";
+import { normalizeCik } from "./security-identity";
 
-const SEC_HEADERS = {
-  Accept: "application/json",
-  "User-Agent": "AssetScore research contact@assetscore.net",
-};
+const SEC_USER_AGENT = "AssetScore research contact@assetscore.net";
 
 function takeNumber(value: unknown) {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
@@ -16,10 +16,17 @@ function takeNumber(value: unknown) {
 
 let tickerMap: Map<string, { cik: string; name: string }> | null = null;
 
+const productionSecPolicy = createSecRequestPolicy({
+  userAgent: SEC_USER_AGENT,
+  timeoutMs: 20_000,
+});
+
+export function getProductionSecPolicy() {
+  return productionSecPolicy;
+}
+
 async function secJson<T>(url: string): Promise<T> {
-  const response = await fetch(url, { headers: SEC_HEADERS, signal: AbortSignal.timeout(20_000) });
-  if (!response.ok) throw new Error(`SEC request failed with ${response.status}`);
-  return (await response.json()) as T;
+  return productionSecPolicy.json<T>(url);
 }
 
 async function companyMap() {
@@ -29,15 +36,22 @@ async function companyMap() {
   );
   tickerMap = new Map();
   for (const row of Object.values(data)) {
+    const cik = normalizeCik(row.cik_str);
+    if (!cik) continue;
     tickerMap.set(row.ticker.toUpperCase(), {
-      cik: String(row.cik_str).padStart(10, "0"),
+      cik,
       name: row.title ?? row.ticker,
     });
   }
   return tickerMap;
 }
 
-export function createProductionSecProvider(): SecProvider {
+export function createProductionSecProvider(deps: {
+  json?: <T>(url: string) => Promise<T>;
+  cache?: CompanyfactsPayloadCache;
+} = {}): SecProvider {
+  const companyfacts = deps.cache ?? new CompanyfactsPayloadCache();
+  const request = deps.json ?? secJson;
   return {
     async resolveIdentity(ticker: string): Promise<CompanyIdentity | null> {
       const mapped = (await companyMap()).get(ticker.toUpperCase());
@@ -52,12 +66,18 @@ export function createProductionSecProvider(): SecProvider {
       };
     },
     async fetchCompanyFacts(cik: string) {
-      return secJson(`https://data.sec.gov/api/xbrl/companyfacts/CIK${cik}.json`);
+      const loaded = await companyfacts.load(cik, (normalized) =>
+        request(`https://data.sec.gov/api/xbrl/companyfacts/CIK${normalized}.json`),
+      );
+      return loaded.payload;
     },
     async fetchLatestFiling(cik: string) {
-      const facts = await secJson<{
+      const loaded = await companyfacts.load(cik, (normalized) =>
+        request(`https://data.sec.gov/api/xbrl/companyfacts/CIK${normalized}.json`),
+      );
+      const facts = loaded.payload as {
         facts?: Record<string, Record<string, { units?: Record<string, Array<{ filed?: string; accn?: string }>> }>>;
-      }>(`https://data.sec.gov/api/xbrl/companyfacts/CIK${cik}.json`);
+      };
       let latest: { accession: string; filed: string } | null = null;
       for (const taxonomy of Object.values(facts.facts ?? {})) {
         for (const concept of Object.values(taxonomy ?? {})) {

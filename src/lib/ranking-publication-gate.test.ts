@@ -115,6 +115,9 @@ describe("publish-rankings workflow gate", () => {
       /needs: gate\n\s+if: github\.event_name == 'workflow_dispatch' && needs\.gate\.outputs\.publish == 'true' && inputs\.confirm_publication == 'PUBLISH RANKINGS'\n/,
     );
     assert.match(publish, /ASSETSCORE_RANKING_PUBLISH_CONFIRM: \$\{\{ inputs\.confirm_publication \}\}/);
+    assert.match(publish, /ASSETSCORE_EVIDENCE_ADAPTER: database/);
+    assert.match(publish, /ASSETSCORE_EVIDENCE_DATABASE_URL: \$\{\{ secrets\.ASSETSCORE_EVIDENCE_DATABASE_URL \}\}/);
+    assert.match(publish, /ASSETSCORE_EVIDENCE_DATABASE_SSL_CA: \$\{\{ secrets\.ASSETSCORE_EVIDENCE_DATABASE_SSL_CA \}\}/);
     assert.match(publish, /permissions:\n\s+contents: write/);
     const outsidePublish = WORKFLOW.replace(publish, "");
     for (const guarded of ["publish-top-rated", "secrets.", "git push", "git commit", "git add", "contents: write"]) {

@@ -1,0 +1,267 @@
+{
+  "kind": "local-postgresql-17-scope-b-revised-v2-validation",
+  "note": "Local evidence only. Not production evidence. Frozen Scope B artifacts were not modified.",
+  "started_at": "2026-12-29T13:57:10.839Z",
+  "checks": [
+    {
+      "id": "ENV",
+      "name": "PostgreSQL 17 on loopback",
+      "ok": true,
+      "detail": "PostgreSQL 17.12 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit"
+    },
+    {
+      "id": "VERIFY",
+      "name": "revised candidate verifier passes after install",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "SEED",
+      "name": "pre-install share-only holding is unresolved after freeze columns exist",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "id": "ORIGIN-TABLE",
+      "name": "origin-mode application table delete of a resolved portfolio succeeds and cascades holdings",
+      "ok": true,
+      "detail": {
+        "originTable": {
+          "ok": true,
+          "rowCount": 1,
+          "value": "22222222-2222-4222-8222-222222222221"
+        },
+        "resolvedGone": 0,
+        "resolvedHoldings": 0
+      }
+    },
+    {
+      "id": "ORIGIN-RPC",
+      "name": "origin-mode delete_portfolios of a resolved portfolio succeeds",
+      "ok": true,
+      "detail": {
+        "originRpc": {
+          "ok": true,
+          "rowCount": 1,
+          "value": 1
+        },
+        "rpcGone": 0
+      }
+    },
+    {
+      "id": "UNRESOLVED",
+      "name": "origin-mode portfolio delete is refused while unresolved holdings exist",
+      "ok": true,
+      "detail": {
+        "unresolvedDelete": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "unresolvedKept": 1
+      }
+    },
+    {
+      "id": "UNRESOLVED-RPC",
+      "name": "origin-mode delete_portfolios is refused while unresolved holdings exist",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "LSD01",
+        "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+      }
+    },
+    {
+      "id": "REPLICA-DELETE",
+      "name": "replica-mode portfolio deletion is rejected and holdings remain",
+      "ok": true,
+      "detail": {
+        "replicaDelete": {
+          "ok": false,
+          "sqlstate": "55000",
+          "message": "portfolio_guard: portfolio deletion is blocked in replica mode"
+        },
+        "accountKept": 1,
+        "accountHoldings": 1
+      }
+    },
+    {
+      "id": "REPLICA-RPC",
+      "name": "K1 rejects delete_portfolios in replica mode",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "sqlstate": "55000",
+        "message": "session_replication_role must be origin or local"
+      }
+    },
+    {
+      "id": "TRUNCATE",
+      "name": "portfolio truncation is rejected",
+      "ok": true,
+      "detail": {
+        "truncate": {
+          "ok": false,
+          "sqlstate": "55000",
+          "message": "portfolio_guard: portfolio truncation is not allowed"
+        },
+        "truncateKept": 1
+      }
+    },
+    {
+      "id": "TRUNCATE-REPLICA",
+      "name": "replica-mode portfolio truncation is rejected",
+      "ok": true,
+      "detail": {
+        "replicaTruncate": {
+          "ok": false,
+          "sqlstate": "55000",
+          "message": "portfolio_guard: portfolio deletion is blocked in replica mode"
+        },
+        "replicaTruncateKept": 1
+      }
+    },
+    {
+      "id": "CONCUR",
+      "name": "concurrent portfolio deletion waits for the holding lock and then refuses unresolved holdings",
+      "ok": true,
+      "detail": {
+        "concurrent": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "unresolvedKeptAfterWait": 1
+      }
+    },
+    {
+      "id": "CONCUR-WRITE",
+      "name": "a holding write that races a successful portfolio delete cannot revive the deleted row",
+      "ok": true,
+      "detail": {
+        "writeAfterDelete": {
+          "ok": true,
+          "rowCount": 0
+        },
+        "accountHoldingGone": 0
+      }
+    },
+    {
+      "id": "ACCOUNT-BLOCKED",
+      "name": "origin-mode delete_own_account is refused while unresolved holdings remain",
+      "ok": true,
+      "detail": {
+        "account": {
+          "ok": false,
+          "sqlstate": "LSD01",
+          "message": "portfolio_guard: deletion is blocked by unresolved legacy shares"
+        },
+        "accountGone": 1
+      }
+    },
+    {
+      "id": "ACCOUNT-OK",
+      "name": "origin-mode delete_own_account succeeds after holdings are resolved or removed",
+      "ok": true,
+      "detail": {
+        "accountOk": {
+          "ok": true,
+          "rowCount": 1,
+          "value": ""
+        },
+        "userGone": 0,
+        "portfoliosLeft": 0
+      }
+    },
+    {
+      "id": "RESTORE",
+      "name": "restore verifier confirms ENABLE ALWAYS parent and holding guards",
+      "ok": true,
+      "detail": {
+        "restore_verifier": "scope_b_restore_verify_v2",
+        "orphaned_holdings": 0,
+        "replication_origin": true,
+        "orphaned_portfolios": 0,
+        "fk_triggers_ordinary": true,
+        "parent_delete_always": true,
+        "holding_delete_always": true,
+        "parent_truncate_always": true,
+        "holding_preserve_always": true,
+        "holding_truncate_always": true
+      }
+    },
+    {
+      "id": "RESTORE-DRIFT",
+      "name": "restore verifier fails if ENABLE ALWAYS is lost",
+      "ok": true,
+      "detail": {
+        "restore_verifier": "scope_b_restore_verify_v2",
+        "orphaned_holdings": 0,
+        "replication_origin": true,
+        "orphaned_portfolios": 0,
+        "fk_triggers_ordinary": true,
+        "parent_delete_always": false,
+        "holding_delete_always": true,
+        "parent_truncate_always": true,
+        "holding_preserve_always": true,
+        "holding_truncate_always": true
+      }
+    },
+    {
+      "id": "RESIDUAL-AUTH",
+      "name": "replica-mode auth.users deletion remains unprotected and can orphan portfolios",
+      "ok": true,
+      "detail": {
+        "replicaUser": {
+          "ok": true,
+          "rowCount": 1,
+          "value": null
+        },
+        "orphanPortfolios": 1
+      }
+    },
+    {
+      "id": "ROLLBACK-EMPTY",
+      "name": "rollback succeeds when no unresolved holdings remain",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "value": null
+      }
+    },
+    {
+      "id": "ROLLBACK-CLEAN",
+      "name": "rollback removes portfolio-parent guards and portfolio_guard",
+      "ok": true,
+      "detail": {
+        "schemaGone": true,
+        "parentGone": true
+      }
+    }
+  ],
+  "server_version": "PostgreSQL 17.12 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit",
+  "verify": {
+    "role": "postgres",
+    "stage": "scope_b_deletion_only_v2",
+    "passed": true,
+    "checked_at": "2026-12-29T08:57:11.020827-05:00",
+    "mismatches": [],
+    "project_ref": "locallocalvalidation",
+    "checked_entries": 147
+  },
+  "restore": {
+    "restore_verifier": "scope_b_restore_verify_v2",
+    "orphaned_holdings": 0,
+    "replication_origin": true,
+    "orphaned_portfolios": 0,
+    "fk_triggers_ordinary": true,
+    "parent_delete_always": true,
+    "holding_delete_always": true,
+    "parent_truncate_always": true,
+    "holding_preserve_always": true,
+    "holding_truncate_always": true
+  },
+  "finished_at": "2026-12-29T13:57:11.868Z",
+  "passed": true,
+  "failed": []
+}

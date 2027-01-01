@@ -1,0 +1,25 @@
+{
+  "revision": "B1.21-scope-b-v1",
+  "status": "PENDING OWNER APPROVAL",
+  "scope": "Scope B deletion-only verification",
+  "derived_from": {
+    "manifest_sha256": "7728bb85050df7a54f0a39f02418a32a45cd38984d8e8db51b502df4595f5152",
+    "expand_sha256": "5494fda20933e7d2c84a099f873b7f7ffa619663488ece78b9dd43ae0e3f7c32"
+  },
+  "files": {
+    "harness/scope-b-harness.mjs": "4834dd8e5ebfc71fca465ba17e19556836d3df65c82adb1e5b978e00203743b1",
+    "harness/scope-b-lib.mjs": "3eade47929e4114c478ba0b4d948e2ce42360c21831d398e46e987b7dd1c78d4",
+    "reference/derivation.json": "ebf64dabda589bcae629ea979cff390067e9ece91ffc537f1d943d65cd2fc28c",
+    "reference/procedure.md": "b9d2e67ec573ca4e0a1a389d2007d3c166207a99b651476b3941bdef5d06258c",
+    "reference/production-baseline.json": "f6aefcb96ab857c3e67d8134a578cc67b1c8098dc11f1a33aaf25e548c1e23c6",
+    "sql/00_bind_rehearsal_identity.sql": "95124749314c2077126931f28b8fede2a2ebb96ebf1f1d185e3b2c7b1c79edcc",
+    "sql/01_schema_fixture.sql": "b1ea3121dbef31a27a7b6684ff7accdbac010796678c6dad9a8414a72174c27f",
+    "sql/environment_evidence.sql": "170c2ffde1edd795706fab550101344ce43b1e4f7e4ae2179be54ea0f67c42b1",
+    "sql/portfolio_guard_legacy_reconciliation.sql": "25c3774d0663521e66fe290d7c2c300368f399991a7829faa966d1c228d65baf",
+    "sql/portfolio_guard_orphans.sql": "d2c21fb324e90070bba9b27022fd8ada833fe80b6dca94d66453e0df568c9fb9",
+    "sql/portfolio_guard_precheck.sql": "f3a1d59efe045d847bc68c26fb59a7fe1e7a0372b7e7ec5cc6e9ab52ddf726c3",
+    "sql/scope_b_deletion_only_v1.sql": "439feb24c7df8461d71cd24b24fd9c6a608659efee7fb23e2484b183cdb245bc",
+    "sql/scope_b_rollback.sql": "61b16ef48c837933a6483b190f3dd8cc77df7f042299bc9d3e361b32a1de4236",
+    "sql/scope_b_verify.sql": "5aac43595374da5253f88fb833e8dec81a3634ab8c29fa8714f4cdf27c790dc4"
+  }
+}

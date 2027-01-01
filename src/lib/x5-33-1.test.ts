@@ -6,6 +6,7 @@ import { historyEligibility, latestPriceEligibility } from "./data-eligibility";
 import {
   assembleCanonicalPublication,
   canonicalMembers,
+  currentSessionPriceFields,
   indexMembershipCounts,
   methodology4HistoryAppend,
   type PublishedScoreRow,
@@ -14,6 +15,9 @@ import { buildValidatedSnapshot, type ValidatedStore, ValidatedSnapshotError } f
 import { datasetFromPublished } from "./screener";
 import { loadCuratedUniverse } from "./universe-population";
 import { SEC_BATCH_PRODUCTION_ENABLED, productionBatchExecutionAllowed } from "./sec-batch-authorization";
+import { activateFilesystemEvidenceStoreForTests } from "./m5-test-evidence";
+
+activateFilesystemEvidenceStoreForTests();
 
 function previousEcho(): PublishedScoreRow {
   return {
@@ -51,6 +55,7 @@ function currentAapl(): PublishedScoreRow {
     band: "Mixed",
     indexes: ["sp500", "nasdaq100", "dow"],
     price: 342.01,
+    ...currentSessionPriceFields(),
     marketCap: null,
     pe: 38.1,
     annualPe: null,
@@ -218,7 +223,7 @@ describe("X5.33.1 ECHO availability and canonical publication", () => {
   });
 
   it("records a methodology 5 observation after ECHO later recovers a calculable score", () => {
-    const recovered = { ...previousEcho(), score: 41, methodologyVersion: "5" as const, scoreStatus: "current" as const };
+    const recovered = { ...previousEcho(), ...currentSessionPriceFields(), score: 41, methodologyVersion: "5" as const, scoreStatus: "current" as const };
     const published = assembleCanonicalPublication({
       members: [{ symbol: "ECHO", name: "EchoStar", indexes: ["sp500"] }],
       previous: new Map([["ECHO", previousEcho()]]),

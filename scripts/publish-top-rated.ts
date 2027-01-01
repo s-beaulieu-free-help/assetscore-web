@@ -42,41 +42,105 @@ async function rest<T>(pathAndQuery: string): Promise<T[]> {
   }
 }
 
+let marketStore: {
+  getLatestPrice(ticker: string): Promise<{ close: number; trading_date: string; validation_status: string } | null>;
+  getNormalizedBars(ticker: string, sinceDate?: string): Promise<Array<{ trading_date: string; high: number | null; low: number | null; close: number }>>;
+  getCorporateActions?(ticker: string): Promise<Array<{ action_date: string; factor: number | null }>>;
+  getNormalizationDecisions?(ticker: string): Promise<Array<{ published_date: string; action: string }>>;
+} | null | undefined;
+
+async function publicationMarketStore() {
+  if (marketStore !== undefined) return marketStore;
+  // Loaded after the publication gate: validated-snapshot reads coverage CSVs on import.
+  const { marketDataAdapterKind } = await import("../src/lib/market-data-query-client");
+  const marketAdapter = marketDataAdapterKind();
+  if (!marketAdapter) {
+    marketStore = null;
+    return marketStore;
+  }
+  if (marketAdapter !== "database") {
+    throw new Error(`unsupported market-data adapter ${marketAdapter}`);
+  }
+  const { createProductionValidatedStore } = await import("../src/lib/validated-snapshot");
+  marketStore = createProductionValidatedStore();
+  return marketStore;
+}
+
 async function storedSnapshot(symbol: string) {
   // Loaded after the publication gate: data-eligibility reads its CSV reports on import.
-  const { barHistorySinceDate, scoreInputsFromStoredData } = await import("../src/lib/scoring-inputs");
-  const latestRows = await rest<{ close: number; trading_date: string; exchange: string | null }>(
-    `latest_prices?select=close,trading_date,exchange&ticker=eq.${symbol}&validation_status=eq.valid`,
-  );
-  const latest = latestRows[0];
+  const { barHistorySinceDate } = await import("../src/lib/scoring-inputs");
+  const { canonicalMetadataFromStoredScore, preloadCanonicalScoringEvidence, scoreCanonicalStoredData } = await import("../src/lib/canonical-stored-data");
+  const { validateCanonicalSnapshot } = await import("../src/lib/canonical-snapshot-integrity");
+  const marketStore = await publicationMarketStore();
+  const latest = marketStore
+    ? await marketStore.getLatestPrice(symbol)
+    : (await rest<{ close: number; trading_date: string; exchange: string | null; validation_status: string }>(
+      `latest_prices?select=close,trading_date,exchange,validation_status&ticker=eq.${symbol}&validation_status=eq.valid`,
+    ))[0];
   const price = finite(latest ? Number(latest.close) : null);
   if (!latest || price == null) return null;
   const since = barHistorySinceDate();
-  const bars = await rest<{ trading_date: string; high: number | null; low: number | null; close: number }>(
-    `normalized_price_bars?select=trading_date,high,low,close&ticker=eq.${symbol}&validation_status=eq.valid&normalization_version=eq.1&trading_date=gte.${since}&order=trading_date.asc`,
-  );
-  const facts = await rest<{ concept: string; value: number | null; period_end: string; validation_status: string; filed?: string | null; method?: string | null; limitation?: string | null }>(
-    `sec_statement_facts?select=concept,value,period_end,validation_status,filed,method,limitation&ticker=eq.${symbol}&or=(concept.like.metric:*,concept.eq.EarningsPerShareDiluted,concept.eq.EarningsPerShareBasic)`,
-  );
-  const actions = await rest<{ action_date: string; factor: number | null }>(
-    `corporate_actions?select=action_date,factor&ticker=eq.${symbol}`,
-  );
-  const decisions = await rest<{ published_date: string; action: string }>(
-    `normalization_decisions?select=published_date,action&ticker=eq.${symbol}&normalization_version=eq.1`,
-  );
-  const inputs = scoreInputsFromStoredData({
+  const bars = marketStore
+    ? await marketStore.getNormalizedBars(symbol, since)
+    : await rest<{ trading_date: string; high: number | null; low: number | null; close: number }>(
+      `normalized_price_bars?select=trading_date,high,low,close&ticker=eq.${symbol}&validation_status=eq.valid&normalization_version=eq.1&trading_date=gte.${since}&order=trading_date.asc`,
+    );
+  const facts = marketStore
+    ? []
+    : await rest<{ concept: string; value: number | null; period_end: string; validation_status: string; filed?: string | null; method?: string | null; limitation?: string | null }>(
+      `sec_statement_facts?select=concept,value,period_end,validation_status,filed,method,limitation&ticker=eq.${symbol}&or=(concept.like.metric:*,concept.eq.EarningsPerShareDiluted,concept.eq.EarningsPerShareBasic)`,
+    );
+  const actions = marketStore
+    ? await marketStore.getCorporateActions?.(symbol) ?? []
+    : await rest<{ action_date: string; factor: number | null }>(
+      `corporate_actions?select=action_date,factor&ticker=eq.${symbol}`,
+    );
+  const decisions = marketStore
+    ? await marketStore.getNormalizationDecisions?.(symbol) ?? []
+    : await rest<{ published_date: string; action: string }>(
+      `normalization_decisions?select=published_date,action&ticker=eq.${symbol}&normalization_version=eq.1`,
+    );
+  const { loadScreenerDataset } = await import("../src/lib/screener");
+  const published = loadScreenerDataset().rows.find((row) => row.symbol === symbol);
+  await preloadCanonicalScoringEvidence(symbol);
+  const inputs = scoreCanonicalStoredData({
     ticker: symbol,
     price,
-    facts,
     bars,
+    sector: published?.sector ?? null,
+    industry: published?.industry ?? null,
     coverageGates: true,
     actions,
     decisions,
   });
-  return {
+  void facts;
+  const snapshot = {
     ...inputs,
     name: symbol,
+    symbol,
+    canonicalMetadata: canonicalMetadataFromStoredScore(inputs),
   };
+  const pricedSnapshot = {
+    ...snapshot,
+    priceTradingDate: latest.trading_date,
+    priceValidationStatus: latest.validation_status,
+  };
+  if (!validateCanonicalSnapshot(snapshot).accepted) {
+    return {
+      ...pricedSnapshot,
+      pe: null,
+      revenue: null,
+      netMargin: null,
+      eps: null,
+      marketCap: null,
+      revenueGrowth: null,
+      currentRatio: null,
+      debtToEquity: null,
+      operatingIncome: null,
+      shareholdersEquity: null,
+    };
+  }
+  return pricedSnapshot;
 }
 
 function marketSymbol(symbol: string) {
@@ -142,6 +206,8 @@ async function main() {
   }
   const symbols = [...bySymbol.keys()].map(marketSymbol);
   console.log(`Unique symbols: ${symbols.length}`);
+  const { preloadCanonicalCompanyfactsBatch } = await import("../src/lib/canonical-stored-data");
+  await preloadCanonicalCompanyfactsBatch(symbols);
 
   const nameByMarket = new Map<string, string>();
   const indexesByMarket = new Map<string, string[]>();
@@ -164,6 +230,8 @@ async function main() {
       band: string | null;
       indexes: string[];
       price: number | null;
+      priceTradingDate: string | null;
+      priceValidationStatus: string | null;
       marketCap: number | null;
       pe: number | null;
       annualPe: number | null;
@@ -229,6 +297,8 @@ async function main() {
       band: result.band,
       indexes: indexesByMarket.get(symbol) ?? [],
       price,
+      priceTradingDate: stored.priceTradingDate ?? null,
+      priceValidationStatus: stored.priceValidationStatus ?? null,
       marketCap: stored.marketCap,
       pe: stored.pe,
       annualPe: stored.annualPe,
