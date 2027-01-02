@@ -1,0 +1,46 @@
+name: Canonical identity diagnostic
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: canonical-identity-diagnostic
+  cancel-in-progress: false
+
+jobs:
+  diagnose:
+    name: Canonical identity diagnostic
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/release/m5-canonical-foundation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: restricted-adapter-smoke
+    permissions:
+      contents: read
+    steps:
+      - name: Refuse execution outside the release branch
+        env:
+          WORKFLOW_EVENT: ${{ github.event_name }}
+          WORKFLOW_REF: ${{ github.ref }}
+        run: |
+          if [ "$WORKFLOW_EVENT" != "workflow_dispatch" ]; then
+            echo "This workflow may run only by manual dispatch."
+            exit 1
+          fi
+          if [ "$WORKFLOW_REF" != "refs/heads/release/m5-canonical-foundation" ]; then
+            echo "This workflow may run only on release/m5-canonical-foundation."
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Diagnose canonical session identity
+        env:
+          ASSETSCORE_EVIDENCE_DATABASE_URL: ${{ secrets.ASSETSCORE_EVIDENCE_DATABASE_URL }}
+          ASSETSCORE_EVIDENCE_DATABASE_SSL_CA: ${{ secrets.ASSETSCORE_EVIDENCE_DATABASE_SSL_CA }}
+        run: npx --no-install tsx scripts/canonical-identity-diagnostic.ts
