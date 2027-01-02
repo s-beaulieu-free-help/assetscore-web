@@ -4,6 +4,7 @@ import { Pool, type PoolConfig } from "pg";
 import type { EvidenceQueryClient } from "./canonical-evidence-database";
 import {
   createVerifiedPoolQueryClient,
+  type CanonicalIdentityEvent,
   type RestrictedDatabasePool,
 } from "./restricted-database-identity";
 
@@ -125,6 +126,10 @@ export function evidenceDatabasePoolConfig(
   };
 }
 
+function emitCanonicalIdentityLog(event: CanonicalIdentityEvent) {
+  console.info(JSON.stringify(event));
+}
+
 export function createEvidenceQueryClientFromPool(pool: RestrictedDatabasePool): EvidenceQueryClient {
   if (typeof window !== "undefined") {
     throw new Error("canonical evidence query client is server-only");
@@ -136,6 +141,7 @@ export function createEvidenceQueryClientFromPool(pool: RestrictedDatabasePool):
     identityQueryFailedMessage: EVIDENCE_IDENTITY_QUERY_FAILED,
     queryFailedMessage: "evidence database query failed",
     redact,
+    onIdentityEvent: emitCanonicalIdentityLog,
   });
 }
 

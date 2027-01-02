@@ -13,8 +13,10 @@ import {
   createMarketDataQueryClientFromPool,
 } from "./market-data-query-client";
 import {
+  CANONICAL_IDENTITY_EVENT,
   RESTRICTED_DATABASE_IDENTITY_SQL,
   RESTRICTED_DATABASE_READ_ONLY_SQL,
+  type CanonicalIdentityEvent,
   type RestrictedDatabaseIdentityRow,
   type RestrictedDatabasePool,
 } from "./restricted-database-identity";
@@ -336,5 +338,206 @@ describe("restricted database session identity", { concurrency: false }, () => {
     assert.match(evidenceClient, /checkServerIdentity/);
     assert.match(marketClient, /rejectUnauthorized: true/);
     assert.match(marketClient, /checkServerIdentity/);
+  });
+});
+
+function parseIdentityEvents(lines: string[]) {
+  return lines
+    .map((line) => {
+      try {
+        return JSON.parse(line) as CanonicalIdentityEvent;
+      } catch {
+        return null;
+      }
+    })
+    .filter((event): event is CanonicalIdentityEvent => event?.event === CANONICAL_IDENTITY_EVENT);
+}
+
+async function withCapturedIdentityLogs<T>(run: (lines: string[]) => Promise<T>) {
+  const lines: string[] = [];
+  const original = console.info;
+  console.info = (...args: unknown[]) => {
+    lines.push(args.map((value) => String(value)).join(" "));
+  };
+  try {
+    return await run(lines);
+  } finally {
+    console.info = original;
+  }
+}
+
+function assertSafeIdentityLog(line: string) {
+  assert.doesNotMatch(line, /postgres(?:ql)?:\/\//i);
+  assert.doesNotMatch(line, /BEGIN CERTIFICATE/);
+  assert.doesNotMatch(line, /password/i);
+  assert.doesNotMatch(line, /super-secret/);
+  assert.doesNotMatch(line, /ASSETSCORE_EVIDENCE_DATABASE_URL/);
+  assert.doesNotMatch(line, /SUPABASE_SERVICE_ROLE_KEY/);
+  assert.doesNotMatch(line, /"AAPL"|"MSFT"|0000320193/);
+  assert.doesNotMatch(line, /select ticker from public\.latest_prices/i);
+}
+
+describe("canonical runtime identity logging", { concurrency: false }, () => {
+  it("emits exactly one accepted identity event for the correct identity", async () => {
+    await withCapturedIdentityLogs(async (lines) => {
+      const mock = mockPool({
+        identity: identityRow({ current_user: EVIDENCE_READ_ROLE }),
+        applicationRows: [{ issuer_cik: "0000320193" }],
+      });
+      const rows = await createEvidenceQueryClientFromPool(mock.pool).query(APPLICATION_SQL, ["AAPL"]);
+      assert.deepEqual(rows, [{ issuer_cik: "0000320193" }]);
+      const events = parseIdentityEvents(lines);
+      assert.equal(events.length, 1);
+      assert.equal(events[0]?.outcome, "accepted");
+      assert.equal(events[0]?.reason, "identity_accepted");
+      assert.equal(events[0]?.current_user, "canonical_scoring_read");
+      assert.equal(events[0]?.current_database, "postgres");
+      assert.equal(events[0]?.transaction_read_only, "on");
+      assert.equal(events[0]?.same_client, true);
+      assert.equal(events[0]?.application_query_started, false);
+      assert.equal(events[0]?.client_discarded, false);
+      assert.equal(mock.queries[0]?.clientId, mock.queries[1]?.clientId);
+      assert.equal(mock.queries[1]?.clientId, mock.queries[2]?.clientId);
+      assert.equal(mock.queries[2]?.sql, APPLICATION_SQL);
+      assertSafeIdentityLog(lines.join("\n"));
+    });
+  });
+
+  it("emits a rejection event for the wrong role before any application query", async () => {
+    await withCapturedIdentityLogs(async (lines) => {
+      const mock = mockPool({
+        identity: identityRow({ current_user: "service_role" }),
+      });
+      await assert.rejects(
+        () => createEvidenceQueryClientFromPool(mock.pool).query(APPLICATION_SQL, ["AAPL"]),
+        /canonical evidence database session identity was rejected/,
+      );
+      const events = parseIdentityEvents(lines);
+      assert.equal(events.length, 1);
+      assert.equal(events[0]?.outcome, "rejected");
+      assert.equal(events[0]?.reason, "role_mismatch");
+      assert.equal(events[0]?.current_user, "service_role");
+      assert.equal(events[0]?.client_discarded, true);
+      assert.deepEqual(applicationQueries(mock.queries), []);
+      assert.deepEqual(mock.released, [true]);
+      assertSafeIdentityLog(lines.join("\n"));
+    });
+  });
+
+  it("emits a rejection event for the wrong database before any application query", async () => {
+    await withCapturedIdentityLogs(async (lines) => {
+      const mock = mockPool({
+        identity: identityRow({ current_user: EVIDENCE_READ_ROLE, current_database: "template1" }),
+      });
+      await assert.rejects(
+        () => createEvidenceQueryClientFromPool(mock.pool).query(APPLICATION_SQL, ["AAPL"]),
+        /canonical evidence database session identity was rejected/,
+      );
+      const events = parseIdentityEvents(lines);
+      assert.equal(events.length, 1);
+      assert.equal(events[0]?.outcome, "rejected");
+      assert.equal(events[0]?.reason, "database_mismatch");
+      assert.equal(events[0]?.current_database, "template1");
+      assert.deepEqual(applicationQueries(mock.queries), []);
+      assert.deepEqual(mock.released, [true]);
+    });
+  });
+
+  it("emits a rejection event when transaction_read_only is off", async () => {
+    await withCapturedIdentityLogs(async (lines) => {
+      const mock = mockPool({
+        identity: identityRow({ current_user: EVIDENCE_READ_ROLE, transaction_read_only: "off" }),
+      });
+      await assert.rejects(
+        () => createEvidenceQueryClientFromPool(mock.pool).query(APPLICATION_SQL, ["AAPL"]),
+        /canonical evidence database session identity was rejected/,
+      );
+      const events = parseIdentityEvents(lines);
+      assert.equal(events.length, 1);
+      assert.equal(events[0]?.outcome, "rejected");
+      assert.equal(events[0]?.reason, "read_only_mismatch");
+      assert.equal(events[0]?.transaction_read_only, "off");
+      assert.deepEqual(applicationQueries(mock.queries), []);
+      assert.deepEqual(mock.released, [true]);
+    });
+  });
+
+  it("emits identity_query_failed without leaking connection details", async () => {
+    await withCapturedIdentityLogs(async (lines) => {
+      const mock = mockPool({
+        identityError: new Error("connect failed postgresql://canonical_scoring_read:super-secret@db.example:5432/postgres"),
+      });
+      await assert.rejects(
+        () => createEvidenceQueryClientFromPool(mock.pool).query(APPLICATION_SQL, ["AAPL"]),
+        /canonical evidence database identity query failed/,
+      );
+      const events = parseIdentityEvents(lines);
+      assert.equal(events.length, 1);
+      assert.equal(events[0]?.reason, "identity_query_failed");
+      assert.equal(events[0]?.current_user, undefined);
+      assert.deepEqual(applicationQueries(mock.queries), []);
+      assert.deepEqual(mock.released, [true]);
+      assertSafeIdentityLog(lines.join("\n"));
+    });
+  });
+
+  it("does not emit canonical identity events from the market-data adapter", async () => {
+    await withCapturedIdentityLogs(async (lines) => {
+      const mock = mockPool({
+        identity: identityRow({ current_user: MARKET_DATA_READ_ROLE }),
+      });
+      await createMarketDataQueryClientFromPool(mock.pool).query(APPLICATION_SQL, ["AAPL"]);
+      assert.deepEqual(parseIdentityEvents(lines), []);
+    });
+  });
+
+  it("does not attempt a fallback identity after rejection", async () => {
+    await withCapturedIdentityLogs(async (lines) => {
+      const mock = mockPool({
+        identity: identityRow({ current_user: "postgres" }),
+      });
+      const evidenceStore = createDatabaseEvidenceStore(createEvidenceQueryClientFromPool(mock.pool));
+      await evidenceStore.preloadScoringEvidence("0000320193", "AAPL");
+      assert.equal(evidenceStore.readCompanyfacts("0000320193").status, "store_failure");
+      assert.deepEqual(applicationQueries(mock.queries), []);
+      assert.equal(parseIdentityEvents(lines).every((event) => event.outcome === "rejected"), true);
+      const evidenceClient = readFileSync(path.join(ROOT, "src", "lib", "canonical-evidence-query-client.ts"), "utf8");
+      const marketClient = readFileSync(path.join(ROOT, "src", "lib", "market-data-query-client.ts"), "utf8");
+      assert.match(evidenceClient, /onIdentityEvent: emitCanonicalIdentityLog/);
+      assert.doesNotMatch(marketClient, /onIdentityEvent|canonical_identity_verification|emitCanonicalIdentityLog/);
+      assert.doesNotMatch(evidenceClient, /SUPABASE_SERVICE_ROLE_KEY|createSupabaseAdmin/);
+    });
+  });
+
+  it("keeps identity enforcement unchanged when logging succeeds or logging itself fails", async () => {
+    const accepted = mockPool({
+      identity: identityRow({ current_user: EVIDENCE_READ_ROLE }),
+      applicationRows: [{ issuer_cik: "0000320193" }],
+    });
+    const original = console.info;
+    console.info = () => {
+      throw new Error("logging failed postgresql://canonical_scoring_read:super-secret@db.example:5432/postgres");
+    };
+    try {
+      const rows = await createEvidenceQueryClientFromPool(accepted.pool).query<{ issuer_cik: string }>(
+        APPLICATION_SQL,
+        ["AAPL"],
+      );
+      assert.deepEqual(rows, [{ issuer_cik: "0000320193" }]);
+      assert.equal(accepted.queries[2]?.sql, APPLICATION_SQL);
+      assert.deepEqual(accepted.released, [false]);
+
+      const rejected = mockPool({
+        identity: identityRow({ current_user: "service_role" }),
+      });
+      await assert.rejects(
+        () => createEvidenceQueryClientFromPool(rejected.pool).query(APPLICATION_SQL, ["AAPL"]),
+        /canonical evidence database session identity was rejected/,
+      );
+      assert.deepEqual(applicationQueries(rejected.queries), []);
+      assert.deepEqual(rejected.released, [true]);
+    } finally {
+      console.info = original;
+    }
   });
 });
