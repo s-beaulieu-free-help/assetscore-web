@@ -1,4 +1,6 @@
 export const RESTRICTED_DATABASE_NAME = "postgres";
+export const RESTRICTED_DATABASE_READ_ONLY_SQL =
+  "SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY";
 export const RESTRICTED_DATABASE_IDENTITY_SQL =
   "select current_user as current_user, current_database() as current_database, current_setting('transaction_read_only') as transaction_read_only";
 
@@ -52,6 +54,7 @@ export function createVerifiedPoolQueryClient(options: {
       try {
         client = await options.pool.connect();
         try {
+          await client.query(RESTRICTED_DATABASE_READ_ONLY_SQL);
           const identity = await client.query(RESTRICTED_DATABASE_IDENTITY_SQL);
           assertRestrictedDatabaseIdentity(
             identity.rows[0] as RestrictedDatabaseIdentityRow | undefined,

@@ -61,11 +61,20 @@ describe("restricted adapter smoke-test workflow", () => {
 
   it("keeps identity, TLS, and unrelated-table checks on the same session", () => {
     assert.match(SCRIPT, /pool\.connect\(\)/);
+    assert.match(SCRIPT, /RESTRICTED_DATABASE_READ_ONLY_SQL/);
     assert.match(SCRIPT, /RESTRICTED_DATABASE_IDENTITY_SQL/);
     assert.match(SCRIPT, /inspectTls\(client\)/);
     assert.match(SCRIPT, /canonical_scoring_read/);
     assert.match(SCRIPT, /market_data_scoring_read/);
     assert.match(SCRIPT, /transaction_read_only/);
+    const tlsIndex = SCRIPT.indexOf("inspectTls(client)");
+    const readOnlyIndex = SCRIPT.indexOf("await client.query(RESTRICTED_DATABASE_READ_ONLY_SQL)");
+    const identityIndex = SCRIPT.indexOf("await client.query(RESTRICTED_DATABASE_IDENTITY_SQL)");
+    const allowedIndex = SCRIPT.indexOf("await expectSelect(client, sql)");
+    assert.ok(tlsIndex >= 0 && readOnlyIndex >= 0 && identityIndex >= 0 && allowedIndex >= 0);
+    assert.ok(tlsIndex < readOnlyIndex);
+    assert.ok(readOnlyIndex < identityIndex);
+    assert.ok(identityIndex < allowedIndex);
     assert.doesNotMatch(SCRIPT, /SUPABASE_SERVICE_ROLE_KEY|createClient\(|service.role/i);
     assert.doesNotMatch(SCRIPT, /ASSETSCORE_MARKET_DATA_ADAPTER:\s*"database"/);
     assert.match(HELPER, /service-role credentials are forbidden/);
@@ -95,7 +104,8 @@ describe("restricted adapter smoke-test workflow", () => {
     const pem = "-----BEGIN CERTIFICATE-----\nMIIB\n-----END CERTIFICATE-----\n";
     assert.notEqual(sha256Upper(Buffer.from(pem, "utf8")), APPROVED_CA_SHA256);
 
-    const valid = {
+    const valid: NodeJS.ProcessEnv = {
+      NODE_ENV: "test",
       GITHUB_ACTIONS: "true",
       GITHUB_EVENT_NAME: "workflow_dispatch",
       GITHUB_REF: RESTRICTED_ADAPTER_SMOKE_REF,

@@ -14,6 +14,7 @@ import {
 } from "./market-data-query-client";
 import {
   RESTRICTED_DATABASE_IDENTITY_SQL,
+  RESTRICTED_DATABASE_READ_ONLY_SQL,
   type RestrictedDatabaseIdentityRow,
   type RestrictedDatabasePool,
 } from "./restricted-database-identity";
@@ -36,18 +37,27 @@ function identityRow(overrides: RestrictedDatabaseIdentityRow = {}): RestrictedD
 function mockPool(options: {
   identity?: RestrictedDatabaseIdentityRow | RestrictedDatabaseIdentityRow[];
   identityError?: Error;
+  initError?: Error;
   applicationRows?: unknown[];
+  reuseClient?: boolean;
 }) {
-  const queries: RecordedQuery[] = [];
+  const queries: Array<RecordedQuery & { clientId: number }> = [];
   const released: Array<Error | boolean | undefined> = [];
   let checkout = 0;
+  let nextClientId = 0;
+  const sharedClientId = 0;
   const pool: RestrictedDatabasePool = {
     async connect() {
       const index = checkout;
       checkout += 1;
+      const clientId = options.reuseClient ? sharedClientId : nextClientId++;
       return {
         async query(sql: string, params: unknown[] = []) {
-          queries.push({ sql, params });
+          queries.push({ sql, params, clientId });
+          if (sql === RESTRICTED_DATABASE_READ_ONLY_SQL) {
+            if (options.initError) throw options.initError;
+            return { rows: [] };
+          }
           if (sql === RESTRICTED_DATABASE_IDENTITY_SQL) {
             if (options.identityError) throw options.identityError;
             const identity = Array.isArray(options.identity)
@@ -67,7 +77,10 @@ function mockPool(options: {
 }
 
 function applicationQueries(queries: RecordedQuery[]) {
-  return queries.filter((query) => query.sql !== RESTRICTED_DATABASE_IDENTITY_SQL);
+  return queries.filter((query) => (
+    query.sql !== RESTRICTED_DATABASE_IDENTITY_SQL &&
+    query.sql !== RESTRICTED_DATABASE_READ_ONLY_SQL
+  ));
 }
 
 describe("restricted database session identity", { concurrency: false }, () => {
@@ -79,8 +92,11 @@ describe("restricted database session identity", { concurrency: false }, () => {
     const client = createEvidenceQueryClientFromPool(mock.pool);
     const rows = await client.query<{ issuer_cik: string }>(APPLICATION_SQL, ["AAPL"]);
     assert.deepEqual(rows, [{ issuer_cik: "0000320193" }]);
-    assert.equal(mock.queries[0]?.sql, RESTRICTED_DATABASE_IDENTITY_SQL);
-    assert.equal(mock.queries[1]?.sql, APPLICATION_SQL);
+    assert.equal(mock.queries[0]?.sql, RESTRICTED_DATABASE_READ_ONLY_SQL);
+    assert.equal(mock.queries[1]?.sql, RESTRICTED_DATABASE_IDENTITY_SQL);
+    assert.equal(mock.queries[2]?.sql, APPLICATION_SQL);
+    assert.equal(mock.queries[0]?.clientId, mock.queries[1]?.clientId);
+    assert.equal(mock.queries[1]?.clientId, mock.queries[2]?.clientId);
     assert.deepEqual(mock.released, [false]);
   });
 
@@ -104,8 +120,10 @@ describe("restricted database session identity", { concurrency: false }, () => {
     const client = createMarketDataQueryClientFromPool(mock.pool);
     const rows = await client.query<{ ticker: string }>(APPLICATION_SQL, ["AAPL"]);
     assert.deepEqual(rows, [{ ticker: "AAPL" }]);
-    assert.equal(mock.queries[0]?.sql, RESTRICTED_DATABASE_IDENTITY_SQL);
-    assert.equal(mock.queries[1]?.sql, APPLICATION_SQL);
+    assert.equal(mock.queries[0]?.sql, RESTRICTED_DATABASE_READ_ONLY_SQL);
+    assert.equal(mock.queries[1]?.sql, RESTRICTED_DATABASE_IDENTITY_SQL);
+    assert.equal(mock.queries[2]?.sql, APPLICATION_SQL);
+    assert.equal(mock.queries[0]?.clientId, mock.queries[1]?.clientId);
   });
 
   it("rejects an unexpected market-data session identity", async () => {
@@ -202,9 +220,11 @@ describe("restricted database session identity", { concurrency: false }, () => {
       () => client.query(APPLICATION_SQL, ["MSFT"]),
       /canonical evidence database session identity was rejected/,
     );
-    assert.equal(mock.queries[0]?.sql, RESTRICTED_DATABASE_IDENTITY_SQL);
-    assert.equal(mock.queries[1]?.sql, APPLICATION_SQL);
-    assert.equal(mock.queries[2]?.sql, RESTRICTED_DATABASE_IDENTITY_SQL);
+    assert.equal(mock.queries[0]?.sql, RESTRICTED_DATABASE_READ_ONLY_SQL);
+    assert.equal(mock.queries[1]?.sql, RESTRICTED_DATABASE_IDENTITY_SQL);
+    assert.equal(mock.queries[2]?.sql, APPLICATION_SQL);
+    assert.equal(mock.queries[3]?.sql, RESTRICTED_DATABASE_READ_ONLY_SQL);
+    assert.equal(mock.queries[4]?.sql, RESTRICTED_DATABASE_IDENTITY_SQL);
     assert.equal(applicationQueries(mock.queries).length, 1);
   });
 
@@ -233,6 +253,7 @@ describe("restricted database session identity", { concurrency: false }, () => {
     assert.match(marketClient, /createVerifiedPoolQueryClient/);
     assert.match(identity, /current_user/);
     assert.match(identity, /transaction_read_only/);
+    assert.match(identity, /SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY/);
     assert.doesNotMatch(evidenceClient, /SUPABASE_SERVICE_ROLE_KEY|createSupabaseValidatedStore/);
     assert.doesNotMatch(marketClient, /SUPABASE_SERVICE_ROLE_KEY|createSupabaseValidatedStore/);
     assert.doesNotMatch(identity, /SUPABASE_SERVICE_ROLE_KEY|createSupabaseValidatedStore/);
@@ -245,5 +266,75 @@ describe("restricted database session identity", { concurrency: false }, () => {
       }),
       /ASSETSCORE_MARKET_DATA_DATABASE_URL/,
     );
+  });
+
+  it("initializes read-only session characteristics before the identity query on the same client", async () => {
+    const mock = mockPool({
+      identity: identityRow({ current_user: EVIDENCE_READ_ROLE }),
+    });
+    await createEvidenceQueryClientFromPool(mock.pool).query(APPLICATION_SQL, ["AAPL"]);
+    assert.deepEqual(mock.queries.map((query) => query.sql), [
+      RESTRICTED_DATABASE_READ_ONLY_SQL,
+      RESTRICTED_DATABASE_IDENTITY_SQL,
+      APPLICATION_SQL,
+    ]);
+    assert.equal(new Set(mock.queries.map((query) => query.clientId)).size, 1);
+  });
+
+  it("fails closed when read-only initialization fails", async () => {
+    const canonical = mockPool({
+      initError: new Error("cannot set session characteristics postgresql://canonical_scoring_read:super-secret@db.example:5432/postgres"),
+    });
+    await assert.rejects(
+      () => createEvidenceQueryClientFromPool(canonical.pool).query(APPLICATION_SQL),
+      (error: unknown) => {
+        const message = error instanceof Error ? error.message : String(error);
+        assert.match(message, /canonical evidence database identity query failed/);
+        assert.doesNotMatch(message, /super-secret|postgresql:\/\//);
+        return true;
+      },
+    );
+    assert.deepEqual(applicationQueries(canonical.queries), []);
+    assert.deepEqual(canonical.released, [true]);
+
+    const market = mockPool({
+      identity: identityRow({ current_user: MARKET_DATA_READ_ROLE }),
+      initError: new Error("cannot set session characteristics"),
+    });
+    await assert.rejects(
+      () => createMarketDataQueryClientFromPool(market.pool).query(APPLICATION_SQL),
+      /market-data database identity query failed/,
+    );
+    assert.deepEqual(applicationQueries(market.queries), []);
+    assert.deepEqual(market.released, [true]);
+  });
+
+  it("reinitializes read-only characteristics when a pooled client is reused", async () => {
+    const mock = mockPool({
+      identity: identityRow({ current_user: EVIDENCE_READ_ROLE }),
+      reuseClient: true,
+    });
+    const client = createEvidenceQueryClientFromPool(mock.pool);
+    await client.query(APPLICATION_SQL, ["AAPL"]);
+    await client.query(APPLICATION_SQL, ["MSFT"]);
+    assert.deepEqual(mock.queries.map((query) => query.sql), [
+      RESTRICTED_DATABASE_READ_ONLY_SQL,
+      RESTRICTED_DATABASE_IDENTITY_SQL,
+      APPLICATION_SQL,
+      RESTRICTED_DATABASE_READ_ONLY_SQL,
+      RESTRICTED_DATABASE_IDENTITY_SQL,
+      APPLICATION_SQL,
+    ]);
+    assert.equal(new Set(mock.queries.map((query) => query.clientId)).size, 1);
+    assert.deepEqual(mock.released, [false, false]);
+  });
+
+  it("keeps TLS certificate and hostname verification enabled on both adapters", () => {
+    const evidenceClient = readFileSync(path.join(ROOT, "src", "lib", "canonical-evidence-query-client.ts"), "utf8");
+    const marketClient = readFileSync(path.join(ROOT, "src", "lib", "market-data-query-client.ts"), "utf8");
+    assert.match(evidenceClient, /rejectUnauthorized: true/);
+    assert.match(evidenceClient, /checkServerIdentity/);
+    assert.match(marketClient, /rejectUnauthorized: true/);
+    assert.match(marketClient, /checkServerIdentity/);
   });
 });

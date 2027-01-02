@@ -10,7 +10,10 @@ import {
 import {
   marketDataDatabasePoolConfig,
 } from "../src/lib/market-data-query-client";
-import { RESTRICTED_DATABASE_IDENTITY_SQL } from "../src/lib/restricted-database-identity";
+import {
+  RESTRICTED_DATABASE_IDENTITY_SQL,
+  RESTRICTED_DATABASE_READ_ONLY_SQL,
+} from "../src/lib/restricted-database-identity";
 import {
   CANONICAL_SMOKE_ALLOWED_SQL,
   CANONICAL_SMOKE_DENIED_SQL,
@@ -77,6 +80,7 @@ async function testRole(options: {
   try {
     client = await pool.connect();
     inspectTls(client);
+    await client.query(RESTRICTED_DATABASE_READ_ONLY_SQL);
     const identity = await client.query(RESTRICTED_DATABASE_IDENTITY_SQL);
     const row = identity.rows[0] as IdentityRow | undefined;
     if (row?.current_user !== options.expectedUser) {
